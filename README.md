@@ -9,6 +9,7 @@ It is a snapshot of the working folder, taken 28 Nov 2026 18:31 UTC (the time is
 - Every idea with its test card: https://before-the-tender.fly.dev/lab/
 - Every idea in one table: [RESULTS.md](RESULTS.md)
 - Things to pick up if you have time: [TASKS.md](TASKS.md)
+- Two short guides (PDF, 10 minutes each): [where the signals come from](team/guides/Before%20the%20tender%201%20-%20Where%20the%20signals%20come%20from.pdf) and [how we test a signal](team/guides/Before%20the%20tender%202%20-%20How%20we%20test%20a%20signal.pdf)
 
 Submission closes Sunday 29 Nov at 15:00, demos from 15:10.
 

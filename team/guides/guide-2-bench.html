@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>How we test a signal</title><style>
+@font-face{font-family:"Inter Tight";src:url("file:///home/ubuntu/work/prompthack-viran-team/film/assets/fonts/InterTight-var.ttf");font-weight:100 900}
+@font-face{font-family:"Plex Mono";src:url("file:///home/ubuntu/work/prompthack-viran-team/film/assets/fonts/IBMPlexMono-Regular.ttf");font-weight:400}
+@font-face{font-family:"Plex Mono";src:url("file:///home/ubuntu/work/prompthack-viran-team/film/assets/fonts/IBMPlexMono-Medium.ttf");font-weight:500}
+@page{size:108mm 192mm;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;color:#0b0b0b;font-family:"Inter Tight",sans-serif;font-size:11pt;line-height:1.42;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:108mm;height:192mm;padding:10mm 9mm 13mm;position:relative;page-break-after:always;overflow:hidden;display:flex;flex-direction:column}
+.page:last-child{page-break-after:auto}
+.k{font-family:"Plex Mono",monospace;font-size:7.4pt;letter-spacing:.09em;text-transform:uppercase;color:#6a6a6a;margin-bottom:5mm}
+h1{font-size:19.5pt;line-height:1.1;font-weight:680;letter-spacing:-.012em;margin:0 0 5.5mm}
+p{margin:0 0 3.1mm}
+b{font-weight:660}
+.m{color:#5c5c5c}
+.s{font-size:9.4pt;line-height:1.4}
+.mono{font-family:"Plex Mono",monospace;font-size:.9em}
+ul,ol{margin:0 0 3.1mm;padding-left:5mm}
+li{margin-bottom:1.5mm}
+.box{border:1px solid #0b0b0b;padding:3.4mm 3.6mm 2.2mm;margin:1mm 0 4mm}
+.box .lab{font-family:"Plex Mono",monospace;font-size:7.2pt;letter-spacing:.08em;text-transform:uppercase;color:#6a6a6a;margin-bottom:1mm}
+.box p{margin-bottom:2mm;font-size:10.2pt;line-height:1.36}
+.big{font-size:38pt;font-weight:700;line-height:1;letter-spacing:-.03em;margin:1mm 0 1.2mm}
+.bigl{font-size:9.4pt;color:#5c5c5c;margin-bottom:4.5mm;line-height:1.35}
+.bars{margin:1.5mm 0 4.5mm}
+.bar{display:flex;align-items:center;margin-bottom:1.7mm;font-size:9.4pt;line-height:1.2}
+.bar .n{width:11.5mm;font-family:"Plex Mono",monospace;font-weight:500;font-size:9.4pt}
+.bar .t{flex:1;position:relative;height:5.2mm;background:#f0f0f0}
+.bar .f{position:absolute;left:0;top:0;bottom:0;background:#bdbdbd}
+.bar.on .f{background:#0b0b0b}
+.bar .l{position:absolute;left:1.6mm;top:0;bottom:0;display:flex;align-items:center;font-size:8.3pt;color:#0b0b0b;white-space:nowrap;mix-blend-mode:difference;color:#fff}
+.bh{font-size:9.4pt;font-weight:640;margin:0 0 1.4mm}
+table{border-collapse:collapse;width:100%;font-size:9.2pt;line-height:1.3;margin:0 0 4mm}
+td,th{padding:1.5mm 1.2mm 1.5mm 0;border-bottom:1px solid #d6d6d6;vertical-align:top;text-align:left}
+th{font-family:"Plex Mono",monospace;font-weight:400;font-size:7.2pt;letter-spacing:.07em;text-transform:uppercase;color:#6a6a6a;border-bottom:1px solid #0b0b0b}
+td.r,th.r{text-align:right;white-space:nowrap;padding-right:0;font-family:"Plex Mono",monospace;font-size:8.6pt}
+.steps{display:flex;flex-direction:column;gap:0;margin:1mm 0 4.5mm}
+.step{display:flex;gap:3mm;align-items:baseline;padding:2.1mm 0;border-bottom:1px solid #d6d6d6}
+.step .i{font-family:"Plex Mono",monospace;font-size:8.4pt;color:#6a6a6a;width:5mm}
+.step .w{flex:1}
+.step.last{border:1px solid #0b0b0b;padding:2.1mm 2.4mm;margin-top:1.6mm}
+.step.last .i{color:#0b0b0b}
+.foot{position:absolute;left:9mm;right:9mm;bottom:6mm;display:flex;justify-content:space-between;font-family:"Plex Mono",monospace;font-size:6.6pt;letter-spacing:.07em;text-transform:uppercase;color:#8a8a8a}
+.cover{justify-content:flex-end}
+.cover h1{font-size:30pt;line-height:1.02;margin-bottom:6mm}
+.cover p{font-size:11.5pt}
+.q{font-size:13.5pt;line-height:1.28;font-weight:560;margin:0 0 2mm;letter-spacing:-.005em}
+.qa{font-size:8.8pt;color:#5c5c5c;margin-bottom:5mm}
+.tag{display:inline-block;font-family:"Plex Mono",monospace;font-size:7.2pt;letter-spacing:.06em;text-transform:uppercase;border:1px solid #0b0b0b;padding:.3mm 1.4mm;margin-right:1mm;vertical-align:1px}
+.tag.d{border-color:#9a9a9a;color:#6a6a6a}
+.tag.p{background:#0b0b0b;color:#fff}
+code{font-family:"Plex Mono",monospace;font-size:8.2pt;background:#f2f2f2;padding:.2mm 1mm}
+pre{font-family:"Plex Mono",monospace;font-size:7.5pt;line-height:1.45;background:#f2f2f2;padding:2.6mm;margin:0 0 3.5mm;white-space:pre-wrap;word-break:break-word}
+.sp{flex:1}
+
+.bars{margin:1.2mm 0 4.2mm}
+.bar{display:block;margin-bottom:2mm}
+.bar .top{display:flex;align-items:baseline;gap:2mm;line-height:1.2;margin-bottom:.8mm}
+.bar .n{width:auto;min-width:10mm;font-family:"Plex Mono",monospace;font-weight:500;font-size:9.6pt;color:#6a6a6a}
+.bar.on .n{color:#0b0b0b}
+.bar .l{position:static;font-size:9.4pt;color:#5c5c5c;mix-blend-mode:normal;white-space:normal}
+.bar.on .l{color:#0b0b0b;font-weight:600}
+.bar .t{position:relative;height:2.2mm;background:#efefef}
+.bar .f{position:absolute;left:0;top:0;bottom:0;background:#b5b5b5}
+.bar.on .f{background:#0b0b0b}
+</style></head><body>
+<section class="page cover"><div class="k">Before the tender · Viran · guide 2 of 2</div><h1>How we test a signal</h1><p>Ten minutes. After this you can defend every number we show Viran, and run your own algorithm through the same test.</p><p class="m s">Numbers are from the report as of Saturday 28 Nov, 18:30 UTC. Guide 1 is about where the signals come from.</p><div class="foot"><span>Before the tender · guide 2 of 2</span><span>1 / 11</span></div></section>
+<section class="page"><div class="k">Why this matters most</div><h1>Viran told us what wins: a test they can trust.</h1>
+<div class="q">"Excellent way for testing/finding signals &gt; excellently proven 1 signal. But poor/untrustful way for testing/finding signal &lt; excellently proven 1 signal."</div><div class="qa">Viran on Discord, Saturday.</div>
+<p>So the centre of our pitch is not a signal. It is <b>one bench</b> that every idea goes through.</p>
+<p>The bench is one program, <span class="mono">lab/bench.py</span>. Same test for a grant list and for a satellite photo. The bench gives the verdict. We do not.</p>
+<p>They also asked: tell us what to tune for fewer false alarms or fewer misses. Every result has one knob for that.</p><div class="foot"><span>Before the tender · guide 2 of 2</span><span>2 / 11</span></div></section>
+<section class="page"><div class="k">What goes in</div><h1>One sentence and one list. Nothing else.</h1>
+<p><b>The sentence</b> is the rule:</p>
+<div class="box"><p>"If the device commission says yes to a hospital, expect that hospital's tender for the same device within 365 days."</p></div>
+<p><b>The list</b> is every time the signal happened. One row each: a date, an organisation, a link, and a code if there is one.</p>
+<p>Every time. Also the ones where no tender followed. A list of hand-picked hits cannot pass.</p>
+<div class="big">2.1 million</div><div class="bigl">tenders it is tested against: all of TED from Jan 2021 to 27 Nov 2026, plus Viran's own data set.</div><div class="foot"><span>Before the tender · guide 2 of 2</span><span>3 / 11</span></div></section>
+<section class="page"><div class="k">What counts as a hit</div><h1>A hit has one definition, the same for every idea.</h1>
+<p>A tender counts only if all four hold:</p>
+<ol>
+<li>It was published <b>after</b> the signal. The same day does not count.</li>
+<li>It came <b>inside the window</b> the rule states.</li>
+<li>It is a <b>different document</b>, and not the same procedure.</li>
+<li>It quotes the <b>exact code</b>. With no code: the same organisation and the kind of purchase the rule names.</li>
+</ol>
+<p>An award notice never counts. By then nobody can bid.</p>
+<p class="m">This is stricter than how we first counted. That is why some of our earlier numbers are higher than the bench's.</p><div class="foot"><span>Before the tender · guide 2 of 2</span><span>4 / 11</span></div></section>
+<section class="page"><div class="k">The part people skip</div><h1>Being right is not enough. It has to beat chance.</h1>
+<p>"This hospital will tender a scanner" is often right for a dull reason: big hospitals tender scanners all the time. So the bench asks two more things.</p>
+<p><b>Same organisations, random days.</b> How often does such a tender follow a random day?</p>
+<p><b>Similar organisations, same days.</b> How often do bodies without the signal tender?</p>
+<div class="bh">Viran's own idea: a big grant to a university, then a lab tender</div>
+<div class="bars"><div class="bar on"><div class="top"><span class="n">98%</span><span class="l">after the grant</span></div><div class="t"><div class="f" style="width:98%"></div></div></div><div class="bar"><div class="top"><span class="n">98%</span><span class="l">same universities, random days</span></div><div class="t"><div class="f" style="width:98%"></div></div></div></div>
+<p>Right 98% of the time, and worth nothing. <b>Dead.</b></p>
+<p class="m s">For codes the question is different: was the code already in a tender before it was public? The limit is 1 in 10.</p><div class="foot"><span>Before the tender · guide 2 of 2</span><span>5 / 11</span></div></section>
+<section class="page"><div class="k">The verdict</div><h1>Six fixed pass marks. No idea got its own.</h1>
+<ol>
+<li>At least <b>30</b> signals, on a complete list.</li>
+<li>Hit rate at least <b>10%</b>.</li>
+<li>At least <b>1.5 times</b> each baseline.</li>
+<li>The signal comes <b>first</b> in at least 9 cases of 10.</li>
+<li>Median warning of <b>30 days</b> or more.</li>
+<li>It still holds on the <b>newest</b> signals.</li>
+</ol>
+<p><span class="tag p">Proven</span> passes all six.<br><span class="tag">Partial</span> something is there, one mark missed.<br><span class="tag d">Dead</span> the test rules a useful lift out.</p>
+<p>Proven does not mean a high hit rate. A proven signal can be right one time in seven. It means: complete list, ahead of the tender, better than chance, still true later.</p><div class="foot"><span>Before the tender · guide 2 of 2</span><span>6 / 11</span></div></section>
+<section class="page"><div class="k">The result</div><h1>110 ideas went in. 9 came out proven.</h1>
+<div class="big">9 · 76 · 25</div><div class="bigl">proven · partial · dead</div>
+<table><tr><th>Viran's own ideas</th><th class="r">Hit / chance</th><th></th></tr>
+<tr><td>Contract end date, as written</td><td class="r">71 / 60</td><td><span class="tag">part</span></td></tr>
+<tr><td>Same, tightened: same object, no renewal</td><td class="r">32 / 21</td><td><span class="tag p">prov</span></td></tr>
+<tr><td>End date with option years</td><td class="r">39 / 37</td><td><span class="tag d">dead</span></td></tr>
+<tr><td>Cancelled tender comes back</td><td class="r">32 / 10</td><td><span class="tag">part</span></td></tr>
+<tr><td>Market consultation first</td><td class="r">65 / 40</td><td><span class="tag p">prov</span></td></tr>
+<tr><td>Grant, then lab tender</td><td class="r">98 / 98</td><td><span class="tag d">dead</span></td></tr></table>
+<p>We put Viran's own ideas through it. That is the demo moment: their end-date idea is weak as written, and passes once tightened.</p><div class="foot"><span>Before the tender · guide 2 of 2</span><span>7 / 11</span></div></section>
+<section class="page"><div class="k">Tuning</div><h1>Every card has one knob.</h1>
+<p>Viran asked what to turn for fewer false alarms or fewer misses. Each card has one knob with three settings.</p>
+<p>Example, the contract end date. The knob is how far from the end date a tender may fall.</p>
+<table><tr><th>Setting</th><th>Window around the end date</th><th class="r">Lift</th></tr>
+<tr><td>Cautious</td><td>4 months before to 1 after</td><td class="r">1.71</td></tr>
+<tr><td>Balanced</td><td>6 months before to 2 after</td><td class="r">1.52</td></tr>
+<tr><td>Wide</td><td>12 months before to 3 after</td><td class="r">1.34</td></tr></table>
+<p><b>Cautious</b>: fewer predictions, more of them come true.<br><b>Wide</b>: catches more tenders, more stay open.</p>
+<p class="m">Lift is the hit rate divided by the random-day rate. On the live page you drag a slider:<br><span style="white-space:nowrap">before-the-tender.fly.dev/lab</span></p><div class="foot"><span>Before the tender · guide 2 of 2</span><span>8 / 11</span></div></section>
+<section class="page"><div class="k">Our own audit</div><h1>We broke our own numbers before a judge could.</h1>
+<p>Before submitting, a separate agent had one job: break the report.</p>
+<div class="big">1,897</div><div class="bigl">of our 2,577 signal-and-tender pairs pass a strict test. The rest are marked, not removed.</div>
+<p>It re-opened 80 pairs at random. 23 held exactly, 31 had a wrong detail, 25 failed.</p>
+<p>What it changed:</p>
+<ul>
+<li>Italy's code: "about half" became 1 in 3. The bench says 1 in 5.</li>
+<li>Spain: 68% became 59%.</li>
+<li>The cyber attack signal died. Those bodies tendered IT just as much the year before.</li>
+</ul>
+<p>Then the bench lowered 9 of the 14 signals we had called proven.</p><div class="foot"><span>Before the tender · guide 2 of 2</span><span>9 / 11</span></div></section>
+<section class="page"><div class="k">If they push</div><h1>Say the weak part first.</h1>
+<p><b>"Is this hindsight?"</b> Hit rates are counted forwards from every signal. 5,281 open predictions were written down on 28 Nov. None has come true yet: they are one day old.</p>
+<p><b>"607 more tenders on our data?"</b> Yes, a median 111 days early. But 401 are the buyer's own failed tender, about 40 days early. 206 come from outside registers, 468 days early.</p>
+<p><b>"You said 14 proven, now 9?"</b> Two tests. Our first list had 60 rows on a softer test. The bench has 110 ideas on a harder one, so fewer pass.</p>
+<p><b>"Satellite, council meeting?"</b> Single stories. A watchlist, not a rule.</p>
+<p class="m s">The full list is deck/QA.md. Read it twice.</p><div class="foot"><span>Before the tender · guide 2 of 2</span><span>10 / 11</span></div></section>
+<section class="page"><div class="k">Your part</div><h1>Run your own algorithm through the bench.</h1>
+<p><b>1.</b> Export what it flags as a CSV. One row per signal, also the ones that led to nothing:</p>
+<pre>date,org,country,url
+2024-04-05,Fakultní nemocnice Plzeň,CZE,https://…</pre>
+<p><b>2.</b> Write the rule as one sentence and run it:</p>
+<pre>python3 lab/test_idea.py "If X, expect a medical tender (CPV 33) within 180 days" mine.csv</pre>
+<p>You get a card: hit rate, both baselines, lift, warning time, the knob, a verdict. Takes under a minute.</p>
+<p><b>3.</b> Then open the pairs we show on stage and check both links by hand. Judges will.</p>
+<div class="sp"></div>
+<p class="s"><b>Repo</b> <span style="white-space:nowrap">github.com/ToukoUrsin/before-the-tender-team</span><br><b>Setup</b> README.md in the repo<br><b>All results</b> RESULTS.md in the repo<br><b>The deck</b> before-the-tender.fly.dev</p><div class="foot"><span>Before the tender · guide 2 of 2</span><span>11 / 11</span></div></section>
+</body></html>

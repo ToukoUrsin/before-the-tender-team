@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Where the signals come from</title><style>
+@font-face{font-family:"Inter Tight";src:url("file:///home/ubuntu/work/prompthack-viran-team/film/assets/fonts/InterTight-var.ttf");font-weight:100 900}
+@font-face{font-family:"Plex Mono";src:url("file:///home/ubuntu/work/prompthack-viran-team/film/assets/fonts/IBMPlexMono-Regular.ttf");font-weight:400}
+@font-face{font-family:"Plex Mono";src:url("file:///home/ubuntu/work/prompthack-viran-team/film/assets/fonts/IBMPlexMono-Medium.ttf");font-weight:500}
+@page{size:108mm 192mm;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;color:#0b0b0b;font-family:"Inter Tight",sans-serif;font-size:11pt;line-height:1.42;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:108mm;height:192mm;padding:10mm 9mm 13mm;position:relative;page-break-after:always;overflow:hidden;display:flex;flex-direction:column}
+.page:last-child{page-break-after:auto}
+.k{font-family:"Plex Mono",monospace;font-size:7.4pt;letter-spacing:.09em;text-transform:uppercase;color:#6a6a6a;margin-bottom:5mm}
+h1{font-size:19.5pt;line-height:1.1;font-weight:680;letter-spacing:-.012em;margin:0 0 5.5mm}
+p{margin:0 0 3.1mm}
+b{font-weight:660}
+.m{color:#5c5c5c}
+.s{font-size:9.4pt;line-height:1.4}
+.mono{font-family:"Plex Mono",monospace;font-size:.9em}
+ul,ol{margin:0 0 3.1mm;padding-left:5mm}
+li{margin-bottom:1.5mm}
+.box{border:1px solid #0b0b0b;padding:3.4mm 3.6mm 2.2mm;margin:1mm 0 4mm}
+.box .lab{font-family:"Plex Mono",monospace;font-size:7.2pt;letter-spacing:.08em;text-transform:uppercase;color:#6a6a6a;margin-bottom:1mm}
+.box p{margin-bottom:2mm;font-size:10.2pt;line-height:1.36}
+.big{font-size:38pt;font-weight:700;line-height:1;letter-spacing:-.03em;margin:1mm 0 1.2mm}
+.bigl{font-size:9.4pt;color:#5c5c5c;margin-bottom:4.5mm;line-height:1.35}
+.bars{margin:1.5mm 0 4.5mm}
+.bar{display:flex;align-items:center;margin-bottom:1.7mm;font-size:9.4pt;line-height:1.2}
+.bar .n{width:11.5mm;font-family:"Plex Mono",monospace;font-weight:500;font-size:9.4pt}
+.bar .t{flex:1;position:relative;height:5.2mm;background:#f0f0f0}
+.bar .f{position:absolute;left:0;top:0;bottom:0;background:#bdbdbd}
+.bar.on .f{background:#0b0b0b}
+.bar .l{position:absolute;left:1.6mm;top:0;bottom:0;display:flex;align-items:center;font-size:8.3pt;color:#0b0b0b;white-space:nowrap;mix-blend-mode:difference;color:#fff}
+.bh{font-size:9.4pt;font-weight:640;margin:0 0 1.4mm}
+table{border-collapse:collapse;width:100%;font-size:9.2pt;line-height:1.3;margin:0 0 4mm}
+td,th{padding:1.5mm 1.2mm 1.5mm 0;border-bottom:1px solid #d6d6d6;vertical-align:top;text-align:left}
+th{font-family:"Plex Mono",monospace;font-weight:400;font-size:7.2pt;letter-spacing:.07em;text-transform:uppercase;color:#6a6a6a;border-bottom:1px solid #0b0b0b}
+td.r,th.r{text-align:right;white-space:nowrap;padding-right:0;font-family:"Plex Mono",monospace;font-size:8.6pt}
+.steps{display:flex;flex-direction:column;gap:0;margin:1mm 0 4.5mm}
+.step{display:flex;gap:3mm;align-items:baseline;padding:2.1mm 0;border-bottom:1px solid #d6d6d6}
+.step .i{font-family:"Plex Mono",monospace;font-size:8.4pt;color:#6a6a6a;width:5mm}
+.step .w{flex:1}
+.step.last{border:1px solid #0b0b0b;padding:2.1mm 2.4mm;margin-top:1.6mm}
+.step.last .i{color:#0b0b0b}
+.foot{position:absolute;left:9mm;right:9mm;bottom:6mm;display:flex;justify-content:space-between;font-family:"Plex Mono",monospace;font-size:6.6pt;letter-spacing:.07em;text-transform:uppercase;color:#8a8a8a}
+.cover{justify-content:flex-end}
+.cover h1{font-size:30pt;line-height:1.02;margin-bottom:6mm}
+.cover p{font-size:11.5pt}
+.q{font-size:13.5pt;line-height:1.28;font-weight:560;margin:0 0 2mm;letter-spacing:-.005em}
+.qa{font-size:8.8pt;color:#5c5c5c;margin-bottom:5mm}
+.tag{display:inline-block;font-family:"Plex Mono",monospace;font-size:7.2pt;letter-spacing:.06em;text-transform:uppercase;border:1px solid #0b0b0b;padding:.3mm 1.4mm;margin-right:1mm;vertical-align:1px}
+.tag.d{border-color:#9a9a9a;color:#6a6a6a}
+.tag.p{background:#0b0b0b;color:#fff}
+code{font-family:"Plex Mono",monospace;font-size:8.2pt;background:#f2f2f2;padding:.2mm 1mm}
+pre{font-family:"Plex Mono",monospace;font-size:7.5pt;line-height:1.45;background:#f2f2f2;padding:2.6mm;margin:0 0 3.5mm;white-space:pre-wrap;word-break:break-word}
+.sp{flex:1}
+
+.bars{margin:1.2mm 0 4.2mm}
+.bar{display:block;margin-bottom:2mm}
+.bar .top{display:flex;align-items:baseline;gap:2mm;line-height:1.2;margin-bottom:.8mm}
+.bar .n{width:auto;min-width:10mm;font-family:"Plex Mono",monospace;font-weight:500;font-size:9.6pt;color:#6a6a6a}
+.bar.on .n{color:#0b0b0b}
+.bar .l{position:static;font-size:9.4pt;color:#5c5c5c;mix-blend-mode:normal;white-space:normal}
+.bar.on .l{color:#0b0b0b;font-weight:600}
+.bar .t{position:relative;height:2.2mm;background:#efefef}
+.bar .f{position:absolute;left:0;top:0;bottom:0;background:#b5b5b5}
+.bar.on .f{background:#0b0b0b}
+</style></head><body>
+<section class="page cover"><div class="k">Before the tender · Viran · guide 1 of 2</div><h1>Where the signals come from</h1><p>Ten minutes. After this you can explain every signal we show Viran, and say which ones are strong.</p><p class="m s">Numbers are from the report as of Saturday 28 Nov, 18:30 UTC. Guide 2 is about how we test them.</p><div class="foot"><span>Before the tender · guide 1 of 2</span><span>1 / 10</span></div></section>
+<section class="page"><div class="k">The idea</div><h1>A tender is the last step of a purchase.</h1>
+<div class="steps">
+<div class="step"><div class="i">1</div><div class="w"><b>Someone needs something.</b> <span class="m">A scanner is old. A school is being built.</span></div></div>
+<div class="step"><div class="i">2</div><div class="w"><b>Someone finds the money.</b> <span class="m">The grant list is public.</span></div></div>
+<div class="step"><div class="i">3</div><div class="w"><b>Someone says yes.</b> <span class="m">The decision is public.</span></div></div>
+<div class="step"><div class="i">4</div><div class="w"><b>Someone plans it.</b> <span class="m">The plan is public.</span></div></div>
+<div class="step last"><div class="i">5</div><div class="w"><b>The tender is published.</b> Suppliers get about 30 days.</div></div>
+</div>
+<p>Everyone watches step 5, Viran included. We read steps 1 to 4.</p>
+<p>A <b>signal</b> is anything public and dated that one of those steps leaves behind. We found them in two ways, Route A and Route B, plus a few odd ones.</p><div class="foot"><span>Before the tender · guide 1 of 2</span><span>2 / 10</span></div></section>
+<section class="page"><div class="k">Route A</div><h1>Some countries put a code on the money. The tender has to quote it.</h1>
+<p>Italy gives every public project a 15-character code when its money is approved. The code sits in an open register. By law the tender must quote it. So a new code is an early sign, and the match is exact.</p>
+<div class="box"><div class="lab">Real example</div>
+<p><b>12 Feb 2026.</b> Code <span class="mono">C14D25002890007</span> is created for the town of Leverano, from a school fund.</p>
+<p><b>9 Oct 2026.</b> A tender for nursery furniture quotes the same code.</p>
+<p><b>239 days</b> from creation, 231 from the day the register showed it.</p></div>
+<p>Be honest about the rate: about <b>1 code in 5</b> reaches a tender (21% for supplies). Many end in a direct award. For building works the code is <b>proven</b>, with 200+ days of warning.</p><div class="foot"><span>Before the tender · guide 1 of 2</span><span>3 / 10</span></div></section>
+<section class="page"><div class="k">Route A · how we found it</div><h1>We did not know the code existed. A script found it.</h1>
+<ol>
+<li>Read tender notices. Keep every string that looks like a code.</li>
+<li>Reduce it to its shape. Letters become A, digits become 9:<br><span class="mono">C14D25002890007 → A99A99999999999</span></li>
+<li>Count shapes per country. One that repeats thousands of times points to a register.</li>
+<li>A human looks up who issues it and where the list is.</li>
+</ol>
+<p>No AI. It knows nothing about any country.</p>
+<p>It gave usable registers in <b>9 countries</b>: Italy, Spain, Czechia, Poland, Slovakia, Greece, the UK, Taiwan, Colombia. Plus the World Bank.</p>
+<div class="q">"The code is super good, actually. I didn't even know about the code, frankly."</div><div class="qa">Viran, on the call with Touko. This is our strongest card.</div><div class="foot"><span>Before the tender · guide 1 of 2</span><span>4 / 10</span></div></section>
+<section class="page"><div class="k">Route B</div><h1>Where there is no code, ask who must say yes.</h1>
+<p>Before a hospital can buy a scanner, somebody has to approve it. That body publishes its decision, with a date, the buyer and the thing.</p>
+<div class="box"><div class="lab">Real example · Czechia</div>
+<p><b>5 Apr 2024.</b> The health ministry's device commission publishes a yes for a CT scanner at the university hospital in Plzeň.</p>
+<p><b>1 Jul 2024.</b> The hospital's tender for the CT scanner. <b>87 days.</b></p></div>
+<div class="bh">Hospital tenders that device within a year</div>
+<div class="bars"><div class="bar on"><div class="top"><span class="n">50%</span><span class="l">after a yes</span></div><div class="t"><div class="f" style="width:50%"></div></div></div><div class="bar"><div class="top"><span class="n">39%</span><span class="l">same hospitals, random days</span></div><div class="t"><div class="f" style="width:39%"></div></div></div><div class="bar"><div class="top"><span class="n">5%</span><span class="l">similar hospitals, no yes</span></div><div class="t"><div class="f" style="width:5%"></div></div></div></div>
+<p>Say the weak part too: <b>nothing in Route B is proven</b> on our test. Lists are short, and big hospitals buy devices often anyway.</p><div class="foot"><span>Before the tender · guide 1 of 2</span><span>5 / 10</span></div></section>
+<section class="page"><div class="k">Listen and look</div><h1>Some signals are spoken or seen. They are stories, not rules.</h1>
+<p><b>Listen.</b> Finnish county councils stream their meetings. On 3 Nov 2025 a procurement director says a new tender comes "right at the start of the year". The tender came <b>95 days</b> later. The sentence is not in the written minutes.</p>
+<p class="m">As a rule it is dead: 87% against 79% on random days, on 15 statements. We keep it as one case.</p>
+<p><b>Look.</b> A free satellite photographs every place every five days. Forest in July 2021, bare soil in August: a hospital is starting. Its scanner tenders came <b>28 months</b> later.</p>
+<p class="m">One hospital checked. It is a watchlist, not a clock. Viran said the tender to build the hospital is the clearer sign, and they are right.</p><div class="foot"><span>Before the tender · guide 1 of 2</span><span>6 / 10</span></div></section>
+<section class="page"><div class="k">Construction · Viran asked for it</div><h1>A new building is a clock.</h1>
+<p>The works tender names the building. The things that go inside are tendered later, in a fixed order.</p>
+<table><tr><th>Tendered after the works tender</th><th class="r">Median</th></tr>
+<tr><td>Kitchen equipment</td><td class="r">13.4 mo</td></tr>
+<tr><td>Laboratory equipment</td><td class="r">13.5 mo</td></tr>
+<tr><td>Medical devices</td><td class="r">13.9 mo</td></tr>
+<tr><td>Furniture</td><td class="r">18.7 mo</td></tr>
+<tr><td>IT and AV</td><td class="r">19.4 mo</td></tr></table>
+<p>Free air photos show the stage. A frame or a roof was followed by a tender naming that building within a year in <b>11 of 15</b> cases. An untouched plot: 1 of 19.</p>
+<p class="m">Only about 1 building in 10 gets its own fit-out tender. It tells you when, not whether.</p><div class="foot"><span>Before the tender · guide 1 of 2</span><span>7 / 10</span></div></section>
+<section class="page"><div class="k">The sudden ones</div><h1>A failed tender is a signal too. The need is still there.</h1>
+<div class="bh">No winner, then a new tender within 90 days</div>
+<div class="bars"><div class="bar on"><div class="top"><span class="n">30%</span><span class="l">after a tender with no winner</span></div><div class="t"><div class="f" style="width:30%"></div></div></div><div class="bar"><div class="top"><span class="n">8%</span><span class="l">same buyers, random days</span></div><div class="t"><div class="f" style="width:8%"></div></div></div></div>
+<div class="bh">Cancelled, then the same thing within 180 days</div>
+<div class="bars"><div class="bar on"><div class="top"><span class="n">32%</span><span class="l">after a cancelled tender</span></div><div class="t"><div class="f" style="width:32%"></div></div></div><div class="bar"><div class="top"><span class="n">10%</span><span class="l">same buyers, random days</span></div><div class="t"><div class="f" style="width:10%"></div></div></div></div>
+<p>Viran asked us to test the cancelled one. Both are real, and both miss "proven" for one reason: the warning is short, a median 25 to 29 days.</p>
+<div class="bh">The buyer states when its next tender comes</div>
+<div class="bars"><div class="bar on"><div class="top"><span class="n">66%</span><span class="l">after the statement</span></div><div class="t"><div class="f" style="width:66%"></div></div></div><div class="bar"><div class="top"><span class="n">41%</span><span class="l">same buyers, random days</span></div><div class="t"><div class="f" style="width:41%"></div></div></div></div>
+<p>This one is <b>proven</b>, with a median <b>357 days</b> of warning.</p><div class="foot"><span>Before the tender · guide 1 of 2</span><span>8 / 10</span></div></section>
+<section class="page"><div class="k">If they ask which signals are strong</div><h1>Nine are proven. Say these.</h1>
+<table><tr><th>Signal</th><th class="r">Warning</th></tr>
+<tr><td>Italy: project code, large building works</td><td class="r">202 d</td></tr>
+<tr><td>Italy: project code, mid-sized works</td><td class="r">231 d</td></tr>
+<tr><td>Italy: purchase programme lines, medical and lab</td><td class="r">152 d</td></tr>
+<tr><td>UK: pipeline notices, all sectors</td><td class="r">142 d</td></tr>
+<tr><td>UK: pipeline notices, medical and lab</td><td class="r">181 d</td></tr>
+<tr><td>Buyer states its next tender date</td><td class="r">357 d</td></tr>
+<tr><td>Contract end date, same object, no renewal</td><td class="r">258 d</td></tr>
+<tr><td>Market consultation notice</td><td class="r">86 d</td></tr>
+<tr><td>Buyer's own prior notice</td><td class="r">42 d</td></tr></table>
+<p>110 ideas tested: <b>9 proven, 76 partial, 25 dead.</b> The dead ones stay on the list. That is on purpose: it shows the test is honest.</p><div class="foot"><span>Before the tender · guide 1 of 2</span><span>9 / 10</span></div></section>
+<section class="page"><div class="k">Your part</div><h1>Find one more signal that we do not have.</h1>
+<p><b>1. Add a country to the code finder.</b> Run it on a new country, open the examples, work out who issues the code. The script cannot do that part.</p>
+<pre>python3 lab/find.py shapes --country NLD</pre>
+<p><b>2. Fill a "who must say yes" gap.</b> Pick a country you can read. Find the body that approves, and the page with its dated decisions.</p>
+<p><b>3. Test one idea from the catalogue.</b> <span class="mono">SIGNALS.md</span> has hundreds that nobody tested.</p>
+<p class="m s">Steps for each are in TASKS.md. A clean "dead" is as useful as a "proven".</p>
+<div class="sp"></div>
+<p class="s"><b>Repo</b> <span style="white-space:nowrap">github.com/ToukoUrsin/before-the-tender-team</span><br><b>All results</b> RESULTS.md in the repo<br><b>The deck</b> before-the-tender.fly.dev</p><div class="foot"><span>Before the tender · guide 1 of 2</span><span>10 / 10</span></div></section>
+</body></html>
