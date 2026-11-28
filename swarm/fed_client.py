@@ -14,6 +14,7 @@ if os.environ.get('COMPANY_ID'): CIDS = os.environ['COMPANY_ID'].split(',')
 elif os.environ.get('COMPANY_GROUP'):
     gi, gk = map(int, os.environ['COMPANY_GROUP'].split('/')); CIDS = IDX[gi::gk]
 else: CIDS = [IDX[int(os.environ.get('MARITIME_SWARM_INDEX', sys.argv[1] if len(sys.argv) > 1 else 0)) % len(IDX)]]
+UA = {'User-Agent': 'tender-radar-client/1.0'}  # Maritime's edge returns 403 to Python-urllib's default agent
 SECRET = os.environ.get('SWARM_SECRET', 'demo-secret-shared-by-clients-not-server')
 EPOCHS, LR, PROX = int(os.environ.get('LOCAL_EPOCHS', '10')), 0.05, 0.01
 status = {c: dict(round=0, last_loss=None) for c in CIDS}
@@ -25,11 +26,11 @@ def load(CID, split):
 
 
 def get(path):
-    with urllib.request.urlopen(SERVER + path, timeout=60) as r: return json.load(r)
+    with urllib.request.urlopen(urllib.request.Request(SERVER + path, headers=UA), timeout=60) as r: return json.load(r)
 
 
 def post(path, obj):
-    req = urllib.request.Request(SERVER + path, data=json.dumps(obj).encode(), headers={'Content-Type': 'application/json'})
+    req = urllib.request.Request(SERVER + path, data=json.dumps(obj).encode(), headers={'Content-Type': 'application/json', **UA})
     with urllib.request.urlopen(req, timeout=120) as r: return json.load(r)
 
 
