@@ -1,0 +1,768 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.51,
+   "lift": 1.09,
+   "lo": 0.78
+  },
+  "lift_vs_random_days": {
+   "hi": 1.68,
+   "lift": 1.15,
+   "lo": 0.79
+  },
+  "matched_orgs_same_days": 0.9143,
+  "matched_orgs_used": 242,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.8571,
+  "same_orgs_window_before": 0.8571,
+  "signals_compared": 7
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "only signals already matched to a tender: no hit rate can be computed",
+   "ok": false
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "7 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "100%, 95% interval 65% to 100% (lower end must reach 10%); not a hit rate, the list holds only signals someone already matched",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.15 (95% interval 0.79 to 1.68) over a baseline of 86%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.09 (95% interval 0.78 to 1.51) over a baseline of 91%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 3.0 days (need 30)",
+   "ok": false
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-10-14: before 100% (5 of 5), after 100% (2 of 2); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": {
+  "baseline": null,
+  "hit_rate": null,
+  "median_lead_days": 122,
+  "n_signals": null,
+  "text": "portal lag 1 to 2 days (dead as a new signal); calendars PROVEN with 69 dated pairs: Utrecht 34 (median 122 days), VGR 29 (median 217 days, 22 medtech), Uppsala 6",
+  "verdict": "PARTIAL",
+  "where": "signals/proof/portal-lag-exhaust.md"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 1112502,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 1619,
+  "in_viran_dataset": {
+   "caught": 202,
+   "tenders_in_scope": 328
+  },
+  "missed": 3328,
+  "period": [
+   "2024-12-06",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "DEU",
+    "EST",
+    "FIN",
+    "FRA",
+    "IRL",
+    "ITA",
+    "LUX",
+    "NLD",
+    "NOR",
+    "SWE"
+   ]
+  },
+  "share_caught": 0.3273,
+  "tenders_in_scope": 4947
+ },
+ "demand": "both",
+ "example_signals_without_tender": [],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825522-2026",
+   "tender": "Pätevyyksienhallintajärjestelmä",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825522-2026"
+  },
+  {
+   "date": "2026-11-23",
+   "notice": "ted:812773-2026",
+   "tender": "Legal services within Property with particular emphasis on rent contracts for commercial properties.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/812773-2026"
+  },
+  {
+   "date": "2026-11-18",
+   "notice": "ted:802927-2026",
+   "tender": "Non-invasiivinen jatkuva ydinlämpötilan mittausvälineistö",
+   "url": "https://ted.europa.eu/en/notice/-/detail/802927-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Istekki Oy",
+    "date": "2024-12-23",
+    "days_after_signal": 1,
+    "in_viran_dataset": false,
+    "notice": "ted:788422-2024",
+    "tender": "Moderni tietotyö, Microsoft Power Platform, Microsoft Dynamics 365 ja Microsoft Windows laitehallinta: asiantuntijapalvelu, konsultointi ja valmisratkaisut 2025 -2029 (DPS)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/788422-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's published procurement plan lists a purchase, expect its competition notice within 365 days. Window closes 2025-12-22.",
+   "saw": {
+    "date": "2024-12-22",
+    "identifier": null,
+    "organisation": "Istekki Oy",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/12859/enotice/18508/",
+    "what": "national portal notice (hilma) hilma:FI:18508_20241222 | object: Moderni tietotyö, Microsoft Power Platform, Microsoft Dynamics 365 ja Microsoft Windows laitehallinta: asiantuntijapalvelu, konsultointi ja valmisratkaisut 2025 -2029 (DPS)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Universiteit Utrecht",
+    "date": "2025-05-19",
+    "days_after_signal": 3,
+    "in_viran_dataset": false,
+    "notice": "ted:321520-2025",
+    "tender": "Uitvoering ERD WGA en ZW",
+    "url": "https://ted.europa.eu/en/notice/-/detail/321520-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's published procurement plan lists a purchase, expect its competition notice within 365 days. Window closes 2026-05-16.",
+   "saw": {
+    "date": "2025-05-16",
+    "identifier": null,
+    "organisation": "Universiteit Utrecht",
+    "url": "https://web.archive.org/web/20250516043353/https://www.uu.nl/organisatie/praktische-zaken/informatie-voor-leveranciers/aanbestedingskalender",
+    "what": "Heupimplantaten (Q2 2025 / Hoog) | object: Implants for total hip prothesis"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Universiteit Utrecht",
+    "date": "2025-07-15",
+    "days_after_signal": 7,
+    "in_viran_dataset": false,
+    "notice": "ted:459296-2025",
+    "tender": "Dagelijks onderhoud PV-installaties",
+    "url": "https://ted.europa.eu/en/notice/-/detail/459296-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's published procurement plan lists a purchase, expect its competition notice within 365 days. Window closes 2026-07-08.",
+   "saw": {
+    "date": "2025-07-08",
+    "identifier": null,
+    "organisation": "Universiteit Utrecht",
+    "url": "https://web.archive.org/web/20250708163833/https://www.uu.nl/organisatie/praktische-zaken/informatie-voor-leveranciers/aanbestedingskalender",
+    "what": "Hematology analyzer (Q3 2025 / Laag) | object: Levering, installatie en onderhoud van een geautomatiseerde hemocytometrie analyzer voor het Universitair Veterinair Diagnostisch Laboratorium van de Universiteit Utrecht"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Uppsala universitet",
+    "date": "2025-10-15",
+    "days_after_signal": 1,
+    "in_viran_dataset": false,
+    "notice": "ted:678323-2025",
+    "tender": "Confocal microscope",
+    "url": "https://ted.europa.eu/en/notice/-/detail/678323-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's published procurement plan lists a purchase, expect its competition notice within 365 days. Window closes 2026-10-14.",
+   "saw": {
+    "date": "2025-10-14",
+    "identifier": null,
+    "organisation": "Uppsala universitet",
+    "url": "https://web.archive.org/web/20251014194644/https://www.uu.se/kontakt-och-organisation/kontakta-universitetet/upphandling",
+    "what": "U1 | Gaser (Våren 2025) | object: Gas på flaska och i bulk"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Politiets fellestjenester",
+    "date": "2025-11-04",
+    "days_after_signal": 4,
+    "in_viran_dataset": false,
+    "notice": "ted:730231-2025",
+    "tender": "Framework agreements for consultancy services for management and development of the police, 25/242651",
+    "url": "https://ted.europa.eu/en/notice/-/detail/730231-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's published procurement plan lists a purchase, expect its competition notice within 365 days. Window closes 2026-10-31.",
+   "saw": {
+    "date": "2025-10-31",
+    "identifier": null,
+    "organisation": "Politiets fellestjenester",
+    "url": "https://doffin.no/en/Notice/Details/2025-115836",
+    "what": "national portal notice (doffin) doffin:NO:2025-115836 | object: Printed matter"
+   }
+  }
+ ],
+ "family": "portal-lag-exhaust",
+ "hit_rate": {
+  "came_true": 7,
+  "ci95": [
+   0.6457,
+   1.0
+  ],
+  "of": 7,
+  "rate": 1.0
+ },
+ "id": "portal-lag-exhaust-pairs",
+ "idea": "A buyer's published procurement plan lists the coming tenders by quarter; national portals publish a day or two before TED.",
+ "join": "org",
+ "lead_days": {
+  "all_links_median": 4.0,
+  "histogram": [
+   {
+    "from": 0,
+    "n": 6,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 1,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 3.0,
+  "n": 7,
+  "p10": 1.0,
+  "p25": 1.5,
+  "p75": 5.5,
+  "p90": 18.2,
+  "share_30_days_or_more": 0.143,
+  "share_90_days_or_more": 0.0
+ },
+ "leakage": {
+  "hits_within_7_days": 5,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 7,
+   "rate": 0.8571,
+   "with_matching_tender": 6
+  },
+  "share_hits_within_7_days": 0.714,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 54,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 52,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 52,
+  "resolved": 52
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 2,
+   "hit_ci": [
+    0.3424,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 5.76,
+    "lift": 1.67,
+    "lo": 0.48
+   },
+   "median_lead_days": 3.0,
+   "predictions": 2
+  },
+  "before": {
+   "came_true": 5,
+   "hit_ci": [
+    0.5655,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 1.41,
+    "lift": 1.0,
+    "lo": 0.71
+   },
+   "median_lead_days": 3.0,
+   "predictions": 5
+  },
+  "cut_date": "2025-10-14",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a buyer's published procurement plan lists a purchase, expect its competition notice within 365 days.",
+ "signal_file": "lab/signals/existing/portal-lag-exhaust-pairs.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": false,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2024-12-06",
+  "in_file": 57,
+  "last": "2026-11-06",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Only signals that the earlier run had already matched to a tender: 57 distinct signals from the 119 pairs of this family in submission/proof_table.csv (0 rows dropped for lack of a usable date or buyer). Hits only, so no hit rate can be read from this file. ",
+  "scoreable": 7,
+  "usable": 57
+ },
+ "source": {
+  "how_dated": "date of the snapshot or plan in which the row first appeared",
+  "name": "Procurement calendars of Universiteit Utrecht, Västra Götalandsregionen and Uppsala universitet (web archive snapshots); national portals",
+  "url": "https://www.uu.nl/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Portal lag and buyers' own procurement calendars (matched pairs)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 45,
+    "hit_ci": [
+     0.9213,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.48,
+     "lift": 1.27,
+     "lo": 1.08
+    },
+    "lift_random_days": {
+     "hi": 1.51,
+     "lift": 1.29,
+     "lo": 1.09
+    },
+    "median_lead_days": 4.0,
+    "org_level": {
+     "matched_org_rate": 0.7867,
+     "n": 45,
+     "random_day_rate": 0.7753,
+     "signal_rate": 1.0
+    },
+    "predictions": 45,
+    "share_of_tenders_caught": 0.1621,
+    "tenders_caught": 802,
+    "tenders_in_scope": 4947,
+    "value": 91,
+    "window_days": [
+     0,
+     91
+    ]
+   },
+   {
+    "came_true": 32,
+    "hit_ci": [
+     0.8928,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.27,
+     "lift": 1.12,
+     "lo": 0.98
+    },
+    "lift_random_days": {
+     "hi": 1.28,
+     "lift": 1.12,
+     "lo": 0.98
+    },
+    "median_lead_days": 4.0,
+    "org_level": {
+     "matched_org_rate": 0.8938,
+     "n": 32,
+     "random_day_rate": 0.8895,
+     "signal_rate": 1.0
+    },
+    "predictions": 32,
+    "share_of_tenders_caught": 0.2426,
+    "tenders_caught": 1200,
+    "tenders_in_scope": 4947,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 18,
+    "hit_ci": [
+     0.8241,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.3,
+     "lift": 1.09,
+     "lo": 0.92
+    },
+    "lift_random_days": {
+     "hi": 1.32,
+     "lift": 1.1,
+     "lo": 0.92
+    },
+    "median_lead_days": 4.0,
+    "org_level": {
+     "matched_org_rate": 0.9111,
+     "n": 18,
+     "random_day_rate": 0.9042,
+     "signal_rate": 1.0
+    },
+    "predictions": 18,
+    "share_of_tenders_caught": 0.306,
+    "tenders_caught": 1514,
+    "tenders_in_scope": 4947,
+    "value": 274,
+    "window_days": [
+     0,
+     274
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.6457,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.51,
+     "lift": 1.09,
+     "lo": 0.78
+    },
+    "lift_random_days": {
+     "hi": 1.68,
+     "lift": 1.15,
+     "lo": 0.79
+    },
+    "median_lead_days": 3.0,
+    "org_level": {
+     "matched_org_rate": 0.9143,
+     "n": 7,
+     "random_day_rate": 0.8571,
+     "signal_rate": 1.0
+    },
+    "predictions": 7,
+    "share_of_tenders_caught": 0.3273,
+    "tenders_caught": 1619,
+    "tenders_in_scope": 4947,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.4385,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.69,
+     "lift": 1.0,
+     "lo": 0.59
+    },
+    "lift_random_days": {
+     "hi": 1.69,
+     "lift": 1.0,
+     "lo": 0.59
+    },
+    "median_lead_days": 3.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 3,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.3366,
+    "tenders_caught": 1665,
+    "tenders_in_scope": 4947,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.3402,
+    "tenders_caught": 1683,
+    "tenders_in_scope": 4947,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.3402,
+    "tenders_caught": 1683,
+    "tenders_in_scope": 4947,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 32,
+    "hit_ci": [
+     0.8928,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.27,
+     "lift": 1.12,
+     "lo": 0.98
+    },
+    "lift_random_days": {
+     "hi": 1.28,
+     "lift": 1.12,
+     "lo": 0.98
+    },
+    "median_lead_days": 4.0,
+    "org_level": {
+     "matched_org_rate": 0.8938,
+     "n": 32,
+     "random_day_rate": 0.8895,
+     "signal_rate": 1.0
+    },
+    "predictions": 32,
+    "share_of_tenders_caught": 0.2426,
+    "tenders_caught": 1200,
+    "tenders_in_scope": 4947,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.6457,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.51,
+     "lift": 1.09,
+     "lo": 0.78
+    },
+    "lift_random_days": {
+     "hi": 1.68,
+     "lift": 1.15,
+     "lo": 0.79
+    },
+    "median_lead_days": 3.0,
+    "org_level": {
+     "matched_org_rate": 0.9143,
+     "n": 7,
+     "random_day_rate": 0.8571,
+     "signal_rate": 1.0
+    },
+    "predictions": 7,
+    "share_of_tenders_caught": 0.3273,
+    "tenders_caught": 1619,
+    "tenders_in_scope": 4947,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.3402,
+    "tenders_caught": 1683,
+    "tenders_in_scope": 4947,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: complete signal list (only signals already matched to a tender: no hit rate can be computed)",
+  "fails: enough signals (7 scoreable signals (need 30))",
+  "fails: hit rate (100%, 95% interval 65% to 100% (lower end must reach 10%); not a hit rate, the list holds only signals someone already matched)",
+  "fails: beats the same organisations on random days (lift 1.15 (95% interval 0.79 to 1.68) over a baseline of 86%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.09 (95% interval 0.78 to 1.51) over a baseline of 91%; need 1.5 with the lower end above 1.2)",
+  "fails: lead time (median 3.0 days (need 30))",
+  "fails: holds after the cut date (cut 2025-10-14: before 100% (5 of 5), after 100% (2 of 2); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

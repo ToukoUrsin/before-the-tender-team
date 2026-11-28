@@ -1,0 +1,6 @@
+# device-age-recalls-pairs
+- Events: the device-age-recalls rows of /home/ubuntu/work/prompthack-viran/hackathon/submission/proof_table.csv (8 pairs, 8 distinct signals). Matched pairs only: events_complete=false, no hit rate.
+- Date = TED publication date of the statement. The 59 notices with an end-of-service phrase are in signals/proof/device-age-recalls/eos_cases.json, but that list has no owners of the model, so it cannot be joined by organisation.
+- Complete, controlled version of the same idea: eos-contagion-owners (verdict there: no effect vs control).
+- The rule has no object filter beyond what is stated (pairs were matched by hand or by text citation), so the bench can check dates and whether the tenders exist in the TED copy, not predictive power.
+- Bench (card written 16:52 UTC on 2026-11-28): PARTIAL. 3 of 8 signals scoreable; a matching tender followed 100% (3/3); same organisations on random days 88%; lift 1.12 (0.59 to 2.12); median lead 6.0 days. Difference from the earlier claim: hits-only list (events_complete=false), so the bench cannot give a hit rate; it only shows that these organisations publish such tenders anyway on 88% of random days. No test of the idea.

@@ -1,0 +1,855 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.9846,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 2.38,
+   "lift": 1.88,
+   "lo": 1.49
+  },
+  "lift_vs_random_days": {
+   "hi": 1.05,
+   "lift": 1.0,
+   "lo": 0.95
+  },
+  "matched_orgs_same_days": 0.52,
+  "matched_orgs_used": 39,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.9845,
+  "same_orgs_window_before": 0.9692,
+  "signals_compared": 65
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "65 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "98%, 95% interval 92% to 100% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.00 (95% interval 0.95 to 1.05) over a baseline of 98%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.88 (95% interval 1.49 to 2.38) over a baseline of 52%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "5 of 132 dates are estimates; scored 0 days later, the latest day they can have become public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 78.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-10-04: before 100% (45 of 45), after 95% (19 of 20)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 4227,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 362,
+  "in_viran_dataset": {
+   "caught": 108,
+   "tenders_in_scope": 145
+  },
+  "missed": 480,
+  "period": [
+   "2023-04-06",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FIN"
+   ]
+  },
+  "share_caught": 0.4299,
+  "tenders_in_scope": 842
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-12-31",
+   "happened": "no matching tender in the corpus by 2026-06-24",
+   "identifier": "JAES-NODATE2024-2/1",
+   "organisation": "Taideyliopisto",
+   "url": "https://jaes.fi/en/donations-granted/donations2024/",
+   "what": "Jane and Aatos Erkko Foundation grant (art-and-culture): VOICE AND JUSTICE – Music as a Facilitator of Diversity. 4 years."
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-20",
+   "notice": "ted:807537-2026",
+   "tender": "Inductively Coupled Plasma Reactive Ion Etching (ICP-RIE) System",
+   "url": "https://ted.europa.eu/en/notice/-/detail/807537-2026"
+  },
+  {
+   "date": "2026-11-12",
+   "notice": "ted:786630-2026",
+   "tender": "A light-scattering instrument for characterization of particles in liquid dispersions",
+   "url": "https://ted.europa.eu/en/notice/-/detail/786630-2026"
+  },
+  {
+   "date": "2026-10-23",
+   "notice": "ted:736023-2026",
+   "tender": "Pilot-mitan autoklaavi",
+   "url": "https://ted.europa.eu/en/notice/-/detail/736023-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "University of Helsinki",
+    "date": "2024-02-23",
+    "days_after_signal": 136,
+    "in_viran_dataset": false,
+    "notice": "ted:113277-2024",
+    "tender": "Two Photon polymerization laser micro 3D bio-printer",
+    "url": "https://ted.europa.eu/en/notice/-/detail/113277-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish university, university hospital or research institute is named in a Jane and Aatos Erkko Foundation grant of EUR 500,000 or more, expect that organisation to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) 30 to 540 days after the grant was announced. Window closes 2025-04-02.",
+   "saw": {
+    "date": "2023-10-10",
+    "identifier": "JAES-A787/1",
+    "organisation": "Helsingin yliopisto",
+    "url": "https://jaes.fi/tiedotteet/ennatysmaara-avustuksia-riskipitoisille-proof-of-concept-hankkeille/",
+    "what": "Jane and Aatos Erkko Foundation grant (medicine): Extracellular Matrix Microenvironment in Breast Cancer Initiation. 3 years."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Åbo Akademi",
+    "date": "2024-07-23",
+    "days_after_signal": 217,
+    "in_viran_dataset": false,
+    "notice": "ted:440563-2024",
+    "tender": "High-precision printing system",
+    "url": "https://ted.europa.eu/en/notice/-/detail/440563-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish university, university hospital or research institute is named in a Jane and Aatos Erkko Foundation grant of EUR 500,000 or more, expect that organisation to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) 30 to 540 days after the grant was announced. Window closes 2025-06-11.",
+   "saw": {
+    "date": "2023-12-19",
+    "identifier": "JAES-A801/2",
+    "organisation": "Åbo Akademi",
+    "url": "https://jaes.fi/tiedotteet/32-miljoonaa-euroa-tieteelle-ja-taiteelle-vuonna-2023/",
+    "what": "Jane and Aatos Erkko Foundation grant (technology): The next generation biohybrid systems for photosynthetic fuels and chemicals production. 5 years."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Tampere University Foundation sr",
+    "date": "2024-08-26",
+    "days_after_signal": 76,
+    "in_viran_dataset": false,
+    "notice": "ted:509783-2024",
+    "tender": "Flip-chip bonder",
+    "url": "https://ted.europa.eu/en/notice/-/detail/509783-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish university, university hospital or research institute is named in a Jane and Aatos Erkko Foundation grant of EUR 500,000 or more, expect that organisation to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) 30 to 540 days after the grant was announced. Window closes 2025-12-03.",
+   "saw": {
+    "date": "2024-06-11",
+    "identifier": "JAES-A840/1",
+    "organisation": "Tampereen korkeakoulusäätiö sr",
+    "url": "https://jaes.fi/tiedotteet/merkittava-avustuskokonaisuussuomalaiselle-musiikkikoulutukselle/",
+    "what": "Jane and Aatos Erkko Foundation grant (medicine): EVIL-AI (”evil eye”) – The identification and the mitigation of the negative effects of Artificial Intelligence Agents"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Åbo Akademi",
+    "date": "2025-05-19",
+    "days_after_signal": 47,
+    "in_viran_dataset": false,
+    "notice": "ted:321494-2025",
+    "tender": "Invitation to tender for a cyclotron",
+    "url": "https://ted.europa.eu/en/notice/-/detail/321494-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish university, university hospital or research institute is named in a Jane and Aatos Erkko Foundation grant of EUR 500,000 or more, expect that organisation to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) 30 to 540 days after the grant was announced. Window closes 2026-09-24.",
+   "saw": {
+    "date": "2025-04-02",
+    "identifier": "JAES-A884/1",
+    "organisation": "Turun yliopisto",
+    "url": "https://jaes.fi/en/releases/11-million-euros-from-the-jane-and-aatos-erkko-foundation-for-medical-science-and-culture/",
+    "what": "Jane and Aatos Erkko Foundation grant (medicine): Towards new diagnostic and therapeutic approaches (EarlyAD): Immunometabolic mechanisms and disease progression in the early stages of Alzheimer’s disease. 3 vuotta."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "University of Helsinki",
+    "date": "2025-05-06",
+    "days_after_signal": 34,
+    "in_viran_dataset": false,
+    "notice": "ted:289020-2025",
+    "tender": "Spectral analyzing flow cytometer",
+    "url": "https://ted.europa.eu/en/notice/-/detail/289020-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish university, university hospital or research institute is named in a Jane and Aatos Erkko Foundation grant of EUR 500,000 or more, expect that organisation to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) 30 to 540 days after the grant was announced. Window closes 2026-09-24.",
+   "saw": {
+    "date": "2025-04-02",
+    "identifier": "JAES-A890/1",
+    "organisation": "Helsingin yliopisto",
+    "url": "https://jaes.fi/en/releases/11-million-euros-from-the-jane-and-aatos-erkko-foundation-for-medical-science-and-culture/",
+    "what": "Jane and Aatos Erkko Foundation grant (medicine): Genomic Background of Uterine Tumors 3 years."
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 64,
+  "ci95": [
+   0.9179,
+   0.9973
+  ],
+  "of": 65,
+  "rate": 0.9846
+ },
+ "id": "fi-erkko-grants-equipment",
+ "idea": "When a private foundation gives a Finnish university a large research grant, that university soon tenders laboratory or scientific equipment.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 43,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 11,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 9,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 1,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 78.0,
+  "n": 64,
+  "p10": 34.6,
+  "p25": 49.2,
+  "p75": 136.0,
+  "p90": 250.6,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 0.328
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 65,
+   "rate": 0.9692,
+   "with_matching_tender": 63
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 5,
+  "signals_with_any_linked_tender": 127,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 16,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "Samfundet Folkhälsan i svenska Finland rf"
+  ],
+  "not_found_in_corpus": 1,
+  "organisations": 17,
+  "resolved": 16
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 19,
+   "hit_ci": [
+    0.7639,
+    0.9911
+   ],
+   "hit_rate": 0.95,
+   "lift_random_days": {
+    "hi": 1.11,
+    "lift": 0.96,
+    "lo": 0.83
+   },
+   "median_lead_days": 57.0,
+   "predictions": 20
+  },
+  "before": {
+   "came_true": 45,
+   "hit_ci": [
+    0.9213,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 1.08,
+    "lift": 1.02,
+    "lo": 0.96
+   },
+   "median_lead_days": 85.0,
+   "predictions": 45
+  },
+  "cut_date": "2024-10-04",
+  "holds": false,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Finnish university, university hospital or research institute is named in a Jane and Aatos Erkko Foundation grant of EUR 500,000 or more, expect that organisation to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) 30 to 540 days after the grant was announced.",
+ "signal_file": "lab/signals/fresh/fi-erkko-grants-equipment.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 5,
+  "estimated_dates_scored_days_later": 0,
+  "first": "2023-04-06",
+  "in_file": 132,
+  "last": "2025-12-17",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Every grant on the foundation's 2023, 2024 and 2025 lists whose named recipient organisation is a Finnish university, university hospital or research institute (121 grants, 132 events; one event per named organisation, so a consortium grant gives several events, each carrying the full grant amount). Left out by rule: 45 grants to arts, culture, youth and other non-research bodies or to a foreign university, and 1 list entry with no amount. 2026 decisions are not included.",
+  "scoreable": 65,
+  "usable": 132
+ },
+ "source": {
+  "date_late_by_days": 0,
+  "date_late_why": "press release day; five undated rows use the latest possible day",
+  "how_dated": "date = day of the foundation's own press release that followed the board decision (2 to 14 days after the decision date given on research.fi); 5 grants that research.fi does not carry are dated 31 Dec of the list year and marked estimated",
+  "name": "Jane and Aatos Erkko Foundation: \"Donations granted\" lists 2023-2025 (jaes.fi) joined to the foundation's records on research.fi (decision date, grant number)",
+  "url": "https://jaes.fi/en/donations-granted/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "38",
+   "33"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Finland: Jane and Aatos Erkko Foundation grants to universities, then a lab-equipment tender",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 13,
+    "hit_ci": [
+     0.7719,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.36,
+     "lift": 1.96,
+     "lo": 1.14
+    },
+    "lift_random_days": {
+     "hi": 1.18,
+     "lift": 1.01,
+     "lo": 0.87
+    },
+    "median_lead_days": 121.0,
+    "org_level": {
+     "matched_org_rate": 0.4923,
+     "n": 13,
+     "random_day_rate": 0.989,
+     "signal_rate": 1.0
+    },
+    "predictions": 13,
+    "share_of_tenders_caught": 0.1485,
+    "tenders_caught": 125,
+    "tenders_in_scope": 842,
+    "value": 1500000.0,
+    "window_days": [
+     30,
+     540
+    ]
+   },
+   {
+    "came_true": 22,
+    "hit_ci": [
+     0.8513,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.96,
+     "lift": 1.96,
+     "lo": 1.29
+    },
+    "lift_random_days": {
+     "hi": 1.1,
+     "lift": 1.01,
+     "lo": 0.92
+    },
+    "median_lead_days": 80.5,
+    "org_level": {
+     "matched_org_rate": 0.5,
+     "n": 22,
+     "random_day_rate": 0.9935,
+     "signal_rate": 1.0
+    },
+    "predictions": 22,
+    "share_of_tenders_caught": 0.3646,
+    "tenders_caught": 307,
+    "tenders_in_scope": 842,
+    "value": 1020000.0,
+    "window_days": [
+     30,
+     540
+    ]
+   },
+   {
+    "came_true": 24,
+    "hit_ci": [
+     0.8046,
+     0.9929
+    ],
+    "hit_rate": 0.96,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.83,
+     "lift": 1.9,
+     "lo": 1.27
+    },
+    "lift_random_days": {
+     "hi": 1.1,
+     "lift": 0.98,
+     "lo": 0.87
+    },
+    "median_lead_days": 72.5,
+    "org_level": {
+     "matched_org_rate": 0.496,
+     "n": 25,
+     "random_day_rate": 0.9851,
+     "signal_rate": 0.96
+    },
+    "predictions": 25,
+    "share_of_tenders_caught": 0.3717,
+    "tenders_caught": 313,
+    "tenders_in_scope": 842,
+    "value": 1000000,
+    "window_days": [
+     30,
+     540
+    ]
+   },
+   {
+    "came_true": 34,
+    "hit_ci": [
+     0.8547,
+     0.9949
+    ],
+    "hit_rate": 0.9714,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.62,
+     "lift": 1.89,
+     "lo": 1.36
+    },
+    "lift_random_days": {
+     "hi": 1.07,
+     "lift": 0.98,
+     "lo": 0.9
+    },
+    "median_lead_days": 78.0,
+    "org_level": {
+     "matched_org_rate": 0.5086,
+     "n": 35,
+     "random_day_rate": 0.9893,
+     "signal_rate": 0.9714
+    },
+    "predictions": 35,
+    "share_of_tenders_caught": 0.3955,
+    "tenders_caught": 333,
+    "tenders_in_scope": 842,
+    "value": 760000.0,
+    "window_days": [
+     30,
+     540
+    ]
+   },
+   {
+    "came_true": 57,
+    "hit_ci": [
+     0.9086,
+     0.997
+    ],
+    "hit_rate": 0.9828,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.44,
+     "lift": 1.9,
+     "lo": 1.48
+    },
+    "lift_random_days": {
+     "hi": 1.04,
+     "lift": 0.99,
+     "lo": 0.94
+    },
+    "median_lead_days": 71.0,
+    "org_level": {
+     "matched_org_rate": 0.5138,
+     "n": 58,
+     "random_day_rate": 0.9936,
+     "signal_rate": 0.9828
+    },
+    "predictions": 58,
+    "share_of_tenders_caught": 0.4276,
+    "tenders_caught": 360,
+    "tenders_in_scope": 842,
+    "value": 556000.0,
+    "window_days": [
+     30,
+     540
+    ]
+   },
+   {
+    "came_true": 64,
+    "hit_ci": [
+     0.9179,
+     0.9973
+    ],
+    "hit_rate": 0.9846,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.38,
+     "lift": 1.88,
+     "lo": 1.49
+    },
+    "lift_random_days": {
+     "hi": 1.05,
+     "lift": 1.0,
+     "lo": 0.95
+    },
+    "median_lead_days": 78.0,
+    "org_level": {
+     "matched_org_rate": 0.52,
+     "n": 65,
+     "random_day_rate": 0.9845,
+     "signal_rate": 0.9846
+    },
+    "predictions": 65,
+    "share_of_tenders_caught": 0.4299,
+    "tenders_caught": 362,
+    "tenders_in_scope": 842,
+    "value": 500000,
+    "window_days": [
+     30,
+     540
+    ]
+   },
+   {
+    "came_true": 77,
+    "hit_ci": [
+     0.9309,
+     0.9977
+    ],
+    "hit_rate": 0.9872,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.32,
+     "lift": 1.88,
+     "lo": 1.52
+    },
+    "lift_random_days": {
+     "hi": 1.04,
+     "lift": 1.0,
+     "lo": 0.96
+    },
+    "median_lead_days": 76.0,
+    "org_level": {
+     "matched_org_rate": 0.5231,
+     "n": 78,
+     "random_day_rate": 0.9871,
+     "signal_rate": 0.9872
+    },
+    "predictions": 78,
+    "share_of_tenders_caught": 0.4335,
+    "tenders_caught": 365,
+    "tenders_in_scope": 842,
+    "value": 400000.0,
+    "window_days": [
+     30,
+     540
+    ]
+   },
+   {
+    "came_true": 91,
+    "hit_ci": [
+     0.941,
+     0.9981
+    ],
+    "hit_rate": 0.9891,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.23,
+     "lift": 1.84,
+     "lo": 1.52
+    },
+    "lift_random_days": {
+     "hi": 1.04,
+     "lift": 1.0,
+     "lo": 0.96
+    },
+    "median_lead_days": 74.0,
+    "org_level": {
+     "matched_org_rate": 0.5348,
+     "n": 92,
+     "random_day_rate": 0.989,
+     "signal_rate": 0.9891
+    },
+    "predictions": 92,
+    "share_of_tenders_caught": 0.4335,
+    "tenders_caught": 365,
+    "tenders_in_scope": 842,
+    "value": 280000.0,
+    "window_days": [
+     30,
+     540
+    ]
+   },
+   {
+    "came_true": 103,
+    "hit_ci": [
+     0.9332,
+     0.9948
+    ],
+    "hit_rate": 0.981,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.09,
+     "lift": 1.76,
+     "lo": 1.48
+    },
+    "lift_random_days": {
+     "hi": 1.04,
+     "lift": 1.0,
+     "lo": 0.96
+    },
+    "median_lead_days": 74.0,
+    "org_level": {
+     "matched_org_rate": 0.5562,
+     "n": 105,
+     "random_day_rate": 0.9809,
+     "signal_rate": 0.981
+    },
+    "predictions": 105,
+    "share_of_tenders_caught": 0.4489,
+    "tenders_caught": 378,
+    "tenders_in_scope": 842,
+    "value": 100000,
+    "window_days": [
+     30,
+     540
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 24,
+    "hit_ci": [
+     0.8046,
+     0.9929
+    ],
+    "hit_rate": 0.96,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.83,
+     "lift": 1.9,
+     "lo": 1.27
+    },
+    "lift_random_days": {
+     "hi": 1.1,
+     "lift": 0.98,
+     "lo": 0.87
+    },
+    "median_lead_days": 72.5,
+    "org_level": {
+     "matched_org_rate": 0.496,
+     "n": 25,
+     "random_day_rate": 0.9851,
+     "signal_rate": 0.96
+    },
+    "predictions": 25,
+    "share_of_tenders_caught": 0.3717,
+    "tenders_caught": 313,
+    "tenders_in_scope": 842,
+    "value": 1000000,
+    "window_days": [
+     30,
+     540
+    ]
+   },
+   {
+    "came_true": 64,
+    "hit_ci": [
+     0.9179,
+     0.9973
+    ],
+    "hit_rate": 0.9846,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.38,
+     "lift": 1.88,
+     "lo": 1.49
+    },
+    "lift_random_days": {
+     "hi": 1.05,
+     "lift": 1.0,
+     "lo": 0.95
+    },
+    "median_lead_days": 78.0,
+    "org_level": {
+     "matched_org_rate": 0.52,
+     "n": 65,
+     "random_day_rate": 0.9845,
+     "signal_rate": 0.9846
+    },
+    "predictions": 65,
+    "share_of_tenders_caught": 0.4299,
+    "tenders_caught": 362,
+    "tenders_in_scope": 842,
+    "value": 500000,
+    "window_days": [
+     30,
+     540
+    ]
+   },
+   {
+    "came_true": 103,
+    "hit_ci": [
+     0.9332,
+     0.9948
+    ],
+    "hit_rate": 0.981,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.09,
+     "lift": 1.76,
+     "lo": 1.48
+    },
+    "lift_random_days": {
+     "hi": 1.04,
+     "lift": 1.0,
+     "lo": 0.96
+    },
+    "median_lead_days": 74.0,
+    "org_level": {
+     "matched_org_rate": 0.5562,
+     "n": 105,
+     "random_day_rate": 0.9809,
+     "signal_rate": 0.981
+    },
+    "predictions": 105,
+    "share_of_tenders_caught": 0.4489,
+    "tenders_caught": 378,
+    "tenders_in_scope": 842,
+    "value": 100000,
+    "window_days": [
+     30,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "raise the minimum value: keep only large signals",
+   "fewer_misses": "lower the minimum value: let smaller signals through",
+   "knob": "min_value",
+   "label": "smallest grant we act on (EUR)"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 1.00, interval 0.95 to 1.05, a lift of 1.5 is ruled out",
+  "these organisations publish such a tender anyway: 98% of random days are followed by one inside the window, so the best possible lift is 1.02 and the measured one is 1.00"
+ ],
+ "window_days": [
+  30,
+  540
+ ]
+}

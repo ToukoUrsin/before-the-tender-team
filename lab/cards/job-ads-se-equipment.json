@@ -1,0 +1,647 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.8,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.56,
+   "lift": 0.88,
+   "lo": 0.5
+  },
+  "lift_vs_random_days": {
+   "hi": 1.92,
+   "lift": 1.0,
+   "lo": 0.52
+  },
+  "matched_orgs_same_days": 0.92,
+  "matched_orgs_used": 25,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.8,
+  "same_orgs_window_before": 0.6667,
+  "signals_compared": 5
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "5 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "80%, 95% interval 38% to 96% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.00 (95% interval 0.52 to 1.92) over a baseline of 80%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 0.88 (95% interval 0.50 to 1.56) over a baseline of 92%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 36.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-09-25: before 67% (2 of 3), after 100% (2 of 2); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": {
+  "baseline": null,
+  "hit_rate": 0.6,
+  "median_lead_days": 338,
+  "n_signals": 5,
+  "text": "procurement or replacement verb: 8 adverts, 3 led the tender (160, 338, 492 days), 2 lagged, 1 open, 2 not checkable; installation verb: 5 of 6 lagged; coverage under 1% of Swedish imaging, radiotherapy and lab tenders",
+  "verdict": "PARTIAL",
+  "where": "signals_summary.csv row job-ads; job-ads.md; WRITEUP.md section 3"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 15207,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 245,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 152
+  },
+  "missed": 3618,
+  "period": [
+   "2021-12-16",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "SWE"
+   ]
+  },
+  "share_caught": 0.0634,
+  "tenders_in_scope": 3863
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2023-09-25",
+   "happened": "no matching tender in the corpus by 2025-03-18",
+   "identifier": "71AFF2B7D764089F46DBE437797480AD9858B071",
+   "organisation": "Region Stockholm",
+   "url": "https://historical.api.jobtechdev.se/ad/71aff2b7d764089f46dbe437797480ad9858b071",
+   "what": "Job advert 'Röntgensjuksköterska till Neuroradiologi': Hela vår datortomografiska maskinpark kommer att bytas ut inom kort och vi installerar just nu en fotonräknande DT."
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825726-2026",
+   "tender": "Urologiskt förbrukningsmaterial",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825726-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826349-2026",
+   "tender": "Dehydreringsutrustning",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826349-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:827071-2026",
+   "tender": "Golvstående mobilt operationsmikroskop",
+   "url": "https://ted.europa.eu/en/notice/-/detail/827071-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Region Gävleborg",
+    "date": "2022-06-08",
+    "days_after_signal": 133,
+    "in_viran_dataset": false,
+    "notice": "ted:308033-2022",
+    "tender": "Containrar för sterilt gods",
+    "url": "https://ted.europa.eu/en/notice/-/detail/308033-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Swedish public employer's job advert says a named piece of medical or lab equipment will be procured or replaced, expect a competition notice from the same organisation for that equipment within 540 days. Window closes 2023-07-20.",
+   "saw": {
+    "date": "2022-01-26",
+    "identifier": "AB1360B6E5B451DD0A857E753F6B78B0E5636591",
+    "organisation": "Region Gävleborg",
+    "url": "https://historical.api.jobtechdev.se/ad/ab1360b6e5b451dd0a857e753f6b78b0e5636591",
+    "what": "Job advert 'Biomedicinsk analytiker klinisk mikrobiologi Gävle': Laboratoriet har en upphandling av nya instrument på gång, förbättrings- och utvecklingsprojekt pågår ständigt."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Västra Götalandsregionen",
+    "date": "2022-05-20",
+    "days_after_signal": 2,
+    "in_viran_dataset": false,
+    "notice": "ted:268011-2022",
+    "tender": "Förband och sårläkningsprodukter inkl. gips samt gipssåg med tillbehör",
+    "url": "https://ted.europa.eu/en/notice/-/detail/268011-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Swedish public employer's job advert says a named piece of medical or lab equipment will be procured or replaced, expect a competition notice from the same organisation for that equipment within 540 days. Window closes 2023-11-09.",
+   "saw": {
+    "date": "2022-05-18",
+    "identifier": "556A73A63DE8F3DDE3C3B3E9E8EC12FB6ECE8091",
+    "organisation": "Västra Götalandsregionen",
+    "url": "https://historical.api.jobtechdev.se/ad/556a73a63de8f3dde3c3b3e9e8ec12fb6ece8091",
+    "what": "Job advert 'Applikationsspecialist till Primärvård': Det blir en spännande och utmanande resa de kommande åren då stora delar av vårdens många IT-system ska ersättas för att skapa en ny, modern och gemensam vårdinformationsmiljö och vi kommer att behöva din kompetens och ditt engagemang."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Linköpings universitet",
+    "date": "2024-05-24",
+    "days_after_signal": 58,
+    "in_viran_dataset": false,
+    "notice": "ted:307095-2024",
+    "tender": "Förbrukningsprodukter och mindre instrument till labb",
+    "url": "https://ted.europa.eu/en/notice/-/detail/307095-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Swedish public employer's job advert says a named piece of medical or lab equipment will be procured or replaced, expect a competition notice from the same organisation for that equipment within 540 days. Window closes 2025-09-18.",
+   "saw": {
+    "date": "2024-03-27",
+    "identifier": "7A6D962A6D6BE8D48A7C4ACD0E5B9A23F0E1994F",
+    "organisation": "Linköpings Universitet",
+    "url": "https://historical.api.jobtechdev.se/ad/7a6d962a6d6be8d48a7c4acd0e5b9a23f0e1994f",
+    "what": "Job advert 'Postdoktor inom Materialfysik': Studierna skall egenhändigt utföras vid gruppens monokromerade och dubbelkorrigerade Titan3 som kommer att ersättas med ett state-of-the-art instrument under 2025."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Region Örebro Län",
+    "date": "2024-10-16",
+    "days_after_signal": 14,
+    "in_viran_dataset": false,
+    "notice": "ted:624756-2024",
+    "tender": "Funktion gällande behandling av åderbråck (varicer)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/624756-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Swedish public employer's job advert says a named piece of medical or lab equipment will be procured or replaced, expect a competition notice from the same organisation for that equipment within 540 days. Window closes 2026-03-26.",
+   "saw": {
+    "date": "2024-10-02",
+    "identifier": "155284AAA06041522009FF6D1194F60E6EAAE01F",
+    "organisation": "Region Örebro Län",
+    "url": "https://historical.api.jobtechdev.se/ad/155284aaa06041522009ff6d1194f60e6eaae01f",
+    "what": "Job advert 'Röntgensjuksköterskor Röntgenkliniken Universitetssjukhuset Örebro': En ny 1.5T kamera kommer att upphandlas under 2025."
+   }
+  }
+ ],
+ "family": "job-ads",
+ "hit_rate": {
+  "came_true": 4,
+  "ci95": [
+   0.3755,
+   0.9638
+  ],
+  "of": 5,
+  "rate": 0.8
+ },
+ "id": "job-ads-se-equipment",
+ "idea": "A hospital job advert that says a scanner or lab system will be procured or replaced comes before the tender.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 1,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 1,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 1,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 1,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 36.0,
+  "n": 4,
+  "p10": 5.6,
+  "p25": 11.0,
+  "p75": 76.8,
+  "p90": 110.5,
+  "share_30_days_or_more": 0.5,
+  "share_90_days_or_more": 0.25
+ },
+ "leakage": {
+  "hits_within_7_days": 1,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 3,
+   "rate": 0.6667,
+   "with_matching_tender": 2
+  },
+  "share_hits_within_7_days": 0.25,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 20,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 5,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 14,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 19,
+  "resolved": 19
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 2,
+   "hit_ci": [
+    0.3424,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 2.05,
+    "lift": 1.0,
+    "lo": 0.49
+   },
+   "median_lead_days": 36.0,
+   "predictions": 2
+  },
+  "before": {
+   "came_true": 2,
+   "hit_ci": [
+    0.2077,
+    0.9385
+   ],
+   "hit_rate": 0.6667,
+   "lift_random_days": {
+    "hi": 2.93,
+    "lift": 1.0,
+    "lo": 0.34
+   },
+   "median_lead_days": 67.5,
+   "predictions": 3
+  },
+  "cut_date": "2023-09-25",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Swedish public employer's job advert says a named piece of medical or lab equipment will be procured or replaced, expect a competition notice from the same organisation for that equipment within 540 days.",
+ "signal_file": "lab/signals/existing/job-ads-se-equipment.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-12-16",
+  "in_file": 39,
+  "last": "2026-07-21",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "All 39 distinct advert sentences from public employers (organisation number starting with 2) that passed rule v2 of rule_def.py (equipment word + future verb + time marker in one sentence), 2021-12 to 2026-09; hits and non-hits, including the noise the earlier run saw (meetings, IT, housing). event.source splits procurement/replacement verbs from installation verbs (the earlier run found installation adverts come AFTER the tender). object_regex = Swedish and English terms for the equipment word in the sentence. Adverts of 2021-2022 fall before the tender corpus (2023 onward).",
+  "scoreable": 5,
+  "usable": 39
+ },
+ "source": {
+  "how_dated": "publication_date, Arbetsförmedlingen's own timestamp of publication on Platsbanken",
+  "name": "Arbetsförmedlingen / JobTech historical job adverts (full yearly dumps 2022 to 2026-Q3, 3.83m adverts)",
+  "url": "https://data.jobtechdev.se/annonser/historiska/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "33",
+   "38",
+   "48",
+   "72"
+  ],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Sweden: a public employer's job advert says equipment will be procured or replaced",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.3755,
+     0.9638
+    ],
+    "hit_rate": 0.8,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.56,
+     "lift": 0.88,
+     "lo": 0.5
+    },
+    "lift_random_days": {
+     "hi": 1.92,
+     "lift": 1.0,
+     "lo": 0.52
+    },
+    "median_lead_days": 36.0,
+    "org_level": {
+     "matched_org_rate": 0.92,
+     "n": 5,
+     "random_day_rate": 0.8,
+     "signal_rate": 0.8
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.0634,
+    "tenders_caught": 245,
+    "tenders_in_scope": 3863,
+    "value": [
+     "procurement or replacement verb"
+    ],
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.3755,
+     0.9638
+    ],
+    "hit_rate": 0.8,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.56,
+     "lift": 0.88,
+     "lo": 0.5
+    },
+    "lift_random_days": {
+     "hi": 1.92,
+     "lift": 1.0,
+     "lo": 0.52
+    },
+    "median_lead_days": 36.0,
+    "org_level": {
+     "matched_org_rate": 0.92,
+     "n": 5,
+     "random_day_rate": 0.8,
+     "signal_rate": 0.8
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.0634,
+    "tenders_caught": 245,
+    "tenders_in_scope": 3863,
+    "value": [
+     "procurement or replacement verb"
+    ],
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 18,
+    "hit_ci": [
+     0.4232,
+     0.7541
+    ],
+    "hit_rate": 0.6,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.57,
+     "lift": 1.03,
+     "lo": 0.68
+    },
+    "lift_random_days": {
+     "hi": 1.5,
+     "lift": 1.0,
+     "lo": 0.66
+    },
+    "median_lead_days": 93.5,
+    "org_level": {
+     "matched_org_rate": 0.58,
+     "n": 30,
+     "random_day_rate": 0.6028,
+     "signal_rate": 0.6
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.0808,
+    "tenders_caught": 312,
+    "tenders_in_scope": 3863,
+    "value": [
+     "procurement or replacement verb",
+     "installation verb"
+    ],
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.3755,
+     0.9638
+    ],
+    "hit_rate": 0.8,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.56,
+     "lift": 0.88,
+     "lo": 0.5
+    },
+    "lift_random_days": {
+     "hi": 1.92,
+     "lift": 1.0,
+     "lo": 0.52
+    },
+    "median_lead_days": 36.0,
+    "org_level": {
+     "matched_org_rate": 0.92,
+     "n": 5,
+     "random_day_rate": 0.8,
+     "signal_rate": 0.8
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.0634,
+    "tenders_caught": 245,
+    "tenders_in_scope": 3863,
+    "value": [
+     "procurement or replacement verb"
+    ],
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.3755,
+     0.9638
+    ],
+    "hit_rate": 0.8,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.56,
+     "lift": 0.88,
+     "lo": 0.5
+    },
+    "lift_random_days": {
+     "hi": 1.92,
+     "lift": 1.0,
+     "lo": 0.52
+    },
+    "median_lead_days": 36.0,
+    "org_level": {
+     "matched_org_rate": 0.92,
+     "n": 5,
+     "random_day_rate": 0.8,
+     "signal_rate": 0.8
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.0634,
+    "tenders_caught": 245,
+    "tenders_in_scope": 3863,
+    "value": [
+     "procurement or replacement verb"
+    ],
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 18,
+    "hit_ci": [
+     0.4232,
+     0.7541
+    ],
+    "hit_rate": 0.6,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.57,
+     "lift": 1.03,
+     "lo": 0.68
+    },
+    "lift_random_days": {
+     "hi": 1.5,
+     "lift": 1.0,
+     "lo": 0.66
+    },
+    "median_lead_days": 93.5,
+    "org_level": {
+     "matched_org_rate": 0.58,
+     "n": 30,
+     "random_day_rate": 0.6028,
+     "signal_rate": 0.6
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.0808,
+    "tenders_caught": 312,
+    "tenders_in_scope": 3863,
+    "value": [
+     "procurement or replacement verb",
+     "installation verb"
+    ],
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "keep only the strictest source",
+   "fewer_misses": "add the looser sources",
+   "knob": "source",
+   "label": "which advert wording counts"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (5 scoreable signals (need 30))",
+  "fails: beats the same organisations on random days (lift 1.00 (95% interval 0.52 to 1.92) over a baseline of 80%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 0.88 (95% interval 0.50 to 1.56) over a baseline of 92%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2023-09-25: before 67% (2 of 3), after 100% (2 of 2); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  540
+ ]
+}

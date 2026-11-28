@@ -1,0 +1,802 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 0.4298,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 2.82,
+   "lift": 1.9,
+   "lo": 1.27
+  },
+  "lift_vs_random_days": {
+   "hi": 1.62,
+   "lift": 1.18,
+   "lo": 0.86
+  },
+  "matched_orgs_same_days": 0.2246,
+  "matched_orgs_used": 179,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.3645,
+  "same_orgs_window_before": 0.5294,
+  "signals_compared": 114
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "114 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "43%, 95% interval 34% to 52% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.18 (95% interval 0.86 to 1.62) over a baseline of 36%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.90 (95% interval 1.27 to 2.82) over a baseline of 22%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 1333.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2021-12-27: before 36% (29 of 80), after 59% (20 of 34)",
+   "ok": true
+  }
+ ],
+ "claimed": {
+  "baseline": null,
+  "hit_rate": 0.411,
+  "median_lead_days": null,
+  "n_signals": 141,
+  "text": "11 confirmed Finnish 48-month re-tenders, median error 46 days; only about 8% of such contracts had a matching re-tender on TED (saved output: 58 of 141 had any same-CPV5 notice two or more years later)",
+  "verdict": "PARTIAL",
+  "where": "signals/measured.md, 'Contract expiry'; /tmp/viran-b-scripts/expiry.py + expmatch.py"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 44291,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 660,
+  "in_viran_dataset": {
+   "caught": 56,
+   "tenders_in_scope": 447
+  },
+  "missed": 12182,
+  "period": [
+   "2021-01-08",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FIN"
+   ]
+  },
+  "share_caught": 0.0514,
+  "tenders_in_scope": 12842
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-01-08",
+   "happened": "no matching tender in the corpus by 2025-07-07",
+   "identifier": "5978-2021",
+   "organisation": "Metropolia Ammattikorkeakoulu Oy",
+   "url": "https://ted.europa.eu/en/notice/-/detail/5978-2021",
+   "what": "Contract notice with a stated duration of 48 months and no renewal: Vakuutusturvan hankinta"
+  },
+  {
+   "date": "2021-06-07",
+   "happened": "no matching tender in the corpus by 2025-12-04",
+   "identifier": "284028-2021",
+   "organisation": "Helsingin kaupunki, kaupunkiympäristön toimiala",
+   "url": "https://ted.europa.eu/en/notice/-/detail/284028-2021",
+   "what": "Contract notice with a stated duration of 48 months and no renewal: Oppilas- ja päiväkotikalusteiden yhteishankinta"
+  },
+  {
+   "date": "2021-10-22",
+   "happened": "no matching tender in the corpus by 2026-04-20",
+   "identifier": "535620-2021",
+   "organisation": "Espoon kaupunki",
+   "url": "https://ted.europa.eu/en/notice/-/detail/535620-2021",
+   "what": "Contract notice with a stated duration of 48 months and no renewal: Siivouksen ja hygienian tuotteet"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824930-2026",
+   "tender": "Pääkaupunkiseudun kansalaisopistojen toiminnanohjauksen kokonaisratkaisu",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824930-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825248-2026",
+   "tender": "AWS-julkipilvipalveluiden jälleenmyynti- ja laskutuspalvelut",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825248-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825401-2026",
+   "tender": "Kirjastoaineistojen logistiikka- ja kuljetuspalvelut",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825401-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Helsingin kaupunki, kaupunkiympäristön toimiala, asuntotuotanto",
+    "date": "2024-08-19",
+    "days_after_signal": 1284,
+    "in_viran_dataset": false,
+    "notice": "ted:496310-2024",
+    "tender": "Kokonaisurakka, peruskorjaus, Helsinki, HEKA Jakomäki Louhikkotie 20",
+    "url": "https://ted.europa.eu/en/notice/-/detail/496310-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish contract notice states a 48-month term with no renewal, expect the same buyer's new competition or prior notice in the same CPV class (5 digits) within 180 days of publication date + 48 months. Window closes 2025-08-11.",
+   "saw": {
+    "date": "2021-02-12",
+    "identifier": "70946-2021",
+    "organisation": "Helsingin kaupunki, kaupunkiympäristön toimiala",
+    "url": "https://ted.europa.eu/en/notice/-/detail/70946-2021",
+    "what": "Contract notice with a stated duration of 48 months and no renewal: Kokonaisurakka, uudisrakennus, Malmi, Heka Malmi Salavakuja 2 ERS"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Helsingin kaupunki, kaupunkiympäristön toimiala, asuntotuotanto",
+    "date": "2025-03-18",
+    "days_after_signal": 1294,
+    "in_viran_dataset": false,
+    "notice": "ted:173805-2025",
+    "tender": "Hankesuunnittelu ja optio suunnittelusta (kokonaissuunnittelu), peruskorjaus, Helsinki, Heka Itäkeskus Asiakkaankatu 4",
+    "url": "https://ted.europa.eu/en/notice/-/detail/173805-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish contract notice states a 48-month term with no renewal, expect the same buyer's new competition or prior notice in the same CPV class (5 digits) within 180 days of publication date + 48 months. Window closes 2026-02-28.",
+   "saw": {
+    "date": "2021-09-01",
+    "identifier": "442170-2021",
+    "organisation": "Helsingin kaupunki, kaupunkiympäristön toimiala",
+    "url": "https://ted.europa.eu/en/notice/-/detail/442170-2021",
+    "what": "Contract notice with a stated duration of 48 months and no renewal: Kokonaissuunnittelu, peruskorjaus, Helsinki, Kontula Heka Sakara 2"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Turun seudun puhdistamo Oy",
+    "date": "2025-10-09",
+    "days_after_signal": 1471,
+    "in_viran_dataset": false,
+    "notice": "ted:663536-2025",
+    "tender": "Turun seudun puhdistamo Oy:n suunnittelupalveluiden puitejärjestely",
+    "url": "https://ted.europa.eu/en/notice/-/detail/663536-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish contract notice states a 48-month term with no renewal, expect the same buyer's new competition or prior notice in the same CPV class (5 digits) within 180 days of publication date + 48 months. Window closes 2026-03-28.",
+   "saw": {
+    "date": "2021-09-29",
+    "identifier": "491777-2021",
+    "organisation": "Turun seudun puhdistamo Oy",
+    "url": "https://ted.europa.eu/en/notice/-/detail/491777-2021",
+    "what": "Contract notice with a stated duration of 48 months and no renewal: Turun seudun puhdistamo Oy:n suunnittelun puitejärjestely"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Espoon kaupunki",
+    "date": "2026-03-31",
+    "days_after_signal": 1555,
+    "in_viran_dataset": false,
+    "notice": "ted:220571-2026",
+    "tender": "Vuokratyövaatteiden hankinta 2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/220571-2026"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish contract notice states a 48-month term with no renewal, expect the same buyer's new competition or prior notice in the same CPV class (5 digits) within 180 days of publication date + 48 months. Window closes 2026-06-25.",
+   "saw": {
+    "date": "2021-12-27",
+    "identifier": "666024-2021",
+    "organisation": "Espoon kaupunki",
+    "url": "https://ted.europa.eu/en/notice/-/detail/666024-2021",
+    "what": "Contract notice with a stated duration of 48 months and no renewal: Työvaatteiden ja -suojaimien hankinta"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Helsingin kaupunki, kaupunkiympäristön toimiala",
+    "date": "2025-12-08",
+    "days_after_signal": 1333,
+    "in_viran_dataset": false,
+    "notice": "ted:812063-2025",
+    "tender": "Kaupunkiympäristön toimialan yleisten alueiden tuhka-astioiden hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/812063-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish contract notice states a 48-month term with no renewal, expect the same buyer's new competition or prior notice in the same CPV class (5 digits) within 180 days of publication date + 48 months. Window closes 2026-10-12.",
+   "saw": {
+    "date": "2022-04-15",
+    "identifier": "199449-2022",
+    "organisation": "Helsingin kaupunki, kaupunkiympäristön toimiala",
+    "url": "https://ted.europa.eu/en/notice/-/detail/199449-2022",
+    "what": "Contract notice with a stated duration of 48 months and no renewal: Syväsäiliöt ja tapahtumaroska-astiat"
+   }
+  }
+ ],
+ "family": "contract-expiry",
+ "hit_rate": {
+  "came_true": 49,
+  "ci95": [
+   0.3427,
+   0.5215
+  ],
+  "of": 114,
+  "rate": 0.4298
+ },
+ "id": "contract-expiry-fi-48-months",
+ "idea": "A contract notice that states a fixed 48-month term with no renewal tells you when the buyer must tender the same thing again.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 49,
+    "to": null
+   }
+  ],
+  "median": 1333.0,
+  "n": 49,
+  "p10": 1284.0,
+  "p25": 1294.0,
+  "p75": 1471.0,
+  "p90": 1558.4,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 34,
+   "rate": 0.5294,
+   "with_matching_tender": 18
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 141,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 63,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 30,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 28,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 58,
+  "resolved": 58
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 20,
+   "hit_ci": [
+    0.4222,
+    0.7363
+   ],
+   "hit_rate": 0.5882,
+   "lift_random_days": {
+    "hi": 1.98,
+    "lift": 1.26,
+    "lo": 0.8
+   },
+   "median_lead_days": 1324.0,
+   "predictions": 34
+  },
+  "before": {
+   "came_true": 29,
+   "hit_ci": [
+    0.2657,
+    0.4719
+   ],
+   "hit_rate": 0.3625,
+   "lift_random_days": {
+    "hi": 1.72,
+    "lift": 1.12,
+    "lo": 0.73
+   },
+   "median_lead_days": 1373.0,
+   "predictions": 80
+  },
+  "cut_date": "2021-12-27",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Finnish contract notice states a 48-month term with no renewal, expect the same buyer's new competition or prior notice in the same CPV class (5 digits) within 180 days of publication date + 48 months.",
+ "signal_file": "lab/signals/existing/contract-expiry-fi-48-months.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-01-08",
+  "in_file": 141,
+  "last": "2022-11-25",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "All 141 Finnish contract notices in the earlier pull (cn_FIN_20210101.json: 2383 notices dated 20210104 to 20221125) that state a 48-month duration, no renewal and a national buyer ID. Hits and non-hits. The pull was by API result pages, so it may not hold every Finnish 2021 contract notice. Buyer names were looked up from the buyer ID in the 2023-2026 TED copy (140 of 141 found; the rest carry the ID as name). The clock starts at the notice, not at contract signature, so the true end is some months later. Event dates run 2021-01-08 to 2022-11-25.",
+  "scoreable": 114,
+  "usable": 141
+ },
+ "source": {
+  "how_dated": "TED publication date of the old contract notice; expected_date = that date + 48 months",
+  "name": "TED contract notices of Finnish buyers published 2021-01 to 2022-11 (TED search API + notice XML: duration and renewal fields)",
+  "url": "https://ted.europa.eu/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition",
+   "planning"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": 5,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Finland: a 48-month contract with no renewal runs out",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 46,
+    "hit_ci": [
+     0.2792,
+     0.4423
+    ],
+    "hit_rate": 0.3566,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.96,
+     "lift": 1.93,
+     "lo": 1.26
+    },
+    "lift_random_days": {
+     "hi": 1.61,
+     "lift": 1.14,
+     "lo": 0.81
+    },
+    "median_lead_days": 1322.5,
+    "org_level": {
+     "matched_org_rate": 0.1829,
+     "n": 129,
+     "random_day_rate": 0.3113,
+     "signal_rate": 0.3566
+    },
+    "predictions": 129,
+    "share_of_tenders_caught": 0.0395,
+    "tenders_caught": 507,
+    "tenders_in_scope": 12842,
+    "value": 45,
+    "window_days": [
+     -180,
+     45
+    ]
+   },
+   {
+    "came_true": 46,
+    "hit_ci": [
+     0.296,
+     0.4656
+    ],
+    "hit_rate": 0.377,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.92,
+     "lift": 1.91,
+     "lo": 1.25
+    },
+    "lift_random_days": {
+     "hi": 1.66,
+     "lift": 1.18,
+     "lo": 0.84
+    },
+    "median_lead_days": 1328.0,
+    "org_level": {
+     "matched_org_rate": 0.1951,
+     "n": 122,
+     "random_day_rate": 0.3187,
+     "signal_rate": 0.377
+    },
+    "predictions": 122,
+    "share_of_tenders_caught": 0.045,
+    "tenders_caught": 578,
+    "tenders_in_scope": 12842,
+    "value": 90,
+    "window_days": [
+     -180,
+     90
+    ]
+   },
+   {
+    "came_true": 49,
+    "hit_ci": [
+     0.3274,
+     0.5016
+    ],
+    "hit_rate": 0.4118,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.88,
+     "lift": 1.93,
+     "lo": 1.29
+    },
+    "lift_random_days": {
+     "hi": 1.64,
+     "lift": 1.19,
+     "lo": 0.86
+    },
+    "median_lead_days": 1330.0,
+    "org_level": {
+     "matched_org_rate": 0.2118,
+     "n": 119,
+     "random_day_rate": 0.3459,
+     "signal_rate": 0.4118
+    },
+    "predictions": 119,
+    "share_of_tenders_caught": 0.0482,
+    "tenders_caught": 619,
+    "tenders_in_scope": 12842,
+    "value": 135,
+    "window_days": [
+     -180,
+     135
+    ]
+   },
+   {
+    "came_true": 49,
+    "hit_ci": [
+     0.3427,
+     0.5215
+    ],
+    "hit_rate": 0.4298,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.82,
+     "lift": 1.9,
+     "lo": 1.27
+    },
+    "lift_random_days": {
+     "hi": 1.62,
+     "lift": 1.18,
+     "lo": 0.86
+    },
+    "median_lead_days": 1333.0,
+    "org_level": {
+     "matched_org_rate": 0.2246,
+     "n": 114,
+     "random_day_rate": 0.3645,
+     "signal_rate": 0.4298
+    },
+    "predictions": 114,
+    "share_of_tenders_caught": 0.0514,
+    "tenders_caught": 660,
+    "tenders_in_scope": 12842,
+    "value": 180,
+    "window_days": [
+     -180,
+     180
+    ]
+   },
+   {
+    "came_true": 33,
+    "hit_ci": [
+     0.2811,
+     0.4794
+    ],
+    "hit_rate": 0.375,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.54,
+     "lift": 1.6,
+     "lo": 1.01
+    },
+    "lift_random_days": {
+     "hi": 1.41,
+     "lift": 0.97,
+     "lo": 0.67
+    },
+    "median_lead_days": 1344.0,
+    "org_level": {
+     "matched_org_rate": 0.2318,
+     "n": 88,
+     "random_day_rate": 0.3869,
+     "signal_rate": 0.375
+    },
+    "predictions": 88,
+    "share_of_tenders_caught": 0.0554,
+    "tenders_caught": 711,
+    "tenders_in_scope": 12842,
+    "value": 272,
+    "window_days": [
+     -180,
+     272
+    ]
+   },
+   {
+    "came_true": 24,
+    "hit_ci": [
+     0.2353,
+     0.4482
+    ],
+    "hit_rate": 0.3333,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.49,
+     "lift": 1.47,
+     "lo": 0.86
+    },
+    "lift_random_days": {
+     "hi": 1.37,
+     "lift": 0.88,
+     "lo": 0.57
+    },
+    "median_lead_days": 1334.0,
+    "org_level": {
+     "matched_org_rate": 0.225,
+     "n": 72,
+     "random_day_rate": 0.3784,
+     "signal_rate": 0.3333
+    },
+    "predictions": 72,
+    "share_of_tenders_caught": 0.0568,
+    "tenders_caught": 730,
+    "tenders_in_scope": 12842,
+    "value": 365,
+    "window_days": [
+     -180,
+     365
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.1491,
+     0.4917
+    ],
+    "hit_rate": 0.2917,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.82,
+     "lift": 1.15,
+     "lo": 0.47
+    },
+    "lift_random_days": {
+     "hi": 1.47,
+     "lift": 0.69,
+     "lo": 0.33
+    },
+    "median_lead_days": 1373.0,
+    "org_level": {
+     "matched_org_rate": 0.25,
+     "n": 24,
+     "random_day_rate": 0.4292,
+     "signal_rate": 0.2917
+    },
+    "predictions": 24,
+    "share_of_tenders_caught": 0.0585,
+    "tenders_caught": 751,
+    "tenders_in_scope": 12842,
+    "value": 548,
+    "window_days": [
+     -180,
+     548
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 46,
+    "hit_ci": [
+     0.296,
+     0.4656
+    ],
+    "hit_rate": 0.377,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.92,
+     "lift": 1.91,
+     "lo": 1.25
+    },
+    "lift_random_days": {
+     "hi": 1.66,
+     "lift": 1.18,
+     "lo": 0.84
+    },
+    "median_lead_days": 1328.0,
+    "org_level": {
+     "matched_org_rate": 0.1951,
+     "n": 122,
+     "random_day_rate": 0.3187,
+     "signal_rate": 0.377
+    },
+    "predictions": 122,
+    "share_of_tenders_caught": 0.045,
+    "tenders_caught": 578,
+    "tenders_in_scope": 12842,
+    "value": 90,
+    "window_days": [
+     -180,
+     90
+    ]
+   },
+   {
+    "came_true": 49,
+    "hit_ci": [
+     0.3427,
+     0.5215
+    ],
+    "hit_rate": 0.4298,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.82,
+     "lift": 1.9,
+     "lo": 1.27
+    },
+    "lift_random_days": {
+     "hi": 1.62,
+     "lift": 1.18,
+     "lo": 0.86
+    },
+    "median_lead_days": 1333.0,
+    "org_level": {
+     "matched_org_rate": 0.2246,
+     "n": 114,
+     "random_day_rate": 0.3645,
+     "signal_rate": 0.4298
+    },
+    "predictions": 114,
+    "share_of_tenders_caught": 0.0514,
+    "tenders_caught": 660,
+    "tenders_in_scope": 12842,
+    "value": 180,
+    "window_days": [
+     -180,
+     180
+    ]
+   },
+   {
+    "came_true": 24,
+    "hit_ci": [
+     0.2353,
+     0.4482
+    ],
+    "hit_rate": 0.3333,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.49,
+     "lift": 1.47,
+     "lo": 0.86
+    },
+    "lift_random_days": {
+     "hi": 1.37,
+     "lift": 0.88,
+     "lo": 0.57
+    },
+    "median_lead_days": 1334.0,
+    "org_level": {
+     "matched_org_rate": 0.225,
+     "n": 72,
+     "random_day_rate": 0.3784,
+     "signal_rate": 0.3333
+    },
+    "predictions": 72,
+    "share_of_tenders_caught": 0.0568,
+    "tenders_caught": 730,
+    "tenders_in_scope": 12842,
+    "value": 365,
+    "window_days": [
+     -180,
+     365
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how many days after the computed end we still count"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: beats the same organisations on random days (lift 1.18 (95% interval 0.86 to 1.62) over a baseline of 36%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  -180,
+  180
+ ]
+}

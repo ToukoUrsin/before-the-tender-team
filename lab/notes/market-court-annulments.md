@@ -1,0 +1,8 @@
+# market-court-annulments
+- Events: signals/proof/market-court/decisions.json (parse.py + classify.py over the 273 procurement decision pages cached in /bulk2/runs/prompthack-viran/work/market-court/dec), rows with outcome='annulled'.
+- 78 annulments 2025-01 to 2026-11; 70 in the earlier cohort window (earlier text says 70). Outcome and defect type come from regexes on the operative part and keywords, not from a human read.
+- Date = Antopäivä on the decision page (the ruling is published that day). Buyer = the party after '>' in Asianosaiset.
+- Earlier claim: 12/70 (17%) new call from the same buyer for the same object, hand-checked, median 102 days; 7/24 when the defect is in the call.
+- Difference here: 'same object' is an automatic word-stem regex, looser than the hand check, so the bench hit rate can exceed 17% through false matches at large buyers (cities, Hansel, wellbeing counties). Below-threshold re-tenders go to Hilma only and are missed.
+- Skeptic: sister purchases by the same procurement company (Sansia, Tuomi Logistiikka) for another county look like re-tenders. Buyer names in rulings may differ from TED names (e.g. a county's procurement company runs the tender).
+- Bench (card written 16:56 UTC on 2026-11-28): PARTIAL. 62 of 78 signals scoreable; a matching tender followed 56% (35/62); same organisations on random days 48%; lift 1.18 (0.84 to 1.65); median lead 62.0 days. Difference from the earlier claim: earlier 12 of 70 (17%) re-tendered the same object by hand match; bench 56% (35/62) because my word-stem regex is far looser than the hand match, and 48% of random days also match; lift 1.18, interval includes 1.

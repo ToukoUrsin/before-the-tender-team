@@ -1,0 +1,7 @@
+# medtech-planners-planning-notices
+- Events: /bulk2/runs/prompthack-viran/work/medtech-planners/pairs.json (script signals/proof/medtech-planners/analyse.py), the buyer-level list; entries whose first planning notice is from the TED mirror and passed the planning-context text check.
+- Date = TED publication date of the buyer's first such notice; event.id = that notice.
+- Earlier claim: 53% vs 49% baseline over all countries (almost no lift), 52% vs 31% in Germany; the earlier outcome was 'any equipment tender at any later time up to 2026-11', here it is CPV 33, 38 or 3918 within 730 days.
+- The earlier cohort was 105 hospital-type buyers; this file has 491 buyers of all types and the whole period, so the numbers will differ. The buyer-type label in event.source is the earlier HOSP name regex.
+- Skeptic: 93% of events are German; big university hospitals tender equipment constantly, which is why the baseline matters more than the hit rate. Planner firm names (the 'who to contact' part of the idea) are not in the file.
+- Bench (card written 16:57 UTC on 2026-11-28): DEAD. 273 of 491 signals scoreable; a matching tender followed 24% (65/273); same organisations on random days 25%; lift 0.96 (0.71 to 1.29); median lead 174.0 days. Difference from the earlier claim: earlier 53% vs 49% baseline (Germany 52% vs 31%) with an open-ended window; bench 24% (65/273) within 730 days vs 25% on random days (lift 0.96): agrees with 'little lift', the German lift is not reproduced on all buyer types.

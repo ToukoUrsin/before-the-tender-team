@@ -1,0 +1,778 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.22,
+   "lift": 1.0,
+   "lo": 0.82
+  },
+  "lift_vs_random_days": {
+   "hi": 1.25,
+   "lift": 1.01,
+   "lo": 0.82
+  },
+  "matched_orgs_same_days": 1.0,
+  "matched_orgs_used": 36,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.9877,
+  "same_orgs_window_before": 1.0,
+  "signals_compared": 9
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "only signals already matched to a tender: no hit rate can be computed",
+   "ok": false
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "9 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "100%, 95% interval 70% to 100% (lower end must reach 10%); not a hit rate, the list holds only signals someone already matched",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.01 (95% interval 0.82 to 1.25) over a baseline of 99%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.00 (95% interval 0.82 to 1.22) over a baseline of 100%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 6.0 days (need 30)",
+   "ok": false
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-01-28: before 100% (9 of 9), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": {
+  "baseline": null,
+  "hit_rate": null,
+  "median_lead_days": null,
+  "n_signals": null,
+  "text": "3 checked pairs plus 1 statistical medtech case; in Finland the release usually comes the same day as the buyer's own minutes; half the terminations ended in insourcing, not a tender",
+  "verdict": "PARTIAL",
+  "where": "signals/proof/stock-releases.md"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 690428,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 687,
+  "in_viran_dataset": {
+   "caught": 4,
+   "tenders_in_scope": 68
+  },
+  "missed": 1436,
+  "period": [
+   "2023-08-30",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "BEL",
+    "DEU",
+    "ESP",
+    "FIN"
+   ]
+  },
+  "share_caught": 0.3236,
+  "tenders_in_scope": 2123
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826098-2026",
+   "tender": "Radiologian erikoislääkärin etäpalvelut",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826098-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "ted:822035-2026",
+   "tender": "3 x Systeme zur Durchführung therapeutischer Apherese-Verfahren",
+   "url": "https://ted.europa.eu/en/notice/-/detail/822035-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "ted:822680-2026",
+   "tender": "GNUE Erweiterung Kryolager, Magdeburger Str. 12, Raumlufttechnische Anlagen, Klima und Kälte",
+   "url": "https://ted.europa.eu/en/notice/-/detail/822680-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Pirkanmaan hyvinvointialue",
+    "date": "2024-10-24",
+    "days_after_signal": 1,
+    "in_viran_dataset": false,
+    "notice": "ted:647082-2024",
+    "tender": "Striimauspalvelu",
+    "url": "https://ted.europa.eu/en/notice/-/detail/647082-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a listed provider discloses that a public buyer ends its contract, expect the buyer's competition within 365 days. Window closes 2025-10-23.",
+   "saw": {
+    "date": "2024-10-23",
+    "identifier": null,
+    "organisation": "Pirkanmaan hyvinvointialue",
+    "url": "https://news.cision.com/pihlajalinna-oyj/r/insider-information--the-wellbeing-services-county-of-pirkanmaa-proposes-to-terminate-pihlajalinna-s,c4055310",
+    "what": "2024-10-23 14:10 CET, Pihlajalinna insider info: Pirkanmaa proposes to terminate Kolmostien Terveys (Parkano, Kihniö) and \"starts preparing a tender\" for North Pirkanmaa | object: Osallistumispyyntö: Pohjois-Pirkanmaan sosiaali- ja terveyspalvelut"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "EK-UNICO GmbH",
+    "date": "2025-02-03",
+    "days_after_signal": 6,
+    "in_viran_dataset": false,
+    "notice": "ted:71787-2025",
+    "tender": "Herzchirurgie",
+    "url": "https://ted.europa.eu/en/notice/-/detail/71787-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a listed provider discloses that a public buyer ends its contract, expect the buyer's competition within 365 days. Window closes 2026-01-28.",
+   "saw": {
+    "date": "2025-01-28",
+    "identifier": null,
+    "organisation": "Universitätsklinikum Magdeburg A.ö.R",
+    "url": "https://news.cision.com/getinge/r/getinge-year-end-report-2024--strong-order-intake-and-increased-sales-contributed-to-sharp-improveme,c4090524",
+    "what": "4c | same | object: Rahmenvertrag für Herz-Lungen-Maschinen und Hypothermiegeräte"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Universitätsklinikum Halle (Saale) AöR",
+    "date": "2025-01-31",
+    "days_after_signal": 3,
+    "in_viran_dataset": false,
+    "notice": "ted:70031-2025",
+    "tender": "digitale Patientenaufklärung für das Universitätsklinikum Halle (Saale)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/70031-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a listed provider discloses that a public buyer ends its contract, expect the buyer's competition within 365 days. Window closes 2026-01-28.",
+   "saw": {
+    "date": "2025-01-28",
+    "identifier": null,
+    "organisation": "Universitätsklinikum Halle (Saale) AöR",
+    "url": "https://news.cision.com/getinge/r/getinge-year-end-report-2024--strong-order-intake-and-increased-sales-contributed-to-sharp-improveme,c4090524",
+    "what": "2025-01-28, Getinge Year-End Report: phase-out of surgical perfusion (HL 40 heart-lung machine, HCU 40) | object: Zwei typgleiche Herz-Lungen-Maschinen, vier ECMO-Systeme für die Klinik für Herzchirurgie am Universitätsklinikum Halle (Saale) [LOS1: 2 x Herz-Lungen-Maschine; LOS2: 2 x ECMO-System; LO"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "AZ Delta vzw",
+    "date": "2025-02-06",
+    "days_after_signal": 9,
+    "in_viran_dataset": false,
+    "notice": "ted:82173-2025",
+    "tender": "3D ganganalyse",
+    "url": "https://ted.europa.eu/en/notice/-/detail/82173-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a listed provider discloses that a public buyer ends its contract, expect the buyer's competition within 365 days. Window closes 2026-01-28.",
+   "saw": {
+    "date": "2025-01-28",
+    "identifier": null,
+    "organisation": "AZ Delta vzw",
+    "url": "https://news.cision.com/getinge/r/getinge-year-end-report-2024--strong-order-intake-and-increased-sales-contributed-to-sharp-improveme,c4090524",
+    "what": "4f | same | object: Hart-long machines"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Hospital General Universitario Gregorio Marañón",
+    "date": "2025-02-11",
+    "days_after_signal": 14,
+    "in_viran_dataset": false,
+    "notice": "ted:91330-2025",
+    "tender": "I. SUMINISTRO DE SISTEMAS, FILTROS Y ALARGADERAS DE INFUSIÓN, SISTEMAS DE BOMBEO DE SANGRE Y PERFORADOR TRANSFERENCIA DE FLUIDOS PARA DISTINTOS SERVICIOS  DEL HOSPITAL GENERAL UNIVERSITARIO GREGORIO MARAÑÓN\n (Lotes: 1- 17)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/91330-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a listed provider discloses that a public buyer ends its contract, expect the buyer's competition within 365 days. Window closes 2026-01-28.",
+   "saw": {
+    "date": "2025-01-28",
+    "identifier": null,
+    "organisation": "Hospital General Universitario Gregorio Marañón",
+    "url": "https://news.cision.com/getinge/r/getinge-year-end-report-2024--strong-order-intake-and-increased-sales-contributed-to-sharp-improveme,c4090524",
+    "what": "4d | same | object: SUMINISTRO, INSTALACIÓN Y PUESTA EN FUNCIONAMIENTO DE UNA PLATAFORMA DE PERFUSIÓN NORMOTÉRMICA PARA DONACIÓN EN ASISTOLIA CONTROLADA Y RECUPERACIÓN REGIONAL NORMOTÉRMICA PARA EL SERVICIO DE CIRUGÍA CARDIACA Y PROGRAMA DE TRANSPLANTES DEL HOSPITAL GENERAL UNIVERSITARIO GREGORIO MA"
+   }
+  }
+ ],
+ "family": "stock-releases",
+ "hit_rate": {
+  "came_true": 9,
+  "ci95": [
+   0.7008,
+   1.0
+  ],
+  "of": 9,
+  "rate": 1.0
+ },
+ "id": "stock-releases-pairs",
+ "idea": "A listed provider must disclose at once when a public buyer ends an outsourcing contract; the buyer then tenders or insources.",
+ "join": "org",
+ "lead_days": {
+  "all_links_median": 6.0,
+  "histogram": [
+   {
+    "from": 0,
+    "n": 6,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 3,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 6.0,
+  "n": 9,
+  "p10": 1.0,
+  "p25": 3.0,
+  "p75": 9.0,
+  "p90": 16.0,
+  "share_30_days_or_more": 0.0,
+  "share_90_days_or_more": 0.0
+ },
+ "leakage": {
+  "hits_within_7_days": 5,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 9,
+   "rate": 1.0,
+   "with_matching_tender": 9
+  },
+  "share_hits_within_7_days": 0.556,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 9,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 9,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 9,
+  "resolved": 9
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    null,
+    null
+   ],
+   "hit_rate": null,
+   "lift_random_days": null,
+   "median_lead_days": null,
+   "predictions": 0
+  },
+  "before": {
+   "came_true": 9,
+   "hit_ci": [
+    0.7008,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 1.25,
+    "lift": 1.01,
+    "lo": 0.82
+   },
+   "median_lead_days": 6.0,
+   "predictions": 9
+  },
+  "cut_date": "2025-01-28",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a listed provider discloses that a public buyer ends its contract, expect the buyer's competition within 365 days.",
+ "signal_file": "lab/signals/existing/stock-releases-pairs.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": false,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2023-08-30",
+  "in_file": 9,
+  "last": "2025-01-28",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Only signals that the earlier run had already matched to a tender: 9 distinct signals from the 12 pairs of this family in submission/proof_table.csv (3 rows dropped for lack of a usable date or buyer). Hits only, so no hit rate can be read from this file. ",
+  "scoreable": 9,
+  "usable": 9
+ },
+ "source": {
+  "how_dated": "timestamp of the release",
+  "name": "Stock-exchange inside-information releases of listed care providers (Finland, Sweden)",
+  "url": "https://www.nasdaqomxnordic.com/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Stock-exchange releases about ended outsourcing contracts (matched pairs)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.7008,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.22,
+     "lift": 1.0,
+     "lo": 0.82
+    },
+    "lift_random_days": {
+     "hi": 1.36,
+     "lift": 1.06,
+     "lo": 0.82
+    },
+    "median_lead_days": 6.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 9,
+     "random_day_rate": 0.9446,
+     "signal_rate": 1.0
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.0886,
+    "tenders_caught": 188,
+    "tenders_in_scope": 2123,
+    "value": 91,
+    "window_days": [
+     0,
+     91
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.7008,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.22,
+     "lift": 1.0,
+     "lo": 0.82
+    },
+    "lift_random_days": {
+     "hi": 1.31,
+     "lift": 1.04,
+     "lo": 0.82
+    },
+    "median_lead_days": 6.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 9,
+     "random_day_rate": 0.9633,
+     "signal_rate": 1.0
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.1748,
+    "tenders_caught": 371,
+    "tenders_in_scope": 2123,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.7008,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.22,
+     "lift": 1.0,
+     "lo": 0.82
+    },
+    "lift_random_days": {
+     "hi": 1.26,
+     "lift": 1.02,
+     "lo": 0.82
+    },
+    "median_lead_days": 6.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 9,
+     "random_day_rate": 0.9822,
+     "signal_rate": 1.0
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.2534,
+    "tenders_caught": 538,
+    "tenders_in_scope": 2123,
+    "value": 274,
+    "window_days": [
+     0,
+     274
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.7008,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.22,
+     "lift": 1.0,
+     "lo": 0.82
+    },
+    "lift_random_days": {
+     "hi": 1.25,
+     "lift": 1.01,
+     "lo": 0.82
+    },
+    "median_lead_days": 6.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 9,
+     "random_day_rate": 0.9877,
+     "signal_rate": 1.0
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.3236,
+    "tenders_caught": 687,
+    "tenders_in_scope": 2123,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.7008,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.22,
+     "lift": 1.0,
+     "lo": 0.82
+    },
+    "lift_random_days": {
+     "hi": 1.22,
+     "lift": 1.0,
+     "lo": 0.82
+    },
+    "median_lead_days": 6.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 9,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.5045,
+    "tenders_caught": 1071,
+    "tenders_in_scope": 2123,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.4385,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.69,
+     "lift": 1.0,
+     "lo": 0.59
+    },
+    "lift_random_days": {
+     "hi": 2.05,
+     "lift": 1.0,
+     "lo": 0.49
+    },
+    "median_lead_days": 4.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 2,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.6373,
+    "tenders_caught": 1353,
+    "tenders_in_scope": 2123,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.3424,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.05,
+     "lift": 1.0,
+     "lo": 0.49
+    },
+    "lift_random_days": null,
+    "median_lead_days": 5.5,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 2,
+    "share_of_tenders_caught": 0.7301,
+    "tenders_caught": 1550,
+    "tenders_in_scope": 2123,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.7008,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.22,
+     "lift": 1.0,
+     "lo": 0.82
+    },
+    "lift_random_days": {
+     "hi": 1.31,
+     "lift": 1.04,
+     "lo": 0.82
+    },
+    "median_lead_days": 6.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 9,
+     "random_day_rate": 0.9633,
+     "signal_rate": 1.0
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.1748,
+    "tenders_caught": 371,
+    "tenders_in_scope": 2123,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.7008,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.22,
+     "lift": 1.0,
+     "lo": 0.82
+    },
+    "lift_random_days": {
+     "hi": 1.25,
+     "lift": 1.01,
+     "lo": 0.82
+    },
+    "median_lead_days": 6.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 9,
+     "random_day_rate": 0.9877,
+     "signal_rate": 1.0
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.3236,
+    "tenders_caught": 687,
+    "tenders_in_scope": 2123,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.4385,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.69,
+     "lift": 1.0,
+     "lo": 0.59
+    },
+    "lift_random_days": {
+     "hi": 2.05,
+     "lift": 1.0,
+     "lo": 0.49
+    },
+    "median_lead_days": 4.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 2,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.6373,
+    "tenders_caught": 1353,
+    "tenders_in_scope": 2123,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: complete signal list (only signals already matched to a tender: no hit rate can be computed)",
+  "fails: enough signals (9 scoreable signals (need 30))",
+  "fails: hit rate (100%, 95% interval 70% to 100% (lower end must reach 10%); not a hit rate, the list holds only signals someone already matched)",
+  "fails: beats the same organisations on random days (lift 1.01 (95% interval 0.82 to 1.25) over a baseline of 99%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.00 (95% interval 0.82 to 1.22) over a baseline of 100%; need 1.5 with the lower end above 1.2)",
+  "fails: lead time (median 6.0 days (need 30))",
+  "fails: holds after the cut date (cut 2025-01-28: before 100% (9 of 9), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

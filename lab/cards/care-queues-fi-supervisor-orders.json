@@ -1,0 +1,788 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.9615,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.78,
+   "lift": 1.36,
+   "lo": 1.04
+  },
+  "lift_vs_random_days": {
+   "hi": 1.77,
+   "lift": 1.36,
+   "lo": 1.04
+  },
+  "matched_orgs_same_days": 0.7,
+  "matched_orgs_used": 10,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.7035,
+  "same_orgs_window_before": 1.0,
+  "signals_compared": 26
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "26 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "96%, 95% interval 81% to 99% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.36 (95% interval 1.04 to 1.77) over a baseline of 70%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.36 (95% interval 1.04 to 1.78) over a baseline of 70%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 48.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-03-20: before 100% (15 of 15), after 91% (10 of 11)",
+   "ok": true
+  }
+ ],
+ "claimed": {
+  "baseline": null,
+  "hit_rate": null,
+  "median_lead_days": null,
+  "n_signals": 26,
+  "text": "fined counties do open purchased-care procedures soon after (best case 36 days), but counted over all Finnish TED notices they tendered no more after the fines than before, nor more than counties not fined; the signal says which specialties to watch, not whether a tender comes",
+  "verdict": "PARTIAL",
+  "where": "signals/proof/care-queues.md; signals/proof/care-queues/rate_fi.py"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 757,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 134,
+  "in_viran_dataset": {
+   "caught": 4,
+   "tenders_in_scope": 11
+  },
+  "missed": 82,
+  "period": [
+   "2024-03-20",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FIN"
+   ]
+  },
+  "share_caught": 0.6204,
+  "tenders_in_scope": 216
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2025-10-09",
+   "happened": "no matching tender in the corpus by 2026-10-09",
+   "identifier": null,
+   "organisation": "Pohjois-Karjalan hyvinvointialue",
+   "url": "https://valvira.fi/",
+   "what": "Valvira conditional fine announced 2025-10-09 on Pohjois-Karjala wellbeing county for breaching the care guarantee"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826098-2026",
+   "tender": "Radiologian erikoislääkärin etäpalvelut",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826098-2026"
+  },
+  {
+   "date": "2026-11-23",
+   "notice": "ted:813653-2026",
+   "tender": "Magneettitutkimukset ja niiden lausuntopalvelut sekä lausuntopalvelut TT- ja MRI -tutkimuksille",
+   "url": "https://ted.europa.eu/en/notice/-/detail/813653-2026"
+  },
+  {
+   "date": "2026-11-16",
+   "notice": "ted:795902-2026",
+   "tender": "Magneettitutkimukset ja niiden lausuntopalvelut sekä lausuntopalvelut TT- ja MRI -tutkimuksille",
+   "url": "https://ted.europa.eu/en/notice/-/detail/795902-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Pohjois-Pohjanmaan hyvinvointialue",
+    "date": "2024-05-07",
+    "days_after_signal": 48,
+    "in_viran_dataset": false,
+    "notice": "ted:269021-2024",
+    "tender": "Vuokratyövoiman hankinta leikkaussalitoimintaan",
+    "url": "https://ted.europa.eu/en/notice/-/detail/269021-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the supervisor orders or fines a Finnish wellbeing county over care queues, expect a competition notice from that county for purchased health care (CPV 851 or 852, care wording) within 365 days. Window closes 2025-03-20.",
+   "saw": {
+    "date": "2024-03-20",
+    "identifier": null,
+    "organisation": "Pohjois-Pohjanmaan hyvinvointialue",
+    "url": "https://valvira.fi/",
+    "what": "Valvira order of 2024-03-20 to Pohjois-Pohjanmaa wellbeing county: bring non-urgent specialised care within the legal waiting limit"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Varsinais-Suomen hyvinvointialue",
+    "date": "2024-03-29",
+    "days_after_signal": 9,
+    "in_viran_dataset": false,
+    "notice": "ted:189283-2024",
+    "tender": "VARHA 7938/02.07.00.00/2024: Varsinais-Suomen hyvinvointialueen hammaslaboratoriopalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/189283-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the supervisor orders or fines a Finnish wellbeing county over care queues, expect a competition notice from that county for purchased health care (CPV 851 or 852, care wording) within 365 days. Window closes 2025-03-20.",
+   "saw": {
+    "date": "2024-03-20",
+    "identifier": null,
+    "organisation": "Varsinais-Suomen hyvinvointialue",
+    "url": "https://valvira.fi/",
+    "what": "Valvira order of 2024-03-20 to Varsinais-Suomi wellbeing county: bring non-urgent specialised care within the legal waiting limit"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Pohjois-Karjalan hankintatoimi",
+    "date": "2024-09-03",
+    "days_after_signal": 167,
+    "in_viran_dataset": false,
+    "notice": "ted:526190-2024",
+    "tender": "Hammastekniset proteettiset työt, Siun sote",
+    "url": "https://ted.europa.eu/en/notice/-/detail/526190-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the supervisor orders or fines a Finnish wellbeing county over care queues, expect a competition notice from that county for purchased health care (CPV 851 or 852, care wording) within 365 days. Window closes 2025-03-20.",
+   "saw": {
+    "date": "2024-03-20",
+    "identifier": null,
+    "organisation": "Pohjois-Karjalan hyvinvointialue",
+    "url": "https://valvira.fi/",
+    "what": "Valvira order of 2024-03-20 to Pohjois-Karjala wellbeing county: bring non-urgent specialised care within the legal waiting limit"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Pohjois-Pohjanmaan hyvinvointialue",
+    "date": "2025-10-30",
+    "days_after_signal": 21,
+    "in_viran_dataset": false,
+    "notice": "ted:716558-2025",
+    "tender": "Seulontamammografian, vartalon alueen tietokonetomografian ja natiiviröntgentutkimuksien lausuntopalvelujen hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/716558-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the supervisor orders or fines a Finnish wellbeing county over care queues, expect a competition notice from that county for purchased health care (CPV 851 or 852, care wording) within 365 days. Window closes 2026-10-09.",
+   "saw": {
+    "date": "2025-10-09",
+    "identifier": null,
+    "organisation": "Pohjois-Pohjanmaan hyvinvointialue",
+    "url": "https://valvira.fi/",
+    "what": "Valvira conditional fine announced 2025-10-09 on Pohjois-Pohjanmaa wellbeing county for breaching the care guarantee"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Sansia Oy",
+    "date": "2026-01-14",
+    "days_after_signal": 97,
+    "in_viran_dataset": false,
+    "notice": "ted:22793-2026",
+    "tender": "Silmälasit, erityistyölasit, optisesti hiotut suojalasit ja näöntutkimukset",
+    "url": "https://ted.europa.eu/en/notice/-/detail/22793-2026"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the supervisor orders or fines a Finnish wellbeing county over care queues, expect a competition notice from that county for purchased health care (CPV 851 or 852, care wording) within 365 days. Window closes 2026-10-09.",
+   "saw": {
+    "date": "2025-10-09",
+    "identifier": null,
+    "organisation": "Pohjois-Savon hyvinvointialue",
+    "url": "https://valvira.fi/",
+    "what": "Valvira conditional fine announced 2025-10-09 on Pohjois-Savo wellbeing county for breaching the care guarantee"
+   }
+  }
+ ],
+ "family": "care-queues",
+ "hit_rate": {
+  "came_true": 25,
+  "ci95": [
+   0.8111,
+   0.9932
+  ],
+  "of": 26,
+  "rate": 0.9615
+ },
+ "id": "care-queues-fi-supervisor-orders",
+ "idea": "A wellbeing county ordered or fined for breaching the care guarantee has to buy care from outside quickly.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 2,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 7,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 9,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 5,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 2,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 48.0,
+  "n": 25,
+  "p10": 11.4,
+  "p25": 21.0,
+  "p75": 97.0,
+  "p90": 170.6,
+  "share_30_days_or_more": 0.64,
+  "share_90_days_or_more": 0.28
+ },
+ "leakage": {
+  "hits_within_7_days": 1,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 26,
+   "rate": 1.0,
+   "with_matching_tender": 26
+  },
+  "share_hits_within_7_days": 0.04,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 25,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 15,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 15,
+  "resolved": 15
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 10,
+   "hit_ci": [
+    0.6226,
+    0.9838
+   ],
+   "hit_rate": 0.9091,
+   "lift_random_days": {
+    "hi": 2.07,
+    "lift": 1.31,
+    "lo": 0.83
+   },
+   "median_lead_days": 32.0,
+   "predictions": 11
+  },
+  "before": {
+   "came_true": 15,
+   "hit_ci": [
+    0.7961,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 1.91,
+    "lift": 1.37,
+    "lo": 0.99
+   },
+   "median_lead_days": 48.0,
+   "predictions": 15
+  },
+  "cut_date": "2024-03-20",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If the supervisor orders or fines a Finnish wellbeing county over care queues, expect a competition notice from that county for purchased health care (CPV 851 or 852, care wording) within 365 days.",
+ "signal_file": "lab/signals/existing/care-queues-fi-supervisor-orders.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2024-03-20",
+  "in_file": 26,
+  "last": "2025-10-09",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "The two rounds the earlier rate test used: all 15 counties ordered on 2024-03-20 and all 11 counties fined on 2025-10-09 (sets ORDERED_2403 and FINED_2510 in rate_fi.py), hits and non-hits; 26 events, 15 bodies. Other supervisor actions (AVI reprimands in primary and dental care, Swedish and UK queue cases in the proof table) are not in it. The counties never ordered (control group) have no event.",
+  "scoreable": 26,
+  "usable": 26
+ },
+ "source": {
+  "how_dated": "date of the supervisor's press release (decision dates not checked, as the earlier file says)",
+  "name": "Valvira (from 2026 Lupa- ja valvontavirasto) orders of 2024-03-20 and conditional fines of 2025-10-09 on wellbeing counties, as listed in the earlier run's rate script",
+  "url": "https://valvira.fi/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "851",
+   "852"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": "ostopalvel|toimittajarekister|palveluntuottajarekister|erikoislääkäri|leikkau|kirurg|kuvantam|magneetti|ultraää|tähystys|endoskop|silmä|kaihi|ortoped|tekonivel|jono|hoitotakuu|lääkäripalvel|radiolog|suun terv|hammas"
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Finland: the supervisor orders or fines a county over care queues",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 15,
+    "hit_ci": [
+     0.3895,
+     0.7446
+    ],
+    "hit_rate": 0.5769,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.75,
+     "lift": 1.08,
+     "lo": 0.67
+    },
+    "lift_random_days": {
+     "hi": 3.18,
+     "lift": 1.71,
+     "lo": 0.92
+    },
+    "median_lead_days": 29.0,
+    "org_level": {
+     "matched_org_rate": 0.5308,
+     "n": 26,
+     "random_day_rate": 0.3301,
+     "signal_rate": 0.5769
+    },
+    "predictions": 26,
+    "share_of_tenders_caught": 0.1204,
+    "tenders_caught": 26,
+    "tenders_in_scope": 216,
+    "value": 60,
+    "window_days": [
+     0,
+     60
+    ]
+   },
+   {
+    "came_true": 20,
+    "hit_ci": [
+     0.5795,
+     0.8897
+    ],
+    "hit_rate": 0.7692,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.66,
+     "lift": 1.17,
+     "lo": 0.83
+    },
+    "lift_random_days": {
+     "hi": 2.48,
+     "lift": 1.59,
+     "lo": 1.01
+    },
+    "median_lead_days": 37.5,
+    "org_level": {
+     "matched_org_rate": 0.6538,
+     "n": 26,
+     "random_day_rate": 0.4773,
+     "signal_rate": 0.7692
+    },
+    "predictions": 26,
+    "share_of_tenders_caught": 0.1898,
+    "tenders_caught": 41,
+    "tenders_in_scope": 216,
+    "value": 120,
+    "window_days": [
+     0,
+     120
+    ]
+   },
+   {
+    "came_true": 23,
+    "hit_ci": [
+     0.7102,
+     0.96
+    ],
+    "hit_rate": 0.8846,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.76,
+     "lift": 1.3,
+     "lo": 0.96
+    },
+    "lift_random_days": {
+     "hi": 1.88,
+     "lift": 1.37,
+     "lo": 0.99
+    },
+    "median_lead_days": 44.0,
+    "org_level": {
+     "matched_org_rate": 0.6769,
+     "n": 26,
+     "random_day_rate": 0.6421,
+     "signal_rate": 0.8846
+    },
+    "predictions": 26,
+    "share_of_tenders_caught": 0.3611,
+    "tenders_caught": 78,
+    "tenders_in_scope": 216,
+    "value": 242,
+    "window_days": [
+     0,
+     242
+    ]
+   },
+   {
+    "came_true": 25,
+    "hit_ci": [
+     0.8111,
+     0.9932
+    ],
+    "hit_rate": 0.9615,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.78,
+     "lift": 1.36,
+     "lo": 1.04
+    },
+    "lift_random_days": {
+     "hi": 1.77,
+     "lift": 1.36,
+     "lo": 1.04
+    },
+    "median_lead_days": 48.0,
+    "org_level": {
+     "matched_org_rate": 0.7,
+     "n": 26,
+     "random_day_rate": 0.7035,
+     "signal_rate": 0.9615
+    },
+    "predictions": 26,
+    "share_of_tenders_caught": 0.6204,
+    "tenders_caught": 134,
+    "tenders_in_scope": 216,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 15,
+    "hit_ci": [
+     0.7961,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.01,
+     "lift": 1.42,
+     "lo": 1.01
+    },
+    "lift_random_days": {
+     "hi": 1.87,
+     "lift": 1.36,
+     "lo": 0.98
+    },
+    "median_lead_days": 48.0,
+    "org_level": {
+     "matched_org_rate": 0.6933,
+     "n": 15,
+     "random_day_rate": 0.7282,
+     "signal_rate": 1.0
+    },
+    "predictions": 15,
+    "share_of_tenders_caught": 0.7639,
+    "tenders_caught": 165,
+    "tenders_in_scope": 216,
+    "value": 452,
+    "window_days": [
+     0,
+     452
+    ]
+   },
+   {
+    "came_true": 15,
+    "hit_ci": [
+     0.7961,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.44,
+     "lift": 1.15,
+     "lo": 0.91
+    },
+    "lift_random_days": {
+     "hi": 2.11,
+     "lift": 1.47,
+     "lo": 1.02
+    },
+    "median_lead_days": 48.0,
+    "org_level": {
+     "matched_org_rate": 0.8667,
+     "n": 15,
+     "random_day_rate": 0.6706,
+     "signal_rate": 1.0
+    },
+    "predictions": 15,
+    "share_of_tenders_caught": 0.7963,
+    "tenders_caught": 172,
+    "tenders_in_scope": 216,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 15,
+    "hit_ci": [
+     0.7961,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.28,
+     "lift": 1.07,
+     "lo": 0.89
+    },
+    "lift_random_days": {
+     "hi": 1.31,
+     "lift": 1.08,
+     "lo": 0.9
+    },
+    "median_lead_days": 48.0,
+    "org_level": {
+     "matched_org_rate": 0.9333,
+     "n": 15,
+     "random_day_rate": 0.92,
+     "signal_rate": 1.0
+    },
+    "predictions": 15,
+    "share_of_tenders_caught": 0.9352,
+    "tenders_caught": 202,
+    "tenders_in_scope": 216,
+    "value": 810,
+    "window_days": [
+     0,
+     810
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 20,
+    "hit_ci": [
+     0.5795,
+     0.8897
+    ],
+    "hit_rate": 0.7692,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.66,
+     "lift": 1.17,
+     "lo": 0.83
+    },
+    "lift_random_days": {
+     "hi": 2.48,
+     "lift": 1.59,
+     "lo": 1.01
+    },
+    "median_lead_days": 37.5,
+    "org_level": {
+     "matched_org_rate": 0.6538,
+     "n": 26,
+     "random_day_rate": 0.4773,
+     "signal_rate": 0.7692
+    },
+    "predictions": 26,
+    "share_of_tenders_caught": 0.1898,
+    "tenders_caught": 41,
+    "tenders_in_scope": 216,
+    "value": 120,
+    "window_days": [
+     0,
+     120
+    ]
+   },
+   {
+    "came_true": 25,
+    "hit_ci": [
+     0.8111,
+     0.9932
+    ],
+    "hit_rate": 0.9615,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.78,
+     "lift": 1.36,
+     "lo": 1.04
+    },
+    "lift_random_days": {
+     "hi": 1.77,
+     "lift": 1.36,
+     "lo": 1.04
+    },
+    "median_lead_days": 48.0,
+    "org_level": {
+     "matched_org_rate": 0.7,
+     "n": 26,
+     "random_day_rate": 0.7035,
+     "signal_rate": 0.9615
+    },
+    "predictions": 26,
+    "share_of_tenders_caught": 0.6204,
+    "tenders_caught": 134,
+    "tenders_in_scope": 216,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 15,
+    "hit_ci": [
+     0.7961,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.44,
+     "lift": 1.15,
+     "lo": 0.91
+    },
+    "lift_random_days": {
+     "hi": 2.11,
+     "lift": 1.47,
+     "lo": 1.02
+    },
+    "median_lead_days": 48.0,
+    "org_level": {
+     "matched_org_rate": 0.8667,
+     "n": 15,
+     "random_day_rate": 0.6706,
+     "signal_rate": 1.0
+    },
+    "predictions": 15,
+    "share_of_tenders_caught": 0.7963,
+    "tenders_caught": 172,
+    "tenders_in_scope": 216,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the purchase"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "these organisations publish such a tender anyway: 70% of random days are followed by one inside the window, so the best possible lift is 1.42 and the measured one is 1.36"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

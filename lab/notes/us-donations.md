@@ -1,0 +1,21 @@
+# US: can "large gift to a public university, then a tender" be benched? (note, not a measured rate)
+
+Written 28 Nov 2026 by the fresh-signals worker. 15-minute desk check. Nothing below is a hit rate.
+
+**Short answer: yes for one state at a time, not nationally.** There is no national register of gifts with dates and no national bid portal for public universities.
+
+Where large gifts are listed with dates
+- No complete public register. Gift-level, dated sources: each university's or foundation's own news page (the announcement day); the Chronicle of Philanthropy "Big Charitable Gifts" database (gifts of USD 1m+, paid product: https://www.philanthropy.com/store/data/big-charitable-gifts-database/); the Chronicle of Higher Education's running column "Major Private Gifts to Higher Education" (https://www.chronicle.com/article/major-private-gifts-to-higher-education/).
+- Board of regents / trustees agendas and minutes are the best rule-defined list: naming gifts and gift-funded capital projects must be approved in a dated public meeting (e.g. Texas A&M System, Texas Tech, Oklahoma regents PDFs).
+- CASE's annual VSE survey gives totals per institution, not single gifts. The federal Section 117 register lists only foreign gifts.
+
+Where public universities publish bids
+- State portals, where state law makes universities post there: Texas ESBD / SmartBuy (https://www.txsmartbuy.gov/esbd), Kansas Register for design and construction services (https://sos.ks.gov/publications/kansas-register.html), Ohio OFCC opportunities, Georgia Procurement Registry, Utah DFCM / U3P, Florida Vendor Information Portal.
+- Otherwise each university's own purchasing or facilities page (Jaggaer, Bonfire, PlanetBids), which keeps no archive. That is the main obstacle to a backtest.
+- A bench would need: one state with an archived portal (Kansas Register and Texas ESBD both keep dated notices) plus that state's regents' minutes as the gift list. Expect buildings (design, construction manager, bid packages) to be traceable; single lab instruments mostly fall under bid thresholds or go through cooperative contracts and leave no public notice.
+
+Examples (real, dated, hand-found; EXAMPLES ONLY, not a sample)
+1. University of Kansas Cancer Center. Gift: USD 100m from the Sunderland Foundation for a new cancer research building, announced 27 Jun 2023 (https://www.kumc.edu/about/news/news-archive/ku-cancer-center-receives-100-million-gift.html). Tender trail: the state had ALREADY published the "Notice of Requested Architectural Services" for the programming phase of that building in the Kansas Register on 23 Mar 2023, three months before the gift was public (https://sos.ks.gov/publications/Register/Volume-42/Issues/Issue-12/03-23-23-50983.html). Ground was broken 23 May 2025 (https://www.kumc.edu/about/news/news-archive/cancer-center-groundbreaking.html) and subcontractor bid packages for project A-014813 "KUMC Cancer Center - Research Tower" were noticed in the Kansas Register in 2025 (seen in search results; the exact issue was not opened). Lesson: the gift announcement predicts the construction bid packages about two years later, but the design tender came first. The quiet phase of a campaign is earlier than the press release.
+2. University of Utah. Gift: USD 50m naming gift to the college of engineering, announced 11 Jan 2023 (https://www.price.utah.edu/2023/01/11/coe-receives-major-gift-new-name), part of the money for the Price Computing and Engineering Building (project page: https://pdc.utah.edu/projects/price-computing-engeineering-building/). A dated public call tied to the building: the state's public-art commission (USD 250k), deadline 21 Oct 2024 (https://artist.callforentry.org/festivals_unique_info.php?ID=13122). The building was already in the trustees' capital request of 9 Aug 2022 (https://www.utah.gov/pmn/files/900679.pdf), again before the gift was public. The construction-manager solicitation itself was not found in 15 minutes.
+
+What a skeptic should know: in both examples the project was in public capital plans before the gift announcement, so in the US the regents' capital-plan item is probably the earlier and cleaner signal, and the gift is a confirmation that the money is there.

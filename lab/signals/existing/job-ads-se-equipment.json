@@ -1,0 +1,538 @@
+{
+ "id": "job-ads-se-equipment",
+ "title": "Sweden: a public employer's job advert says equipment will be procured or replaced",
+ "idea": "A hospital job advert that says a scanner or lab system will be procured or replaced comes before the tender.",
+ "demand": "new",
+ "family": "job-ads",
+ "source": {
+  "name": "Arbetsförmedlingen / JobTech historical job adverts (full yearly dumps 2022 to 2026-Q3, 3.83m adverts)",
+  "url": "https://data.jobtechdev.se/annonser/historiska/",
+  "how_dated": "publication_date, Arbetsförmedlingen's own timestamp of publication on Platsbanken"
+ },
+ "events_complete": true,
+ "events_note": "All 39 distinct advert sentences from public employers (organisation number starting with 2) that passed rule v2 of rule_def.py (equipment word + future verb + time marker in one sentence), 2021-12 to 2026-09; hits and non-hits, including the noise the earlier run saw (meetings, IT, housing). event.source splits procurement/replacement verbs from installation verbs (the earlier run found installation adverts come AFTER the tender). object_regex = Swedish and English terms for the equipment word in the sentence. Adverts of 2021-2022 fall before the tender corpus (2023 onward).",
+ "rule": {
+  "sentence": "If a Swedish public employer's job advert says a named piece of medical or lab equipment will be procured or replaced, expect a competition notice from the same organisation for that equipment within 540 days.",
+  "join": "org",
+  "anchor": "date",
+  "window_days": [
+   0,
+   540
+  ],
+  "tender": {
+   "kinds": [
+    "competition"
+   ],
+   "cpv_prefixes": [
+    "33",
+    "38",
+    "48",
+    "72"
+   ],
+   "text_regex": null,
+   "event_regex_field": "object_regex",
+   "same_cpv_digits": null,
+   "min_value_eur": null
+  },
+  "knob": {
+   "name": "source",
+   "label": "which advert wording counts",
+   "cautious": [
+    "procurement or replacement verb"
+   ],
+   "balanced": [
+    "procurement or replacement verb"
+   ],
+   "wide": [
+    "procurement or replacement verb",
+    "installation verb"
+   ]
+  },
+  "scope": {
+   "countries": [
+    "SWE"
+   ],
+   "buyers": "signal_orgs"
+  },
+  "cut_date": null
+ },
+ "claimed": {
+  "where": "signals_summary.csv row job-ads; job-ads.md; WRITEUP.md section 3",
+  "n_signals": 5,
+  "hit_rate": 0.6,
+  "median_lead_days": 338,
+  "baseline": null,
+  "verdict": "PARTIAL",
+  "text": "procurement or replacement verb: 8 adverts, 3 led the tender (160, 338, 492 days), 2 lagged, 1 open, 2 not checkable; installation verb: 5 of 6 lagged; coverage under 1% of Swedish imaging, radiotherapy and lab tenders"
+ },
+ "events": [
+  {
+   "date": "2021-12-16",
+   "date_basis": "published",
+   "org": "Uppsala Universitet",
+   "org_id": "2021002932",
+   "country": "SWE",
+   "id": "6dba62bd6a1e8d63b3210bbc88890da4350c8d50",
+   "text": "Job advert 'Teknisk systemadministratör': i vår digitaliseringsstudio Göra djupare tekniska analyser av möjligheterna med de system vi har på plats, nya system som tas i drift, samt ta fram integrationer och nya arbetsflöden Ansvarig för teknisk kompetens i Wikin (Atlassian-sviten), Springshare, Lib",
+   "url": "https://historical.api.jobtechdev.se/ad/6dba62bd6a1e8d63b3210bbc88890da4350c8d50",
+   "source": "installation verb",
+   "object_regex": null
+  },
+  {
+   "date": "2022-01-11",
+   "date_basis": "published",
+   "org": "Region Sörmland",
+   "org_id": "2321000032",
+   "country": "SWE",
+   "id": "d9c0968baaf8f06307ceb05aa0634303da51ec6a",
+   "text": "Job advert 'ST-läkare i radiologi': Ytterligare två magnetkameror och ett ultraljud installeras i början av 2022.",
+   "url": "https://historical.api.jobtechdev.se/ad/d9c0968baaf8f06307ceb05aa0634303da51ec6a",
+   "source": "installation verb",
+   "object_regex": "magnetkamer|magnetresonans|\\bMRT?\\b|\\bMRI\\b|magnetic resonance|ultraljud|ultrasound"
+  },
+  {
+   "date": "2022-01-26",
+   "date_basis": "published",
+   "org": "Region Gävleborg",
+   "org_id": "2321000198",
+   "country": "SWE",
+   "id": "ab1360b6e5b451dd0a857e753f6b78b0e5636591",
+   "text": "Job advert 'Biomedicinsk analytiker klinisk mikrobiologi Gävle': Laboratoriet har en upphandling av nya instrument på gång, förbättrings- och utvecklingsprojekt pågår ständigt.",
+   "url": "https://historical.api.jobtechdev.se/ad/ab1360b6e5b451dd0a857e753f6b78b0e5636591",
+   "source": "procurement or replacement verb",
+   "object_regex": "analys|instrument|laboratori"
+  },
+  {
+   "date": "2022-02-14",
+   "date_basis": "published",
+   "org": "Region Sörmland",
+   "org_id": "2321000032",
+   "country": "SWE",
+   "id": "a654e5536e85260cd7045b1936f00543fb108a6f",
+   "text": "Job advert 'Sjukhusfysiker inom strålbehandling': Verksamheten är under ständig utveckling, och ytterligare en linjäraccelerator kommer att installeras under 2022.",
+   "url": "https://historical.api.jobtechdev.se/ad/a654e5536e85260cd7045b1936f00543fb108a6f",
+   "source": "installation verb",
+   "object_regex": "accelerator|strålbehandling|radiotherap|linac"
+  },
+  {
+   "date": "2022-02-28",
+   "date_basis": "published",
+   "org": "Region Västmanland",
+   "org_id": "2321000172",
+   "country": "SWE",
+   "id": "831ea03dfafff2a89feba23cc72fdb83fc6b5c94",
+   "text": "Job advert 'Sjukhusfysiker med inriktning strålbehandling': Hos oss får du möjlighet att komma in direkt i ett stort utvecklingsskede där en linjäraccelerator byttes ut under hösten 2021 och nästa planeras bytas under 2022.",
+   "url": "https://historical.api.jobtechdev.se/ad/831ea03dfafff2a89feba23cc72fdb83fc6b5c94",
+   "source": "installation verb",
+   "object_regex": "accelerator|strålbehandling|radiotherap|linac"
+  },
+  {
+   "date": "2022-05-18",
+   "date_basis": "published",
+   "org": "Västra Götalandsregionen",
+   "org_id": "2321000131",
+   "country": "SWE",
+   "id": "556a73a63de8f3dde3c3b3e9e8ec12fb6ece8091",
+   "text": "Job advert 'Applikationsspecialist till Primärvård': Det blir en spännande och utmanande resa de kommande åren då stora delar av vårdens många IT-system ska ersättas för att skapa en ny, modern och gemensam vårdinformationsmiljö och vi kommer att behöva din kompetens och ditt engagemang.",
+   "url": "https://historical.api.jobtechdev.se/ad/556a73a63de8f3dde3c3b3e9e8ec12fb6ece8091",
+   "source": "procurement or replacement verb",
+   "object_regex": null
+  },
+  {
+   "date": "2022-05-24",
+   "date_basis": "published",
+   "org": "Regeringskansliet",
+   "org_id": "2021003831",
+   "country": "SWE",
+   "id": "d4acfa86406ea0c6dfe5295861e0bad00901b513",
+   "text": "Job advert 'Möteskoordinator- samordna möten under Sveriges ordförandeskap i EU 2023': Vi söker nu en eller flera möteskoordinatorer som tillsammans med sina kollegor i gruppen för möteskoordinering, samordnar logistik och praktiska arrangemang för de cirka 150 möten som planeras att genomföras i Sv",
+   "url": "https://historical.api.jobtechdev.se/ad/d4acfa86406ea0c6dfe5295861e0bad00901b513",
+   "source": "installation verb",
+   "object_regex": null
+  },
+  {
+   "date": "2022-08-24",
+   "date_basis": "published",
+   "org": "Region Örebro Län",
+   "org_id": "2321000164",
+   "country": "SWE",
+   "id": "62a60cc56a200e676addba508180e668bc66576d",
+   "text": "Job advert 'Biomedicinsk analytiker/Röntgensjuksköterska Nuklearmedicin Röntgen, USÖ': Regionen har även igång byggnation av lokaler för en cyklotron som väntas tas i bruk vår 2024.",
+   "url": "https://historical.api.jobtechdev.se/ad/62a60cc56a200e676addba508180e668bc66576d",
+   "source": "installation verb",
+   "object_regex": "cyklotron|cyclotron"
+  },
+  {
+   "date": "2022-09-05",
+   "date_basis": "published",
+   "org": "Region Västmanland",
+   "org_id": "2321000172",
+   "country": "SWE",
+   "id": "e19b6f22e6429d0f98eb69dec9f8a0fb47d91455",
+   "text": "Job advert 'Processledare för automation-Jourlaboratoriet, Laboratoriemedicin': Som processledare för Automation får du en viktig roll i utvecklingen av den nya automationslösning för Jourlaboratoriet i Västerås som beräknas tas i drift under 2023.",
+   "url": "https://historical.api.jobtechdev.se/ad/e19b6f22e6429d0f98eb69dec9f8a0fb47d91455",
+   "source": "installation verb",
+   "object_regex": "automation|automatiserad"
+  },
+  {
+   "date": "2022-09-29",
+   "date_basis": "published",
+   "org": "Regeringskansliet",
+   "org_id": "2021003831",
+   "country": "SWE",
+   "id": "aed9b7989956a11b09a3fa52744d19ca5936fb03",
+   "text": "Job advert 'Möteskoordinator- samordna möten under Sveriges ordförandeskap i EU 2023': Vi söker nu ytterligare en möteskoordinator som tillsammans med sina kollegor i gruppen för möteskoordinering, samordnar logistik och praktiska arrangemang för de cirka 150 möten som planeras att genomföras i Sver",
+   "url": "https://historical.api.jobtechdev.se/ad/aed9b7989956a11b09a3fa52744d19ca5936fb03",
+   "source": "installation verb",
+   "object_regex": null
+  },
+  {
+   "date": "2022-10-21",
+   "date_basis": "published",
+   "org": "Regeringskansliet",
+   "org_id": "2021003831",
+   "country": "SWE",
+   "id": "26693892",
+   "text": "Job advert 'Medieattachéer - till Sveriges ordförandeskap i EU 2023': Det rör sig om ca 15 av de totalt ca 150 möten som planeras att genomföras i Sverige under ordförandeskapet i EU våren 2023.",
+   "url": "https://historical.api.jobtechdev.se/ad/26693892",
+   "source": "installation verb",
+   "object_regex": null
+  },
+  {
+   "date": "2023-01-03",
+   "date_basis": "published",
+   "org": "Region Sörmland",
+   "org_id": "2321000032",
+   "country": "SWE",
+   "id": "5f1810cbe712f874b8dea97190b34bce4b9ca02f",
+   "text": "Job advert 'Specialistläkare onkologi': Under 2022 har vi byggt ut och expanderar med ytterligare en tredje linjäraccelerator som förväntas tas i bruk under 2023.",
+   "url": "https://historical.api.jobtechdev.se/ad/5f1810cbe712f874b8dea97190b34bce4b9ca02f",
+   "source": "installation verb",
+   "object_regex": "accelerator|strålbehandling|radiotherap|linac"
+  },
+  {
+   "date": "2023-03-28",
+   "date_basis": "published",
+   "org": "Region Kalmar Län",
+   "org_id": "2321000073",
+   "country": "SWE",
+   "id": "1bd9a75d0d7f24ba48a2936218f6daad5d61ddce",
+   "text": "Job advert 'Specialistläkare/överläkare i klinisk kemi': Ny automationsbana kommer installeras i vår.",
+   "url": "https://historical.api.jobtechdev.se/ad/1bd9a75d0d7f24ba48a2936218f6daad5d61ddce",
+   "source": "installation verb",
+   "object_regex": "automation|automatiserad"
+  },
+  {
+   "date": "2023-05-22",
+   "date_basis": "published",
+   "org": "Region Uppsala",
+   "org_id": "2321000024",
+   "country": "SWE",
+   "id": "28ace6552cdfec546a9b39597ed021f5a26cd433",
+   "text": "Job advert 'Sjukhusfysiker till röntgendiagnostik': Akademiska sjukhuset har en modern maskinpark med bland annat två hybridsalar för intervention och under året kommer även två fotonräknande datortomografer att installeras.",
+   "url": "https://historical.api.jobtechdev.se/ad/28ace6552cdfec546a9b39597ed021f5a26cd433",
+   "source": "installation verb",
+   "object_regex": "datortomograf|\\bCT\\b|\\bDT\\b|computed tomograph|hybridsal|operationssal"
+  },
+  {
+   "date": "2023-08-28",
+   "date_basis": "published",
+   "org": "Region Skåne",
+   "org_id": "2321000255",
+   "country": "SWE",
+   "id": "69ed16d4b97b5ea4388f70590f9b1b13ec200772",
+   "text": "Job advert 'Verksamhetschef till verksamhetsområde (VO) kirurgi i Helsingborg': en ny Da Vinci robot som tas i bruk under sensommaren samt en helt nytt angiolab med avancerade angiografiska behandlingsmöjligheter och som kommer i bruk under våren 2024.",
+   "url": "https://historical.api.jobtechdev.se/ad/69ed16d4b97b5ea4388f70590f9b1b13ec200772",
+   "source": "installation verb",
+   "object_regex": "angio|robot"
+  },
+  {
+   "date": "2023-09-01",
+   "date_basis": "published",
+   "org": "Lunds Universitet",
+   "org_id": "2021003211",
+   "country": "SWE",
+   "id": "52a6ee8375e7a28ed6c231176bfe92982a31c97e",
+   "text": "Job advert 'Doktorand i fysik': För närvarande utvecklar vi metodik och instrumentering för tidsupplöst fotoelektronspektroskopi vidare, en ny instrumentstation med unika möjligheter för tidsupplösta studier installeras på HIPPIE strålröret och under våren 2023 kommer vi på fysik att få ett laborato",
+   "url": "https://historical.api.jobtechdev.se/ad/52a6ee8375e7a28ed6c231176bfe92982a31c97e",
+   "source": "installation verb",
+   "object_regex": "analys|instrument|laboratori"
+  },
+  {
+   "date": "2023-09-15",
+   "date_basis": "published",
+   "org": "Västra Götalandsregionen",
+   "org_id": "2321000131",
+   "country": "SWE",
+   "id": "cd5ea0562e09bbfa7ea3ee8ba544b9b7f62327ef",
+   "text": "Job advert 'Röntgensjuksköterska - jobba med patienten i fokus hos oss!': Under 2023 installeras två, state of the art, fotonräknande CT-maskiner.",
+   "url": "https://historical.api.jobtechdev.se/ad/cd5ea0562e09bbfa7ea3ee8ba544b9b7f62327ef",
+   "source": "installation verb",
+   "object_regex": "datortomograf|\\bCT\\b|\\bDT\\b|computed tomograph"
+  },
+  {
+   "date": "2023-09-25",
+   "date_basis": "published",
+   "org": "Region Stockholm",
+   "org_id": "2321000016",
+   "country": "SWE",
+   "id": "71aff2b7d764089f46dbe437797480ad9858b071",
+   "text": "Job advert 'Röntgensjuksköterska till Neuroradiologi': Hela vår datortomografiska maskinpark kommer att bytas ut inom kort och vi installerar just nu en fotonräknande DT.",
+   "url": "https://historical.api.jobtechdev.se/ad/71aff2b7d764089f46dbe437797480ad9858b071",
+   "source": "procurement or replacement verb",
+   "object_regex": "datortomograf|\\bCT\\b|\\bDT\\b|computed tomograph"
+  },
+  {
+   "date": "2023-09-26",
+   "date_basis": "published",
+   "org": "Region Dalarna",
+   "org_id": "2321000180",
+   "country": "SWE",
+   "id": "e314ec50a806fcaeb33ddda0bf09e6227e74db37",
+   "text": "Job advert 'Tf sektionsledare o bitr sektionsledare, konventionella sektionen BFM': Hösten 2022 installerades efter en ombyggnad ett nytt konventionellt robotlabb Under 2024 kommer ytterligare ett konventionellt robotlabb installeras.",
+   "url": "https://historical.api.jobtechdev.se/ad/e314ec50a806fcaeb33ddda0bf09e6227e74db37",
+   "source": "installation verb",
+   "object_regex": "robot"
+  },
+  {
+   "date": "2023-09-26",
+   "date_basis": "published",
+   "org": "Region Norrbotten",
+   "org_id": "2321000230",
+   "country": "SWE",
+   "id": "d2f523e6f8e641f55aa309ff234cf4b904074abd",
+   "text": "Job advert 'Röntgensjuksköterska till Övertorneå hälsocentral': Vi har en helt ny röntgenutrustning som tas i bruk under maj månad i år.",
+   "url": "https://historical.api.jobtechdev.se/ad/d2f523e6f8e641f55aa309ff234cf4b904074abd",
+   "source": "installation verb",
+   "object_regex": "röntgen|x-ray|radiograf"
+  },
+  {
+   "date": "2024-03-08",
+   "date_basis": "published",
+   "org": "Region Värmland",
+   "org_id": "2321000156",
+   "country": "SWE",
+   "id": "f42c6b6a04f1e903b61aa5c2533b130fecea6c78",
+   "text": "Job advert 'Röntgensjuksköterska till röntgenmottagningen i Kristinehamn': Huvudinriktningen för mottagningen är konventionell röntgen men under 2024 kommer det även att installeras en datortomograf på mottagningen.",
+   "url": "https://historical.api.jobtechdev.se/ad/f42c6b6a04f1e903b61aa5c2533b130fecea6c78",
+   "source": "installation verb",
+   "object_regex": "datortomograf|\\bCT\\b|\\bDT\\b|computed tomograph|röntgen|x-ray|radiograf"
+  },
+  {
+   "date": "2024-03-27",
+   "date_basis": "published",
+   "org": "Linköpings Universitet",
+   "org_id": "2021003096",
+   "country": "SWE",
+   "id": "7a6d962a6d6be8d48a7c4acd0e5b9a23f0e1994f",
+   "text": "Job advert 'Postdoktor inom Materialfysik': Studierna skall egenhändigt utföras vid gruppens monokromerade och dubbelkorrigerade Titan3 som kommer att ersättas med ett state-of-the-art instrument under 2025.",
+   "url": "https://historical.api.jobtechdev.se/ad/7a6d962a6d6be8d48a7c4acd0e5b9a23f0e1994f",
+   "source": "procurement or replacement verb",
+   "object_regex": "analys|instrument|laboratori"
+  },
+  {
+   "date": "2024-05-20",
+   "date_basis": "published",
+   "org": "Region Norrbotten",
+   "org_id": "2321000230",
+   "country": "SWE",
+   "id": "d8230cd0c03c72b8b3a02b840f7c47ba662c24b4",
+   "text": "Job advert 'BI Manager till Sussa Data och Analys': Arbetet pågår fortfarande och lösningen kommer att tas i drift samtidigt som regionerna produktionssätter vårdinformationssystemet med start hösten 2024.",
+   "url": "https://historical.api.jobtechdev.se/ad/d8230cd0c03c72b8b3a02b840f7c47ba662c24b4",
+   "source": "installation verb",
+   "object_regex": "journalsystem|vårdinformation"
+  },
+  {
+   "date": "2024-05-20",
+   "date_basis": "published",
+   "org": "Region Sörmland",
+   "org_id": "2321000032",
+   "country": "SWE",
+   "id": "0f69b0cda8a6684ce8d3f65b77b1b0bda5c0669e",
+   "text": "Job advert 'Business Intelligence arkitekt till Sussa data och analys': Arbetet pågår fortfarande och lösningen kommer att tas i drift samtidigt som regionerna produktionssätter vårdinformationssystemet med start hösten 2024.",
+   "url": "https://historical.api.jobtechdev.se/ad/0f69b0cda8a6684ce8d3f65b77b1b0bda5c0669e",
+   "source": "installation verb",
+   "object_regex": "journalsystem|vårdinformation"
+  },
+  {
+   "date": "2024-05-20",
+   "date_basis": "published",
+   "org": "Region Dalarna",
+   "org_id": "2321000180",
+   "country": "SWE",
+   "id": "48ed03b7036530d2f05683ff21e2043544f7dca8",
+   "text": "Job advert 'BI Arkitekt till Sussa Data och Analys': Arbetet pågår fortfarande och lösningen kommer att tas i drift samtidigt som regionerna produktionssätter vårdinformationssystemet med start hösten 2024.",
+   "url": "https://historical.api.jobtechdev.se/ad/48ed03b7036530d2f05683ff21e2043544f7dca8",
+   "source": "installation verb",
+   "object_regex": "journalsystem|vårdinformation"
+  },
+  {
+   "date": "2024-05-20",
+   "date_basis": "published",
+   "org": "Region Västernorrland",
+   "org_id": "2321000206",
+   "country": "SWE",
+   "id": "1438ef0e4b553c392d91d9d9d444b92464e9e083",
+   "text": "Job advert 'BI Manager till Sussa Data och Analys': Arbetet pågår fortfarande och lösningen kommer att tas i drift samtidigt som regionerna produktionssätter vårdinformationssystemet med start hösten 2024.",
+   "url": "https://historical.api.jobtechdev.se/ad/1438ef0e4b553c392d91d9d9d444b92464e9e083",
+   "source": "installation verb",
+   "object_regex": "journalsystem|vårdinformation"
+  },
+  {
+   "date": "2024-10-02",
+   "date_basis": "published",
+   "org": "Region Örebro Län",
+   "org_id": "2321000164",
+   "country": "SWE",
+   "id": "155284aaa06041522009ff6d1194f60e6eaae01f",
+   "text": "Job advert 'Röntgensjuksköterskor Röntgenkliniken Universitetssjukhuset Örebro': En ny 1.5T kamera kommer att upphandlas under 2025.",
+   "url": "https://historical.api.jobtechdev.se/ad/155284aaa06041522009ff6d1194f60e6eaae01f",
+   "source": "procurement or replacement verb",
+   "object_regex": null
+  },
+  {
+   "date": "2024-10-08",
+   "date_basis": "published",
+   "org": "Region Uppsala",
+   "org_id": "2321000024",
+   "country": "SWE",
+   "id": "a5e48667f814b31be5843d742cbaa01682926977",
+   "text": "Job advert 'Avdelningschef till kemi- och forskningsavdelningen vid PET-centrum': Just nu installeras en ny cyklotron och nya GMP lab för tracerproduktion vilka kommer att tas i bruk 2025-2026.",
+   "url": "https://historical.api.jobtechdev.se/ad/a5e48667f814b31be5843d742cbaa01682926977",
+   "source": "installation verb",
+   "object_regex": "cyklotron|cyclotron"
+  },
+  {
+   "date": "2024-12-16",
+   "date_basis": "published",
+   "org": "Region Skåne",
+   "org_id": "2321000255",
+   "country": "SWE",
+   "id": "58f32bb1837356299fec5de4ea645f2f2338618d",
+   "text": "Job advert 'Specialistläkare till VO hematologi, onkologi och strålningsfysik i Lund': Enheten har beslutat att köpa in en MR-Linac som planeras vara på plats i januari 2026.",
+   "url": "https://historical.api.jobtechdev.se/ad/58f32bb1837356299fec5de4ea645f2f2338618d",
+   "source": "installation verb",
+   "object_regex": "magnetkamer|magnetresonans|\\bMRT?\\b|\\bMRI\\b|magnetic resonance"
+  },
+  {
+   "date": "2024-12-27",
+   "date_basis": "published",
+   "org": "Region Uppsala",
+   "org_id": "2321000024",
+   "country": "SWE",
+   "id": "cf48fb6e63590bbfda08bc36d1c58e76e9c81700",
+   "text": "Job advert 'Sjukhusfysiker inom nuklearmedicin (vikariat)': Det finns även en kemiavdelning med tillhörande cyklotron, och inom kort ska kemiavdelningen expandera och en ny cyklotron installeras.",
+   "url": "https://historical.api.jobtechdev.se/ad/cf48fb6e63590bbfda08bc36d1c58e76e9c81700",
+   "source": "installation verb",
+   "object_regex": "cyklotron|cyclotron"
+  },
+  {
+   "date": "2025-09-19",
+   "date_basis": "published",
+   "org": "Region Jönköpings Län",
+   "org_id": "2321000057",
+   "country": "SWE",
+   "id": "a647db0a66189732130bf291fa48bc7fc3132fbd",
+   "text": "Job advert 'Sjukhusfysiker inom nuklearmedicin': Nuklearmedicin har idag en PET-CT och två SPECT-kameror från Siemens, en dedicerad hjärtkamera installeras i höst.",
+   "url": "https://historical.api.jobtechdev.se/ad/a647db0a66189732130bf291fa48bc7fc3132fbd",
+   "source": "installation verb",
+   "object_regex": "datortomograf|\\bCT\\b|\\bDT\\b|computed tomograph|\\bPET\\b|gammakamera|SPECT"
+  },
+  {
+   "date": "2025-10-22",
+   "date_basis": "published",
+   "org": "Region Uppsala",
+   "org_id": "2321000024",
+   "country": "SWE",
+   "id": "af0f1ec5acae20d428cc850d255e79dd94adc29b",
+   "text": "Job advert 'Farmaceut PET Centrum': Under 2026 planeras en ny cyklotronanläggning att tas i drift med tillhörande moderna renrum för produktion.",
+   "url": "https://historical.api.jobtechdev.se/ad/af0f1ec5acae20d428cc850d255e79dd94adc29b",
+   "source": "installation verb",
+   "object_regex": "cyklotron|cyclotron"
+  },
+  {
+   "date": "2025-11-07",
+   "date_basis": "published",
+   "org": "Region Dalarna",
+   "org_id": "2321000180",
+   "country": "SWE",
+   "id": "8428f70de360d757fdbcc969491934d0ab67feb2",
+   "text": "Job advert 'Processledare till immunprocessen , Klinisk kemi , Falun': Inom Laboratoriemedicin Dalarna där klinisk kemi Falun ingår pågår för närvarande en upphandling vilket innebär att automation och instrument inom immunkemi och allmänkemi kommer att bytas ut om några år.",
+   "url": "https://historical.api.jobtechdev.se/ad/8428f70de360d757fdbcc969491934d0ab67feb2",
+   "source": "procurement or replacement verb",
+   "object_regex": "automation|automatiserad|analys|instrument|laboratori"
+  },
+  {
+   "date": "2025-11-17",
+   "date_basis": "published",
+   "org": "Region Skåne",
+   "org_id": "2321000255",
+   "country": "SWE",
+   "id": "b73c24b840bb73e760fda5f2d9e5a754c421fecb",
+   "text": "Job advert 'Specialistläkare i Onkologi/Radiologi till Strålbehandlingsenheten i Lund': Vi har upphandlat en MR-Linac som planeras vara på plats i september 2026 och där både forskning och klinisk drift ska bedrivas.",
+   "url": "https://historical.api.jobtechdev.se/ad/b73c24b840bb73e760fda5f2d9e5a754c421fecb",
+   "source": "installation verb",
+   "object_regex": "magnetkamer|magnetresonans|\\bMRT?\\b|\\bMRI\\b|magnetic resonance"
+  },
+  {
+   "date": "2025-12-19",
+   "date_basis": "published",
+   "org": "Region Skåne",
+   "org_id": "2321000255",
+   "country": "SWE",
+   "id": "9653192473943c5a6b81cb42db94c7a1ce046268",
+   "text": "Job advert 'Överläkare med inriktning MR Linac till Strålbehandlingsenheten i Lund ': Under 2025 har vi upphandlat en MR Linac, som planeras vara på plats i september 2026, där både forskning och klinisk drift ska bedrivas.",
+   "url": "https://historical.api.jobtechdev.se/ad/9653192473943c5a6b81cb42db94c7a1ce046268",
+   "source": "installation verb",
+   "object_regex": "magnetkamer|magnetresonans|\\bMRT?\\b|\\bMRI\\b|magnetic resonance"
+  },
+  {
+   "date": "2026-01-30",
+   "date_basis": "published",
+   "org": "Uppsala Universitet",
+   "org_id": "2021002932",
+   "country": "SWE",
+   "id": "923c12dd23b78a3a13fdca03d4fd4e20b22a52e2",
+   "text": "Job advert 'Forskningsassistent': Ett viktigt mål är att ytterligare utöka kliniska användningen av PET med specifika markörer och en ny cyclotron och nya kemilabb har färdigställts och ska tas i bruk under 2026.",
+   "url": "https://historical.api.jobtechdev.se/ad/923c12dd23b78a3a13fdca03d4fd4e20b22a52e2",
+   "source": "installation verb",
+   "object_regex": "\\bPET\\b"
+  },
+  {
+   "date": "2026-05-11",
+   "date_basis": "published",
+   "org": "Region Kalmar Län",
+   "org_id": "2321000073",
+   "country": "SWE",
+   "id": "b58565c4a924cdf6c73311cfaaec9ef2102a7ea6",
+   "text": "Job advert 'Sjukhusfysiker strålbehandling': För extern strålbehandling används TrueBeam-maskiner med Aria/Eclipse samt samt CT för bildtagning som även den kommer bytas ut inom kort.",
+   "url": "https://historical.api.jobtechdev.se/ad/b58565c4a924cdf6c73311cfaaec9ef2102a7ea6",
+   "source": "procurement or replacement verb",
+   "object_regex": "datortomograf|\\bCT\\b|\\bDT\\b|computed tomograph|accelerator|strålbehandling|radiotherap|linac"
+  },
+  {
+   "date": "2026-07-13",
+   "date_basis": "published",
+   "org": "Region Uppsala",
+   "org_id": "2321000024",
+   "country": "SWE",
+   "id": "31267751",
+   "text": "Job advert 'Ingenjör transfusionsmedicin': Tillsammans med ansvarig läkare och processanasvig ser du till att nödvändig dokumentation finns fastställd i vårt dokumentationssystem Centuri, vid nyanskaffning eller förändringar innan instrument och metoder tas i drift.",
+   "url": "https://historical.api.jobtechdev.se/ad/31267751",
+   "source": "installation verb",
+   "object_regex": "analys|instrument|laboratori"
+  },
+  {
+   "date": "2026-07-21",
+   "date_basis": "published",
+   "org": "Osby Kommun",
+   "org_id": "2120000902",
+   "country": "SWE",
+   "id": "31286395",
+   "text": "Job advert 'Undersköterska natt på Solhem': Solhem är ett tillfälligt boende som öppnade 2022 och planeras att vara öppet under ett par år till, vid avveckling av boendet så har du kvar din tjänst i Osby kommun och erbjuds arbete i någon av våra andra verksamheter i Osby eller Lönsboda.",
+   "url": "https://historical.api.jobtechdev.se/ad/31286395",
+   "source": "installation verb",
+   "object_regex": null
+  }
+ ]
+}

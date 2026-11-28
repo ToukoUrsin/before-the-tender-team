@@ -1,0 +1,7 @@
+# fr-anr-france2030-project-codes
+- Events: /bulk2/runs/prompthack-viran/work/fr-anr-equipex/anr/dgpie.csv (ANR open data, France 2030 projects, file of 2 Nov 2026). 2414 projects with a start date, 404 without one left out; by action group {'other France 2030 action': 1383, 'equipment action': 194, 'priority research programme': 837}.
+- Date: project start date (estimated). For EquipEx+ the true public day is the winner list of 18 Dec 2020, before the corpus starts; those 2021 projects cannot be scored by the bench.
+- Join: the exact code (for example ANR-21-ESRE-0015) in a TED notice. The earlier run also matched tenders that only name the project ("Equipex+ ACRONYM") and used the French national bulletin; neither is in this file.
+- Earlier claim: PARTIAL. EquipEx+ median 1,020 days (n=13); under 0.1% of French tenders quote a code.
+- Skeptic: only projects starting in 2023 have a closed three-year window inside the corpus; a very low hit rate is expected; org is the funder, not the buying lab.
+- Bench verdict (card of 28 Nov, read 17:20 UTC): PARTIAL. 392 of 2414 signals scoreable; 2 of 392 followed (0.5%), median lead 773 days. Earlier claim: PARTIAL. Main difference: 2 of 392 scoreable projects had a TED notice quoting the code; the earlier matches mostly named the project or sat in the national bulletin, and the 1,020-day EquipEx+ lead concerns 2021 projects that start before the corpus.

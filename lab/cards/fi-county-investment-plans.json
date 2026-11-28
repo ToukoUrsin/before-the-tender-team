@@ -1,0 +1,769 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.94,
+   "lift": 1.36,
+   "lo": 0.96
+  },
+  "lift_vs_random_days": {
+   "hi": 2.15,
+   "lift": 1.38,
+   "lo": 0.89
+  },
+  "matched_orgs_same_days": 0.7231,
+  "matched_orgs_used": 9,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.7079,
+  "same_orgs_window_before": 1.0,
+  "signals_compared": 9
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "only signals already matched to a tender: no hit rate can be computed",
+   "ok": false
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "13 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "100%, 95% interval 77% to 100% (lower end must reach 10%); not a hit rate, the list holds only signals someone already matched",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.38 (95% interval 0.89 to 2.15) over a baseline of 71%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.36 (95% interval 0.96 to 1.94) over a baseline of 72%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 69.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-11-11: before 100% (10 of 10), after 100% (3 of 3); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": {
+  "baseline": null,
+  "hit_rate": null,
+  "median_lead_days": 400,
+  "n_signals": 16,
+  "text": "16 dated plan-line to tender pairs, median lead 400 days (range 30 to 660); \"about half of itemised lines turn into a TED notice\" was an impression, not a count over a full list",
+  "verdict": "PROVEN (3 counties)",
+  "where": "signals/proof/fi-device-investments.md; signals_summary.csv row fi-device-investments"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 4151,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 60,
+  "in_viran_dataset": {
+   "caught": 13,
+   "tenders_in_scope": 73
+  },
+  "missed": 797,
+  "period": [
+   "2022-12-27",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FIN"
+   ]
+  },
+  "share_caught": 0.07,
+  "tenders_in_scope": 857
+ },
+ "demand": "both",
+ "example_signals_without_tender": [],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824677-2026",
+   "tender": "Avannetarvikkeet",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824677-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824976-2026",
+   "tender": "Enrylaze (krisantaspaasi)-valmistetta koskeva suorahankintapäätös ajalle 1.1.-31.12.2027",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824976-2026"
+  },
+  {
+   "date": "2026-11-25",
+   "notice": "ted:819373-2026",
+   "tender": "TP44/26EU Hoivasängyt",
+   "url": "https://ted.europa.eu/en/notice/-/detail/819373-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Varsinais-Suomen hyvinvointialue",
+    "date": "2023-03-06",
+    "days_after_signal": 69,
+    "in_viran_dataset": false,
+    "notice": "ted:135562-2023",
+    "tender": "Magneettikuvauslaite",
+    "url": "https://ted.europa.eu/en/notice/-/detail/135562-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an adopted county investment plan names a device line, expect a TED notice (contract notice or direct-award notice, CPV 33) from that county naming the device within 730 days. Window closes 2024-12-26.",
+   "saw": {
+    "date": "2022-12-27",
+    "identifier": null,
+    "organisation": "Varsinais-Suomen hyvinvointialue",
+    "url": "https://www.varha.fi/sites/default/files/2022-12/Investointisuunnitelma%202024-2027.pdf",
+    "what": "MRI K141 (TKS) replacement, 2024 (TA2023: Ingenia 1.5T K141/TKS) | IP 2024-27"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Pirkanmaan hyvinvointialue",
+    "date": "2024-11-14",
+    "days_after_signal": 199,
+    "in_viran_dataset": false,
+    "notice": "ted:695354-2024",
+    "tender": "Laserablaatiolaitteisto INV/9791/24",
+    "url": "https://ted.europa.eu/en/notice/-/detail/695354-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an adopted county investment plan names a device line, expect a TED notice (contract notice or direct-award notice, CPV 33) from that county naming the device within 730 days. Window closes 2026-04-29.",
+   "saw": {
+    "date": "2024-04-29",
+    "identifier": null,
+    "organisation": "Pirkanmaan hyvinvointialue",
+    "url": "https://pirha.cloudnc.fi/download/noname/%7B70509f36-72b8-4f84-a047-f182dc3a7c17%7D/54331",
+    "what": "Magneetti 1,5T (TA209), 2025, EUR 2.0m | IP 2025-28, board 29.4.2024"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Pirkanmaan hyvinvointialue",
+    "date": "2024-11-14",
+    "days_after_signal": 199,
+    "in_viran_dataset": false,
+    "notice": "ted:695354-2024",
+    "tender": "Laserablaatiolaitteisto INV/9791/24",
+    "url": "https://ted.europa.eu/en/notice/-/detail/695354-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an adopted county investment plan names a device line, expect a TED notice (contract notice or direct-award notice, CPV 33) from that county naming the device within 730 days. Window closes 2026-04-29.",
+   "saw": {
+    "date": "2024-04-29",
+    "identifier": null,
+    "organisation": "Pirkanmaan hyvinvointialue",
+    "url": "https://pirha.cloudnc.fi/download/noname/%7B70509f36-72b8-4f84-a047-f182dc3a7c17%7D/54331",
+    "what": "CT-laitteiston sekä magneettikuvantamislaitteiston päivitys (TA203 radiotherapy), 2026, EUR 0.8m | IP 2025-28, board 29.4.2024"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Varsinais-Suomen hyvinvointialue",
+    "date": "2024-12-05",
+    "days_after_signal": 9,
+    "in_viran_dataset": false,
+    "notice": "ted:742114-2024",
+    "tender": "KTE95/24 EnCor Enspire vakuumibiopsialaite ja sen kulutustarvikkeet",
+    "url": "https://ted.europa.eu/en/notice/-/detail/742114-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an adopted county investment plan names a device line, expect a TED notice (contract notice or direct-award notice, CPV 33) from that county naming the device within 730 days. Window closes 2026-11-26.",
+   "saw": {
+    "date": "2024-11-26",
+    "identifier": null,
+    "organisation": "Varsinais-Suomen hyvinvointialue",
+    "url": "https://varha-julkaisu.triplancloud.fi/ktwebscr/fileshow?doctype=3&docid=478661&version=3",
+    "what": "250353 PET/MR-kamera päivitystä, 2026, EUR 1.0m | IP 2025-28 in board proposal 19.11.2024"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Varsinais-Suomen hyvinvointialue",
+    "date": "2024-12-05",
+    "days_after_signal": 9,
+    "in_viran_dataset": false,
+    "notice": "ted:742114-2024",
+    "tender": "KTE95/24 EnCor Enspire vakuumibiopsialaite ja sen kulutustarvikkeet",
+    "url": "https://ted.europa.eu/en/notice/-/detail/742114-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an adopted county investment plan names a device line, expect a TED notice (contract notice or direct-award notice, CPV 33) from that county naming the device within 730 days. Window closes 2026-11-26.",
+   "saw": {
+    "date": "2024-11-26",
+    "identifier": null,
+    "organisation": "Varsinais-Suomen hyvinvointialue",
+    "url": "https://varha-julkaisu.triplancloud.fi/ktwebscr/fileshow?doctype=3&docid=478661&version=3",
+    "what": "250093 MRI K940 Skyra fit 3T, 2025, EUR 2.2m (TA2023 names K940 = AD2) | IP 2025-28 in board proposal 19.11.2024"
+   }
+  }
+ ],
+ "family": "fi-device-investments",
+ "hit_rate": {
+  "came_true": 13,
+  "ci95": [
+   0.7719,
+   1.0
+  ],
+  "of": 13,
+  "rate": 1.0
+ },
+ "id": "fi-county-investment-plans",
+ "idea": "When a wellbeing county's adopted investment plan names a device line with a year, the county tenders that device around that year.",
+ "join": "org",
+ "lead_days": {
+  "all_links_median": 62.0,
+  "histogram": [
+   {
+    "from": 0,
+    "n": 1,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 3,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 4,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 1,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 3,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 1,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 69.0,
+  "n": 13,
+  "p10": 9.0,
+  "p25": 9.0,
+  "p75": 199.0,
+  "p90": 202.2,
+  "share_30_days_or_more": 0.692,
+  "share_90_days_or_more": 0.385
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 9,
+   "rate": 1.0,
+   "with_matching_tender": 9
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 16,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 3,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 3,
+  "resolved": 3
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 3,
+   "hit_ci": [
+    0.4385,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 2.03,
+    "lift": 1.1,
+    "lo": 0.59
+   },
+   "median_lead_days": 9.0,
+   "predictions": 3
+  },
+  "before": {
+   "came_true": 10,
+   "hit_ci": [
+    0.7225,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 2.95,
+    "lift": 1.55,
+    "lo": 0.82
+   },
+   "median_lead_days": 82.5,
+   "predictions": 10
+  },
+  "cut_date": "2024-11-11",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If an adopted county investment plan names a device line, expect a TED notice (contract notice or direct-award notice, CPV 33) from that county naming the device within 730 days.",
+ "signal_file": "lab/signals/existing/fi-county-investment-plans.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": false,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2022-12-27",
+  "in_file": 16,
+  "last": "2026-04-27",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "only the 16 plan lines the earlier run matched to a tender (proof/fi-device-investments/pairs.json). The full list of itemised plan lines was never extracted, so no hit rate can be computed from this file.",
+  "scoreable": 13,
+  "usable": 16
+ },
+ "source": {
+  "how_dated": "date of the board or council meeting that adopted the plan, or the date of the published plan file",
+  "name": "investment plans and board papers of Varha, Pirha and Pohde",
+  "url": "https://www.varha.fi/sites/default/files/2022-12/Investointisuunnitelma%202024-2027.pdf"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "33"
+  ],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition",
+   "direct_award_prenotice"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Finland: wellbeing-county investment plans naming a device (matched pairs only)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 12,
+    "hit_ci": [
+     0.505,
+     0.8982
+    ],
+    "hit_rate": 0.75,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 4.78,
+     "lift": 2.27,
+     "lo": 1.08
+    },
+    "lift_random_days": {
+     "hi": 3.7,
+     "lift": 1.9,
+     "lo": 0.98
+    },
+    "median_lead_days": 44.0,
+    "org_level": {
+     "matched_org_rate": 0.3125,
+     "n": 16,
+     "random_day_rate": 0.3791,
+     "signal_rate": 0.75
+    },
+    "predictions": 16,
+    "share_of_tenders_caught": 0.0233,
+    "tenders_caught": 20,
+    "tenders_in_scope": 857,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 13,
+    "hit_ci": [
+     0.6853,
+     0.9873
+    ],
+    "hit_rate": 0.9286,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 3.33,
+     "lift": 1.9,
+     "lo": 1.09
+    },
+    "lift_random_days": {
+     "hi": 3.22,
+     "lift": 1.86,
+     "lo": 1.07
+    },
+    "median_lead_days": 55.0,
+    "org_level": {
+     "matched_org_rate": 0.4714,
+     "n": 14,
+     "random_day_rate": 0.4829,
+     "signal_rate": 0.9286
+    },
+    "predictions": 14,
+    "share_of_tenders_caught": 0.0373,
+    "tenders_caught": 32,
+    "tenders_in_scope": 857,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 13,
+    "hit_ci": [
+     0.7719,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.21,
+     "lift": 1.48,
+     "lo": 1.0
+    },
+    "lift_random_days": {
+     "hi": 3.03,
+     "lift": 1.83,
+     "lo": 1.1
+    },
+    "median_lead_days": 69.0,
+    "org_level": {
+     "matched_org_rate": 0.6615,
+     "n": 13,
+     "random_day_rate": 0.5304,
+     "signal_rate": 1.0
+    },
+    "predictions": 13,
+    "share_of_tenders_caught": 0.0595,
+    "tenders_caught": 51,
+    "tenders_in_scope": 857,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 13,
+    "hit_ci": [
+     0.7719,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.94,
+     "lift": 1.36,
+     "lo": 0.96
+    },
+    "lift_random_days": {
+     "hi": 2.15,
+     "lift": 1.38,
+     "lo": 0.89
+    },
+    "median_lead_days": 69.0,
+    "org_level": {
+     "matched_org_rate": 0.7231,
+     "n": 9,
+     "random_day_rate": 0.7079,
+     "signal_rate": 1.0
+    },
+    "predictions": 13,
+    "share_of_tenders_caught": 0.07,
+    "tenders_caught": 60,
+    "tenders_in_scope": 857,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.6756,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.66,
+     "lift": 1.16,
+     "lo": 0.82
+    },
+    "lift_random_days": {
+     "hi": 1.51,
+     "lift": 1.0,
+     "lo": 0.66
+    },
+    "median_lead_days": 147.0,
+    "org_level": {
+     "matched_org_rate": 0.85,
+     "n": 4,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 8,
+    "share_of_tenders_caught": 0.077,
+    "tenders_caught": 66,
+    "tenders_in_scope": 857,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.5101,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.0,
+     "lift": 1.15,
+     "lo": 0.67
+    },
+    "lift_random_days": null,
+    "median_lead_days": 62.0,
+    "org_level": {
+     "matched_org_rate": 0.85,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.077,
+    "tenders_caught": 66,
+    "tenders_in_scope": 857,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.0828,
+    "tenders_caught": 71,
+    "tenders_in_scope": 857,
+    "value": 1642,
+    "window_days": [
+     0,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 13,
+    "hit_ci": [
+     0.6853,
+     0.9873
+    ],
+    "hit_rate": 0.9286,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 3.33,
+     "lift": 1.9,
+     "lo": 1.09
+    },
+    "lift_random_days": {
+     "hi": 3.22,
+     "lift": 1.86,
+     "lo": 1.07
+    },
+    "median_lead_days": 55.0,
+    "org_level": {
+     "matched_org_rate": 0.4714,
+     "n": 14,
+     "random_day_rate": 0.4829,
+     "signal_rate": 0.9286
+    },
+    "predictions": 14,
+    "share_of_tenders_caught": 0.0373,
+    "tenders_caught": 32,
+    "tenders_in_scope": 857,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 13,
+    "hit_ci": [
+     0.7719,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.94,
+     "lift": 1.36,
+     "lo": 0.96
+    },
+    "lift_random_days": {
+     "hi": 2.15,
+     "lift": 1.38,
+     "lo": 0.89
+    },
+    "median_lead_days": 69.0,
+    "org_level": {
+     "matched_org_rate": 0.7231,
+     "n": 9,
+     "random_day_rate": 0.7079,
+     "signal_rate": 1.0
+    },
+    "predictions": 13,
+    "share_of_tenders_caught": 0.07,
+    "tenders_caught": 60,
+    "tenders_in_scope": 857,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.5101,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.0,
+     "lift": 1.15,
+     "lo": 0.67
+    },
+    "lift_random_days": null,
+    "median_lead_days": 62.0,
+    "org_level": {
+     "matched_org_rate": 0.85,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.077,
+    "tenders_caught": 66,
+    "tenders_in_scope": 857,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: complete signal list (only signals already matched to a tender: no hit rate can be computed)",
+  "fails: enough signals (13 scoreable signals (need 30))",
+  "fails: hit rate (100%, 95% interval 77% to 100% (lower end must reach 10%); not a hit rate, the list holds only signals someone already matched)",
+  "fails: beats the same organisations on random days (lift 1.38 (95% interval 0.89 to 2.15) over a baseline of 71%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.36 (95% interval 0.96 to 1.94) over a baseline of 72%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2024-11-11: before 100% (10 of 10), after 100% (3 of 3); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

@@ -1,0 +1,8 @@
+# pt-charge-authorisations-devices
+- Family permission-registers-2. Events: /bulk2/runs/prompthack-viran/work/permission-registers-2/dr_py/portarias.json (written by proof/permission-registers-2/dr_portarias.py from the gazette's search API; raw harvest in dr_py/raw.json). 903 health authorisations 2021 to 2026, of which 147 name a device or lab class = the events.
+- Date: gazette publication date (exact, cannot be back-filled).
+- Organisation: the entity named in the act; aliases = TED buyer names that the earlier 50-rule alias table maps to the same hospital (old Centro Hospitalar names and new ULS names).
+- Match: object_regex = the earlier run's regex for each device class found in the act.
+- Earlier claim: PARTIAL. 37% lead vs 30% lag, placebo 24% (n=82); strong only for the "pre-contract" subtype (7 of 9, 6 to 81 days, eye-checked). The earlier lead rule also required no tender in the 180 days before; the bench rule here has no such condition.
+- Skeptic: Portuguese hospitals often publish the tender before the authorisation, so the act is as often a lagging sign; the corpus starts in 2023, so 2021 and 2022 events can only be judged from 2023 on; the earlier interactive count (1,031 acts, 583 with a class) used a looser parse than the saved script.
+- Bench verdict (card of 28 Nov, read 17:20 UTC): DEAD. 139 of 147 signals scoreable; 65 of 139 followed (46.8%), median lead 114 days. Earlier claim: PARTIAL. Main difference: 47% against 37% claimed, but the same hospitals publish a matching device tender just as often on random days (lift 1.05); the earlier PARTIAL becomes DEAD.

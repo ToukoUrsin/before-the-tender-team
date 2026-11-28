@@ -1,0 +1,717 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": null,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.0,
+   "lift": 0.98,
+   "lo": 0.97
+  },
+  "lift_vs_random_days": null,
+  "matched_orgs_same_days": 0.928,
+  "matched_orgs_used": 4988,
+  "random_draws_per_signal": 4,
+  "same_orgs_random_days": null,
+  "same_orgs_window_before": null,
+  "signals_compared": 0
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "4930 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "1.2%, 95% interval 1.0% to 1.6% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "46 of 205 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: no baseline could be computed (organisations not found in the corpus, no complete tender list, or a window so long that no random day lies outside the signal's own window)",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "24413 of 24413 dates are estimates; scored 120 days later, the latest day they can have become public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "18% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": false
+  },
+  {
+   "check": "lead time",
+   "detail": "median 287.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-05-26: before 1.3% (44 of 3452), after 1.1% (17 of 1478)",
+   "ok": true
+  }
+ ],
+ "claimed": {
+  "baseline": null,
+  "hit_rate": 0.01,
+  "median_lead_days": 196,
+  "n_signals": null,
+  "text": "84 lab-instrument tenders on TED 2023 to 2026 quote a grant number; ERC grants: tender a median 196 days after signature, but only about 1% of ERC grants ever show up on TED. The Spanish equipment-grant part of this family is in the es-eqc-grants files.",
+  "verdict": "PARTIAL",
+  "where": "signals/proof/erc-horizon-instruments.md; signals_summary.csv row erc-horizon-instruments"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 2117817,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 0,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 0,
+  "period": [
+   "2021-11-04",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "all",
+   "countries": []
+  },
+  "share_caught": null,
+  "tenders_in_scope": 0
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2022-03-11",
+   "happened": "no matching tender in the corpus by 2025-03-10",
+   "identifier": "101045989",
+   "organisation": "UNIVERSITA DEGLI STUDI DI PADOVA",
+   "url": "https://cordis.europa.eu/project/id/101045989",
+   "what": "VERDI | SARS-coV2 variants Evaluation in pRegnancy and paeDIatrics cohorts | HORIZON-RIA"
+  },
+  {
+   "date": "2022-11-05",
+   "happened": "no matching tender in the corpus by 2025-11-04",
+   "identifier": "101070908",
+   "organisation": "UNIVERSITA DEGLI STUDI DI ROMA TOR VERGATA",
+   "url": "https://cordis.europa.eu/project/id/101070908",
+   "what": "CROSSBRAIN | Distributed and federated cross-modality actuation through advanced nanomaterials and neuromorphic learning | HORIZON-EIC"
+  },
+  {
+   "date": "2023-04-15",
+   "happened": "no matching tender in the corpus by 2026-04-14",
+   "identifier": "101094818",
+   "organisation": "ETHNICON METSOVION POLYTECHNION",
+   "url": "https://cordis.europa.eu/project/id/101094818",
+   "what": "TRIQUETRA | Toolbox for assessing and mitigating Climate Change risks and natural hazards threatening cultural heritage | HORIZON-RIA"
+  }
+ ],
+ "example_tenders_without_signal": [],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Kemijski inštitut",
+    "date": "2023-08-02",
+    "days_after_signal": 287,
+    "in_viran_dataset": false,
+    "notice": "ted:470953-2023",
+    "tender": "Nanomanipulator posameznih molekul na osnovi TIRF in optične pincete",
+    "url": "https://ted.europa.eu/en/notice/-/detail/470953-2023"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a Horizon Europe grant is signed, expect a TED contract notice that quotes the grant number within 1,095 days. Window closes 2025-10-18.",
+   "saw": {
+    "date": "2022-10-19",
+    "identifier": "101070817",
+    "organisation": "INM - LEIBNIZ-INSTITUT FUER NEUE MATERIALIEN GEMEINNUETZIGE GMBH",
+    "url": "https://cordis.europa.eu/project/id/101070817",
+    "what": "LoopOfFun | Closed-loop control of fungal materials | HORIZON-EIC"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Ερευνητικό Πανεπιστημιακό Ινστιτούτο Συστημάτων Επικοινωνιών και Υπολογιστών",
+    "date": "2023-07-03",
+    "days_after_signal": 111,
+    "in_viran_dataset": false,
+    "notice": "ted:398068-2023",
+    "tender": "Προμήθεια συστήματος πολυφασματικών καμερών",
+    "url": "https://ted.europa.eu/en/notice/-/detail/398068-2023"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a Horizon Europe grant is signed, expect a TED contract notice that quotes the grant number within 1,095 days. Window closes 2026-03-13.",
+   "saw": {
+    "date": "2023-03-14",
+    "identifier": "101091801",
+    "organisation": "EREVNITIKO PANEPISTIMIAKO INSTITOUTO SYSTIMATON EPIKOINONION KAI YPOLOGISTON",
+    "url": "https://cordis.europa.eu/project/id/101091801",
+    "what": "DigInTraCE | A Digital value chain Integration Traceability framework for process industries for Circularity and low Emissions by waste reduction and use of second | HORIZON-RIA"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Swedavia AB",
+    "date": "2023-05-19",
+    "days_after_signal": 49,
+    "in_viran_dataset": false,
+    "notice": "ted:297544-2023",
+    "tender": "Möbler och tillhörande inredning",
+    "url": "https://ted.europa.eu/en/notice/-/detail/297544-2023"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a Horizon Europe grant is signed, expect a TED contract notice that quotes the grant number within 1,095 days. Window closes 2026-03-30.",
+   "saw": {
+    "date": "2023-03-31",
+    "identifier": "101093126",
+    "organisation": "INESC ID INSTITUTO DE ENGENHARIADE SISTEMAS E COMPUTADORES INVESTIGACAO E DESENVOLVIMENTO EM LISBOA",
+    "url": "https://cordis.europa.eu/project/id/101093126",
+    "what": "ACES | Autopoietic Cognitive Edge-cloud Services | HORIZON-RIA"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Uniwersytet Jagielloński",
+    "date": "2025-10-31",
+    "days_after_signal": 876,
+    "in_viran_dataset": false,
+    "notice": "ted:723441-2025",
+    "tender": "Wyłonienie Wykonawcy w zakresie dostawy 4 szt. serwerów dla Wydziału Matematyki i Informatyki Uniwersytetu Jagiellońskiego w podziale na trzy części.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/723441-2025"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a Horizon Europe grant is signed, expect a TED contract notice that quotes the grant number within 1,095 days. Window closes 2026-06-07.",
+   "saw": {
+    "date": "2023-06-08",
+    "identifier": "101075838",
+    "organisation": "UNIWERSYTET JAGIELLONSKI",
+    "url": "https://cordis.europa.eu/project/id/101075838",
+    "what": "COeXISTENCE | Playing urban mobility games with intelligent machines. Framework to discover and mitigate human-machine conflicts. | HORIZON-ERC"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "ОБЩИНА РУСЕ",
+    "date": "2025-06-26",
+    "days_after_signal": 587,
+    "in_viran_dataset": false,
+    "notice": "ted:414531-2025",
+    "tender": "Доставка на компютърна и периферна техника за Община Русе и за всички второстепенни разпоредители с бюджетни кредити, които нямат статут на юридически лица и не са възложители по ЗОП, по обособени позиции",
+    "url": "https://ted.europa.eu/en/notice/-/detail/414531-2025"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a Horizon Europe grant is signed, expect a TED contract notice that quotes the grant number within 1,095 days. Window closes 2026-11-16.",
+   "saw": {
+    "date": "2023-11-17",
+    "identifier": "101121210",
+    "organisation": "UNIVERSIDADE DO MINHO",
+    "url": "https://cordis.europa.eu/project/id/101121210",
+    "what": "NBSINFRA | CITYNATURE-BASED SOLUTIONS INTEGRATION TO LOCAL URBAN INFRASTRUCTURE PROTECTION FOR A CLIMATE RESILIENT SOCIETY | HORIZON-RIA"
+   }
+  }
+ ],
+ "family": "erc-horizon-instruments",
+ "hit_rate": {
+  "came_true": 61,
+  "ci95": [
+   0.0096,
+   0.0159
+  ],
+  "of": 4930,
+  "rate": 0.0124
+ },
+ "id": "eu-horizon-europe-grant-numbers",
+ "idea": "A research grant gets a public number when it is signed; the lab that later buys an instrument with the money quotes that number in its tender.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 1,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 2,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 8,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 12,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 14,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 13,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 11,
+    "to": null
+   }
+  ],
+  "median": 287.0,
+  "n": 61,
+  "p10": 49.0,
+  "p25": 111.0,
+  "p75": 587.0,
+  "p90": 876.0,
+  "share_30_days_or_more": 0.951,
+  "share_90_days_or_more": 0.82
+ },
+ "leakage": {
+  "hits_within_7_days": 1,
+  "identifier_in_a_call_on_or_before_signal": 46,
+  "identifier_in_a_notice_on_or_before_signal": 61,
+  "identifier_only_in_awards_or_prior_notices": 58,
+  "identifier_seen_in_a_call": 205,
+  "identifier_seen_in_any_notice": 263,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 0,
+   "rate": null,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.016,
+  "share_not_ahead": 0.185,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 24413,
+  "signals_with_any_linked_tender": 205,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 46,
+  "tender_on_or_before_signal_only": 38
+ },
+ "organisations": {
+  "by_exact_name": 8253,
+  "by_key_words": 510,
+  "by_name_inside_name": 1065,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "HUMANITAS S.p.A."
+    ],
+    "org": "UNIVERSITA HUMANITAS"
+   },
+   {
+    "matched": [
+     "Gottfried Wilhelm Leibniz Universität Hannover",
+     "Gottfried Wilhelm Leibniz Universität Hannover Dez. 3, Sachgebiet 36 Vergabe- und Vertragswesen",
+     "Gottfried Wilhelm Leibniz Universität Hannover Dezernat 3, Sachgebiet 35 Vergabestelle"
+    ],
+    "org": "GOTTFRIED WILHELM LEIBNIZ UNIVERSITAET HANNOVER"
+   },
+   {
+    "matched": [
+     "Fundación Universitat Pompeu Fabra",
+     "Universitat Pompeu Fabra",
+     "Universitat Pompeu Fabra (UPF)"
+    ],
+    "org": "UNIVERSIDAD POMPEU FABRA"
+   },
+   {
+    "matched": [
+     "Frankfurt School of Finance & Management gGmbH"
+    ],
+    "org": "FRANKFURT SCHOOL OF FINANCE & MANAGEMENT GEMEINNUTZIGE GMBH"
+   },
+   {
+    "matched": [
+     "Forschungsinstitut für Molekulare Pathologie GmbH Affiliated Institutions: IMBA - Institut für Molekulare Biotechnologie GmbH, Gregor Mendel Institute of Molecular Plant Biology GmbH",
+     "Forschungsinstitut für Molekulare Pathologie GmbH, IMBA-Institut für Molekulare Biotechnologie GmbH, Gregor Mendel Institute of Molecular Plant Biology GmbH",
+     "Forschungsinstitut für Molekulare Pathologie GmbH, IMBA - Institut für Molekulare Pathologie GmbH"
+    ],
+    "org": "FORSCHUNGSINSTITUT FUR MOLEKULARE PATHOLOGIE GESELLSCHAFT MBH"
+   },
+   {
+    "matched": [
+     "acatech - Deutsche Akademie der Technikwissenschaften",
+     "acatech - Deutsche Akademie der Technikwissenschaften e. V."
+    ],
+    "org": "DEUTSCHE AKADEMIE DER TECHNIKWISSENSCHAFTEN EV"
+   },
+   {
+    "matched": [
+     "Centrale di Committenza Rete delle Stazioni Appaltanti della Regione Autonoma Friuli-Venezia Giulia - Scuola Internazionale Superiore di Studi Avanzati",
+     "Scuola Internazionale Superiore di Studi Avanzati – SISSA"
+    ],
+    "org": "SCUOLA INTERNAZIONALE SUPERIORE DI STUDI AVANZATI DI TRIESTE"
+   },
+   {
+    "matched": [
+     "Leibniz-Insitut für Polymerforschung Dresden e.V.",
+     "Leibniz-Institut für Polymerforschung Dresden e.V.",
+     "Leibniz-Institut für Polymerforschung Dresden e. V. (IPF)"
+    ],
+    "org": "TECHNISCHE UNIVERSITAET DRESDEN"
+   }
+  ],
+  "not_found_examples": [
+   "METRIOPHARM AG",
+   "FONDATION DES SCIENCES DU PATRIMOINE",
+   "STICHTING LEIDEN EUROPEAN CITY OF SCIENCE 2022",
+   "UNIVERSITY OF HAMBURG",
+   "IDRYMA TECHNOLOGIAS KAI EREVNAS",
+   "RUPRECHT-KARLS-UNIVERSITAET HEIDELBERG",
+   "TECHNISCHE UNIVERSITAET CHEMNITZ",
+   "BAR ILAN UNIVERSITY",
+   "KOBENHAVNS UNIVERSITET",
+   "WEIZMANN INSTITUTE OF SCIENCE",
+   "TECHNISCHE UNIVERSITAET MUENCHEN",
+   "UNIVERSITE PARIS XII VAL DE MARNE",
+   "UNIVERSITAET LEIPZIG",
+   "UNIVERSITA COMMERCIALE LUIGI BOCCONI",
+   "UNIVERSITAET PADERBORN"
+  ],
+  "not_found_in_corpus": 4933,
+  "organisations": 14761,
+  "resolved": 9828
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 17,
+   "hit_ci": [
+    0.0072,
+    0.0183
+   ],
+   "hit_rate": 0.0115,
+   "lift_random_days": null,
+   "median_lead_days": 363.0,
+   "predictions": 1478
+  },
+  "before": {
+   "came_true": 44,
+   "hit_ci": [
+    0.0095,
+    0.0171
+   ],
+   "hit_rate": 0.0127,
+   "lift_random_days": null,
+   "median_lead_days": 272.0,
+   "predictions": 3452
+  },
+  "cut_date": "2023-05-26",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Horizon Europe grant is signed, expect a TED contract notice that quotes the grant number within 1,095 days.",
+ "signal_file": "lab/signals/existing/eu-horizon-europe-grant-numbers.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 24413,
+  "estimated_dates_scored_days_later": 120,
+  "first": "2021-11-04",
+  "in_file": 24413,
+  "last": "2027-02-26",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 24413 Horizon Europe projects with a signature date in the CORDIS bulk file held by the earlier run (every scheme; source = scheme family: ERC, MSCA, RIA, IA, EIC, JU, CSA, other), hits and non-hits. org = coordinator, org_aliases = up to 8 other participants; any participant can be the buyer. Horizon 2020 projects (35,389, six-digit numbers that collide with other numbers in tender texts, mostly signed before the corpus starts) are left out.",
+  "scoreable": 4930,
+  "usable": 24413
+ },
+ "source": {
+  "date_late_by_days": 120,
+  "date_late_why": "signature date; CORDIS lists a project weeks to months later",
+  "how_dated": "ecSignatureDate = the day the grant agreement was signed. CORDIS lists a project some weeks to months after signature and no per-project publication date is kept, so the date is marked estimated and is earlier than the true public day.",
+  "name": "CORDIS bulk data, Horizon Europe projects",
+  "url": "https://cordis.europa.eu/data/cordis-HORIZONprojects-csv.zip"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "EU: Horizon Europe grants (CORDIS), grant number quoted in a later tender",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 19,
+    "hit_ci": [
+     0.0053,
+     0.013
+    ],
+    "hit_rate": 0.0083,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.0,
+     "lift": 0.98,
+     "lo": 0.96
+    },
+    "lift_random_days": null,
+    "median_lead_days": 144.0,
+    "org_level": {
+     "matched_org_rate": 0.9373,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 2282,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": [
+     "ERC"
+    ],
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 61,
+    "hit_ci": [
+     0.0096,
+     0.0159
+    ],
+    "hit_rate": 0.0124,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.0,
+     "lift": 0.98,
+     "lo": 0.97
+    },
+    "lift_random_days": null,
+    "median_lead_days": 287.0,
+    "org_level": {
+     "matched_org_rate": 0.928,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 4930,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": [
+     "ERC",
+     "RIA",
+     "IA",
+     "EIC",
+     "JU"
+    ],
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 78,
+    "hit_ci": [
+     0.0072,
+     0.0111
+    ],
+    "hit_rate": 0.0089,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 0.99,
+     "lift": 0.98,
+     "lo": 0.97
+    },
+    "lift_random_days": null,
+    "median_lead_days": 290.0,
+    "org_level": {
+     "matched_org_rate": 0.9292,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 8730,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": [
+     "CSA",
+     "EIC",
+     "ERC",
+     "IA",
+     "JU",
+     "MSCA",
+     "RIA",
+     "other"
+    ],
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 19,
+    "hit_ci": [
+     0.0053,
+     0.013
+    ],
+    "hit_rate": 0.0083,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.0,
+     "lift": 0.98,
+     "lo": 0.96
+    },
+    "lift_random_days": null,
+    "median_lead_days": 144.0,
+    "org_level": {
+     "matched_org_rate": 0.9373,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 2282,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": [
+     "ERC"
+    ],
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 61,
+    "hit_ci": [
+     0.0096,
+     0.0159
+    ],
+    "hit_rate": 0.0124,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.0,
+     "lift": 0.98,
+     "lo": 0.97
+    },
+    "lift_random_days": null,
+    "median_lead_days": 287.0,
+    "org_level": {
+     "matched_org_rate": 0.928,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 4930,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": [
+     "ERC",
+     "RIA",
+     "IA",
+     "EIC",
+     "JU"
+    ],
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 78,
+    "hit_ci": [
+     0.0072,
+     0.0111
+    ],
+    "hit_rate": 0.0089,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 0.99,
+     "lift": 0.98,
+     "lo": 0.97
+    },
+    "lift_random_days": null,
+    "median_lead_days": 290.0,
+    "org_level": {
+     "matched_org_rate": 0.9292,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 8730,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": [
+     "CSA",
+     "EIC",
+     "ERC",
+     "IA",
+     "JU",
+     "MSCA",
+     "RIA",
+     "other"
+    ],
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "keep only the strictest source",
+   "fewer_misses": "add the looser sources",
+   "knob": "source",
+   "label": "which grant schemes count: only ERC grants, or all research and innovation schemes, or every scheme"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: hit rate (1.2%, 95% interval 1.0% to 1.6% (lower end must reach 10%))",
+  "fails: the code is not in tenders before the signal (46 of 205 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: no baseline could be computed (organisations not found in the corpus, no complete tender list, or a window so long that no random day lies outside the signal's own window))",
+  "fails: signal really ahead of the tender (18% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%))"
+ ],
+ "window_days": [
+  0,
+  1095
+ ]
+}

@@ -1,0 +1,6 @@
+# donor-funded-equipment-pairs
+- Events: the donor-funded-equipment rows of /home/ubuntu/work/prompthack-viran/hackathon/submission/proof_table.csv (26 pairs, 19 distinct signals). Matched pairs only: events_complete=false, no hit rate.
+- Date = agreement or announcement date. Regional health services tender imaging all the time; without the agreement citation in the tender text an org-level hit means little.
+- The rule has no object filter beyond what is stated (pairs were matched by hand or by text citation), so the bench can check dates and whether the tenders exist in the TED copy, not predictive power.
+- Earlier claim: PARTIAL, strong in Spain and Portugal (22 dated pairs), Poland 4 exact-identifier pairs; 2 of 19 events have no web link and carry the path of the earlier write-up as url.
+- Bench (card written 16:52 UTC on 2026-11-28): DEAD. 14 of 19 signals scoreable; a matching tender followed 93% (13/14); same organisations on random days 95%; lift 0.98 (0.78 to 1.23); median lead 66.0 days. Difference from the earlier claim: hits-only list (events_complete=false), so the bench cannot give a hit rate; it only shows that these organisations publish such tenders anyway on 95% of random days. No test of the idea.

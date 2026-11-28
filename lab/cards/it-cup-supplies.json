@@ -1,0 +1,817 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.7889,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.41,
+   "lift": 1.37,
+   "lo": 1.32
+  },
+  "lift_vs_random_days": {
+   "hi": 2.52,
+   "lift": 2.39,
+   "lo": 2.28
+  },
+  "matched_orgs_same_days": 0.5765,
+  "matched_orgs_used": 726,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.3294,
+  "same_orgs_window_before": 0.703,
+  "signals_compared": 3481
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "3804 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "21%, 95% interval 19% to 22% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "461 of 1272 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 2.39 (95% interval 2.28 to 2.52) over a baseline of 33%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "3804 of 3804 dates are estimates; scored 0 days later, the latest day they can have become public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "31% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": false
+  },
+  {
+   "check": "lead time",
+   "detail": "median 58.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-03-12: before 18% (478 of 2673), after 27% (307 of 1131)",
+   "ok": true
+  }
+ ],
+ "claimed": {
+  "baseline": null,
+  "hit_rate": 0.16,
+  "median_lead_days": 108.5,
+  "n_signals": 3804,
+  "text": "CUP-S1: 3,804 signals; any tender lot 2,019 (53%); competitive 1,251 (33%); competitive and >= EUR 216,000: 608 (16%), 477 within 12 months (13%), median lead 108.5 days. WRITEUP/film said \"53% at 190 days\" (AUDIT: wrong as worded; 559 hits had a lot within 8 days of creation)",
+  "verdict": "PROVEN",
+  "where": "first-build/out/backtest.md table A; WRITEUP.md section 2 (Italian project codes); AUDIT.md sections 0 and 3"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 102647,
+  "extra": {
+   "added": 56896,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/it-anac-cig-cup.jsonl",
+   "from": "2017-02-27",
+   "tenders": 56896,
+   "to": "2026-10-30"
+  },
+  "from": "2017-02-27",
+  "notices": 4720359,
+  "to": "2026-10-30"
+ },
+ "coverage": {
+  "caught": 1152,
+  "in_viran_dataset": {
+   "caught": 3,
+   "tenders_in_scope": 161
+  },
+  "missed": 20137,
+  "period": [
+   "2024-01-10",
+   "2026-10-30"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "ITA"
+   ]
+  },
+  "share_caught": 0.0541,
+  "tenders_in_scope": 21289
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-01-10",
+   "happened": "no matching tender in the corpus by 2025-07-03",
+   "identifier": "I69C23000380007",
+   "organisation": "COMUNITA' MONTANA VAL VENOSTA",
+   "url": "https://www.opencup.gov.it/portale/it/web/opencup/home/progetto/-/cup/I69C23000380007",
+   "what": "IMPIANTI DI DEPURAZIONE ACQUE REFLUE*VIA ALTRO*ALTRO [INFRASTRUTTURE AMBIENTALI E RISORSE IDRICHE]"
+  },
+  {
+   "date": "2024-09-20",
+   "happened": "no matching tender in the corpus by 2026-03-14",
+   "identifier": "B44E24000560002",
+   "organisation": "AZIENDA SANITARIA LOCALE VCO OMEGNA",
+   "url": "https://www.opencup.gov.it/portale/it/web/opencup/home/progetto/-/cup/B44E24000560002",
+   "what": "ASL VCO - GRAVELLONA TOCE*VIA ASL VCO*ACQUISIZIONE ARREDI VARI PER OSPEDALE DI COMUNITA' [INFRASTRUTTURE SOCIALI]"
+  },
+  {
+   "date": "2025-01-25",
+   "happened": "no matching tender in the corpus by 2026-07-19",
+   "identifier": "F34F25000130004",
+   "organisation": "COMUNE DI ROSIGNANO MARITTIMO - LI -",
+   "url": "https://www.opencup.gov.it/portale/it/web/opencup/home/progetto/-/cup/F34F25000130004",
+   "what": "IMMOBILE RESIDENZIALE VIA ALESSANDRINI, 19 - ROSIGNANO M.MO*VIA ALESSANDRINI N.19*FABBRICATO AD USO RESIDENZIALE [INFRASTRUTTURE SOCIALI]"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-10-30",
+   "notice": "ted:753056-2026",
+   "tender": "GARA EUROPEA A PROCEDURA APERTA, MONOLOTTO, AI SENSI DEGLI ARTT. 14 E 71 DEL D.LGS. 36/2023, PER L’AFFIDAMENTO DELLA FORNITURA DI UN SISTEMA AZIENDALE DI MONITORAGGIO TEMPERATURA E ALTRI PARAMETRI TRAMITE DATALOGGER",
+   "url": "https://ted.europa.eu/en/notice/-/detail/753056-2026"
+  },
+  {
+   "date": "2026-10-30",
+   "notice": "ted:753090-2026",
+   "tender": "(SF 30/2026) GARA EUROPEA A PROCEDURA APERTA PER L'ACQUISIZIONE DI SERVIZI DI SUPPORTO DI NATURA LEGALE E CONTABILE ALL'UFFICIO REGIONALE DEL RUNTS",
+   "url": "https://ted.europa.eu/en/notice/-/detail/753090-2026"
+  },
+  {
+   "date": "2026-10-30",
+   "notice": "ted:753148-2026",
+   "tender": "PROCEDURA APERTA PER LAFFIDAMENTO DELLE ATTIVITA DI FORNITURA E POSA IN OPERA DI ARREDI REALIZZATI SU MISURA ED ATTREZZATURE PER IL MERCATO COPERTO PRESSO LIMMOBILE VINCOLATO AI SENSI DEL D.LGS. 42/2004 EX SCUDERIE DI MARIA LUIGIA SITO PRESSO PIAZZA CASALI, PIACENZA.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/753148-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "AZIENDA SANITARIA UNIVERSITARIA FRIULI CENTRALE",
+    "date": "2025-09-25",
+    "days_after_signal": 384,
+    "in_viran_dataset": false,
+    "notice": "anac:B8642F6219:F24E24000100002",
+    "tender": "PROCEDURA NEGOZIATA TELEMATICA AI SENSI DELL'ART.76 DEL D.LGS. 36/2023 E S.M.I. PER L'AFFIDAMENTO DELLA FORNITURA ED INSTALLAZIONE SISTEMA PER LA DEAMBULAZIONE ROBOTIZZATA SECONDO LE ESIGENZE DELL'IMF",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/B8642F6219"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a project code for a supplies project of EUR 216,000 or more appears in OpenCUP, expect a tender lot under a non-direct procedure (ANAC register) or a TED contract notice quoting the same CUP within 540 days of the code being public. Window closes 2026-02-28.",
+   "saw": {
+    "date": "2024-09-06",
+    "identifier": "F24E24000100002",
+    "organisation": "AZIENDA SANITARIA UNIVERSITARIA FRIULI CENTRALE (ASU FC)",
+    "url": "https://www.opencup.gov.it/portale/it/web/opencup/home/progetto/-/cup/F24E24000100002",
+    "what": "AZIENDA SANITARIA UNIVERSITARIA FRIULI CENTRALE (ASU FC)*VIA POZZUOLO, 330*INTERVENTI RELATIVI AD APPARECCHIATURE BIOMEDICALI [INFRASTRUTTURE SOCIALI]"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "ISTITUTO COMPRENSIVO COMO BORGOVICO",
+    "date": "2025-05-12",
+    "days_after_signal": 234,
+    "in_viran_dataset": false,
+    "notice": "anac:B6CC3EB8CF:E14D21000560006",
+    "tender": "CTS ACQUISTO AUSILI DIDATTICI",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/B6CC3EB8CF"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a project code for a supplies project of EUR 216,000 or more appears in OpenCUP, expect a tender lot under a non-direct procedure (ANAC register) or a TED contract notice quoting the same CUP within 540 days of the code being public. Window closes 2026-03-14.",
+   "saw": {
+    "date": "2024-09-20",
+    "identifier": "E14D21000560006",
+    "organisation": "ISTITUTO COMPRENSIVO I.C. COMO BORGOVICO - COMO (COD.MECC. COIC845005 2020-2021)",
+    "url": "https://www.opencup.gov.it/portale/it/web/opencup/home/progetto/-/cup/E14D21000560006",
+    "what": "ISTITUTO COMPRENSICO COMO BORGOVICO COMO*VIA BORGOVICO*ACQUISTO DI AUSILI E STRUMENTI PER STUDENTI CON DISABILITÀ E CORRELATI SERVIZI DI UTILIZZO [INFRASTRUTTURE SOCIALI]"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "REGIONE CALABRIA",
+    "date": "2025-02-27",
+    "days_after_signal": 58,
+    "in_viran_dataset": false,
+    "notice": "anac:B5D1523E9D:J69I24002200007",
+    "tender": "FORNITURA DI ATTREZZATURE MOVIMENTO TERRA:-N° 4 ESCAVATORI CINGOLATI 210 QLI – COMPLETI DI ACCESSORI;-N° 4 PALE GOMMATE 240 QLI - COMPLETO ACCESSORI;-N° 1 MOTRICE;-N° 1 SEMIRIMORCHIO CON RIBASSI E RAM",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/B5D1523E9D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a project code for a supplies project of EUR 216,000 or more appears in OpenCUP, expect a tender lot under a non-direct procedure (ANAC register) or a TED contract notice quoting the same CUP within 540 days of the code being public. Window closes 2026-06-24.",
+   "saw": {
+    "date": "2024-12-31",
+    "identifier": "J69I24002200007",
+    "organisation": "REGIONE CALABRIA",
+    "url": "https://www.opencup.gov.it/portale/it/web/opencup/home/progetto/-/cup/J69I24002200007",
+    "what": "POTENZIAMENTO DELLA COLONNA MOBILE REGIONALE. DIPARTIMENTO PROTEZIONE CIVILE - REGIONE CALABRIA*VIALE EUROPA, LOC. GERMANETO.*MEZZI E ATTREZZATURE [SERVIZI PER LA P.A. E PER LA COLLETTIVITA']"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "COMUNE DI CORIGLIANO D'OTRANTO",
+    "date": "2025-04-28",
+    "days_after_signal": 11,
+    "in_viran_dataset": false,
+    "notice": "anac:B6A5D0F2ED:C54D25000480001",
+    "tender": "CLIMATIZZAZIONE",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/B6A5D0F2ED"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a project code for a supplies project of EUR 216,000 or more appears in OpenCUP, expect a tender lot under a non-direct procedure (ANAC register) or a TED contract notice quoting the same CUP within 540 days of the code being public. Window closes 2026-10-09.",
+   "saw": {
+    "date": "2025-04-17",
+    "identifier": "C54D25000480001",
+    "organisation": "COMUNE DI CORIGLIANO D'OTRANTO - LECCE -",
+    "url": "https://www.opencup.gov.it/portale/it/web/opencup/home/progetto/-/cup/C54D25000480001",
+    "what": "ISTITUTO COMPRENSIVO ETTORE BIANCO*VIA PESCHIULLI*EFFICIENTAMENTO ENERGETICO DELL'ISTITUO COMPRENSIVO E. BIANCO MEDIANTE L'ACQUISTO DI PRODOTTI POC/CSE 2025 [INFRASTRUTTURE SOCIALI]"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "COMUNE DI CARBONIA",
+    "date": "2025-04-23",
+    "days_after_signal": 4,
+    "in_viran_dataset": false,
+    "notice": "anac:B69C57CDAA:G44D25001230001",
+    "tender": "RIQUALIFICAZIONE ENERGETICA , SCUOLA PRIMARIA IS MEIS DI VIA NICOTERA FOTOVOLTAICO AVVISO PUBBLICO COMUNI PER LA SOSTENIBILITÀ E L'EFFICIENZA ENERGETICA - C.S.E. 2025-MASE",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/B69C57CDAA"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a project code for a supplies project of EUR 216,000 or more appears in OpenCUP, expect a tender lot under a non-direct procedure (ANAC register) or a TED contract notice quoting the same CUP within 540 days of the code being public. Window closes 2026-10-11.",
+   "saw": {
+    "date": "2025-04-19",
+    "identifier": "G44D25001230001",
+    "organisation": "COMUNE DI CARBONIA - CI -",
+    "url": "https://www.opencup.gov.it/portale/it/web/opencup/home/progetto/-/cup/G44D25001230001",
+    "what": "AVVISO C.S.E. 2025 - COMUNI PER LA SOSTENIBILITÀ E LEFFICIENZA ENERGETICA - INTERVENTO DI EFFICIENTAMENTO ENERGETICO DELLA SCUOLA PRIMARIA SERBARIU A CARBONIA, COD. ARES 1110090297- IMPIANTO A POMPA DI CALORE PER LA CLI [INFRASTRUTTURE SOCIALI]"
+   }
+  }
+ ],
+ "family": "italy-cup",
+ "hit_rate": {
+  "came_true": 785,
+  "ci95": [
+   0.1938,
+   0.2195
+  ],
+  "of": 3804,
+  "rate": 0.2064
+ },
+ "id": "it-cup-supplies",
+ "idea": "Every Italian public investment gets a project code before money is committed; when a new code for a supplies project of EUR 216,000 or more appears in the open register, the tender that quotes the code follows.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 144,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 199,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 102,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 93,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 158,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 89,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 58.0,
+  "n": 785,
+  "p10": 4.0,
+  "p25": 11.0,
+  "p75": 234.0,
+  "p90": 385.8,
+  "share_30_days_or_more": 0.576,
+  "share_90_days_or_more": 0.433
+ },
+ "leakage": {
+  "hits_within_7_days": 130,
+  "identifier_in_a_call_on_or_before_signal": 461,
+  "identifier_in_a_notice_on_or_before_signal": 638,
+  "identifier_only_in_awards_or_prior_notices": 770,
+  "identifier_seen_in_a_call": 1272,
+  "identifier_seen_in_any_notice": 2042,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 3481,
+   "rate": 0.703,
+   "with_matching_tender": 2447
+  },
+  "share_hits_within_7_days": 0.166,
+  "share_not_ahead": 0.309,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 3804,
+  "signals_with_any_linked_tender": 1272,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 461,
+  "tender_on_or_before_signal_only": 393
+ },
+ "organisations": {
+  "by_exact_name": 542,
+  "by_key_words": 94,
+  "by_name_inside_name": 904,
+  "by_national_id": 1407,
+  "key_word_examples": [
+   {
+    "matched": [
+     "A.O.U. \"Maggiore della Carità\" di Novara",
+     "A.O.U. \"Maggiore della Carità\" di Novara - Azienda Capofila AIC n. 3 Piemonte: AOU, ASL BI, ASL NO, ASL VCO",
+     "AOU «Maggiore della Carità» di Novara"
+    ],
+    "org": "AZIENDA OSPEDALIERA OSPEDALE MAGGIORE DELLA CARITA'"
+   },
+   {
+    "matched": [
+     "COMMISSARIO STRAORDINARIO DEL GOVERNO PER IL RISANAMENTO DELLA BARACCOPOLI DELLA CITTA' DI MESSINA"
+    ],
+    "org": "COMMISSARIO STRAORDINARIO PER IL RISANAMENTO"
+   },
+   {
+    "matched": [
+     "BRISTOL AUTOSERVIZI S.R.L."
+    ],
+    "org": "BRISTOL AUTOSERVIZI S.RL."
+   },
+   {
+    "matched": [
+     "ISTITUTO D ISTRUZIONE SUPERIORE PAOLO BAFFI "
+    ],
+    "org": "ISTITUTO SUPERIORE PAOLO BAFFI - FIUMICINO (COD.MECC.RMIS03100Q 2012-2013)"
+   },
+   {
+    "matched": [
+     "Centrale di Committenza fra i Comuni di Fontanafredda, Porcia, Prata di Pordenone e Zoppola",
+     "Centrale di Committenza fra i Comuni di Porcia, Casarsa della Delizia, Prata di Pordenone e Zoppola",
+     "Centrale di Committenza tra i comuni di Fontanafredda, Porcia, Prata di Pordenone e Zoppola per conto del Comune di Prata di Pordenone"
+    ],
+    "org": "COMUNE DI ZOPPOLA - PORDENONE -"
+   },
+   {
+    "matched": [
+     "Direzione generale per la vigilanza sulle Autorità di sistema portuale, il trasporto marittimo e per vie d'acqua interne",
+     "Ministero delle infrastrutture e dei trasporti - Dipartimento per la mobilità sostenibile - Direzione generale per la vigilanza sulle Autorità di sistema portuale, il trasporto marittimo e per vie d'acqua interne",
+     "Ministero delle infrastrutture e dei trasporti - Dipartimento per la mobilità sostenibile - Direzione generale per la vigilanza sulle Autorità di sistema portuale, il trasporto marittimo e per vie d'acqua interne - Divisione 5"
+    ],
+    "org": "CO.E.R.BUS COOPERATIVA EMILIA ROMAGNA AUTOBUS  SOCIETA COOPERATIVA - LUGO (RA)"
+   },
+   {
+    "matched": [
+     "INAIL - Istituto Nazionale per l’Assicurazione contro gli Infortuni sul Lavoro",
+     "INAIL - Istituto Nazionale per l'Assicurazione contro gli Infortuni sul Lavoro - Direzione centrale acquisti",
+     "INAIL — Istituto nazionale per l'assicurazione contro gli infortuni sul lavoro — Direzione regionale Puglia"
+    ],
+    "org": "ISTITUTO NAZIONALE ASSICURAZIONE INFORTUNI SUL LAVORO - INAIL"
+   },
+   {
+    "matched": [
+     "INAIL - Istituto Nazionale per l’Assicurazione contro gli Infortuni sul Lavoro",
+     "INAIL - Istituto Nazionale per l'Assicurazione contro gli Infortuni sul Lavoro - Direzione centrale acquisti",
+     "INAIL — Istituto nazionale per l'assicurazione contro gli infortuni sul lavoro — Direzione regionale Puglia"
+    ],
+    "org": "ISTITUTO NAZIONALE ASSICURAZIONE INFORTUNI SUL LAVORO - INAIL"
+   }
+  ],
+  "not_found_examples": [
+   "COMUNE DI OLIVERI - MESSINA -",
+   "REGIONE AUTONOMA DELLA SICILIA",
+   "REGIONE AUTONOMA DELLA SICILIA",
+   "ITALIA COM-FIDI SCARL",
+   "UNIVERSITA' DEGLI STUDI \"LA SAPIENZA\"",
+   "REGIONE AUTONOMA DELLA SICILIA",
+   "COMUNE DI NAZ-SCIAVES - BOLZANO -",
+   "REGIONE AUTONOMA DELLA SICILIA",
+   "REGIONE AUTONOMA DELLA SICILIA",
+   "REGIONE AUTONOMA DELLA SICILIA",
+   "COMUNE DI CERIANA - IMPERIA -",
+   "ITALIA COM-FIDI SCARL",
+   "REGIONE AUTONOMA DELLA SICILIA",
+   "ITALIA COM-FIDI SCARL",
+   "ITALIA COM-FIDI SCARL"
+  ],
+  "not_found_in_corpus": 301,
+  "organisations": 3248,
+  "resolved": 2947
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 307,
+   "hit_ci": [
+    0.2463,
+    0.2981
+   ],
+   "hit_rate": 0.2714,
+   "lift_random_days": {
+    "hi": 3.24,
+    "lift": 2.87,
+    "lo": 2.55
+   },
+   "median_lead_days": 12.0,
+   "predictions": 1131
+  },
+  "before": {
+   "came_true": 478,
+   "hit_ci": [
+    0.1648,
+    0.1938
+   ],
+   "hit_rate": 0.1788,
+   "lift_random_days": {
+    "hi": 2.4,
+    "lift": 2.27,
+    "lo": 2.15
+   },
+   "median_lead_days": 159.0,
+   "predictions": 2673
+  },
+  "cut_date": "2025-03-12",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a project code for a supplies project of EUR 216,000 or more appears in OpenCUP, expect a tender lot under a non-direct procedure (ANAC register) or a TED contract notice quoting the same CUP within 540 days of the code being public.",
+ "signal_file": "lab/signals/existing/it-cup-supplies.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 3804,
+  "estimated_dates_scored_days_later": 0,
+  "first": "2024-01-10",
+  "in_file": 3804,
+  "last": "2025-05-08",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "complete cohort: all 3804 codes generated 2024-01-01..2025-04-30 with natura 01 (acquisto di beni), cost >= EUR 216,000 in the bulk file of 28 Nov 2026 (first-build/data/opencup_slim.csv.gz); no status filter, revoked or stalled projects stay in. Codes whose holder is a private body are kept as issued (organisation printed by the register as \"soggetto privato\").",
+  "scoreable": 3804,
+  "usable": 3804
+ },
+ "source": {
+  "date_late_by_days": 0,
+  "date_late_why": "already generation date plus 8 days, the weekly bulk file's observed delay",
+  "how_dated": "registry field DATA_GENERAZIONE_CUP plus 8 days: the weekly bulk file built 21 Nov 2026 had its newest code from 15 Nov, so a code is counted as public 8 days after generation (conservative estimate, not an observed per-code publication day)",
+  "name": "OpenCUP open data (bulk file OpendataComplessivo.zip, national register of project codes)",
+  "url": "https://www.opencup.gov.it/portale/web/opencup/accesso-agli-open-data"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Italy: project code (CUP) registered for a supplies project of EUR 216,000 or more",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 442,
+    "hit_ci": [
+     0.1064,
+     0.1268
+    ],
+    "hit_rate": 0.1162,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.32,
+     "lift": 1.27,
+     "lo": 1.23
+    },
+    "lift_random_days": {
+     "hi": 2.34,
+     "lift": 2.22,
+     "lo": 2.11
+    },
+    "median_lead_days": 144.5,
+    "org_level": {
+     "matched_org_rate": 0.5722,
+     "n": 3481,
+     "random_day_rate": 0.3278,
+     "signal_rate": 0.7271
+    },
+    "predictions": 3804,
+    "share_of_tenders_caught": 0.0244,
+    "tenders_caught": 470,
+    "tenders_in_scope": 19289,
+    "value": 216000.0,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 587,
+    "hit_ci": [
+     0.1432,
+     0.1661
+    ],
+    "hit_rate": 0.1543,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.36,
+     "lift": 1.32,
+     "lo": 1.27
+    },
+    "lift_random_days": {
+     "hi": 2.42,
+     "lift": 2.3,
+     "lo": 2.18
+    },
+    "median_lead_days": 117.0,
+    "org_level": {
+     "matched_org_rate": 0.5737,
+     "n": 3481,
+     "random_day_rate": 0.3291,
+     "signal_rate": 0.7567
+    },
+    "predictions": 3804,
+    "share_of_tenders_caught": 0.0329,
+    "tenders_caught": 659,
+    "tenders_in_scope": 20014,
+    "value": 130000.0,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 785,
+    "hit_ci": [
+     0.1938,
+     0.2195
+    ],
+    "hit_rate": 0.2064,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.41,
+     "lift": 1.37,
+     "lo": 1.32
+    },
+    "lift_random_days": {
+     "hi": 2.52,
+     "lift": 2.39,
+     "lo": 2.28
+    },
+    "median_lead_days": 58.0,
+    "org_level": {
+     "matched_org_rate": 0.5765,
+     "n": 3481,
+     "random_day_rate": 0.3294,
+     "signal_rate": 0.7889
+    },
+    "predictions": 3804,
+    "share_of_tenders_caught": 0.0541,
+    "tenders_caught": 1152,
+    "tenders_in_scope": 21289,
+    "value": 40000.0,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 794,
+    "hit_ci": [
+     0.1961,
+     0.2219
+    ],
+    "hit_rate": 0.2087,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.42,
+     "lift": 1.37,
+     "lo": 1.33
+    },
+    "lift_random_days": {
+     "hi": 2.52,
+     "lift": 2.4,
+     "lo": 2.28
+    },
+    "median_lead_days": 62.0,
+    "org_level": {
+     "matched_org_rate": 0.5766,
+     "n": 3481,
+     "random_day_rate": 0.3295,
+     "signal_rate": 0.7906
+    },
+    "predictions": 3804,
+    "share_of_tenders_caught": 0.0604,
+    "tenders_caught": 1311,
+    "tenders_in_scope": 21710,
+    "value": 20000.0,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 808,
+    "hit_ci": [
+     0.1997,
+     0.2257
+    ],
+    "hit_rate": 0.2124,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.29,
+     "lift": 1.25,
+     "lo": 1.22
+    },
+    "lift_random_days": {
+     "hi": 2.48,
+     "lift": 2.36,
+     "lo": 2.24
+    },
+    "median_lead_days": 61.5,
+    "org_level": {
+     "matched_org_rate": 0.6337,
+     "n": 3481,
+     "random_day_rate": 0.3368,
+     "signal_rate": 0.794
+    },
+    "predictions": 3804,
+    "share_of_tenders_caught": 0.068,
+    "tenders_caught": 1545,
+    "tenders_in_scope": 22705,
+    "value": 0.0,
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 442,
+    "hit_ci": [
+     0.1064,
+     0.1268
+    ],
+    "hit_rate": 0.1162,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.32,
+     "lift": 1.27,
+     "lo": 1.23
+    },
+    "lift_random_days": {
+     "hi": 2.34,
+     "lift": 2.22,
+     "lo": 2.11
+    },
+    "median_lead_days": 144.5,
+    "org_level": {
+     "matched_org_rate": 0.5722,
+     "n": 3481,
+     "random_day_rate": 0.3278,
+     "signal_rate": 0.7271
+    },
+    "predictions": 3804,
+    "share_of_tenders_caught": 0.0244,
+    "tenders_caught": 470,
+    "tenders_in_scope": 19289,
+    "value": 216000.0,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 785,
+    "hit_ci": [
+     0.1938,
+     0.2195
+    ],
+    "hit_rate": 0.2064,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.41,
+     "lift": 1.37,
+     "lo": 1.32
+    },
+    "lift_random_days": {
+     "hi": 2.52,
+     "lift": 2.39,
+     "lo": 2.28
+    },
+    "median_lead_days": 58.0,
+    "org_level": {
+     "matched_org_rate": 0.5765,
+     "n": 3481,
+     "random_day_rate": 0.3294,
+     "signal_rate": 0.7889
+    },
+    "predictions": 3804,
+    "share_of_tenders_caught": 0.0541,
+    "tenders_caught": 1152,
+    "tenders_in_scope": 21289,
+    "value": 40000.0,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 808,
+    "hit_ci": [
+     0.1997,
+     0.2257
+    ],
+    "hit_rate": 0.2124,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.29,
+     "lift": 1.25,
+     "lo": 1.22
+    },
+    "lift_random_days": {
+     "hi": 2.48,
+     "lift": 2.36,
+     "lo": 2.24
+    },
+    "median_lead_days": 61.5,
+    "org_level": {
+     "matched_org_rate": 0.6337,
+     "n": 3481,
+     "random_day_rate": 0.3368,
+     "signal_rate": 0.794
+    },
+    "predictions": 3804,
+    "share_of_tenders_caught": 0.068,
+    "tenders_caught": 1545,
+    "tenders_in_scope": 22705,
+    "value": 0.0,
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "raise the smallest tender that counts: predict only large tenders",
+   "fewer_misses": "lower the smallest tender that counts: small purchases count as hits too",
+   "knob": "min_tender_value",
+   "label": "smallest tender lot that counts"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: the code is not in tenders before the signal (461 of 1272 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 2.39 (95% interval 2.28 to 2.52) over a baseline of 33%; need 1.5 with the lower end above 1.2)",
+  "fails: signal really ahead of the tender (31% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%))"
+ ],
+ "window_days": [
+  0,
+  540
+ ]
+}

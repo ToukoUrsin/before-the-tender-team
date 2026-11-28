@@ -1,0 +1,7 @@
+# maintenance-end-device-service-notices
+- Events: 'sig' list of /bulk2/runs/prompthack-viran/work/maintenance-end/join.json (script signals/proof/maintenance-end/join.py): 2,777 maintenance/service notices naming a device class.
+- Date = TED publication date; event.id = TED number of the service notice.
+- Earlier claim: raw same-buyer same-class rate 929/2,777 (33%) judged meaningless by hand check; strict test 5 hits, 0 true. The write-up calls the original rule not supported.
+- Rule here: supply competition (CPV 33 or 38) of the same buyer whose text matches the class regex, within 730 days. No baseline was given earlier; big hospitals tender CTs and MRIs all the time.
+- Skeptic: the class regex has short tokens (CT, PET, SEM, Synergy, Infinity) that match unrelated text; look-aheads of the original regex were removed to keep it portable. Not converted: the 133 direct awards with end-of-life wording (mirror_sig.json; mostly the replacement purchase itself) and the 33 maintenance contracts with an end date (forward.json; a forward list without a test).
+- Bench (card written 16:57 UTC on 2026-11-28): DEAD. 535 of 2777 signals scoreable; a matching tender followed 46% (248/535); same organisations on random days 45%; lift 1.04 (0.91 to 1.18); median lead 160.5 days. Difference from the earlier claim: earlier raw 33% (929/2,777) judged meaningless by hand; bench 46% (248/535) vs 45% on random days (lift 1.04): agrees, the rule is dead.

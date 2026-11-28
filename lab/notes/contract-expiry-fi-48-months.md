@@ -1,0 +1,7 @@
+# contract-expiry-fi-48-months
+- Events: /tmp/viran-b-data/expmatch.json (141 candidates) built by /tmp/viran-b-scripts/expiry.py and expmatch.py from /tmp/viran-b-data/cn_FIN_20210101.json.
+- Date = TED publication date of the old contract notice (2021-01 to 2022-11) (the signal was public then); expected_date = publication + 48 x 30.44 days, as in expmatch.py.
+- Earlier claim: 11 confirmed re-tenders with median error 46 days, about 8% of candidates. The 11 were confirmed by hand; the script's own count was any same-CPV5 notice of the buyer two or more years later.
+- Join is by organisation; the Finnish business ID is in event.org_id (e.g. 0203026-2) and the name was looked up from that ID in the TED copy. Only the first CPV of the old notice is carried in event.cpv.
+- Skeptic: the old notices predate the tender corpus, which is fine because only the re-tender has to be in it. Many 48-month frameworks are re-tendered by a joint procurement company under another ID.
+- Bench (card written 16:59 UTC on 2026-11-28): PARTIAL. 114 of 141 signals scoreable; a matching tender followed 43% (49/114); same organisations on random days 37%; lift 1.16 (0.84 to 1.59); median lead 1333.0 days. Difference from the earlier claim: earlier 'about 8%' with 11 confirmed re-tenders (median error 46 days); bench 43% (49/114) have a same-CPV5 notice within 180 days of the computed end, the same as on random days (37%; lift 1.16): at CPV5 level the end date adds nothing over routine.

@@ -1,0 +1,672 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 2.92,
+   "lift": 1.19,
+   "lo": 0.49
+  },
+  "lift_vs_random_days": {
+   "hi": 2.05,
+   "lift": 1.0,
+   "lo": 0.49
+  },
+  "matched_orgs_same_days": 0.8,
+  "matched_orgs_used": 11,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 1.0,
+  "same_orgs_window_before": 1.0,
+  "signals_compared": 2
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "only signals already matched to a tender: no hit rate can be computed",
+   "ok": false
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "2 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "100%, 95% interval 34% to 100% (lower end must reach 10%); not a hit rate, the list holds only signals someone already matched",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.00 (95% interval 0.49 to 2.05) over a baseline of 100%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.19 (95% interval 0.49 to 2.92) over a baseline of 80%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "4 of 4 dates are estimates; scored 1 days later, the latest day they can have become public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 885.5 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2021-08-14: before 100% (1 of 1), after 100% (1 of 1); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": {
+  "baseline": null,
+  "hit_rate": null,
+  "median_lead_days": 862,
+  "n_signals": 4,
+  "text": "groundworks rule fires on 4 of 4 vegetated sites; Assi imaging calls 838, 839, 885, 936 days after the bare-soil scene (n=1 hospital); rate cannot be measured; the published opening date predicts better",
+  "verdict": "PARTIAL",
+  "where": "signals_summary.csv row satellite-construction; satellite-construction.md; AUDIT.md section 3 (Assi)"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 322,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 25,
+  "in_viran_dataset": {
+   "caught": 10,
+   "tenders_in_scope": 17
+  },
+  "missed": 66,
+  "period": [
+   "2018-06-03",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FIN",
+    "DNK"
+   ]
+  },
+  "share_caught": 0.2747,
+  "tenders_in_scope": 91
+ },
+ "demand": "new",
+ "example_signals_without_tender": [],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-26",
+   "notice": "ted:822025-2026",
+   "tender": "Rammeaftale vedrørende levering, installation og idriftsættelse af Photon Counting CT-skannere (PCCT) Delaftale 1 & 2.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/822025-2026"
+  },
+  {
+   "date": "2026-11-20",
+   "notice": "ted:808583-2026",
+   "tender": "Genudbud - Fællesregional rammeaftale på kompakte C-buer",
+   "url": "https://ted.europa.eu/en/notice/-/detail/808583-2026"
+  },
+  {
+   "date": "2026-11-19",
+   "notice": "ted:806577-2026",
+   "tender": "Fællesregional rammeaftale på kompakte mobile C-buer",
+   "url": "https://ted.europa.eu/en/notice/-/detail/806577-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Kanta-Hämeen hyvinvointialue",
+    "date": "2023-09-28",
+    "days_after_signal": 775,
+    "in_viran_dataset": false,
+    "notice": "ted:583551-2023",
+    "tender": "Ultraäänilaitteiden hankinta Kanta-Hämeen hyvinvointialueelle",
+    "url": "https://ted.europa.eu/en/notice/-/detail/583551-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If Sentinel-2 shows groundworks starting on a hospital plot, expect the owner's competition notices for imaging equipment (CPV 3311) 730 to 1,100 days later. Window closes 2024-08-18.",
+   "saw": {
+    "date": "2021-08-14",
+    "identifier": null,
+    "organisation": "Kanta-Hämeen hyvinvointialue",
+    "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a",
+    "what": "Assi hospital, Hämeenlinna: forest cleared between scenes 2021-07-26 and 2021-08-13"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "HUS-yhtymä",
+    "date": "2026-03-11",
+    "days_after_signal": 996,
+    "in_viran_dataset": true,
+    "notice": "v:hilma:FI:43232_20260311",
+    "tender": "Angiografialaitteistot (1+3 kpl) HUS Sydän- ja keuhkokeskukseen vuosille 2026-2030",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/28800/enotice/43232/"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If Sentinel-2 shows groundworks starting on a hospital plot, expect the owner's competition notices for imaging equipment (CPV 3311) 730 to 1,100 days later. Window closes 2026-06-23.",
+   "saw": {
+    "date": "2023-06-19",
+    "identifier": null,
+    "organisation": "Helsingin kaupunki",
+    "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a",
+    "what": "Laakso hospital, Helsinki: plot bare between scenes 2022-09-09 and 2023-06-18"
+   }
+  }
+ ],
+ "family": "satellite-construction",
+ "hit_rate": {
+  "came_true": 2,
+  "ci95": [
+   0.3424,
+   1.0
+  ],
+  "of": 2,
+  "rate": 1.0
+ },
+ "id": "satellite-groundworks-hospitals",
+ "idea": "When satellite images show the ground being cleared for a new hospital, the imaging tenders for it follow about two and a half years later.",
+ "join": "org",
+ "lead_days": {
+  "all_links_median": 886.0,
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 2,
+    "to": null
+   }
+  ],
+  "median": 885.5,
+  "n": 2,
+  "p10": 797.1,
+  "p25": 830.2,
+  "p75": 940.8,
+  "p90": 973.9,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 1,
+   "rate": 1.0,
+   "with_matching_tender": 1
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 4,
+  "signals_with_any_linked_tender": 4,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 4,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 4,
+  "resolved": 4
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 1,
+   "hit_ci": [
+    0.2065,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 3.1,
+    "lift": 1.0,
+    "lo": 0.32
+   },
+   "median_lead_days": 996.0,
+   "predictions": 1
+  },
+  "before": {
+   "came_true": 1,
+   "hit_ci": [
+    0.2065,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 3.1,
+    "lift": 1.0,
+    "lo": 0.32
+   },
+   "median_lead_days": 775.0,
+   "predictions": 1
+  },
+  "cut_date": "2021-08-14",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If Sentinel-2 shows groundworks starting on a hospital plot, expect the owner's competition notices for imaging equipment (CPV 3311) 730 to 1,100 days later.",
+ "signal_file": "lab/signals/existing/satellite-groundworks-hospitals.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": false,
+  "dates_estimated": 4,
+  "estimated_dates_scored_days_later": 1,
+  "first": "2018-06-03",
+  "in_file": 4,
+  "last": "2023-06-19",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "The 4 sites (of 9 hand-picked finished or ongoing hospital projects) where the groundworks rule fired; on the other 5 (Nova, Kainuu, Gødstrup, Aalborg, Køge) the plot was already bare or a whole campus, so there is no event. Sites were chosen because they were known projects. Two events (2018, 2020) predate the tender corpus, though part of their window falls inside it. Owner organisations were assigned by hand. The wider lane (w3-satellite-wide, 27 OpenStreetMap hospital sites and other building types) was still running and has no owner organisations yet, so it is not converted.",
+  "scoreable": 2,
+  "usable": 4
+ },
+ "source": {
+  "date_late_by_days": 1,
+  "date_late_why": "scene published within about a day of acquisition",
+  "how_dated": "acquisition date of the first bare-soil scene; ESA publishes scenes within about a day, but the archive copies the earlier run cites were created in 2026",
+  "name": "Sentinel-2 L2A scenes over hand-picked hospital building sites (Element84 STAC API)",
+  "url": "https://earth-search.aws.element84.com/v1"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "3311"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Groundworks for a new hospital seen in Sentinel-2 images",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0945,
+     0.9055
+    ],
+    "hit_rate": 0.5,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.76,
+     "lift": 0.71,
+     "lo": 0.18
+    },
+    "lift_random_days": {
+     "hi": 2.4,
+     "lift": 0.66,
+     "lo": 0.18
+    },
+    "median_lead_days": 775.0,
+    "org_level": {
+     "matched_org_rate": 0.8,
+     "n": 2,
+     "random_day_rate": 0.8929,
+     "signal_rate": 0.5
+    },
+    "predictions": 2,
+    "share_of_tenders_caught": 0.1648,
+    "tenders_caught": 15,
+    "tenders_in_scope": 91,
+    "value": 950,
+    "window_days": [
+     730,
+     950
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.3424,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.92,
+     "lift": 1.19,
+     "lo": 0.49
+    },
+    "lift_random_days": {
+     "hi": 2.05,
+     "lift": 1.0,
+     "lo": 0.49
+    },
+    "median_lead_days": 885.5,
+    "org_level": {
+     "matched_org_rate": 0.8,
+     "n": 2,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 2,
+    "share_of_tenders_caught": 0.2308,
+    "tenders_caught": 21,
+    "tenders_in_scope": 91,
+    "value": 1025,
+    "window_days": [
+     730,
+     1025
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.3424,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.92,
+     "lift": 1.19,
+     "lo": 0.49
+    },
+    "lift_random_days": {
+     "hi": 2.05,
+     "lift": 1.0,
+     "lo": 0.49
+    },
+    "median_lead_days": 885.5,
+    "org_level": {
+     "matched_org_rate": 0.8,
+     "n": 2,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 2,
+    "share_of_tenders_caught": 0.2747,
+    "tenders_caught": 25,
+    "tenders_in_scope": 91,
+    "value": 1100,
+    "window_days": [
+     730,
+     1100
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.2065,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 4.21,
+     "lift": 1.15,
+     "lo": 0.32
+    },
+    "lift_random_days": null,
+    "median_lead_days": 775.0,
+    "org_level": {
+     "matched_org_rate": 0.8,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 1,
+    "share_of_tenders_caught": 0.3736,
+    "tenders_caught": 34,
+    "tenders_in_scope": 91,
+    "value": 1450,
+    "window_days": [
+     730,
+     1450
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.2065,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 4.21,
+     "lift": 1.15,
+     "lo": 0.32
+    },
+    "lift_random_days": null,
+    "median_lead_days": 775.0,
+    "org_level": {
+     "matched_org_rate": 0.8,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 1,
+    "share_of_tenders_caught": 0.5055,
+    "tenders_caught": 46,
+    "tenders_in_scope": 91,
+    "value": 1800,
+    "window_days": [
+     730,
+     1800
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.8462,
+    "tenders_caught": 77,
+    "tenders_in_scope": 91,
+    "value": 2700,
+    "window_days": [
+     730,
+     2700
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0945,
+     0.9055
+    ],
+    "hit_rate": 0.5,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.76,
+     "lift": 0.71,
+     "lo": 0.18
+    },
+    "lift_random_days": {
+     "hi": 2.4,
+     "lift": 0.66,
+     "lo": 0.18
+    },
+    "median_lead_days": 775.0,
+    "org_level": {
+     "matched_org_rate": 0.8,
+     "n": 2,
+     "random_day_rate": 0.8929,
+     "signal_rate": 0.5
+    },
+    "predictions": 2,
+    "share_of_tenders_caught": 0.1648,
+    "tenders_caught": 15,
+    "tenders_in_scope": 91,
+    "value": 950,
+    "window_days": [
+     730,
+     950
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.3424,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.92,
+     "lift": 1.19,
+     "lo": 0.49
+    },
+    "lift_random_days": {
+     "hi": 2.05,
+     "lift": 1.0,
+     "lo": 0.49
+    },
+    "median_lead_days": 885.5,
+    "org_level": {
+     "matched_org_rate": 0.8,
+     "n": 2,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 2,
+    "share_of_tenders_caught": 0.2747,
+    "tenders_caught": 25,
+    "tenders_in_scope": 91,
+    "value": 1100,
+    "window_days": [
+     730,
+     1100
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.2065,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 4.21,
+     "lift": 1.15,
+     "lo": 0.32
+    },
+    "lift_random_days": null,
+    "median_lead_days": 775.0,
+    "org_level": {
+     "matched_org_rate": 0.8,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 1,
+    "share_of_tenders_caught": 0.5055,
+    "tenders_caught": 46,
+    "tenders_in_scope": 91,
+    "value": 1800,
+    "window_days": [
+     730,
+     1800
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how late after groundworks we still count"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: complete signal list (only signals already matched to a tender: no hit rate can be computed)",
+  "fails: enough signals (2 scoreable signals (need 30))",
+  "fails: hit rate (100%, 95% interval 34% to 100% (lower end must reach 10%); not a hit rate, the list holds only signals someone already matched)",
+  "fails: beats the same organisations on random days (lift 1.00 (95% interval 0.49 to 2.05) over a baseline of 100%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.19 (95% interval 0.49 to 2.92) over a baseline of 80%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2021-08-14: before 100% (1 of 1), after 100% (1 of 1); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  730,
+  1100
+ ]
+}

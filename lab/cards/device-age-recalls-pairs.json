@@ -1,0 +1,722 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.9,
+   "lift": 1.06,
+   "lo": 0.59
+  },
+  "lift_vs_random_days": {
+   "hi": 2.56,
+   "lift": 1.24,
+   "lo": 0.6
+  },
+  "matched_orgs_same_days": 0.9333,
+  "matched_orgs_used": 40,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.7778,
+  "same_orgs_window_before": 1.0,
+  "signals_compared": 3
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "only signals already matched to a tender: no hit rate can be computed",
+   "ok": false
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "3 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "100%, 95% interval 44% to 100% (lower end must reach 10%); not a hit rate, the list holds only signals someone already matched",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.24 (95% interval 0.60 to 2.56) over a baseline of 78%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.06 (95% interval 0.59 to 1.90) over a baseline of 93%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 6.0 days (need 30)",
+   "ok": false
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-08-13: before 100% (3 of 3), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": {
+  "baseline": null,
+  "hit_rate": null,
+  "median_lead_days": null,
+  "n_signals": null,
+  "text": "recalls, radiation-licence registers and screening decrees dead or weak; EOS propagation 'works': Artis zee 4 later tenders by other buyers within 8-432 days, Allura Xper 2-3 within 73-219 days (8 pairs)",
+  "verdict": "PARTIAL",
+  "where": "signals/proof/device-age-recalls.md"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 47354,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 646,
+  "in_viran_dataset": {
+   "caught": 36,
+   "tenders_in_scope": 55
+  },
+  "missed": 324,
+  "period": [
+   "2024-08-13",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "BEL",
+    "DEU",
+    "EST",
+    "FIN"
+   ]
+  },
+  "share_caught": 0.666,
+  "tenders_in_scope": 970
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-26",
+   "notice": "ted:821109-2026",
+   "tender": "Patoloogialabori kemikaalid ja tarvikud",
+   "url": "https://ted.europa.eu/en/notice/-/detail/821109-2026"
+  },
+  {
+   "date": "2026-11-25",
+   "notice": "ted:818573-2026",
+   "tender": "Uroloogiliste protseduuride vahendite ostmine",
+   "url": "https://ted.europa.eu/en/notice/-/detail/818573-2026"
+  },
+  {
+   "date": "2026-11-24",
+   "notice": "v:rhr:EE:d2b383c0-b324-4706-a000-c35fc8d1e80c",
+   "tender": "Uroloogiliste protseduuride vahendite ostmine",
+   "url": "https://riigihanked.riik.ee/rhr-web/#/procurement/11106924/general-info"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Caritas Gesundheit Berlin gGmbH",
+    "date": "2024-08-19",
+    "days_after_signal": 6,
+    "in_viran_dataset": false,
+    "notice": "ted:494271-2024",
+    "tender": "Volumen-CT",
+    "url": "https://ted.europa.eu/en/notice/-/detail/494271-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a notice states a device model is end of service, expect replacement competitions from other owners within 540 days. Window closes 2026-02-04.",
+   "saw": {
+    "date": "2024-08-13",
+    "identifier": null,
+    "organisation": "Caritas Gesundheit Berlin gGmbH",
+    "url": "https://ted.europa.eu/en/notice/-/detail/485779-2024",
+    "what": "2024-08-13 | [485779-2024](https://ted.europa.eu/en/notice/-/detail/485779-2024) OUH: Allura Xper FD20 EOS 1.1.2025 | object: Erweiterung Linksherzkathetermessplatz 1"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Centre Hospitalier Universitaire Dinant Godinne Sainte-Elisabeth - UCL Namur",
+    "date": "2024-08-16",
+    "days_after_signal": 3,
+    "in_viran_dataset": false,
+    "notice": "ted:494067-2024",
+    "tender": "Accord cadre pour l'acquisition, l'installation et la maintenance d'arceaux chirurgicaux",
+    "url": "https://ted.europa.eu/en/notice/-/detail/494067-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a notice states a device model is end of service, expect replacement competitions from other owners within 540 days. Window closes 2026-02-04.",
+   "saw": {
+    "date": "2024-08-13",
+    "identifier": null,
+    "organisation": "Centre Hospitalier Universitaire Dinant Godinne Sainte-Elisabeth - UCL Namur",
+    "url": "https://ted.europa.eu/en/notice/-/detail/485779-2024",
+    "what": "2024-08-13 | [485779-2024](https://ted.europa.eu/en/notice/-/detail/485779-2024) | object: La fourniture, la livraison, l’installation, la mise en service, la formation et la maintenance d’une salle de radiologie interventionnelle à détecteur plan destinée aux examens diagnostiques et interventionne"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "sihtasutus Tartu Ülikooli Kliinikum",
+    "date": "2024-08-21",
+    "days_after_signal": 8,
+    "in_viran_dataset": false,
+    "notice": "ted:502486-2024",
+    "tender": "Diagnostikumide ostmine hingamisteede nakkustekitajate ning nahaseente paneelide\nteostamiseks NAT testsüsteemiga koos teostamisvõimaluse ning hooldus- ja remonttööde tellimisega",
+    "url": "https://ted.europa.eu/en/notice/-/detail/502486-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a notice states a device model is end of service, expect replacement competitions from other owners within 540 days. Window closes 2026-02-04.",
+   "saw": {
+    "date": "2024-08-13",
+    "identifier": null,
+    "organisation": "sihtasutus Tartu Ülikooli Kliinikum",
+    "url": "https://ted.europa.eu/en/notice/-/detail/485779-2024",
+    "what": "2024-08-13 | [485779-2024](https://ted.europa.eu/en/notice/-/detail/485779-2024) | object: Angiograafi ostmine"
+   }
+  }
+ ],
+ "family": "device-age-recalls",
+ "hit_rate": {
+  "came_true": 3,
+  "ci95": [
+   0.4385,
+   1.0
+  ],
+  "of": 3,
+  "rate": 1.0
+ },
+ "id": "device-age-recalls-pairs",
+ "idea": "A dated statement that a device model is end of service, recalled or past its age predicts a replacement tender.",
+ "join": "org",
+ "lead_days": {
+  "all_links_median": 8.0,
+  "histogram": [
+   {
+    "from": 0,
+    "n": 2,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 1,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 6.0,
+  "n": 3,
+  "p10": 3.6,
+  "p25": 4.5,
+  "p75": 7.0,
+  "p90": 7.6,
+  "share_30_days_or_more": 0.0,
+  "share_90_days_or_more": 0.0
+ },
+ "leakage": {
+  "hits_within_7_days": 2,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 3,
+   "rate": 1.0,
+   "with_matching_tender": 3
+  },
+  "share_hits_within_7_days": 0.667,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 8,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 8,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 8,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 8,
+  "resolved": 8
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    null,
+    null
+   ],
+   "hit_rate": null,
+   "lift_random_days": null,
+   "median_lead_days": null,
+   "predictions": 0
+  },
+  "before": {
+   "came_true": 3,
+   "hit_ci": [
+    0.4385,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 2.56,
+    "lift": 1.24,
+    "lo": 0.6
+   },
+   "median_lead_days": 6.0,
+   "predictions": 3
+  },
+  "cut_date": "2024-08-13",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a notice states a device model is end of service, expect replacement competitions from other owners within 540 days.",
+ "signal_file": "lab/signals/existing/device-age-recalls-pairs.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": false,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2024-08-13",
+  "in_file": 8,
+  "last": "2025-06-18",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Only signals that the earlier run had already matched to a tender: 8 distinct signals from the 8 pairs of this family in submission/proof_table.csv (0 rows dropped for lack of a usable date or buyer). Hits only, so no hit rate can be read from this file. The complete owner list is in eos-contagion-owners.",
+  "scoreable": 3,
+  "usable": 8
+ },
+ "source": {
+  "how_dated": "publication date of the statement",
+  "name": "TED notices stating end of service for a model; recall and regulator registers",
+  "url": "https://ted.europa.eu/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "33"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition",
+   "direct_award_prenotice",
+   "result"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "End-of-service statements, recalls and device age (matched pairs)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.6756,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.02,
+     "lift": 1.67,
+     "lo": 0.92
+    },
+    "lift_random_days": {
+     "hi": 3.36,
+     "lift": 1.78,
+     "lo": 0.94
+    },
+    "median_lead_days": 8.0,
+    "org_level": {
+     "matched_org_rate": 0.575,
+     "n": 8,
+     "random_day_rate": 0.5337,
+     "signal_rate": 1.0
+    },
+    "predictions": 8,
+    "share_of_tenders_caught": 0.1495,
+    "tenders_caught": 145,
+    "tenders_in_scope": 970,
+    "value": 135,
+    "window_days": [
+     0,
+     135
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.6756,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.13,
+     "lift": 1.35,
+     "lo": 0.86
+    },
+    "lift_random_days": {
+     "hi": 2.85,
+     "lift": 1.61,
+     "lo": 0.91
+    },
+    "median_lead_days": 8.0,
+    "org_level": {
+     "matched_org_rate": 0.725,
+     "n": 8,
+     "random_day_rate": 0.5979,
+     "signal_rate": 1.0
+    },
+    "predictions": 8,
+    "share_of_tenders_caught": 0.3237,
+    "tenders_caught": 314,
+    "tenders_in_scope": 970,
+    "value": 270,
+    "window_days": [
+     0,
+     270
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.6756,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.92,
+     "lift": 1.27,
+     "lo": 0.84
+    },
+    "lift_random_days": {
+     "hi": 2.66,
+     "lift": 1.54,
+     "lo": 0.9
+    },
+    "median_lead_days": 8.0,
+    "org_level": {
+     "matched_org_rate": 0.775,
+     "n": 8,
+     "random_day_rate": 0.6259,
+     "signal_rate": 1.0
+    },
+    "predictions": 8,
+    "share_of_tenders_caught": 0.4948,
+    "tenders_caught": 480,
+    "tenders_in_scope": 970,
+    "value": 405,
+    "window_days": [
+     0,
+     405
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.4385,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.9,
+     "lift": 1.06,
+     "lo": 0.59
+    },
+    "lift_random_days": {
+     "hi": 2.56,
+     "lift": 1.24,
+     "lo": 0.6
+    },
+    "median_lead_days": 6.0,
+    "org_level": {
+     "matched_org_rate": 0.9333,
+     "n": 3,
+     "random_day_rate": 0.7778,
+     "signal_rate": 1.0
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.666,
+    "tenders_caught": 646,
+    "tenders_in_scope": 970,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.4385,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.9,
+     "lift": 1.06,
+     "lo": 0.59
+    },
+    "lift_random_days": {
+     "hi": 1.8,
+     "lift": 1.03,
+     "lo": 0.59
+    },
+    "median_lead_days": 6.0,
+    "org_level": {
+     "matched_org_rate": 0.9333,
+     "n": 3,
+     "random_day_rate": 0.963,
+     "signal_rate": 1.0
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.8948,
+    "tenders_caught": 868,
+    "tenders_in_scope": 970,
+    "value": 810,
+    "window_days": [
+     0,
+     810
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.9134,
+    "tenders_caught": 886,
+    "tenders_in_scope": 970,
+    "value": 1080,
+    "window_days": [
+     0,
+     1080
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.9134,
+    "tenders_caught": 886,
+    "tenders_in_scope": 970,
+    "value": 1620,
+    "window_days": [
+     0,
+     1620
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.6756,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.13,
+     "lift": 1.35,
+     "lo": 0.86
+    },
+    "lift_random_days": {
+     "hi": 2.85,
+     "lift": 1.61,
+     "lo": 0.91
+    },
+    "median_lead_days": 8.0,
+    "org_level": {
+     "matched_org_rate": 0.725,
+     "n": 8,
+     "random_day_rate": 0.5979,
+     "signal_rate": 1.0
+    },
+    "predictions": 8,
+    "share_of_tenders_caught": 0.3237,
+    "tenders_caught": 314,
+    "tenders_in_scope": 970,
+    "value": 270,
+    "window_days": [
+     0,
+     270
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.4385,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.9,
+     "lift": 1.06,
+     "lo": 0.59
+    },
+    "lift_random_days": {
+     "hi": 2.56,
+     "lift": 1.24,
+     "lo": 0.6
+    },
+    "median_lead_days": 6.0,
+    "org_level": {
+     "matched_org_rate": 0.9333,
+     "n": 3,
+     "random_day_rate": 0.7778,
+     "signal_rate": 1.0
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.666,
+    "tenders_caught": 646,
+    "tenders_in_scope": 970,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.9134,
+    "tenders_caught": 886,
+    "tenders_in_scope": 970,
+    "value": 1080,
+    "window_days": [
+     0,
+     1080
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: complete signal list (only signals already matched to a tender: no hit rate can be computed)",
+  "fails: enough signals (3 scoreable signals (need 30))",
+  "fails: hit rate (100%, 95% interval 44% to 100% (lower end must reach 10%); not a hit rate, the list holds only signals someone already matched)",
+  "fails: beats the same organisations on random days (lift 1.24 (95% interval 0.60 to 2.56) over a baseline of 78%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.06 (95% interval 0.59 to 1.90) over a baseline of 93%; need 1.5 with the lower end above 1.2)",
+  "fails: lead time (median 6.0 days (need 30))",
+  "fails: holds after the cut date (cut 2024-08-13: before 100% (3 of 3), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  540
+ ]
+}

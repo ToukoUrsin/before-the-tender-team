@@ -1,0 +1,11 @@
+# de-excellence-clusters-equipment (fresh idea, never measured before)
+
+- Idea a salesperson would voice: "they just won a Cluster of Excellence, they will be equipping labs".
+- Events: the official list of the 70 Clusters of Excellence selected on 22 May 2025 (https://www.dfg.de/resource/blob/357306/250522-exstra-liste-karte-exc.pdf; saved as /bulk2/runs/prompthack-viran/work/w3-lab/C/exc_dl/exc_de.pdf and exc_de.txt, builder exc_build.py). One event per applicant university of each cluster: 106 events, 43 universities. Check: 43 + 18 + 9 = 70 clusters, as the press release says.
+- Date: 22 May 2025, the day of the decision and of the joint DFG / Wissenschaftsrat press release; date_basis "published". Money flows from 1 January 2026.
+- No amounts in the list, so value_eur is empty; the knob is the number of universities sharing the cluster (one / up to two / all).
+- Organisation: the university's full German name as in the list; aliases are the short names and the TED buyer-name variants found in the TED copy (including "Freistaat Bayern, vertreten durch die Universität ..."), university hospitals and state building agencies excluded.
+- Earlier claim: none (fresh).
+- Skeptic: (1) one decision day, so no out-of-time check is possible; (2) 45 of the 70 clusters are renewals of clusters running since 2019, which weakens "new money"; (3) large German universities publish CPV 38 tenders all year, so the baseline is high; (4) the same university appears up to 6 times (Bonn, LMU, TUM), events are not independent; (5) funding starts 1 Jan 2026, so tenders in 2025 cannot be paid from the cluster.
+- Bench (28 Nov 2026 16:34 UTC): DEAD. 79 scoreable of 106 signals, 76 came true (96%); the same organisations on random days: 90% (lift 1.06, interval 0.98 to 1.16); matched organisations without the signal: 81% (lift 1.19); median lead 97.0 days; hits within 7 days 0%; out-of-time check: not possible (no signals after the cut date). Difference from the earlier claim: none to compare (fresh); a few points above the random-day rate, one decision day only, so no out-of-time check.
+- Join check: by name and aliases 43 of 43 universities resolve (all by exact name); no org_id used.

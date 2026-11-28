@@ -1,0 +1,7 @@
+# calendar-opening-dates
+- Events: parsed from the cases table of signals/proof/calendar-and-events.md (facility, opening month T, earliest dated opening statement), buyer and signal URL taken from the matching rows of submission/proof_table.csv.
+- events_complete=false: 9 of 12 hand-picked facilities (Gødstrup, Stavanger, Nordsjælland have no dated opening statement); no register of opening dates was used. Owner organisations assigned by hand; signal URLs are the ones listed in calendar-and-events.md.
+- Date = earliest dated statement of the opening date held by the earlier run; several facilities had most of their tenders BEFORE that statement (Assi: 5 of 8), which the bench will show as tenders before the signal.
+- Earlier claim: timing by equipment class relative to opening; 20 pairs with the statement first, median 611 days. No forward rate.
+- Many of the tenders are on Doffin and Hilma, not TED, so the TED corpus sees only part of them. The rule here has no building-name filter.
+- Bench (card written 16:58 UTC on 2026-11-28): PARTIAL. 2 of 9 signals scoreable; a matching tender followed 100% (2/2); same organisations on random days 100%; lift 1.00 (0.49 to 2.05); median lead 7.5 days. Difference from the earlier claim: earlier a timing table (median 611 days), no rate; bench has 2 scoreable signals out of 9: nothing measurable. Most tenders are on Doffin/Hilma or predate the statement.

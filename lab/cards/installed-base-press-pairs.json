@@ -1,0 +1,757 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.42,
+   "lift": 1.03,
+   "lo": 0.75
+  },
+  "lift_vs_random_days": {
+   "hi": 1.34,
+   "lift": 1.0,
+   "lo": 0.75
+  },
+  "matched_orgs_same_days": 0.9667,
+  "matched_orgs_used": 38,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 1.0,
+  "same_orgs_window_before": 1.0,
+  "signals_compared": 6
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "only signals already matched to a tender: no hit rate can be computed",
+   "ok": false
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "6 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "100%, 95% interval 61% to 100% (lower end must reach 10%); not a hit rate, the list holds only signals someone already matched",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.00 (95% interval 0.75 to 1.34) over a baseline of 100%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.03 (95% interval 0.75 to 1.42) over a baseline of 97%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 27.0 days (need 30)",
+   "ok": false
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-04-05: before 100% (4 of 4), after 100% (2 of 2); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": {
+  "baseline": null,
+  "hit_rate": null,
+  "median_lead_days": 294,
+  "n_signals": null,
+  "text": "20 dated pairs with TED tenders; median 294 days from upload to first TED notice; installation press releases as a replacement clock: weak (no press release found for a unit later replaced)",
+  "verdict": "PARTIAL",
+  "where": "signals/proof/installed-base-press.md"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 16474,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 1813,
+  "in_viran_dataset": {
+   "caught": 10,
+   "tenders_in_scope": 11
+  },
+  "missed": 1713,
+  "period": [
+   "2023-03-22",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "CZE"
+   ]
+  },
+  "share_caught": 0.5142,
+  "tenders_in_scope": 3526
+ },
+ "demand": "both",
+ "example_signals_without_tender": [],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825074-2026",
+   "tender": "Systém pro přípravu parenterální výživy – OLO – 2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825074-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:827005-2026",
+   "tender": "Skiagrafický RTG systém pro RDG oddělení – Nemocnice Most, o.z.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/827005-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:827077-2026",
+   "tender": "Akumulátorové chirurgické vrtačky – Nemocnice Chomutov, o.z.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/827077-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Masarykův onkologický ústav",
+    "date": "2023-04-28",
+    "days_after_signal": 37,
+    "in_viran_dataset": false,
+    "notice": "ted:252342-2023",
+    "tender": "Hybridní SPECT/CT kamera",
+    "url": "https://ted.europa.eu/en/notice/-/detail/252342-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the Czech device commission publishes an opinion on a hospital's CT, MR, angiograph, linac or PET-CT request, expect the hospital's competition notice within 730 days. Window closes 2025-03-21.",
+   "saw": {
+    "date": "2023-03-22",
+    "identifier": null,
+    "organisation": "Masarykův onkologický ústav",
+    "url": "https://ppo.mzcr.cz/upload/files/jednani-22-2-2023-nove-kapacity-obnovy-stanovisko-masarykuv-onkologicky-ustav-linearni-urychlovac-lu-nova-kapacita-641abef610d23.pdf",
+    "what": "Masarykův onkologický ústav | object: Ozařovač pro radioterapii (lineární urychlovač)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Krajská zdravotní, a.s.",
+    "date": "2023-08-09",
+    "days_after_signal": 5,
+    "in_viran_dataset": false,
+    "notice": "ted:486302-2023",
+    "tender": "REACT – EU 98 – Soubor endoskopického vybavení pro vyšetření krku Nemocnice Most, o.z. II.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/486302-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the Czech device commission publishes an opinion on a hospital's CT, MR, angiograph, linac or PET-CT request, expect the hospital's competition notice within 730 days. Window closes 2025-08-03.",
+   "saw": {
+    "date": "2023-08-04",
+    "identifier": null,
+    "organisation": "Krajská zdravotní, a.s.",
+    "url": "https://ppo.mzcr.cz/upload/files/jednani-15-6-2023-obnovy-18-stanovisko-krajska-zdravotni-a-s-linearni-urychlovac-i-usti-nad-labem-obnova-64cd15e53611e.pdf",
+    "what": "Krajská zdravotní (Ústí nad Labem) | object: https://zakazky.kzcr.eu/contract_display_4424.html"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Fakultní nemocnice Plzeň",
+    "date": "2024-04-22",
+    "days_after_signal": 17,
+    "in_viran_dataset": false,
+    "notice": "ted:236201-2024",
+    "tender": "Dodávka operačního laseru – OČNÍ – 2024",
+    "url": "https://ted.europa.eu/en/notice/-/detail/236201-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the Czech device commission publishes an opinion on a hospital's CT, MR, angiograph, linac or PET-CT request, expect the hospital's competition notice within 730 days. Window closes 2026-04-05.",
+   "saw": {
+    "date": "2024-04-05",
+    "identifier": null,
+    "organisation": "Fakultní nemocnice Plzeň",
+    "url": "https://ppo.mzcr.cz/upload/files/jednani-6-brezna-2024-obnovy-4-stanovisko-pk-fakultni-nemocnice-plzen-multidetektorove-ct-660fd6b007bde.pdf",
+    "what": "FN Plzeň | object: FN Plzeň - dodávka multidetektorových CT Z2024 -"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Nemocnice Vyškov, příspěvková organizace",
+    "date": "2024-06-04",
+    "days_after_signal": 60,
+    "in_viran_dataset": false,
+    "notice": "ted:328089-2024",
+    "tender": "Nemocnice Vyškov - Dodávka multidetektorového počítačového tomografu (CT)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/328089-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the Czech device commission publishes an opinion on a hospital's CT, MR, angiograph, linac or PET-CT request, expect the hospital's competition notice within 730 days. Window closes 2026-04-05.",
+   "saw": {
+    "date": "2024-04-05",
+    "identifier": null,
+    "organisation": "Nemocnice Vyškov, příspěvková organizace",
+    "url": "https://ppo.mzcr.cz/upload/files/jednani-6-brezna-2024-obnovy-12-stanovisko-pk-nemocnice-vyskov-p-o-ct-660fd7020a0b0.pdf",
+    "what": "Nemocnice Vyškov | object: Nemocnice Vyškov - Dodávka multidetektorového počítačového tomografu (CT)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Masarykův onkologický ústav",
+    "date": "2024-07-12",
+    "days_after_signal": 8,
+    "in_viran_dataset": false,
+    "notice": "ted:420253-2024",
+    "tender": "Bevacizumab [2024–2026]",
+    "url": "https://ted.europa.eu/en/notice/-/detail/420253-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the Czech device commission publishes an opinion on a hospital's CT, MR, angiograph, linac or PET-CT request, expect the hospital's competition notice within 730 days. Window closes 2026-07-04.",
+   "saw": {
+    "date": "2024-07-04",
+    "identifier": null,
+    "organisation": "Masarykův onkologický ústav",
+    "url": "https://ppo.mzcr.cz/upload/files/jednani-14-cervna-2024-obnovy-39-stanovisko-pk-masarykuv-onkologicky-ustav-ct-simulator-6686a6f564298.pdf",
+    "what": "Masarykův onkologický ústav | object: CT simulátor [2025]"
+   }
+  }
+ ],
+ "family": "installed-base-press",
+ "hit_rate": {
+  "came_true": 6,
+  "ci95": [
+   0.6097,
+   1.0
+  ],
+  "of": 6,
+  "rate": 1.0
+ },
+ "id": "installed-base-press-pairs",
+ "idea": "A dated public opinion on a hospital's request to renew or add a big device comes before the tender.",
+ "join": "org",
+ "lead_days": {
+  "all_links_median": 8.5,
+  "histogram": [
+   {
+    "from": 0,
+    "n": 1,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 2,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 2,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 1,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 27.0,
+  "n": 6,
+  "p10": 6.5,
+  "p25": 10.2,
+  "p75": 54.2,
+  "p90": 81.0,
+  "share_30_days_or_more": 0.5,
+  "share_90_days_or_more": 0.167
+ },
+ "leakage": {
+  "hits_within_7_days": 1,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 6,
+   "rate": 1.0,
+   "with_matching_tender": 6
+  },
+  "share_hits_within_7_days": 0.167,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 20,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 15,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 15,
+  "resolved": 15
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 2,
+   "hit_ci": [
+    0.3424,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 2.05,
+    "lift": 1.0,
+    "lo": 0.49
+   },
+   "median_lead_days": 55.0,
+   "predictions": 2
+  },
+  "before": {
+   "came_true": 4,
+   "hit_ci": [
+    0.5101,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 1.51,
+    "lift": 1.0,
+    "lo": 0.66
+   },
+   "median_lead_days": 27.0,
+   "predictions": 4
+  },
+  "cut_date": "2024-04-05",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If the Czech device commission publishes an opinion on a hospital's CT, MR, angiograph, linac or PET-CT request, expect the hospital's competition notice within 730 days.",
+ "signal_file": "lab/signals/existing/installed-base-press-pairs.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": false,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2023-03-22",
+  "in_file": 20,
+  "last": "2026-05-21",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Only signals that the earlier run had already matched to a tender: 20 distinct signals from the 20 pairs of this family in submission/proof_table.csv (0 rows dropped for lack of a usable date or buyer). Hits only, so no hit rate can be read from this file. ",
+  "scoreable": 6,
+  "usable": 20
+ },
+ "source": {
+  "how_dated": "upload date of the opinion document",
+  "name": "Czech Ministry of Health device commission (Přístrojová komise) opinions; hospital press releases",
+  "url": "https://mzd.gov.cz/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "33"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Czech device commission opinions and installation press (matched pairs)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 17,
+    "hit_ci": [
+     0.6396,
+     0.9476
+    ],
+    "hit_rate": 0.85,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.16,
+     "lift": 0.92,
+     "lo": 0.73
+    },
+    "lift_random_days": {
+     "hi": 1.29,
+     "lift": 0.99,
+     "lo": 0.76
+    },
+    "median_lead_days": 8.0,
+    "org_level": {
+     "matched_org_rate": 0.93,
+     "n": 20,
+     "random_day_rate": 0.8576,
+     "signal_rate": 0.85
+    },
+    "predictions": 20,
+    "share_of_tenders_caught": 0.2048,
+    "tenders_caught": 722,
+    "tenders_in_scope": 3526,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 16,
+    "hit_ci": [
+     0.8064,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.26,
+     "lift": 1.06,
+     "lo": 0.9
+    },
+    "lift_random_days": {
+     "hi": 1.49,
+     "lift": 1.18,
+     "lo": 0.93
+    },
+    "median_lead_days": 15.0,
+    "org_level": {
+     "matched_org_rate": 0.9375,
+     "n": 16,
+     "random_day_rate": 0.8436,
+     "signal_rate": 1.0
+    },
+    "predictions": 16,
+    "share_of_tenders_caught": 0.3503,
+    "tenders_caught": 1235,
+    "tenders_in_scope": 3526,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 11,
+    "hit_ci": [
+     0.7412,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.22,
+     "lift": 1.02,
+     "lo": 0.85
+    },
+    "lift_random_days": {
+     "hi": 1.45,
+     "lift": 1.12,
+     "lo": 0.86
+    },
+    "median_lead_days": 36.0,
+    "org_level": {
+     "matched_org_rate": 0.9818,
+     "n": 11,
+     "random_day_rate": 0.8909,
+     "signal_rate": 1.0
+    },
+    "predictions": 11,
+    "share_of_tenders_caught": 0.462,
+    "tenders_caught": 1629,
+    "tenders_in_scope": 3526,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.6097,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.42,
+     "lift": 1.03,
+     "lo": 0.75
+    },
+    "lift_random_days": {
+     "hi": 1.34,
+     "lift": 1.0,
+     "lo": 0.75
+    },
+    "median_lead_days": 27.0,
+    "org_level": {
+     "matched_org_rate": 0.9667,
+     "n": 6,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 6,
+    "share_of_tenders_caught": 0.5142,
+    "tenders_caught": 1813,
+    "tenders_in_scope": 3526,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.3424,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.05,
+     "lift": 1.0,
+     "lo": 0.49
+    },
+    "lift_random_days": null,
+    "median_lead_days": 21.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 2,
+    "share_of_tenders_caught": 0.5743,
+    "tenders_caught": 2025,
+    "tenders_in_scope": 3526,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.5848,
+    "tenders_caught": 2062,
+    "tenders_in_scope": 3526,
+    "value": 1460,
+    "window_days": [
+     0,
+     1460
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.5848,
+    "tenders_caught": 2062,
+    "tenders_in_scope": 3526,
+    "value": 2190,
+    "window_days": [
+     0,
+     2190
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 16,
+    "hit_ci": [
+     0.8064,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.26,
+     "lift": 1.06,
+     "lo": 0.9
+    },
+    "lift_random_days": {
+     "hi": 1.49,
+     "lift": 1.18,
+     "lo": 0.93
+    },
+    "median_lead_days": 15.0,
+    "org_level": {
+     "matched_org_rate": 0.9375,
+     "n": 16,
+     "random_day_rate": 0.8436,
+     "signal_rate": 1.0
+    },
+    "predictions": 16,
+    "share_of_tenders_caught": 0.3503,
+    "tenders_caught": 1235,
+    "tenders_in_scope": 3526,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.6097,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.42,
+     "lift": 1.03,
+     "lo": 0.75
+    },
+    "lift_random_days": {
+     "hi": 1.34,
+     "lift": 1.0,
+     "lo": 0.75
+    },
+    "median_lead_days": 27.0,
+    "org_level": {
+     "matched_org_rate": 0.9667,
+     "n": 6,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 6,
+    "share_of_tenders_caught": 0.5142,
+    "tenders_caught": 1813,
+    "tenders_in_scope": 3526,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.5848,
+    "tenders_caught": 2062,
+    "tenders_in_scope": 3526,
+    "value": 1460,
+    "window_days": [
+     0,
+     1460
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: complete signal list (only signals already matched to a tender: no hit rate can be computed)",
+  "fails: enough signals (6 scoreable signals (need 30))",
+  "fails: hit rate (100%, 95% interval 61% to 100% (lower end must reach 10%); not a hit rate, the list holds only signals someone already matched)",
+  "fails: beats the same organisations on random days (lift 1.00 (95% interval 0.75 to 1.34) over a baseline of 100%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.03 (95% interval 0.75 to 1.42) over a baseline of 97%; need 1.5 with the lower end above 1.2)",
+  "fails: lead time (median 27.0 days (need 30))",
+  "fails: holds after the cut date (cut 2024-04-05: before 100% (4 of 4), after 100% (2 of 2); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

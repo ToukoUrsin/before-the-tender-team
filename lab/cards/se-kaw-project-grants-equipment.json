@@ -1,0 +1,769 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.9667,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.08,
+   "lift": 0.98,
+   "lo": 0.89
+  },
+  "lift_vs_random_days": {
+   "hi": 1.12,
+   "lift": 1.0,
+   "lo": 0.89
+  },
+  "matched_orgs_same_days": 0.9867,
+  "matched_orgs_used": 38,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.9667,
+  "same_orgs_window_before": 1.0,
+  "signals_compared": 30
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "30 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "97%, 95% interval 83% to 99% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.00 (95% interval 0.89 to 1.12) over a baseline of 97%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 0.98 (95% interval 0.89 to 1.08) over a baseline of 99%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 42.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-10-15: before 97% (29 of 30), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 7747,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 216,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 27
+  },
+  "missed": 140,
+  "period": [
+   "2024-10-15",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "SWE"
+   ]
+  },
+  "share_caught": 0.6067,
+  "tenders_in_scope": 356
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-10-15",
+   "happened": "no matching tender in the corpus by 2026-04-08",
+   "identifier": "KAW-P2024-08",
+   "organisation": "Naturhistoriska riksmuseet",
+   "url": "https://kaw.wallenberg.org/en/press/sek-835-million-grants-30-excellent-research-projects",
+   "what": "KAW project grant 2024, SEK 24,000,000 over five years: DarkTree: Charting the Dark Regions of the Insect Tree Using Computer Vision, Genomics, and Probabilistic Machine Learning"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-11",
+   "notice": "ted:783792-2026",
+   "tender": "Closed-cycle cryostat",
+   "url": "https://ted.europa.eu/en/notice/-/detail/783792-2026"
+  },
+  {
+   "date": "2026-11-11",
+   "notice": "ted:785149-2026",
+   "tender": "Dentalvaror och förbrukningsvaror",
+   "url": "https://ted.europa.eu/en/notice/-/detail/785149-2026"
+  },
+  {
+   "date": "2026-11-09",
+   "notice": "ted:775760-2026",
+   "tender": "Plant growth cabinets",
+   "url": "https://ted.europa.eu/en/notice/-/detail/775760-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Karolinska Institutet",
+    "date": "2024-11-26",
+    "days_after_signal": 42,
+    "in_viran_dataset": false,
+    "notice": "ted:720121-2024",
+    "tender": "System For Measuring Binding Kinetics Directly To Cells",
+    "url": "https://ted.europa.eu/en/notice/-/detail/720121-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Swedish university hosts a new Knut and Alice Wallenberg Foundation project grant, expect that university to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) 30 to 540 days after the round is announced. Window closes 2026-04-08.",
+   "saw": {
+    "date": "2024-10-15",
+    "identifier": "KAW-P2024-12",
+    "organisation": "Karolinska Institutet",
+    "url": "https://kaw.wallenberg.org/en/press/sek-835-million-grants-30-excellent-research-projects",
+    "what": "KAW project grant 2024, SEK 34,000,000 over five years: New chronic pain mechanisms: Spatiotemporal dynamics of dysregulated proteins in inflammatory pain"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Stockholms universitet",
+    "date": "2024-11-19",
+    "days_after_signal": 35,
+    "in_viran_dataset": false,
+    "notice": "ted:705120-2024",
+    "tender": "Cryostat",
+    "url": "https://ted.europa.eu/en/notice/-/detail/705120-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Swedish university hosts a new Knut and Alice Wallenberg Foundation project grant, expect that university to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) 30 to 540 days after the round is announced. Window closes 2026-04-08.",
+   "saw": {
+    "date": "2024-10-15",
+    "identifier": "KAW-P2024-25",
+    "organisation": "Stockholms universitet",
+    "url": "https://kaw.wallenberg.org/en/press/sek-835-million-grants-30-excellent-research-projects",
+    "what": "KAW project grant 2024, SEK 25,000,000 over five years: Rewriting Cosmic Reionization with Next-Generation Early Universe Observations"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Lunds universitet",
+    "date": "2024-11-28",
+    "days_after_signal": 44,
+    "in_viran_dataset": false,
+    "notice": "ted:727283-2024",
+    "tender": "A field monitoring and control system based on probes using the nuclear magnetic resonance (NMR) technique",
+    "url": "https://ted.europa.eu/en/notice/-/detail/727283-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Swedish university hosts a new Knut and Alice Wallenberg Foundation project grant, expect that university to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) 30 to 540 days after the round is announced. Window closes 2026-04-08.",
+   "saw": {
+    "date": "2024-10-15",
+    "identifier": "KAW-P2024-14",
+    "organisation": "Lunds universitet",
+    "url": "https://kaw.wallenberg.org/en/press/sek-835-million-grants-30-excellent-research-projects",
+    "what": "KAW project grant 2024, SEK 35,000,000 over five years: Neoantigen discovery with cellular reprogramming"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Uppsala universitet",
+    "date": "2024-11-18",
+    "days_after_signal": 34,
+    "in_viran_dataset": false,
+    "notice": "ted:702627-2024",
+    "tender": "AI-fuelled wide field microscope",
+    "url": "https://ted.europa.eu/en/notice/-/detail/702627-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Swedish university hosts a new Knut and Alice Wallenberg Foundation project grant, expect that university to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) 30 to 540 days after the round is announced. Window closes 2026-04-08.",
+   "saw": {
+    "date": "2024-10-15",
+    "identifier": "KAW-P2024-05",
+    "organisation": "Uppsala universitet",
+    "url": "https://kaw.wallenberg.org/en/press/sek-835-million-grants-30-excellent-research-projects",
+    "what": "KAW project grant 2024, SEK 26,000,000 over five years: CLUPEA -unravelling molecular mechanisms behind adaptation to environmental heterogeneity and change"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Chalmers Tekniska Högskola Aktiebolag",
+    "date": "2024-12-17",
+    "days_after_signal": 63,
+    "in_viran_dataset": false,
+    "notice": "ted:771551-2024",
+    "tender": "Arbitrary shape laser based micromachining system",
+    "url": "https://ted.europa.eu/en/notice/-/detail/771551-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Swedish university hosts a new Knut and Alice Wallenberg Foundation project grant, expect that university to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) 30 to 540 days after the round is announced. Window closes 2026-04-08.",
+   "saw": {
+    "date": "2024-10-15",
+    "identifier": "KAW-P2024-26",
+    "organisation": "Chalmers Tekniska Högskola Aktiebolag",
+    "url": "https://kaw.wallenberg.org/en/press/sek-835-million-grants-30-excellent-research-projects",
+    "what": "KAW project grant 2024, SEK 25,000,000 over five years: From Atoms to Devices: Understanding Interface Phenomena for Better Perovskite Optoelectronics"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 29,
+  "ci95": [
+   0.8333,
+   0.9941
+  ],
+  "of": 30,
+  "rate": 0.9667
+ },
+ "id": "se-kaw-project-grants-equipment",
+ "idea": "When the Wallenberg foundation gives a Swedish university a five-year project grant of SEK 20 to 40 million, that university soon tenders laboratory or scientific equipment.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 29,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 42.0,
+  "n": 29,
+  "p10": 34.8,
+  "p25": 35.0,
+  "p75": 44.0,
+  "p90": 63.0,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 0.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 30,
+   "rate": 1.0,
+   "with_matching_tender": 30
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 39,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 12,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 12,
+  "resolved": 12
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    null,
+    null
+   ],
+   "hit_rate": null,
+   "lift_random_days": null,
+   "median_lead_days": null,
+   "predictions": 0
+  },
+  "before": {
+   "came_true": 29,
+   "hit_ci": [
+    0.8333,
+    0.9941
+   ],
+   "hit_rate": 0.9667,
+   "lift_random_days": {
+    "hi": 1.12,
+    "lift": 1.0,
+    "lo": 0.89
+   },
+   "median_lead_days": 42.0,
+   "predictions": 30
+  },
+  "cut_date": "2024-10-15",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Swedish university hosts a new Knut and Alice Wallenberg Foundation project grant, expect that university to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) 30 to 540 days after the round is announced.",
+ "signal_file": "lab/signals/fresh/se-kaw-project-grants-equipment.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2024-10-15",
+  "in_file": 60,
+  "last": "2026-10-13",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "All 30 project grants of the 2024 round and all 30 of the 2026 round, one event per grant (host university of the principal investigator). Only the 30 grants of 2024 can be scored; the 2026 round was announced 13 Oct 2026, so its 30 events are open predictions. The 2022 round (14 Oct 2022) is before the tender corpus starts and is not included. There was no round in 2023 or 2025. SEK converted at 11.3 per EUR.",
+  "scoreable": 30,
+  "usable": 60
+ },
+ "source": {
+  "how_dated": "date of the foundation's press release announcing the round (15 Oct 2024, 13 Oct 2026)",
+  "name": "Knut and Alice Wallenberg Foundation: research project grant lists 2024 and 2026 (the call runs every second year)",
+  "url": "https://kaw.wallenberg.org/en/research-projects-2024"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "38",
+   "33"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Sweden: Knut and Alice Wallenberg Foundation project grants, then a lab-equipment tender",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 29,
+    "hit_ci": [
+     0.8333,
+     0.9941
+    ],
+    "hit_rate": 0.9667,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.16,
+     "lift": 1.02,
+     "lo": 0.9
+    },
+    "lift_random_days": {
+     "hi": 1.1,
+     "lift": 0.99,
+     "lo": 0.89
+    },
+    "median_lead_days": 42.0,
+    "org_level": {
+     "matched_org_rate": 0.9467,
+     "n": 30,
+     "random_day_rate": 0.9745,
+     "signal_rate": 0.9667
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.2079,
+    "tenders_caught": 74,
+    "tenders_in_scope": 356,
+    "value": 182,
+    "window_days": [
+     30,
+     182
+    ]
+   },
+   {
+    "came_true": 29,
+    "hit_ci": [
+     0.8333,
+     0.9941
+    ],
+    "hit_rate": 0.9667,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.14,
+     "lift": 1.01,
+     "lo": 0.9
+    },
+    "lift_random_days": {
+     "hi": 1.11,
+     "lift": 0.99,
+     "lo": 0.89
+    },
+    "median_lead_days": 42.0,
+    "org_level": {
+     "matched_org_rate": 0.9533,
+     "n": 30,
+     "random_day_rate": 0.9741,
+     "signal_rate": 0.9667
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.3792,
+    "tenders_caught": 135,
+    "tenders_in_scope": 356,
+    "value": 365,
+    "window_days": [
+     30,
+     365
+    ]
+   },
+   {
+    "came_true": 29,
+    "hit_ci": [
+     0.8333,
+     0.9941
+    ],
+    "hit_rate": 0.9667,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.09,
+     "lift": 0.99,
+     "lo": 0.89
+    },
+    "lift_random_days": {
+     "hi": 1.12,
+     "lift": 1.0,
+     "lo": 0.89
+    },
+    "median_lead_days": 42.0,
+    "org_level": {
+     "matched_org_rate": 0.98,
+     "n": 30,
+     "random_day_rate": 0.9667,
+     "signal_rate": 0.9667
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.486,
+    "tenders_caught": 173,
+    "tenders_in_scope": 356,
+    "value": 452,
+    "window_days": [
+     30,
+     452
+    ]
+   },
+   {
+    "came_true": 29,
+    "hit_ci": [
+     0.8333,
+     0.9941
+    ],
+    "hit_rate": 0.9667,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.08,
+     "lift": 0.98,
+     "lo": 0.89
+    },
+    "lift_random_days": {
+     "hi": 1.12,
+     "lift": 1.0,
+     "lo": 0.89
+    },
+    "median_lead_days": 42.0,
+    "org_level": {
+     "matched_org_rate": 0.9867,
+     "n": 30,
+     "random_day_rate": 0.9667,
+     "signal_rate": 0.9667
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.6067,
+    "tenders_caught": 216,
+    "tenders_in_scope": 356,
+    "value": 540,
+    "window_days": [
+     30,
+     540
+    ]
+   },
+   {
+    "came_true": 30,
+    "hit_ci": [
+     0.8865,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.09,
+     "lift": 1.01,
+     "lo": 0.94
+    },
+    "lift_random_days": {
+     "hi": 1.12,
+     "lift": 1.03,
+     "lo": 0.94
+    },
+    "median_lead_days": 42.0,
+    "org_level": {
+     "matched_org_rate": 0.9867,
+     "n": 30,
+     "random_day_rate": 0.9714,
+     "signal_rate": 1.0
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.7191,
+    "tenders_caught": 256,
+    "tenders_in_scope": 356,
+    "value": 635,
+    "window_days": [
+     30,
+     635
+    ]
+   },
+   {
+    "came_true": 30,
+    "hit_ci": [
+     0.8865,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.09,
+     "lift": 1.01,
+     "lo": 0.94
+    },
+    "lift_random_days": {
+     "hi": 1.12,
+     "lift": 1.03,
+     "lo": 0.94
+    },
+    "median_lead_days": 42.0,
+    "org_level": {
+     "matched_org_rate": 0.9867,
+     "n": 30,
+     "random_day_rate": 0.9714,
+     "signal_rate": 1.0
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.8539,
+    "tenders_caught": 304,
+    "tenders_in_scope": 356,
+    "value": 730,
+    "window_days": [
+     30,
+     730
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.8961,
+    "tenders_caught": 319,
+    "tenders_in_scope": 356,
+    "value": 1095,
+    "window_days": [
+     30,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 29,
+    "hit_ci": [
+     0.8333,
+     0.9941
+    ],
+    "hit_rate": 0.9667,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.14,
+     "lift": 1.01,
+     "lo": 0.9
+    },
+    "lift_random_days": {
+     "hi": 1.11,
+     "lift": 0.99,
+     "lo": 0.89
+    },
+    "median_lead_days": 42.0,
+    "org_level": {
+     "matched_org_rate": 0.9533,
+     "n": 30,
+     "random_day_rate": 0.9741,
+     "signal_rate": 0.9667
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.3792,
+    "tenders_caught": 135,
+    "tenders_in_scope": 356,
+    "value": 365,
+    "window_days": [
+     30,
+     365
+    ]
+   },
+   {
+    "came_true": 29,
+    "hit_ci": [
+     0.8333,
+     0.9941
+    ],
+    "hit_rate": 0.9667,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.08,
+     "lift": 0.98,
+     "lo": 0.89
+    },
+    "lift_random_days": {
+     "hi": 1.12,
+     "lift": 1.0,
+     "lo": 0.89
+    },
+    "median_lead_days": 42.0,
+    "org_level": {
+     "matched_org_rate": 0.9867,
+     "n": 30,
+     "random_day_rate": 0.9667,
+     "signal_rate": 0.9667
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.6067,
+    "tenders_caught": 216,
+    "tenders_in_scope": 356,
+    "value": 540,
+    "window_days": [
+     30,
+     540
+    ]
+   },
+   {
+    "came_true": 30,
+    "hit_ci": [
+     0.8865,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.09,
+     "lift": 1.01,
+     "lo": 0.94
+    },
+    "lift_random_days": {
+     "hi": 1.12,
+     "lift": 1.03,
+     "lo": 0.94
+    },
+    "median_lead_days": 42.0,
+    "org_level": {
+     "matched_org_rate": 0.9867,
+     "n": 30,
+     "random_day_rate": 0.9714,
+     "signal_rate": 1.0
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.8539,
+    "tenders_caught": 304,
+    "tenders_in_scope": 356,
+    "value": 730,
+    "window_days": [
+     30,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 1.00, interval 0.89 to 1.12, a lift of 1.5 is ruled out",
+  "these organisations publish such a tender anyway: 97% of random days are followed by one inside the window, so the best possible lift is 1.03 and the measured one is 1.00"
+ ],
+ "window_days": [
+  30,
+  540
+ ]
+}

@@ -1,0 +1,7 @@
+# gr-kimdis-approved-requests-equipment
+- Events: /bulk2/runs/prompthack-viran/work/greece-kimdis/req_equip_cohort_aprmay.jsonl (KIMDIS open-data requests with equipment CPVs posted April to May 2026, harvested by proof/greece-kimdis/cpv_query.py); the 4473 with approved=true are the events.
+- Date: the register's submissionDate (exact posting time).
+- Tender side is the Greek register, not TED: lab/corpus_extra/gr-kimdis-notices-2026.jsonl = 105403 notices April to August 2026 from /bulk2/runs/prompthack-viran/work/greece-kimdis/notices_slim_full.json, each with the request numbers it lists.
+- Earlier claim: 63% of EUR 30k+ requests got a notice (n=341), median 1 day. The earlier count used the register's own forward link (noticeRefNo); the bench uses the back link printed in the notice, so numbers can differ slightly.
+- Skeptic: this is a days-ahead alarm, not months; the lead is from the approved request, the earlier primary request (median 7 days before) is not in this file; direct awards are counted as notices.
+- Bench verdict (card of 28 Nov, read 17:20 UTC): DEAD. 390 of 4473 signals scoreable; 156 of 390 followed (40%), median lead 5 days. Earlier claim: PROVEN. Main difference: 40% against 63% claimed; median lead 5 days and half of the linked notices are on the same day as the request or before it, which the bench does not count as ahead. The earlier write-up itself gave a median of 1 day.

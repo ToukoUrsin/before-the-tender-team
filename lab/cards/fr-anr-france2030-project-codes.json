@@ -1,0 +1,586 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": null,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.12,
+   "lift": 1.08,
+   "lo": 1.05
+  },
+  "lift_vs_random_days": null,
+  "matched_orgs_same_days": 0.9224,
+  "matched_orgs_used": 5,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": null,
+  "same_orgs_window_before": null,
+  "signals_compared": 0
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "392 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "0.5%, 95% interval 0.1% to 1.8% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "0 of 3 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: no baseline could be computed (organisations not found in the corpus, no complete tender list, or a window so long that no random day lies outside the signal's own window)",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "2403 of 2414 dates are estimates; scored 30 days later, the latest day they can have become public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 773.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-05-31: before 0.7% (2 of 288), after 0% (0 of 104)",
+   "ok": false
+  }
+ ],
+ "claimed": {
+  "baseline": null,
+  "hit_rate": null,
+  "median_lead_days": 1020,
+  "n_signals": null,
+  "text": "tenders quote ANR codes or name the EquipEx+/PEPR project; EquipEx+ median 1,020 days from the winner list to the tender (n=13); fewer than one French tender in a thousand quotes a code; a watchlist of funded labs, not a timing signal",
+  "verdict": "PARTIAL",
+  "where": "signals/proof/fr-anr-equipex.md; signals_summary.csv row fr-anr-equipex"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 326563,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 2,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 909
+  },
+  "missed": 326561,
+  "period": [
+   "2011-01-31",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "all",
+   "countries": [
+    "FRA"
+   ]
+  },
+  "share_caught": 0.0,
+  "tenders_in_scope": 326563
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-03-17",
+   "happened": "no matching tender in the corpus by 2024-03-16",
+   "identifier": "ANR-21-ESRE-0008",
+   "organisation": "Agence nationale de la recherche (funder; the project file does not name the coordinator)",
+   "url": "https://anr.fr/Projet-ANR-21-ESRE-0008",
+   "what": "F-CELT | Contribution Française à l’instrumentation de l’Extremely Large Telescope | action ESRE 2021"
+  },
+  {
+   "date": "2022-12-01",
+   "happened": "no matching tender in the corpus by 2025-11-30",
+   "identifier": "ANR-22-PEXD-0009",
+   "organisation": "Agence nationale de la recherche (funder; the project file does not name the coordinator)",
+   "url": "https://anr.fr/Projet-ANR-22-PEXD-0009",
+   "what": "MOFs Learning | Accelerating the design of MOFs through a Machine Learning assisted High-throughput methodology | action PEXD 2022"
+  },
+  {
+   "date": "2023-05-31",
+   "happened": "no matching tender in the corpus by 2026-05-30",
+   "identifier": "ANR-22-PESN-0010",
+   "organisation": "Agence nationale de la recherche (funder; the project file does not name the coordinator)",
+   "url": "https://anr.fr/Projet-ANR-22-PESN-0010",
+   "what": "StratifyAging | Interoperatibility of clinical studies and routine care for the advent of a stratified medicine of aging using clinical, imaging, and omics data | action PESN 2022"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824546-2026",
+   "tender": "Location et maintenance de copieurs destinés à l'atelier de reprographie",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824546-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824561-2026",
+   "tender": "Fourniture de de véhicule autonome avec Système d’Aide à l’Exploitation (SAE) de niveau 4",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824561-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824628-2026",
+   "tender": "TRAVAUX D'ENTRETIEN COURANT DU PATRIMOINE DE L'UNIVERSITE",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824628-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "insa de Toulouse",
+    "date": "2023-09-15",
+    "days_after_signal": 684,
+    "in_viran_dataset": false,
+    "notice": "ted:555156-2023",
+    "tender": "marche 2023-020 : fourniture, installation et mise en service D'Un automate pour L'Analyse des biomolecules",
+    "url": "https://ted.europa.eu/en/notice/-/detail/555156-2023"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a France 2030 project starts, expect a TED contract notice that quotes its ANR code within 1,095 days. Window closes 2024-10-30.",
+   "saw": {
+    "date": "2021-10-31",
+    "identifier": "ANR-21-ESRE-0021",
+    "organisation": "Agence nationale de la recherche (funder; the project file does not name the coordinator)",
+    "url": "https://anr.fr/Projet-ANR-21-ESRE-0021",
+    "what": "ALADIN | Activ Learning to Accelerate Biocatalyst Development For Industrial biotechnology | action ESRE 2021"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Université d'aix marseille",
+    "date": "2024-06-13",
+    "days_after_signal": 862,
+    "in_viran_dataset": false,
+    "notice": "ted:349787-2024",
+    "tender": "Acquisition d'un réacteur de dégradation par voie d'oxydation avancée pour l'épuration des eaux résiduaires, de surface et souterraines dans le cadre du projet REACTISS",
+    "url": "https://ted.europa.eu/en/notice/-/detail/349787-2024"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a France 2030 project starts, expect a TED contract notice that quotes its ANR code within 1,095 days. Window closes 2025-02-01.",
+   "saw": {
+    "date": "2022-02-02",
+    "identifier": "ANR-21-EXES-0001",
+    "organisation": "Agence nationale de la recherche (funder; the project file does not name the coordinator)",
+    "url": "https://anr.fr/Projet-ANR-21-EXES-0001",
+    "what": "CISAM+ | Cité de l'Innovation et des Savoirs Aix Marseille + | action EXES 2021"
+   }
+  }
+ ],
+ "family": "fr-anr-equipex",
+ "hit_rate": {
+  "came_true": 2,
+  "ci95": [
+   0.0014,
+   0.0184
+  ],
+  "of": 392,
+  "rate": 0.0051
+ },
+ "id": "fr-anr-france2030-project-codes",
+ "idea": "A French lab that wins a France 2030 equipment or programme grant gets a public ANR code; when it buys an instrument with the money, the tender quotes that code.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 1,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 1,
+    "to": null
+   }
+  ],
+  "median": 773.0,
+  "n": 2,
+  "p10": 701.8,
+  "p25": 728.5,
+  "p75": 817.5,
+  "p90": 844.2,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "identifier_in_a_call_on_or_before_signal": 0,
+  "identifier_in_a_notice_on_or_before_signal": 0,
+  "identifier_only_in_awards_or_prior_notices": 1,
+  "identifier_seen_in_a_call": 3,
+  "identifier_seen_in_any_notice": 4,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 0,
+   "rate": null,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 2403,
+  "signals_with_any_linked_tender": 3,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 0,
+  "by_key_words": 0,
+  "by_name_inside_name": 1,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 1,
+  "resolved": 1
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    0.0,
+    0.0356
+   ],
+   "hit_rate": 0.0,
+   "lift_random_days": null,
+   "median_lead_days": null,
+   "predictions": 104
+  },
+  "before": {
+   "came_true": 2,
+   "hit_ci": [
+    0.0019,
+    0.025
+   ],
+   "hit_rate": 0.0069,
+   "lift_random_days": null,
+   "median_lead_days": 773.0,
+   "predictions": 288
+  },
+  "cut_date": "2023-05-31",
+  "holds": false,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a France 2030 project starts, expect a TED contract notice that quotes its ANR code within 1,095 days.",
+ "signal_file": "lab/signals/existing/fr-anr-france2030-project-codes.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 2403,
+  "estimated_dates_scored_days_later": 30,
+  "first": "2011-01-31",
+  "in_file": 2414,
+  "last": "2026-12-01",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 2414 projects with a start date in the register file of 2 Nov 2026 (2,818 rows; 404 rows without a start date are left out), every action, hits and non-hits. source = action group: equipment action (ESRE = EquipEx+, EQPX, INBS), priority research programme (PEPR codes PE.. and EX..), other. The regular ANR calls (27,036 projects, file dgds.csv) are not included. The coordinator is in a separate partner file the earlier run did not keep, so org is the funder and the join is by code only.",
+  "scoreable": 392,
+  "usable": 2414
+ },
+ "source": {
+  "date_late_by_days": 30,
+  "date_late_why": "project start date; selection lists are usually public earlier, allow a month",
+  "how_dated": "Projet.Date_debut = project start date in the register. The selection list is usually public before the start (EquipEx+ list: 18 Dec 2020, projects start 2021), but the register keeps no publication date per project, so the start date is used and marked estimated. Projects whose start date lies after the register file date (2 Nov 2026) are dated to the file date, the day they were demonstrably public.",
+  "name": "ANR open data \"ANR_02 Projets ANR DGPIE\" (France 2030 / PIA projects), data.gouv.fr",
+  "url": "https://www.data.gouv.fr/datasets/anr-02-projets-anr-dgpie-detail-des-projets-et-des-partenaires"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "France: France 2030 research projects (ANR decision code) quoted in a later tender",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0033,
+     0.0977
+    ],
+    "hit_rate": 0.0185,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.42,
+     "lift": 1.24,
+     "lo": 1.08
+    },
+    "lift_random_days": null,
+    "median_lead_days": 684.0,
+    "org_level": {
+     "matched_org_rate": 0.8037,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 54,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 1,
+    "tenders_in_scope": 326563,
+    "value": [
+     "equipment action"
+    ],
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0014,
+     0.0184
+    ],
+    "hit_rate": 0.0051,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.12,
+     "lift": 1.08,
+     "lo": 1.05
+    },
+    "lift_random_days": null,
+    "median_lead_days": 773.0,
+    "org_level": {
+     "matched_org_rate": 0.9224,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 392,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 2,
+    "tenders_in_scope": 326563,
+    "value": [
+     "equipment action",
+     "priority research programme"
+    ],
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0008,
+     0.0105
+    ],
+    "hit_rate": 0.0029,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.12,
+     "lift": 1.09,
+     "lo": 1.07
+    },
+    "lift_random_days": null,
+    "median_lead_days": 773.0,
+    "org_level": {
+     "matched_org_rate": 0.9139,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 690,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 3,
+    "tenders_in_scope": 326563,
+    "value": [
+     "equipment action",
+     "other France 2030 action",
+     "priority research programme"
+    ],
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0033,
+     0.0977
+    ],
+    "hit_rate": 0.0185,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.42,
+     "lift": 1.24,
+     "lo": 1.08
+    },
+    "lift_random_days": null,
+    "median_lead_days": 684.0,
+    "org_level": {
+     "matched_org_rate": 0.8037,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 54,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 1,
+    "tenders_in_scope": 326563,
+    "value": [
+     "equipment action"
+    ],
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0014,
+     0.0184
+    ],
+    "hit_rate": 0.0051,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.12,
+     "lift": 1.08,
+     "lo": 1.05
+    },
+    "lift_random_days": null,
+    "median_lead_days": 773.0,
+    "org_level": {
+     "matched_org_rate": 0.9224,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 392,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 2,
+    "tenders_in_scope": 326563,
+    "value": [
+     "equipment action",
+     "priority research programme"
+    ],
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0008,
+     0.0105
+    ],
+    "hit_rate": 0.0029,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.12,
+     "lift": 1.09,
+     "lo": 1.07
+    },
+    "lift_random_days": null,
+    "median_lead_days": 773.0,
+    "org_level": {
+     "matched_org_rate": 0.9139,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 690,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 3,
+    "tenders_in_scope": 326563,
+    "value": [
+     "equipment action",
+     "other France 2030 action",
+     "priority research programme"
+    ],
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "keep only the strictest source",
+   "fewer_misses": "add the looser sources",
+   "knob": "source",
+   "label": "which funding actions count: only equipment actions, or also research programmes, or every France 2030 action"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: hit rate (0.5%, 95% interval 0.1% to 1.8% (lower end must reach 10%))",
+  "fails: holds after the cut date (cut 2023-05-31: before 0.7% (2 of 288), after 0% (0 of 104))"
+ ],
+ "window_days": [
+  0,
+  1095
+ ]
+}

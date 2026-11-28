@@ -1,0 +1,719 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 2.15,
+   "lift": 1.13,
+   "lo": 0.59
+  },
+  "lift_vs_random_days": {
+   "hi": 5.76,
+   "lift": 1.67,
+   "lo": 0.48
+  },
+  "matched_orgs_same_days": 0.8667,
+  "matched_orgs_used": 55,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.5,
+  "same_orgs_window_before": 0.6667,
+  "signals_compared": 2
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "only signals already matched to a tender: no hit rate can be computed",
+   "ok": false
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "3 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "100%, 95% interval 44% to 100% (lower end must reach 10%); not a hit rate, the list holds only signals someone already matched",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.67 (95% interval 0.48 to 5.76) over a baseline of 50%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.13 (95% interval 0.59 to 2.15) over a baseline of 87%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 45.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-03-25: before 100% (2 of 2), after 100% (1 of 1); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": {
+  "baseline": null,
+  "hit_rate": null,
+  "median_lead_days": null,
+  "n_signals": null,
+  "text": "1.9% of 811,955 TED calls cite an earlier dated document; 11 pairs in the proof table, 2 checked online; a discovery method, no forward rate",
+  "verdict": "PARTIAL",
+  "where": "signals/proof/citation-census.md"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 1342948,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 1533,
+  "in_viran_dataset": {
+   "caught": 5,
+   "tenders_in_scope": 6
+  },
+  "missed": 2195,
+  "period": [
+   "2023-01-10",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "DEU",
+    "ESP",
+    "FRA",
+    "ITA",
+    "POL",
+    "ROU"
+   ]
+  },
+  "share_caught": 0.4112,
+  "tenders_in_scope": 3728
+ },
+ "demand": "both",
+ "example_signals_without_tender": [],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824566-2026",
+   "tender": "Projekt i budowa drogi ekspresowej S19 na odcinku granica woj. podlaskiego – Łosice – granica woj. lubelskiego, odc. realizacyjny nr 2: węzeł „Łosice” (z węzłem) – granica woj. lubelskiego",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824566-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824705-2026",
+   "tender": "Projekt i budowa obwodnicy Kowalewa Pomorskiego w ciągu drogi krajowej  nr 15",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824705-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825549-2026",
+   "tender": "Rozbudowa drogi krajowej nr 65 na odc. od granicy województwa do skrzyżowania z DW 665 w m. Grajewo",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825549-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Generalna Dyrekcja Dróg Krajowych i Autostrad ul. Wronia 53, 00-874 Warszawa, Prowadzący postępowanie: Generalna Dyrekcja Dróg Krajowych i Autostrad Oddział w Lublinie",
+    "date": "2023-01-13",
+    "days_after_signal": 3,
+    "in_viran_dataset": false,
+    "notice": "ted:23843-2023",
+    "tender": "Dostawa energii elektrycznej do obiektów i urządzeń infrastruktury drogowej administrowanej przez GDDKiA Oddział w Lublinie – na okres od dnia 01.04.2023 r. do dnia 31.12.2023 r.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/23843-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a public body issues a dated decision or permit that a later tender cites, expect the competition notice within 730 days. Window closes 2025-01-09.",
+   "saw": {
+    "date": "2023-01-10",
+    "identifier": null,
+    "organisation": "Generalna Dyrekcja Dróg Krajowych i Autostrad",
+    "url": "https://www.gov.pl/web/gdos/decyzja-generalnego-dyrektora-ochrony-srodowiska-z-dnia-10-stycznia-2023-r-znak-doos-wdszoo-420782021kn25",
+    "what": "GDOŚ environmental decision DOOŚ-WDŚOO.420.78.2021.KN.25, S12 expressway to Radom Południe | object: Projekt i budowa drogi ekspresowej S12 odcinek węzeł Wieniawa (bez węzła) - węzeł Radom Południe (z węzłem)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Ochtumverband",
+    "date": "2025-03-18",
+    "days_after_signal": 358,
+    "in_viran_dataset": false,
+    "notice": "ted:172785-2025",
+    "tender": "Vergabe von Generalplanungsleistungen",
+    "url": "https://ted.europa.eu/en/notice/-/detail/172785-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a public body issues a dated decision or permit that a later tender cites, expect the competition notice within 730 days. Window closes 2026-03-25.",
+   "saw": {
+    "date": "2024-03-25",
+    "identifier": null,
+    "organisation": "Ochtumverband",
+    "url": "/home/ubuntu/work/prompthack-viran/hackathon/signals/proof/citation-census.md",
+    "what": "Planfeststellungsbeschluss, City of Delmenhorst | object: Vergabe von Generalplanungsleistungen"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Rectorado de la Universidad de Jaén",
+    "date": "2024-09-05",
+    "days_after_signal": 45,
+    "in_viran_dataset": false,
+    "notice": "ted:532038-2024",
+    "tender": "Acuerdo marco para la contratación de servicios correspondientes a las labores técnicas en el ámbito de la construcción e ingeniería",
+    "url": "https://ted.europa.eu/en/notice/-/detail/532038-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a public body issues a dated decision or permit that a later tender cites, expect the competition notice within 730 days. Window closes 2026-07-22.",
+   "saw": {
+    "date": "2024-07-22",
+    "identifier": null,
+    "organisation": "Rectorado de la Universidad de Jaén",
+    "url": "https://www.ujaen.es/investigacion-y-transferencia/sites/segundonivel_investigacion_y_transferencia/files/uploads/PLANCOMPLEMENTARIO/Resol_Def_Adjudicacion%20Proyectos%20FEDER%202023.pdf",
+    "what": "Univ. Jaén resolution of 22 Jul 2024: final award of FEDER 2023 research projects | object: Contrato de suministro, entrega e instalación de equipamiento para la dotación de un Centro de Simulación Clínica para la Facultad de Ciencias de la Salud."
+   }
+  }
+ ],
+ "family": "citation-census",
+ "hit_rate": {
+  "came_true": 3,
+  "ci95": [
+   0.4385,
+   1.0
+  ],
+  "of": 3,
+  "rate": 1.0
+ },
+ "id": "citation-census-pairs",
+ "idea": "Tenders cite an earlier dated public document (permit, environmental decision, design approval); that document was an earlier signal.",
+ "join": "org",
+ "lead_days": {
+  "all_links_median": 11.0,
+  "histogram": [
+   {
+    "from": 0,
+    "n": 1,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 1,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 1,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 45.0,
+  "n": 3,
+  "p10": 11.4,
+  "p25": 24.0,
+  "p75": 201.5,
+  "p90": 295.4,
+  "share_30_days_or_more": 0.667,
+  "share_90_days_or_more": 0.333
+ },
+ "leakage": {
+  "hits_within_7_days": 1,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 3,
+   "rate": 0.6667,
+   "with_matching_tender": 2
+  },
+  "share_hits_within_7_days": 0.333,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 11,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 11,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 11,
+  "resolved": 11
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 1,
+   "hit_ci": [
+    0.2065,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 3.1,
+    "lift": 1.0,
+    "lo": 0.32
+   },
+   "median_lead_days": 45.0,
+   "predictions": 1
+  },
+  "before": {
+   "came_true": 2,
+   "hit_ci": [
+    0.3424,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 37.67,
+    "lift": 3.0,
+    "lo": 0.24
+   },
+   "median_lead_days": 180.5,
+   "predictions": 2
+  },
+  "cut_date": "2024-03-25",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a public body issues a dated decision or permit that a later tender cites, expect the competition notice within 730 days.",
+ "signal_file": "lab/signals/existing/citation-census-pairs.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": false,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2023-01-10",
+  "in_file": 11,
+  "last": "2026-09-17",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Only signals that the earlier run had already matched to a tender: 11 distinct signals from the 11 pairs of this family in submission/proof_table.csv (0 rows dropped for lack of a usable date or buyer). Hits only, so no hit rate can be read from this file. ",
+  "scoreable": 3,
+  "usable": 11
+ },
+ "source": {
+  "how_dated": "date of the cited document as written in the tender text",
+  "name": "Dated documents cited in TED notice texts (environmental decisions, building permits, design approvals; census over 811,955 TED calls)",
+  "url": "https://ted.europa.eu/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Earlier dated documents cited inside tender texts (matched pairs)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.565,
+     0.9801
+    ],
+    "hit_rate": 0.8889,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.11,
+     "lift": 1.27,
+     "lo": 0.76
+    },
+    "lift_random_days": {
+     "hi": 2.13,
+     "lift": 1.28,
+     "lo": 0.77
+    },
+    "median_lead_days": 5.0,
+    "org_level": {
+     "matched_org_rate": 0.6889,
+     "n": 9,
+     "random_day_rate": 0.6844,
+     "signal_rate": 0.8889
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.1014,
+    "tenders_caught": 378,
+    "tenders_in_scope": 3728,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.6756,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.83,
+     "lift": 1.23,
+     "lo": 0.83
+    },
+    "lift_random_days": {
+     "hi": 1.89,
+     "lift": 1.26,
+     "lo": 0.84
+    },
+    "median_lead_days": 5.0,
+    "org_level": {
+     "matched_org_rate": 0.8,
+     "n": 8,
+     "random_day_rate": 0.7822,
+     "signal_rate": 1.0
+    },
+    "predictions": 8,
+    "share_of_tenders_caught": 0.224,
+    "tenders_caught": 835,
+    "tenders_in_scope": 3728,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.5655,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.06,
+     "lift": 1.22,
+     "lo": 0.73
+    },
+    "lift_random_days": {
+     "hi": 2.06,
+     "lift": 1.22,
+     "lo": 0.73
+    },
+    "median_lead_days": 22.0,
+    "org_level": {
+     "matched_org_rate": 0.8,
+     "n": 5,
+     "random_day_rate": 0.8,
+     "signal_rate": 1.0
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.3192,
+    "tenders_caught": 1190,
+    "tenders_in_scope": 3728,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.4385,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.15,
+     "lift": 1.13,
+     "lo": 0.59
+    },
+    "lift_random_days": {
+     "hi": 5.76,
+     "lift": 1.67,
+     "lo": 0.48
+    },
+    "median_lead_days": 45.0,
+    "org_level": {
+     "matched_org_rate": 0.8667,
+     "n": 2,
+     "random_day_rate": 0.5,
+     "signal_rate": 1.0
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.4112,
+    "tenders_caught": 1533,
+    "tenders_in_scope": 3728,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.2065,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.1,
+     "lift": 1.0,
+     "lo": 0.32
+    },
+    "lift_random_days": null,
+    "median_lead_days": 3.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 1,
+    "share_of_tenders_caught": 0.6116,
+    "tenders_caught": 2280,
+    "tenders_in_scope": 3728,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.7929,
+    "tenders_caught": 2956,
+    "tenders_in_scope": 3728,
+    "value": 1460,
+    "window_days": [
+     0,
+     1460
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.7929,
+    "tenders_caught": 2956,
+    "tenders_in_scope": 3728,
+    "value": 2190,
+    "window_days": [
+     0,
+     2190
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.6756,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.83,
+     "lift": 1.23,
+     "lo": 0.83
+    },
+    "lift_random_days": {
+     "hi": 1.89,
+     "lift": 1.26,
+     "lo": 0.84
+    },
+    "median_lead_days": 5.0,
+    "org_level": {
+     "matched_org_rate": 0.8,
+     "n": 8,
+     "random_day_rate": 0.7822,
+     "signal_rate": 1.0
+    },
+    "predictions": 8,
+    "share_of_tenders_caught": 0.224,
+    "tenders_caught": 835,
+    "tenders_in_scope": 3728,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.4385,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.15,
+     "lift": 1.13,
+     "lo": 0.59
+    },
+    "lift_random_days": {
+     "hi": 5.76,
+     "lift": 1.67,
+     "lo": 0.48
+    },
+    "median_lead_days": 45.0,
+    "org_level": {
+     "matched_org_rate": 0.8667,
+     "n": 2,
+     "random_day_rate": 0.5,
+     "signal_rate": 1.0
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.4112,
+    "tenders_caught": 1533,
+    "tenders_in_scope": 3728,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.7929,
+    "tenders_caught": 2956,
+    "tenders_in_scope": 3728,
+    "value": 1460,
+    "window_days": [
+     0,
+     1460
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: complete signal list (only signals already matched to a tender: no hit rate can be computed)",
+  "fails: enough signals (3 scoreable signals (need 30))",
+  "fails: hit rate (100%, 95% interval 44% to 100% (lower end must reach 10%); not a hit rate, the list holds only signals someone already matched)",
+  "fails: beats the same organisations on random days (lift 1.67 (95% interval 0.48 to 5.76) over a baseline of 50%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.13 (95% interval 0.59 to 2.15) over a baseline of 87%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2024-03-25: before 100% (2 of 2), after 100% (1 of 1); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

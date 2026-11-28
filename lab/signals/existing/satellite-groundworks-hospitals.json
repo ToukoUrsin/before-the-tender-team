@@ -1,0 +1,113 @@
+{
+ "id": "satellite-groundworks-hospitals",
+ "title": "Groundworks for a new hospital seen in Sentinel-2 images",
+ "idea": "When satellite images show the ground being cleared for a new hospital, the imaging tenders for it follow about two and a half years later.",
+ "demand": "new",
+ "family": "satellite-construction",
+ "source": {
+  "name": "Sentinel-2 L2A scenes over hand-picked hospital building sites (Element84 STAC API)",
+  "url": "https://earth-search.aws.element84.com/v1",
+  "how_dated": "acquisition date of the first bare-soil scene; ESA publishes scenes within about a day, but the archive copies the earlier run cites were created in 2026",
+  "date_late_by_days": 1,
+  "date_late_why": "scene published within about a day of acquisition"
+ },
+ "events_complete": false,
+ "events_note": "The 4 sites (of 9 hand-picked finished or ongoing hospital projects) where the groundworks rule fired; on the other 5 (Nova, Kainuu, Gødstrup, Aalborg, Køge) the plot was already bare or a whole campus, so there is no event. Sites were chosen because they were known projects. Two events (2018, 2020) predate the tender corpus, though part of their window falls inside it. Owner organisations were assigned by hand. The wider lane (w3-satellite-wide, 27 OpenStreetMap hospital sites and other building types) was still running and has no owner organisations yet, so it is not converted.",
+ "rule": {
+  "sentence": "If Sentinel-2 shows groundworks starting on a hospital plot, expect the owner's competition notices for imaging equipment (CPV 3311) 730 to 1,100 days later.",
+  "join": "org",
+  "anchor": "date",
+  "window_days": [
+   730,
+   1100
+  ],
+  "tender": {
+   "kinds": [
+    "competition"
+   ],
+   "cpv_prefixes": [
+    "3311"
+   ],
+   "text_regex": null,
+   "event_regex_field": null,
+   "same_cpv_digits": null,
+   "min_value_eur": null
+  },
+  "knob": {
+   "name": "window_days",
+   "label": "how late after groundworks we still count",
+   "cautious": 950,
+   "balanced": 1100,
+   "wide": 1800
+  },
+  "scope": {
+   "countries": [
+    "FIN",
+    "DNK"
+   ],
+   "buyers": "signal_orgs"
+  },
+  "cut_date": null
+ },
+ "claimed": {
+  "where": "signals_summary.csv row satellite-construction; satellite-construction.md; AUDIT.md section 3 (Assi)",
+  "n_signals": 4,
+  "hit_rate": null,
+  "median_lead_days": 862,
+  "baseline": null,
+  "verdict": "PARTIAL",
+  "text": "groundworks rule fires on 4 of 4 vegetated sites; Assi imaging calls 838, 839, 885, 936 days after the bare-soil scene (n=1 hospital); rate cannot be measured; the published opening date predicts better"
+ },
+ "events": [
+  {
+   "date": "2018-06-02",
+   "date_basis": "estimated",
+   "org": "HUS-yhtymä",
+   "org_aliases": [
+    "Helsingin ja Uudenmaan sairaanhoitopiiri",
+    "HUS Helsingin yliopistollinen sairaala",
+    "HUS"
+   ],
+   "country": "FIN",
+   "text": "Bridge Hospital (Siltasairaala), Helsinki: plot bare between scenes 2017-08-11 and 2018-06-02",
+   "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a",
+   "source": "Sentinel-2 groundworks rule"
+  },
+  {
+   "date": "2020-06-03",
+   "date_basis": "estimated",
+   "org": "Region Hovedstaden",
+   "org_aliases": [],
+   "country": "DNK",
+   "text": "Nyt Hospital Nordsjælland, Hillerød: plot bare between scenes 2019-09-22 and 2020-06-03",
+   "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a",
+   "source": "Sentinel-2 groundworks rule"
+  },
+  {
+   "date": "2021-08-13",
+   "date_basis": "estimated",
+   "org": "Kanta-Hämeen hyvinvointialue",
+   "org_aliases": [
+    "Oma Häme",
+    "Kanta-Hämeen sairaanhoitopiirin kuntayhtymä"
+   ],
+   "country": "FIN",
+   "text": "Assi hospital, Hämeenlinna: forest cleared between scenes 2021-07-26 and 2021-08-13",
+   "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a",
+   "source": "Sentinel-2 groundworks rule"
+  },
+  {
+   "date": "2023-06-18",
+   "date_basis": "estimated",
+   "org": "Helsingin kaupunki",
+   "org_aliases": [
+    "HUS-yhtymä",
+    "Laakson yhteissairaala"
+   ],
+   "country": "FIN",
+   "text": "Laakso hospital, Helsinki: plot bare between scenes 2022-09-09 and 2023-06-18",
+   "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a",
+   "source": "Sentinel-2 groundworks rule"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+# winners-curse-no-winner
+- Events: /bulk2/runs/prompthack-viran/work/winners-curse/linked.parquet, rows with grp='nonaward' (built by signals/proof/winners-curse/features.py + link.py from /bulk2/runs/prompthack-viran/hf/notices.parquet raw JSON field winner-selection-status).
+- 857 notices, 395 of them published by 2026-08-28 (the cohort of the earlier 28.4% claim). Complete for Viran's sample, which itself holds about 2% of TED result notices.
+- Date = TED publication date of the result notice. event.id = TED publication number of the signal notice; the tender must be a different notice.
+- Earlier claim (winners-curse.md, mirror_rate2.py): 112/395 = 28.4% strict (same buyer_id, same 3-digit CPV, title Jaro-Winkler >= 0.85 after stripping the TED prefix), median 21.5 days, against 4.7% (17/362) after normal awards. Loose (buyer + CPV group only): 53.7% against 30.4%.
+- The bench has no title-similarity join, so object_regex = first 30 characters of the stripped title. This is narrower than Jaro-Winkler on reworded relaunches and equal on verbatim ones. Expect a somewhat lower hit rate than 28%.
+- Skeptic: the family's own eye check found 11 of 17 title links were the same object. 14 of the 112 earlier hits were same-day (the earlier window included day 0; the bench window starts the day after). Many relaunches are the same buyer's routine repeat calls with generic titles.
+- Control: see winners-curse-control-normal-awards (same rule on normal awards from the same sample).
+- Bench (card written 16:57 UTC on 2026-11-28): PARTIAL. 395 of 857 signals scoreable; a matching tender followed 30% (119/395); same organisations on random days 12%; lift 2.49 (1.84 to 3.38); median lead 29.0 days. Difference from the earlier claim: earlier 28.4% (112/395) re-tendered within 90 days vs 4.7% after normal awards; bench 30% (119/395) vs 12% on random days. The bench match is same buyer + CPV 3 digits + title start, close to the earlier one.

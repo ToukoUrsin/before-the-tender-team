@@ -1,0 +1,8 @@
+# meetings-fi-spoken-tender-plans
+- Events: /bulk2/runs/prompthack-viran/work/w3-meetings-wide/stmts/<body>.jsonl (output of signals/proof/w3-meetings-wide/mine.py + classify.py), rows with status announced or approval, the 20 Finnish bodies only.
+- 39 statements from 1079 caption windows. Labels and keywords are a model's reading of machine captions, not a human's.
+- Date = YouTube upload date of the recording (= meeting day for live streams). URL jumps to the second in the video.
+- Earlier claim: 13 of 39 matched by a second model to a later TED notice of the same buyer; 0 of 39 for a wrong buyer. Here the match is a keyword-stem regex, which is looser for big buyers and misses tenders run by a procurement company (Tuomi Logistiikka, Sansia) under its own name.
+- Skeptic: for formal agenda items the written agenda is a week earlier than the audio (council-audio.md). Statements about tenders already under way may slip through as 'announced'.
+- Not converted: Danish, Norwegian and English statements in the same folder (lane still running, buyer names per channel not settled). The 11 hand-kept pairs of council-audio are in council-audio-pairs.
+- Bench (card written 16:57 UTC on 2026-11-28): DEAD. 15 of 39 signals scoreable; a matching tender followed 87% (13/15); same organisations on random days 80%; lift 1.08 (0.77 to 1.51); median lead 33.0 days. Difference from the earlier claim: earlier 13 of 39 with a wrong-buyer placebo of 0; bench 87% (13/15) of the 15 with a closed window, but 80% of random days match too: the keyword-stem regex is looser than the earlier model match, so the bench cannot tell these tenders from routine ones.

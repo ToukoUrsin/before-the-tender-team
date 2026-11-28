@@ -1,0 +1,7 @@
+# pl-eu-fund-selection-lists
+- Events: /bulk2/runs/prompthack-viran/work/poland-ids/reg/doc_ids.jsonl (340 fetched list documents with the project numbers read from each; raw files in reg/docs/). Register logic copied from proof/poland-ids/join.py: per number the earliest list of each kind, kind from the file name (selected / ranked_or_applied / negative). 2084 numbers.
+- Date: server Last-Modified of the official file; PDF CreationDate only when the header is missing (marked estimated).
+- Organisation: beneficiary from the national list of signed projects (reg/fe2127_list.csv, as of 2026-11-01) where the number is in it; otherwise not extracted. KPO projects are not in that list, so many events have no organisation name. The identifier join does not need it.
+- Earlier claim: 180 exact-identifier pairs, median 212 days (backward, from TED to the lists). Forward: 383 selected numbers, 100 with a tender. The 83 cardiology pairs joined by applicant name (lists without numbers) are NOT in this file.
+- Skeptic: the lists are a crawl, not a census; old PARP lists from 2019-2020 are in the file and can only match if a tender after 2023 quotes them. TED notices often quote only the call number (3-digit serial), which this rule ignores.
+- Bench verdict (card of 28 Nov, read 17:20 UTC): PARTIAL. 931 of 2084 signals scoreable; 48 of 931 followed (5.2%), median lead 186.5 days. Earlier claim: PROVEN (backward), PARTIAL as watchlist. Main difference: 5.2% against 8.6% claimed, lead 187 against 212 days; under the 10% floor.

@@ -1,0 +1,7 @@
+# supplier-exit-owners
+- Events: /bulk2/runs/prompthack-viran/work/supplier-exit/owner_join.json (owners_list of each exit, written by signals/proof/supplier-exit/owner_join.py from med_lab.parquet, a medical/lab subset of the TED mirror).
+- 70 owner events over 4 exits. An owner = a buyer whose TED notice named the product before the exit date (regex on notice text).
+- Date = exit announcement (same date for every owner of one exit). Medtronic and CS300 dates were taken from search snippets by the earlier run, pages not fetched; CS300 marked estimated.
+- Earlier claim: owner hit rates 6/10, 3/49, 1/7, 0/4 with no time limit (any class tender after the exit up to Nov 2026), against 29%, 7%, 3%, 10% for owners of competing makes. The headline x3.0 for heart-lung machines is a class-level count, not an owner join; it cannot be expressed as events and is not in this file.
+- Skeptic: the ventilator class regex also catches ventilator consumables (earlier file: not hand-checked). Owner names are raw TED buyer names, one buyer can appear twice under two spellings (the Moldovan hospital does).
+- Bench (card written 16:47 UTC on 2026-11-28): PARTIAL. 14 of 70 signals scoreable; a matching tender followed 29% (4/14); same organisations on random days 33%; lift 0.88 (0.31 to 2.49); median lead 395.0 days. Difference from the earlier claim: earlier 6/10, 3/49, 1/7, 0/4 by vendor; bench 29% (4/14) vs 33% on random days, only 14 of 70 owners have a closed 730-day window: no lift visible.

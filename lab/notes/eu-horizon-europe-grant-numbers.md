@@ -1,0 +1,7 @@
+# eu-horizon-europe-grant-numbers
+- Events: /bulk2/runs/prompthack-viran/work/erc-horizon-instruments/cordis_index.json (CORDIS bulk files h2020.zip and he.zip indexed by the earlier run). 24413 Horizon Europe projects with a signature date; by scheme family {'CSA': 1798, 'RIA': 2923, 'other': 149, 'ERC': 6994, 'EIC': 1531, 'IA': 1311, 'MSCA': 8814, 'JU': 893}.
+- Date: grant signature date (estimated; CORDIS shows the project later, no publication date is kept).
+- Join: the nine-digit grant number in the TED notice text or EU-funds field, default TED corpus, any buyer.
+- Earlier claim: PARTIAL. 84 instrument tenders quote a grant; ERC median 196 days after signature; about 1% of ERC grants reach TED. The Spanish EQC grant lists (PROVEN in the same write-up) are separate files: es-eqc-grants-2021, -2024, -2025.
+- Skeptic: a hit rate near 1% is expected, the register is a watchlist; many notices that quote a grant are services or staff tenders, not instruments (the earlier 84 were filtered to instrument CPVs, this rule is not); Horizon 2020 is excluded.
+- Bench verdict (card of 28 Nov, read 17:20 UTC): PARTIAL. 4930 of 24413 signals scoreable; 61 of 4930 followed (1.2%), median lead 287 days. Earlier claim: PARTIAL. Main difference: 1.2% of scoreable grants are followed by a notice quoting the number (claim: about 1% of ERC grants), median lead 287 against 196 days; far under the 10% floor, and 46 of 205 numbers seen in a tender call were already in one.

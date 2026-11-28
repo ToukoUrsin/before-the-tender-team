@@ -1,0 +1,8 @@
+# es-eqc-grants-2025
+- Events: every granted code in /home/ubuntu/work/prompthack-viran/hackathon/signals/proof/es-aei-equipment/grants_2025.json (parsed by parse_res.py from the AEI resolution PDF text in /bulk2/runs/prompthack-viran/work/es-aei-equipment/pdf/). Refused applications are left out (not a signal).
+- Organisation names: the PDF table text is garbled, so org = beneficiary name from the national grants database BDNS (/bulk2/runs/prompthack-viran/work/es-aei-equipment/bdns_conc.json) or the TED buyer name with the same tax ID; org_id = tax ID (NIF) from the list, which is reliable. Event text keeps the raw centre/instrument cell.
+- Date: 2026-04-17 = ministry news of the provisional resolution; the list we hold is the definitive proposal of 2026-07-14. date_basis is therefore "estimated".
+- Earlier claim: 8 of 266 so far, median 194 days. The write-up's "68% at 337 days" mixes the 2021 rate with the 2024 lead (AUDIT section 2).
+- Right-censored: the list is 7 months old, most tenders are still to come (earlier run: 258 open predictions).
+- Skeptic: many grants are below the EU threshold and are tendered only on PLACSP or regional portals (not in the corpus), so the TED hit rate is a floor. Codes are assigned at application; one 2019 code was tendered before its resolution. Some notices write the code without the "-P" suffix or with a space.
+- Bench verdict (card of 28 Nov, read 17:20 UTC): PARTIAL. 0 of 266 signals scoreable; no hit rate. Earlier claim: PROVEN. Main difference: nothing can be scored: the list is dated 2026-04-17 and no 540-day window is closed (earlier claim: 3% so far). 7 codes are already in a notice.

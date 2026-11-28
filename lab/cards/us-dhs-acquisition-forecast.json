@@ -1,0 +1,748 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": null,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": null,
+  "lift_vs_random_days": null,
+  "matched_orgs_same_days": null,
+  "matched_orgs_used": 0,
+  "random_draws_per_signal": 0,
+  "same_orgs_random_days": null,
+  "same_orgs_window_before": null,
+  "signals_compared": 0
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "only matched tenders exist for this source: no baseline",
+   "ok": false
+  },
+  {
+   "check": "enough signals",
+   "detail": "4570 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "0.4%, 95% interval 0.2% to 0.6% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "0 of 17 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: no baseline could be computed (organisations not found in the corpus, no complete tender list, or a window so long that no random day lies outside the signal's own window)",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 115.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-07-08: before 0.4% (13 of 3202), after 0.3% (4 of 1368)",
+   "ok": true
+  }
+ ],
+ "claimed": {
+  "baseline": null,
+  "hit_rate": null,
+  "median_lead_days": null,
+  "n_signals": 6644,
+  "text": "18 exact-identifier pairs and 552 title-matched pairs out of 6,644 forecast records; the other upstream (VA budget imaging-room projects, 5 of about 34 followed by a SAM tender) is hand-read and has no file",
+  "verdict": "PARTIAL",
+  "where": "signals/proof/us-forecasts.md; signals_summary.csv row us-forecasts"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 565,
+  "extra": {
+   "added": 536,
+   "already_in_corpus": 0,
+   "complete": false,
+   "file": "lab/corpus_extra/us-sam-notices-matched-apfs.jsonl",
+   "from": "2023-10-05",
+   "tenders": 536,
+   "to": "2026-11-25"
+  },
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 54,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 511,
+  "period": [
+   "2020-03-09",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "all",
+   "countries": [
+    "USA"
+   ]
+  },
+  "share_caught": 0.0956,
+  "tenders_in_scope": 565
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-06-16",
+   "happened": "no matching tender in the corpus by 2022-12-08",
+   "identifier": "F2021054791",
+   "organisation": "Department of Homeland Security, USCG/SFLC",
+   "url": "https://apfs-cloud.dhs.gov/forecast/",
+   "what": "USCGC POLAR STAR Crew Temporary Lodging and Dining FY24 | NAICS 561599 - All Other Travel Arrangement and Reservation Services | first archived copy 20230422123109"
+  },
+  {
+   "date": "2023-07-24",
+   "happened": "no matching tender in the corpus by 2025-01-14",
+   "identifier": "F2023062258",
+   "organisation": "Department of Homeland Security, USSS",
+   "url": "https://apfs-cloud.dhs.gov/forecast/",
+   "what": "Threat Hunting Operations Center | NAICS 541519 - Other Computer Related Services | first archived copy 20230807135932"
+  },
+  {
+   "date": "2024-06-06",
+   "happened": "no matching tender in the corpus by 2025-11-28",
+   "identifier": "F2024066527",
+   "organisation": "Department of Homeland Security, DHS HQ/S&T",
+   "url": "https://apfs-cloud.dhs.gov/forecast/",
+   "what": "DATC Cloud | NAICS 518210 - Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services | first archived copy 20240726154739"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-26",
+   "notice": "ted:822919-2026",
+   "tender": "Policy Dialogue and Public Diplomacy Facility for the United States",
+   "url": "https://ted.europa.eu/en/notice/-/detail/822919-2026"
+  },
+  {
+   "date": "2026-11-25",
+   "notice": "SAM-bf433b925a7541e8a94bd1217525992d",
+   "tender": "USCG Academy Bus IDIQ",
+   "url": "https://sam.gov/workspace/contract/opp/bf433b925a7541e8a94bd1217525992d/view"
+  },
+  {
+   "date": "2026-11-24",
+   "notice": "SAM-ad9932fc0fb4447bb35893cb3741fe48",
+   "tender": "Dredge Entrance Channel (FY27) - Station Eatons Neck",
+   "url": "https://sam.gov/workspace/contract/opp/ad9932fc0fb4447bb35893cb3741fe48/view"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "OFFICE OF PROCUREMENT OPERATIONS",
+    "date": "2023-12-07",
+    "days_after_signal": 115,
+    "in_viran_dataset": false,
+    "notice": "SAM-2e94e70874944a03b5280091d8a74131",
+    "tender": "SECTOR RISK MANAGEMENT AGENCY OPERATIONS & ANALYSIS",
+    "url": "https://sam.gov/opp/2e94e70874944a03b5280091d8a74131/view"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If DHS publishes a forecast record, expect a SAM.gov notice quoting that forecast number within 540 days. Window closes 2025-02-04.",
+   "saw": {
+    "date": "2023-08-14",
+    "identifier": "F2023062861",
+    "organisation": "Department of Homeland Security, DHS HQ/CISA",
+    "url": "https://apfs-cloud.dhs.gov/forecast/",
+    "what": "Sector Risk Management | NAICS 541611 - Administrative Management and General Management Consulting Services | first archived copy 20230904210341"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "US COAST GUARD",
+    "date": "2024-03-15",
+    "days_after_signal": 192,
+    "in_viran_dataset": false,
+    "notice": "SAM-2c9617722d914bcb8a564d82493ba07d",
+    "tender": "Joint Requirements Integration and Management System (JRIMS) Capabilities Documents for the United States Coast Guard",
+    "url": "https://sam.gov/opp/2c9617722d914bcb8a564d82493ba07d/view"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If DHS publishes a forecast record, expect a SAM.gov notice quoting that forecast number within 540 days. Window closes 2025-02-26.",
+   "saw": {
+    "date": "2023-09-05",
+    "identifier": "F2023062823",
+    "organisation": "Department of Homeland Security, USCG/CG-912",
+    "url": "https://apfs-cloud.dhs.gov/forecast/",
+    "what": "Program management and technical support services to develop capabilities-related products per Joint Requirements Integration and Management System | NAICS 541611 - Administrative Management and General Management Consulting Services | first archived copy 20240530010339"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "US COAST GUARD",
+    "date": "2025-01-24",
+    "days_after_signal": 247,
+    "in_viran_dataset": false,
+    "notice": "SAM-ed528e60eb664bf7b0cbabf49b81169d",
+    "tender": "BUS TRANSPORTATION SERVICES",
+    "url": "https://sam.gov/opp/ed528e60eb664bf7b0cbabf49b81169d/view"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If DHS publishes a forecast record, expect a SAM.gov notice quoting that forecast number within 540 days. Window closes 2025-11-13.",
+   "saw": {
+    "date": "2024-05-22",
+    "identifier": "F2024066351",
+    "organisation": "Department of Homeland Security, USCG/CG-912",
+    "url": "https://apfs-cloud.dhs.gov/forecast/",
+    "what": "USCG Academy Athletic Bus Contract | NAICS 485510 - Charter Bus Industry | first archived copy 20240530010339"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "US COAST GUARD",
+    "date": "2024-07-23",
+    "days_after_signal": 8,
+    "in_viran_dataset": false,
+    "notice": "SAM-ed3dec50ec0f45449fbe6fc89bc759e2",
+    "tender": "Engineering and Technical Support Services to support MSC vessel design review",
+    "url": "https://sam.gov/opp/ed3dec50ec0f45449fbe6fc89bc759e2/view"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If DHS publishes a forecast record, expect a SAM.gov notice quoting that forecast number within 540 days. Window closes 2026-01-06.",
+   "saw": {
+    "date": "2024-07-15",
+    "identifier": "F2024066878",
+    "organisation": "Department of Homeland Security, USCG/CG-912",
+    "url": "https://apfs-cloud.dhs.gov/forecast/",
+    "what": "Engineering and Technical Support Services to support MSC vessel design review | NAICS 541330 - Engineering Services | first archived copy 20240726154739"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "US COAST GUARD",
+    "date": "2025-02-06",
+    "days_after_signal": 50,
+    "in_viran_dataset": false,
+    "notice": "SAM-682640227e3348989ccbf7a008746b79",
+    "tender": "Notice of Intent to Sole Source: Ship Management and Training Support Services",
+    "url": "https://sam.gov/opp/682640227e3348989ccbf7a008746b79/view"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If DHS publishes a forecast record, expect a SAM.gov notice quoting that forecast number within 540 days. Window closes 2026-06-11.",
+   "saw": {
+    "date": "2024-12-18",
+    "identifier": "F2025068999",
+    "organisation": "Department of Homeland Security, USCG/CG-912",
+    "url": "https://apfs-cloud.dhs.gov/forecast/",
+    "what": "CAPI Ship Management Support Services | NAICS 488330 - Navigational Services to Shipping | first archived copy 20250407154318"
+   }
+  }
+ ],
+ "family": "us-forecasts",
+ "hit_rate": {
+  "came_true": 17,
+  "ci95": [
+   0.0023,
+   0.0059
+  ],
+  "of": 4570,
+  "rate": 0.0037
+ },
+ "id": "us-dhs-acquisition-forecast",
+ "idea": "A US department publishes a forecast record for each planned contract with an estimated solicitation date; the SAM.gov notice later quotes the forecast number.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 1,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 3,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 3,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 5,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 4,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 1,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 115.0,
+  "n": 17,
+  "p10": 14.6,
+  "p25": 50.0,
+  "p75": 192.0,
+  "p90": 248.2,
+  "share_30_days_or_more": 0.765,
+  "share_90_days_or_more": 0.588
+ },
+ "leakage": {
+  "hits_within_7_days": 1,
+  "identifier_in_a_call_on_or_before_signal": 0,
+  "identifier_in_a_notice_on_or_before_signal": 0,
+  "identifier_only_in_awards_or_prior_notices": 0,
+  "identifier_seen_in_a_call": 17,
+  "identifier_seen_in_any_notice": 17,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 0,
+   "rate": null,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.059,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 17,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 27,
+  "by_key_words": 2,
+  "by_name_inside_name": 20,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "Department of Homeland Security, FLETC/DD/MRSD",
+     "Department of Homeland Security, FLETC/DD/TOPS"
+    ],
+    "org": "Department of Homeland Security, FLETC/DD/CIO"
+   },
+   {
+    "matched": [
+     "Department of Homeland Security, FLETC/DD/MRSD",
+     "Department of Homeland Security, FLETC/DD/TOPS"
+    ],
+    "org": "Department of Homeland Security, FLETC/DD/OSPR"
+   }
+  ],
+  "not_found_examples": [
+   "Department of Homeland Security, CBP/Air and Marine",
+   "Department of Homeland Security, CBP",
+   "Department of Homeland Security, ICE/M&A",
+   "Department of Homeland Security, USSS",
+   "Department of Homeland Security, USCIS",
+   "Department of Homeland Security, ICE/ERO",
+   "Department of Homeland Security, CBP/BP",
+   "Department of Homeland Security, ICE/OD",
+   "Department of Homeland Security, ICE/M&A/CIO",
+   "Department of Homeland Security, ICE",
+   "Department of Homeland Security, CBP/OIT",
+   "Department of Homeland Security, ICE/HSI",
+   "Department of Homeland Security, CBP/OT",
+   "Department of Homeland Security, CBP/Facilities Managemen",
+   "Department of Homeland Security, CBP/Office of Technology"
+  ],
+  "not_found_in_corpus": 46,
+  "organisations": 95,
+  "resolved": 49
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 4,
+   "hit_ci": [
+    0.0011,
+    0.0075
+   ],
+   "hit_rate": 0.0029,
+   "lift_random_days": null,
+   "median_lead_days": 35.5,
+   "predictions": 1368
+  },
+  "before": {
+   "came_true": 13,
+   "hit_ci": [
+    0.0024,
+    0.0069
+   ],
+   "hit_rate": 0.0041,
+   "lift_random_days": null,
+   "median_lead_days": 148.0,
+   "predictions": 3202
+  },
+  "cut_date": "2024-07-08",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If DHS publishes a forecast record, expect a SAM.gov notice quoting that forecast number within 540 days.",
+ "signal_file": "lab/signals/existing/us-dhs-acquisition-forecast.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2020-03-09",
+  "in_file": 6479,
+  "last": "2026-10-30",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 6479 distinct forecast records with a publish date seen in any of the archived copies or the live list (6,644 records in total), all DHS components and sectors, hits and non-hits. Records that appeared and vanished between two archive copies are missing.",
+  "scoreable": 4570,
+  "usable": 6479
+ },
+ "source": {
+  "how_dated": "publish_date of the record in the register; each record was also seen in an Internet Archive copy (first copy given in the event text)",
+  "name": "DHS Acquisition Planning Forecast System (APFS), public forecast list, 15 archived copies 2023 to 2026 plus the live list",
+  "url": "https://apfs-cloud.dhs.gov/forecast/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition",
+   "planning",
+   "consultation",
+   "other"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "United States: Department of Homeland Security acquisition forecast records",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.0006,
+     0.0024
+    ],
+    "hit_rate": 0.0012,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 21.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 6024,
+    "share_of_tenders_caught": 0.0177,
+    "tenders_caught": 10,
+    "tenders_in_scope": 565,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 12,
+    "hit_ci": [
+     0.0012,
+     0.0036
+    ],
+    "hit_rate": 0.0021,
+    "label": "cautious",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 77.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 5852,
+    "share_of_tenders_caught": 0.0425,
+    "tenders_caught": 24,
+    "tenders_in_scope": 565,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 16,
+    "hit_ci": [
+     0.0018,
+     0.0048
+    ],
+    "hit_rate": 0.003,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 115.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 5401,
+    "share_of_tenders_caught": 0.0903,
+    "tenders_caught": 51,
+    "tenders_in_scope": 565,
+    "value": 360,
+    "window_days": [
+     0,
+     360
+    ]
+   },
+   {
+    "came_true": 17,
+    "hit_ci": [
+     0.0023,
+     0.0059
+    ],
+    "hit_rate": 0.0037,
+    "label": "balanced",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 115.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 4570,
+    "share_of_tenders_caught": 0.0956,
+    "tenders_caught": 54,
+    "tenders_in_scope": 565,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 15,
+    "hit_ci": [
+     0.0024,
+     0.0067
+    ],
+    "hit_rate": 0.004,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 115.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 3715,
+    "share_of_tenders_caught": 0.0991,
+    "tenders_caught": 56,
+    "tenders_in_scope": 565,
+    "value": 720,
+    "window_days": [
+     0,
+     720
+    ]
+   },
+   {
+    "came_true": 13,
+    "hit_ci": [
+     0.0025,
+     0.0072
+    ],
+    "hit_rate": 0.0042,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 148.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 3064,
+    "share_of_tenders_caught": 0.0991,
+    "tenders_caught": 56,
+    "tenders_in_scope": 565,
+    "value": 900,
+    "window_days": [
+     0,
+     900
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0003,
+     0.0103
+    ],
+    "hit_rate": 0.0018,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 483.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 547,
+    "share_of_tenders_caught": 0.0991,
+    "tenders_caught": 56,
+    "tenders_in_scope": 565,
+    "value": 1350,
+    "window_days": [
+     0,
+     1350
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 12,
+    "hit_ci": [
+     0.0012,
+     0.0036
+    ],
+    "hit_rate": 0.0021,
+    "label": "cautious",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 77.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 5852,
+    "share_of_tenders_caught": 0.0425,
+    "tenders_caught": 24,
+    "tenders_in_scope": 565,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 17,
+    "hit_ci": [
+     0.0023,
+     0.0059
+    ],
+    "hit_rate": 0.0037,
+    "label": "balanced",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 115.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 4570,
+    "share_of_tenders_caught": 0.0956,
+    "tenders_caught": 54,
+    "tenders_in_scope": 565,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 13,
+    "hit_ci": [
+     0.0025,
+     0.0072
+    ],
+    "hit_rate": 0.0042,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 148.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 3064,
+    "share_of_tenders_caught": 0.0991,
+    "tenders_caught": 56,
+    "tenders_in_scope": 565,
+    "value": 900,
+    "window_days": [
+     0,
+     900
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the notice"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: complete tender list (only matched tenders exist for this source: no baseline)",
+  "fails: hit rate (0.4%, 95% interval 0.2% to 0.6% (lower end must reach 10%))"
+ ],
+ "window_days": [
+  0,
+  540
+ ]
+}

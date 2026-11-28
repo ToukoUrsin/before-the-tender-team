@@ -1,0 +1,6 @@
+# hta-coverage-pairs
+- Events: the hta-coverage rows of /home/ubuntu/work/prompthack-viran/hackathon/submission/proof_table.csv (15 pairs, 10 distinct signals). Matched pairs only: events_complete=false, no hit rate.
+- Date = announcement date of the programme. The partner list of CLARA is in a PDF (work/hta-coverage/clara/umf_launch.pdf) and was not extracted to a list, so non-hits are missing.
+- The rule has no object filter beyond what is stated (pairs were matched by hand or by text citation), so the bench can check dates and whether the tenders exist in the TED copy, not predictive power.
+- Earlier claim: PARTIAL; proven only where a named, funded programme lists its partners (CLARA, INVEAT); a generic HTA or screening decision is dead (Germany lung CT: zero citing tenders).
+- Bench (card written 16:54 UTC on 2026-11-28): PARTIAL. 3 of 10 signals scoreable; a matching tender followed 100% (3/3); same organisations on random days 89%; lift 1.11 (0.59 to 2.06); median lead 3.0 days. Difference from the earlier claim: hits-only list (events_complete=false), so the bench cannot give a hit rate; it only shows that these organisations publish such tenders anyway on 89% of random days. No test of the idea.

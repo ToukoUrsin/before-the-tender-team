@@ -1,0 +1,8 @@
+# fr-heavy-imaging-authorisations
+- Events: /bulk2/runs/prompthack-viran/work/fr-heavy-equipment/pairs.csv (one row per new authorisation with the earlier run's match columns; built from the yearly FINESS files in eml_union.csv). 890 rows: {'public already in service': 27, 'private already in service': 24, 'private new': 500, 'public new': 339}.
+- Date: authorisation date from the register (estimated as a publication day; the open file is yearly).
+- Tender side is BOAMP, not TED: lab/corpus_extra/fr-boamp-imaging-notices.jsonl (26,191 notices from keyword searches).
+- Match: holder name as printed in FINESS (for example "CHU DE NANCY") against the BOAMP buyer name, plus a device pattern. The earlier run matched on shared town or name words and classified each tender by hand as device, works or other (82 rows had a match: 17 device, 58 works, 7 other); BOAMP buyer names are free text, so name resolution will lose some.
+- Earlier claim: PARTIAL, 13% of new public authorisations followed by an own tender, median 220 days (23 dated cases).
+- Skeptic: 17 events are dated exactly 2014-01-01 (looks like a register placeholder), and the BOAMP corpus starts March 2015, so 2014 events are only partly observable; devices are mostly bought by UGAP, UniHA or RESAH; tenders found are often for the room, not the device.
+- Bench verdict (card of 28 Nov, read 17:20 UTC): DEAD. 205 of 890 signals scoreable; 39 of 205 followed (19%), median lead 216 days. Earlier claim: PARTIAL. Main difference: 19% against 13% claimed (looser device pattern), same lead (about 220 days); no lift over random days (0.95), so the bench calls it DEAD; only authorisations from 2023 on with a buyer found in the bulletin are scored.

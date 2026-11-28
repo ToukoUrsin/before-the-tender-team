@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Lab: every idea through one bench</title>
+<style>
+@font-face{font-family:"Inter Tight";src:url(data:font/ttf;base64,__FONT_INTER__) format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(data:font/ttf;base64,__FONT_MONO__) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(data:font/ttf;base64,__FONT_MONO_M__) format("truetype");font-weight:500;font-display:swap}
+:root{--bg:#0B0B0C;--panel:#121213;--panel2:#18181A;--line:#27272B;--ink:#EDEBE4;--dim:#A3A29B;--faint:#6B6A65;--hl:#E4FF3A;--grey:#6F6E69}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Inter Tight",system-ui,sans-serif;font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--faint);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--hl)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+header.top{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+h1{font-size:clamp(34px,5.4vw,68px);line-height:1.02;letter-spacing:-.025em;font-weight:600;margin:14px 0 18px;max-width:17ch}
+h1 mark,.hl{background:var(--hl);color:#0B0B0C;padding:0 .14em;border-radius:2px}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--dim);max-width:62ch;margin:0}
+.lede b{color:var(--ink);font-weight:500}
+.tiles{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:34px 0 0}
+.tile{background:var(--bg);padding:18px 20px}
+.tile .lab{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.tile .val{font-size:44px;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-top:6px}
+.tile.hero .val{font-size:64px}
+.tile .sub{font-size:13px;color:var(--dim);margin-top:2px}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+h2{font-size:13px;font-family:"IBM Plex Mono",monospace;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 18px}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.how h3{font-size:19px;font-weight:600;margin:0 0 6px;letter-spacing:-.01em}
+.how p{margin:0;color:var(--dim);font-size:15px}
+.rules{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.rules div{background:var(--bg);padding:14px 16px;font-size:14px;color:var(--dim)}
+.rules b{display:block;color:var(--ink);font-weight:500;font-size:15px;margin-bottom:2px}
+.fresh{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.fresh .f{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left;border:0;color:inherit;font:inherit}
+.fresh .f:hover{border-color:var(--faint)}
+.fresh .who{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.fresh .t{font-size:17px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.fresh .r{font-size:13.5px;color:var(--dim)}
+.idea{display:none;background:var(--panel);border-left:3px solid var(--hl);border-radius:0 6px 6px 0;padding:18px 22px;margin:0 0 18px}
+.idea.on{display:block}
+.idea .who{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.idea h3{font-size:22px;line-height:1.2;margin:6px 0 10px;letter-spacing:-.01em}
+.idea p{margin:0 0 10px;max-width:92ch;color:var(--ink);font-size:15.5px;line-height:1.5}
+.idea p.n{color:var(--dim);font-size:14px}
+.idea button{background:none;border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.idea button:hover{color:var(--ink);border-color:var(--faint)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(11,11,12,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-top:12px;padding-bottom:12px}
+.grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.grp .gl{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-right:2px}
+button.chip{font:500 13px "IBM Plex Mono",monospace;color:var(--dim);background:transparent;border:1px solid var(--line);padding:7px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+button.chip:hover{color:var(--ink);border-color:var(--faint)}
+button.chip[aria-pressed=true]{background:var(--ink);color:#0B0B0C;border-color:var(--ink)}
+button.chip:focus-visible,.f:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+input.q{font:400 14px "Inter Tight",sans-serif;background:transparent;border:1px solid var(--line);color:var(--ink);padding:8px 12px;border-radius:999px;min-width:190px}
+input.q::placeholder{color:var(--faint)}
+.count{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--dim);margin-left:auto}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:26px 0 80px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px 20px 14px;min-width:0}
+.card.DEAD{background:transparent}
+.card.DEAD .ttl,.card.DEAD .num .v{color:var(--dim)}
+.card.open{grid-column:1/-1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.badge{font:500 11.5px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:3px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.badge.PROVEN{background:var(--hl);color:#0B0B0C;border-color:var(--hl)}
+.badge.PARTIAL{border-color:var(--ink);color:var(--ink)}
+.badge.DEAD{border-color:var(--faint);color:var(--dim)}
+.badge.isnew{border-color:var(--hl);color:var(--hl)}
+.fam{margin-left:auto;font:400 11.5px "IBM Plex Mono",monospace;color:var(--faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40%}
+.ttl{font-size:21px;font-weight:600;line-height:1.2;letter-spacing:-.012em;margin:12px 0 6px;overflow-wrap:anywhere}
+.rule{color:var(--dim);font-size:14.5px;margin:0 0 14px;overflow-wrap:anywhere}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.num{background:var(--panel);padding:10px 12px;min-width:0}
+.card.DEAD .num{background:var(--bg)}
+.num .l{font:400 10.5px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num .v{font-size:27px;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-top:3px}
+.num .s{font:400 11.5px "IBM Plex Mono",monospace;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num.moved .v{color:var(--hl)}
+.base{font-size:14px;color:var(--dim);margin:12px 0 0}
+.base b{color:var(--ink);font-weight:500}
+.tune{margin:14px 0 2px;padding:12px 12px 10px;border:1px solid var(--line);border-radius:4px}
+.tune .th{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:13.5px}
+.tune .th .k{color:var(--dim)}
+.tune .th .cur{font:500 13px "IBM Plex Mono",monospace;color:var(--ink);text-align:right}
+.tune input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:6px 0 0;cursor:pointer}
+.tune input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--faint)}
+.tune input[type=range]::-moz-range-track{height:2px;background:var(--faint)}
+.tune input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--hl);border:3px solid var(--panel);margin-top:-9px}
+.tune input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--hl);border:3px solid var(--panel)}
+.tune .ends{display:flex;justify-content:space-between;font:400 11px "IBM Plex Mono",monospace;color:var(--dim);letter-spacing:.04em}
+.why{font-size:13.5px;color:var(--dim);margin:12px 0 0;overflow-wrap:anywhere}
+.why b{color:var(--ink);font-weight:500}
+details{margin-top:12px;border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:11px 0 3px;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ "}details[open] summary::before{content:"- "}
+summary:hover{color:var(--ink)}
+.proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 34px;padding:14px 0 8px}
+.proof h4{font:500 11.5px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+.proof .full{grid-column:1/-1}
+.chk{list-style:none;margin:0;padding:0;font-size:14px}
+.chk li{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
+.chk .m{font:500 11.5px "IBM Plex Mono",monospace;letter-spacing:.06em}
+.chk .ok .m{color:var(--hl)}.chk .no .m{color:var(--dim)}
+.chk .d{color:var(--dim);display:block;font-size:13px;overflow-wrap:anywhere}
+.hb{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:6px 12px;align-items:center;font-size:13.5px}
+.hb .n{color:var(--dim)}
+.hb .t{display:flex;align-items:center;gap:8px}
+.hb .b{height:8px;border-radius:0 4px 4px 0;background:var(--grey);min-width:2px}
+.hb .b.s{background:var(--hl)}
+.hb .x{font:500 12.5px "IBM Plex Mono",monospace}
+svg text{font-family:"IBM Plex Mono",monospace;font-size:11px;fill:var(--dim)}
+svg .col{fill:var(--hl)}svg .col:hover,svg .col:focus{fill:#fff;outline:none}
+svg .ax{stroke:var(--line);stroke-width:1}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+table.t th{font:400 11px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.t td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+table.t th:first-child,table.t td:first-child{text-align:left;font-family:"Inter Tight",sans-serif}
+.tw{overflow-x:auto}
+.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:10px}
+.ex>div{background:var(--panel);padding:11px 13px;font-size:13.5px;min-width:0;overflow-wrap:anywhere}
+.ex .l{font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.ex .d{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--dim)}
+.ex .lead{display:inline-block;background:var(--hl);color:#0B0B0C;font:500 11.5px "IBM Plex Mono",monospace;padding:1px 6px;border-radius:2px;margin-left:6px}
+.cmd{font:400 12.5px "IBM Plex Mono",monospace;color:var(--dim);background:var(--bg);border:1px solid var(--line);padding:9px 11px;border-radius:4px;overflow-x:auto;white-space:nowrap}
+.note{font-size:13.5px;color:var(--dim)}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#0B0B0C;font:500 12px "IBM Plex Mono",monospace;padding:5px 8px;border-radius:3px;z-index:20;display:none;white-space:nowrap}
+footer{padding:30px 0 60px;color:var(--faint);font-size:13px}
+body.embed header.top,body.embed footer,body.embed .pre{display:none}
+body.embed .cards{padding-bottom:24px}
+.empty{grid-column:1/-1;color:var(--dim);padding:40px 0;text-align:center}
+@media (max-width:980px){.how{grid-template-columns:repeat(2,1fr)}.rules{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.wrap{padding:0 16px}header.top{padding:34px 0 22px}.tiles{grid-template-columns:1fr 1fr 1fr}.tile.hero{grid-column:1/-1}.tile .val{font-size:34px}.tile.hero .val{font-size:52px}.tile{padding:14px}
+.how,.fresh,.rules{grid-template-columns:1fr}table.t{font-size:12.5px}table.t td,table.t th{padding:6px 5px}table.t th:last-child,table.t td:last-child{display:none}table.t td:first-child{width:36%}.nums{grid-template-columns:1fr 1fr}.proof{grid-template-columns:minmax(0,1fr)}.ex{grid-template-columns:minmax(0,1fr)}.card{padding:16px 14px 10px}.ttl{font-size:19px}.fam{display:none}
+.bar .wrap{flex-wrap:nowrap;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}.bar .wrap::-webkit-scrollbar{display:none}.grp{flex-wrap:nowrap}.count{display:none}input.q{min-width:150px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Signal Lab · PromptHack 05 · Viran: win before the tender drops</div>
+  <h1>Every idea goes through <mark>one bench</mark>.</h1>
+  <p class="lede">A signal is anything dated that might come before a tender. Give the bench the dated events and a one-sentence rule. It joins them to <b id="ncalls"></b> tender calls and answers with a card: how often it came true, how that compares with doing nothing, how early, what it misses, and what to turn for fewer false alarms or fewer misses. <b>Dead ideas stay on the page.</b></p>
+  <div class="tiles" id="tiles"></div>
+</header>
+
+<section class="pre">
+  <h2>How the bench decides</h2>
+  <div class="how">
+    <div><h3>What goes in</h3><p>A list of dated events (date, organisation, a code if there is one, a link) and one sentence: "if we see this, expect that kind of tender within N days".</p></div>
+    <div><h3>What counts as a hit</h3><p>A tender call that is a different document, not the same procedure, published strictly after the signal, inside the window, tied by the exact code or by the same organisation and the rule's filter.</p></div>
+    <div><h3>What it is compared with</h3><p>The same organisations on 20 random days each, away from the signal's own window, and five matched organisations without the signal on the same days. A rule has to beat both.</p></div>
+    <div><h3>What cannot be tuned</h3><p>The thresholds below are written at the top of the code. The rule and its knob come from the file and are never fitted to the outcome.</p></div>
+  </div>
+  <div class="rules" id="rules"></div>
+</section>
+
+<section id="freshsec" class="pre">
+  <h2 id="freshh">Fresh ideas, scored end to end</h2>
+  <div class="fresh" id="fresh"></div>
+</section>
+</div>
+
+<div class="bar"><div class="wrap">
+  <div class="grp" id="fv"><span class="gl">Verdict</span></div>
+  <div class="grp" id="fd"><span class="gl">Demand</span></div>
+  <div class="grp" id="fs"><span class="gl">Sort</span></div>
+  <input class="q" id="q" type="search" placeholder="Search rule, source, country" aria-label="Search cards">
+  <span class="count" id="count"></span>
+</div></div>
+
+<div class="wrap">
+  <div class="idea" id="idea"></div>
+  <div class="cards" id="cards"></div>
+  <footer>Signal Lab. One bench, one definition: <span class="mono">python3 lab/bench.py SIGNAL.json</span>. Tender side: TED notices 2021 to 2026 plus Viran's dataset. Organisations only; no personal data. Built <span id="built"></span>.</footer>
+</div>
+<div class="tip" id="tip"></div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function(){
+"use strict";
+var DATA = JSON.parse(document.getElementById("data").textContent);
+var CARDS = DATA.cards, state = {v:"all", d:"all", sort:"verdict", q:"", fresh:false, set:null};
+function h(tag, attrs){ var e = document.createElement(tag); if (attrs) for (var k in attrs){ if (k==="text") e.textContent = attrs[k]; else if (k==="cls") e.className = attrs[k]; else e.setAttribute(k, attrs[k]); }
+  for (var i=2;i<arguments.length;i++){ var c = arguments[i]; if (c==null) continue; e.appendChild(typeof c==="string" ? document.createTextNode(c) : c); } return e; }
+function s(tag, attrs){ var e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+function pc(x){ if (x==null) return "n/a"; var p = x*100; if (p>0 && p<0.95) return p.toFixed(1)+"%"; if (p>0 && p<10 && Math.abs(p-Math.round(p))>0.05 && p<3) return p.toFixed(1)+"%"; return Math.round(p)+"%"; }
+function nf(x){ return x==null ? "n/a" : Number(x).toLocaleString("en-US"); }
+function days(x){ return x==null ? "n/a" : Math.round(x)+" d"; }
+function link(url, text){ if (!url || !/^https?:\/\//.test(url)) return h("span",{text:text}); return h("a",{href:url,target:"_blank",rel:"noopener noreferrer",text:text}); }
+var VORD = {PROVEN:0, PARTIAL:1, DEAD:2}, VMARK = {PROVEN:"✓ ", PARTIAL:"◐ ", DEAD:"✕ "};
+var DEM = {retender:"Re-tender", "new":"New demand", both:"Re-tender + new"};
+var tip = document.getElementById("tip");
+function showTip(ev, text){ tip.textContent = text; tip.style.display = "block"; var x = (ev.clientX||0)+12, y = (ev.clientY||0)-30; if (!ev.clientX){ var r = ev.target.getBoundingClientRect(); x = r.left; y = r.top-30; } tip.style.left = Math.min(x, window.innerWidth-tip.offsetWidth-8)+"px"; tip.style.top = Math.max(4,y)+"px"; }
+function hideTip(){ tip.style.display = "none"; }
+
+// header
+document.getElementById("ncalls").textContent = nf(DATA.corpus.calls);
+document.getElementById("built").textContent = DATA.built;
+var cnt = {PROVEN:0, PARTIAL:0, DEAD:0}; CARDS.forEach(function(c){ cnt[c.verdict]++; });
+var tiles = document.getElementById("tiles");
+[["Ideas tested", CARDS.length, nf(DATA.corpus.notices)+" notices on the tender side", "hero"],
+ ["Proven", cnt.PROVEN, "pass every fixed threshold"], ["Partial", cnt.PARTIAL, "real, with a named gap"], ["Dead", cnt.DEAD, "kept, with the reason"]].forEach(function(t){
+  tiles.appendChild(h("div",{cls:"tile "+(t[3]||"")}, h("div",{cls:"lab",text:t[0]}), h("div",{cls:"val",text:String(t[1])}), h("div",{cls:"sub",text:t[2]}))); });
+var T = DATA.thresholds, rules = document.getElementById("rules");
+[["Enough signals", "at least "+T.MIN_N+" that can be scored"],
+ ["Hit rate", "lower end of the 95% interval at "+pc(T.MIN_HIT_LO)+" or more"],
+ ["Beats doing nothing", "at least "+T.MIN_LIFT+" times the random-day rate and the matched organisations; interval above "+T.MIN_LIFT_LO],
+ ["Really ahead", "at most "+pc(T.MAX_LEAK)+" of linked signals have the tender first; median lead "+T.MIN_MEDIAN_LEAD+" days or more"],
+ ["Holds later", "signals after the cut date keep at least "+pc(T.OOT_MIN_RATIO)+" of the earlier hit rate"],
+ ["Dead", "lift interval below "+T.DEAD_LIFT_HI+" and touching 1, or these bodies tender anyway ("+pc(T.DEAD_BASE)+" of random days), or the tender came first"]].forEach(function(r){
+  rules.appendChild(h("div",null,h("b",{text:r[0]}),r[1])); });
+
+// fresh ideas
+var fresh = document.getElementById("fresh"), byId = {}; CARDS.forEach(function(c){ byId[c.id] = c; });
+(DATA.fresh||[]).forEach(function(f){
+  var cs = f.cards.map(function(id){ return byId[id]; }).filter(Boolean); if (!cs.length) return;
+  var b = h("button",{cls:"f",type:"button"}, h("span",{cls:"who",text:f.who}), h("span",{cls:"t",text:f.title}),
+    h("span",{cls:"tags"}, h("span",{cls:"badge "+f.verdict, text:VMARK[f.verdict]+f.verdict}), f.best ? h("span",{cls:"badge "+f.best, text:VMARK[f.best]+"one variant "+f.best}) : null), h("span",{cls:"r",text:f.result}));
+  b.addEventListener("click", function(){ state.set = f.cards; state.idea = f; state.v="all"; state.d="all"; state.q=""; document.getElementById("q").value=""; syncChips(); render(); document.querySelector(".bar").scrollIntoView({behavior:"smooth"}); });
+  fresh.appendChild(b); });
+var NUMW = ["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"];
+document.getElementById("freshh").textContent = (NUMW[fresh.children.length]||fresh.children.length)+" fresh ideas, scored end to end";
+if (!fresh.children.length) document.getElementById("freshsec").style.display = "none";
+
+// filter row
+var chipGroups = [];
+function chips(el, key, opts){ opts.forEach(function(o){ var b = h("button",{cls:"chip",type:"button","aria-pressed":"false",text:o[1]}); b.addEventListener("click", function(){ state[key] = o[0]; if (key!=="sort"){ state.set = null; state.idea = null; } else state.sorted = true; syncChips(); render(); }); el.appendChild(b); chipGroups.push([b,key,o[0]]); }); }
+function syncChips(){ chipGroups.forEach(function(g){ g[0].setAttribute("aria-pressed", String(state[g[1]]===g[2])); }); }
+chips(document.getElementById("fv"), "v", [["all","All "+CARDS.length],["PROVEN","Proven "+cnt.PROVEN],["PARTIAL","Partial "+cnt.PARTIAL],["DEAD","Dead "+cnt.DEAD],["fresh","Fresh ideas"]]);
+chips(document.getElementById("fd"), "d", [["all","Both"],["retender","Re-tender"],["new","New demand"]]);
+chips(document.getElementById("fs"), "sort", [["verdict","Verdict"],["lead","Lead time"],["hit","Hit rate"],["lift","Lift"]]);
+document.getElementById("q").addEventListener("input", function(e){ state.q = e.target.value.toLowerCase(); state.set = null; render(); });
+
+function cur(c){ return c.curve[c._i]; }
+function knobText(c, p){ return p.show || String(p.value); }
+
+function numBox(label){ var v = h("div",{cls:"v"}), su = h("div",{cls:"s"}); return {el:h("div",{cls:"num"}, h("div",{cls:"l",text:label}), v, su), v:v, s:su}; }
+
+function cardEl(c){
+  var el = h("article",{cls:"card "+c.verdict, id:"c-"+c.id});
+  var tags = h("div",{cls:"tags"}, h("span",{cls:"badge "+c.verdict,text:VMARK[c.verdict]+c.verdict}), h("span",{cls:"badge",text:DEM[c.demand]||c.demand||""}));
+  if (c.fresh) tags.appendChild(h("span",{cls:"badge isnew",text:"Fresh idea"}));
+  tags.appendChild(h("span",{cls:"fam",text:(c.countries||"")+(c.join==="identifier"?" · exact code":" · organisation + rule")}));
+  el.appendChild(tags);
+  el.appendChild(h("h3",{cls:"ttl",text:c.title}));
+  el.appendChild(h("p",{cls:"rule",text:c.rule}));
+  var n1 = numBox("Predictions"), n2 = numBox("Came true"), n3 = numBox("Tenders caught"), n4 = numBox("Median lead");
+  el.appendChild(h("div",{cls:"nums"}, n1.el, n2.el, n3.el, n4.el));
+  var base = h("p",{cls:"base"}); el.appendChild(base);
+  var curLab = h("span",{cls:"cur"}), rng = null;
+  function paint(moved){
+    var p = cur(c);
+    n1.v.textContent = nf(p.predictions); n1.s.textContent = "signals scored";
+    n2.v.textContent = p.predictions ? pc(p.hit_rate) : "n/a"; n2.s.textContent = p.predictions ? nf(p.came_true)+" of "+nf(p.predictions) : "none scoreable";
+    n3.v.textContent = p.tenders_in_scope ? pc(p.share_of_tenders_caught) : "n/a"; n3.s.textContent = p.tenders_in_scope ? nf(p.tenders_caught)+" of "+nf(p.tenders_in_scope) : "no tender list";
+    n4.v.textContent = days(p.median_lead_days); n4.s.textContent = p.label ? p.label+" setting" : "between settings";
+    [n1,n2,n3,n4].forEach(function(n){ n.el.classList.toggle("moved", !!moved && c._i !== c.bal); });
+    curLab.textContent = knobText(c,p) + (p.label ? "  ["+p.label+"]" : "");
+    base.textContent = "";
+    var o = p.org; 
+    if (c.join==="identifier" && c.placebo && c.placebo[1]){ base.appendChild(document.createTextNode("Exact code, so no chance matches. Its own check: ")); base.appendChild(h("b",{text:nf(c.placebo[0])+" of "+nf(c.placebo[1])}));
+      base.appendChild(document.createTextNode(" codes seen in a call were already in one on or before the signal day.")); }
+    else if (o && o.random_day_rate != null){ base.appendChild(document.createTextNode("Same organisations on a random day: ")); base.appendChild(h("b",{text:pc(o.random_day_rate)}));
+      base.appendChild(document.createTextNode(" against ")); base.appendChild(h("b",{text:pc(o.signal_rate)})); base.appendChild(document.createTextNode(" after the signal"));
+      if (p.lift) { base.appendChild(document.createTextNode(", lift ")); base.appendChild(h("b",{text:p.lift.lift.toFixed(2)+"×"})); base.appendChild(document.createTextNode(" ("+p.lift.lo.toFixed(2)+" to "+p.lift.hi.toFixed(2)+")")); }
+      base.appendChild(document.createTextNode(".")); }
+    else base.textContent = c.join==="identifier" ? "Exact code join: the baseline is whether the code was already in a tender before the signal." : "No baseline: organisations or tender list not available.";
+  }
+  if (c.curve.length > 1){
+    rng = h("input",{type:"range",min:"0",max:String(c.curve.length-1),step:"1",value:String(c._i),"aria-label":"Tune: "+c.knob.label});
+    rng.addEventListener("input", function(){ c._i = +rng.value; paint(true); });
+    el.appendChild(h("div",{cls:"tune"}, h("div",{cls:"th"}, h("span",{cls:"k",text:"Tune: "+c.knob.label}), curLab), rng,
+      h("div",{cls:"ends"}, h("span",{text:"← fewer false alarms"}), h("span",{text:"fewer misses →"}))));
+  }
+  paint(false);
+  var why = h("p",{cls:"why"}); why.appendChild(h("b",{text:c.verdict==="PROVEN"?"Why proven: ":c.verdict==="DEAD"?"Why dead: ":"What is missing: "})); why.appendChild(document.createTextNode(c.why.join("; "))); el.appendChild(why);
+  var det = h("details"), sum = h("summary",{text:"The proof: checks, baseline, lead times, five examples"}), body = null; det.appendChild(sum);
+  det.addEventListener("toggle", function(){ el.classList.toggle("open", det.open); if (det.open && !body){ body = proofEl(c); det.appendChild(body); } });
+  el.appendChild(det);
+  return el;
+}
+
+function proofEl(c){
+  var p = h("div",{cls:"proof"});
+  // checks
+  var ul = h("ul",{cls:"chk"}); c.checks.forEach(function(k){ ul.appendChild(h("li",{cls:k.ok?"ok":"no"}, h("span",{cls:"m",text:k.ok?"PASS":"FAIL"}), h("span",null, k.check, h("span",{cls:"d",text:k.detail})))); });
+  p.appendChild(h("div",null,h("h4",{text:"Fixed checks"}),ul));
+  // baseline bars + histogram
+  var right = h("div");
+  var b = c.baseline, rows = [["After the signal", b.after_signal, true],["Same organisations, random days", b.same_orgs_random_days],["Matched organisations, same days", b.matched_orgs_same_days],["Same organisations, window before", b.same_orgs_window_before]].filter(function(r){ return r[1]!=null; });
+  if (rows.length > 1){ var mx = Math.max.apply(null, rows.map(function(r){ return r[1]; })) || 1, hb = h("div",{cls:"hb"});
+    rows.forEach(function(r){ var bar = h("span",{cls:"b"+(r[2]?" s":"")}); bar.style.width = Math.max(1, r[1]/mx*78)+"%"; hb.appendChild(h("span",{cls:"n",text:r[0]})); hb.appendChild(h("span",{cls:"t"},bar,h("span",{cls:"x",text:pc(r[1])}))); });
+    right.appendChild(h("h4",{text:"Share followed by a matching tender (organisation level)"})); right.appendChild(hb); }
+  var L = c.lead;
+  if (L && L.n){ right.appendChild(h("h4",{text:"Days from signal to tender ("+nf(L.n)+" hits)",style:"margin-top:22px"})); right.appendChild(hist(L.histogram));
+    right.appendChild(h("p",{cls:"note",text:"10% within "+days(L.p10)+", half within "+days(L.median)+", 90% within "+days(L.p90)+". "+pc(L.share_30_days_or_more)+" give 30 days or more."})); }
+  p.appendChild(right);
+  // tuning table
+  var tb = h("table",{cls:"t"}), hr = h("tr"); ["Setting","Predictions","Came true","Tenders caught","Median lead","Lift"].forEach(function(x){ hr.appendChild(h("th",{text:x})); }); tb.appendChild(h("thead",null,hr));
+  var bd = h("tbody"); c.curve.filter(function(x){ return x.label; }).forEach(function(x){ var r = h("tr"); [x.label+": "+knobText(c,x), nf(x.predictions), pc(x.hit_rate)+" ("+nf(x.came_true)+")", x.tenders_in_scope?pc(x.share_of_tenders_caught):"n/a", days(x.median_lead_days), x.lift?x.lift.lift.toFixed(2)+"×":"n/a"].forEach(function(v){ r.appendChild(h("td",{text:v})); }); bd.appendChild(r); }); tb.appendChild(bd);
+  p.appendChild(h("div",{cls:"full"}, h("h4",{text:"What to turn: "+c.knob.label}), h("div",{cls:"tw"},tb),
+    h("p",{cls:"note",text:"Fewer false alarms: "+c.knob.fewer_false_alarms+". Fewer misses: "+c.knob.fewer_misses+"."})));
+  // out of time + source
+  var o = c.oot, ot = h("div",null,h("h4",{text:"Out of time"}));
+  ot.appendChild(h("p",{cls:"note",text: o && o.before && o.after ? "Cut at "+o.cut_date+". Before: "+pc(o.before.hit_rate)+" of "+nf(o.before.predictions)+". After: "+pc(o.after.hit_rate)+" of "+nf(o.after.predictions)+". "+(o.holds?"Holds.":"Does not hold yet.") : (o && o.note) || "Not enough signals on both sides of a cut date."}));
+  p.appendChild(ot);
+  var so = h("div",null,h("h4",{text:"Source"})); var sp = h("p",{cls:"note"}); sp.appendChild(link(c.source.url, c.source.name||"source")); sp.appendChild(document.createTextNode(". "+nf(c.signals.in_file)+" signals in the file, "+nf(c.signals.scoreable)+" scoreable, "+(c.signals.first||"")+" to "+(c.signals.last||"")+". "+(c.signals.complete_list?"Complete list: hits and non-hits.":"Not a complete list: only matched pairs, so no hit rate."))); so.appendChild(sp);
+  if (c.claimed && c.claimed.text) so.appendChild(h("p",{cls:"note",text:"Claimed before the bench: "+c.claimed.text}));
+  p.appendChild(so);
+  // examples
+  var ex = h("div",{cls:"full"}, h("h4",{text:"What we saw, what we predicted, what happened"}));
+  if (!c.examples.length) ex.appendChild(h("p",{cls:"note",text:"No signal was followed by a matching tender inside the window."}));
+  c.examples.forEach(function(x){
+    var a = h("div",null,h("div",{cls:"l",text:"We saw"}),h("div",{cls:"d",text:x.saw.date+" · "+(x.saw.organisation||"")}),h("div",null,link(x.saw.url,x.saw.what||x.saw.identifier||"signal")));
+    var bb = h("div",null,h("div",{cls:"l",text:"We predicted"}),h("div",{text:x.predicted}));
+    var hd = h("div",{cls:"d"}); hd.appendChild(document.createTextNode(x.happened.date+" · "+(x.happened.buyer||""))); hd.appendChild(h("span",{cls:"lead",text:"+"+x.happened.days_after_signal+" d"}));
+    var cc = h("div",null,h("div",{cls:"l",text:"What happened"}),hd,h("div",null,link(x.happened.url,x.happened.tender||"tender")));
+    ex.appendChild(h("div",{cls:"ex"},a,bb,cc)); });
+  (c.nohit||[]).slice(0,2).forEach(function(x){ var d = h("p",{cls:"note"}); d.appendChild(document.createTextNode("No tender: "+x.date+" · "+(x.organisation||"")+" · ")); d.appendChild(link(x.url,(x.what||"signal").slice(0,110))); d.appendChild(document.createTextNode(" · "+x.happened)); ex.appendChild(d); });
+  p.appendChild(ex);
+  p.appendChild(h("div",{cls:"full"}, h("div",{cls:"cmd",text:"python3 lab/bench.py "+c.file})));
+  return p;
+}
+
+function hist(bins){
+  bins = bins.slice(); while (bins.length > 3 && !bins[bins.length-1].n) bins.pop();
+  var W = 440, H = 150, pad = 22, n = bins.length, slot = (W-8)/n, bw = Math.min(24, slot-2), mx = Math.max.apply(null, bins.map(function(b){ return b.n; })) || 1;
+  var svg = s("svg",{viewBox:"0 0 "+W+" "+H, width:"100%", role:"img", "aria-label":"Histogram of days from signal to tender"}); svg.style.maxWidth = W+"px";
+  svg.appendChild(s("line",{x1:0,x2:W,y1:H-pad,y2:H-pad,"class":"ax"}));
+  bins.forEach(function(b,i){ var hh = b.n ? Math.max(2,(H-pad-18)*b.n/mx) : 0, x = 4+i*slot+(slot-bw)/2, y = H-pad-hh, r = Math.min(4,hh);
+    var lab = (b.to==null ? b.from+"+" : b.from+"–"+b.to);
+    if (hh){ var path = s("path",{d:"M"+x+","+(H-pad)+"V"+(y+r)+"Q"+x+","+y+" "+(x+r)+","+y+"H"+(x+bw-r)+"Q"+(x+bw)+","+y+" "+(x+bw)+","+(y+r)+"V"+(H-pad)+"Z","class":"col",tabindex:"0"});
+      var t = lab+" days: "+b.n+" tenders"; ["pointermove","focus"].forEach(function(e){ path.addEventListener(e,function(ev){ showTip(ev,t); }); }); ["pointerleave","blur"].forEach(function(e){ path.addEventListener(e,hideTip); }); svg.appendChild(path);
+      if (b.n===mx){ var tv = s("text",{x:x+bw/2,y:y-5,"text-anchor":"middle"}); tv.textContent = b.n; tv.style.fill = "#EDEBE4"; svg.appendChild(tv); } }
+    var tx = s("text",{x:x+bw/2,y:H-6,"text-anchor":"middle"}); tx.textContent = lab; svg.appendChild(tx); });
+  return svg;
+}
+
+var els = {}; CARDS.forEach(function(c){ c._i = c.bal; });
+function render(){
+  var list = CARDS.filter(function(c){
+    if (state.set) return state.set.indexOf(c.id) >= 0;
+    if (state.v==="fresh" ? !c.fresh : (state.v!=="all" && c.verdict!==state.v)) return false;
+    if (state.d!=="all" && c.demand!==state.d && c.demand!=="both") return false;
+    if (state.q && c._s.indexOf(state.q) < 0) return false; return true; });
+  var key = {verdict:function(c){ return [VORD[c.verdict], -(c.liftv||0), -(c.hit||0)]; }, lead:function(c){ return [c.leadm==null?1:0, -(c.leadm||0)]; }, hit:function(c){ return [c.hit==null||!c.n?1:0, -(c.hit||0)]; }, lift:function(c){ return [c.liftv==null?1:0, -(c.liftv||0)]; }}[state.sort];
+  list.sort(function(a,b){ if (state.idea && !state.sorted) return state.set.indexOf(a.id)-state.set.indexOf(b.id); var x = key(a), y = key(b); for (var i=0;i<x.length;i++){ if (x[i]!==y[i]) return x[i]-y[i]; } return a.id<b.id?-1:1; });
+  var ib = document.getElementById("idea"); ib.textContent = ""; ib.classList.toggle("on", !!state.idea);
+  if (state.idea){ var f = state.idea; ib.appendChild(h("div",{cls:"who",text:f.who})); ib.appendChild(h("h3",{text:f.title}));
+    if (f.finding) ib.appendChild(h("p",{text:f.finding})); ib.appendChild(h("p",{cls:"n",text:f.note}));
+    var all = h("button",{type:"button",text:"Show all cards"}); all.addEventListener("click", function(){ state.set = null; state.idea = null; render(); }); ib.appendChild(all); }
+  var box = document.getElementById("cards"); box.textContent = "";
+  list.forEach(function(c){ box.appendChild(els[c.id] || (els[c.id] = cardEl(c))); });
+  if (!list.length) box.appendChild(h("div",{cls:"empty",text:"No card matches."}));
+  document.getElementById("count").textContent = list.length+" of "+CARDS.length+" cards";
+}
+CARDS.forEach(function(c){ c._s = [c.title,c.rule,c.id,c.countries,c.source.name,c.family,c.verdict].join(" ").toLowerCase(); });
+// URL parameters: ?embed=1 hides the page's own header and footer; ?card=<trace id> shows that one card, opened, with its slider;
+// ?verdict=PROVEN|PARTIAL|DEAD|fresh, ?demand=retender|new, ?sort=verdict|lead|hit|lift preset the filter row
+var P = new URLSearchParams(location.search);
+if (P.get("embed")==="1") document.body.classList.add("embed");
+if (P.get("verdict")) state.v = P.get("verdict");
+if (P.get("demand")) state.d = P.get("demand");
+if (P.get("sort")) state.sort = P.get("sort");
+if (P.get("card")){ var ids = P.get("card").split(",").filter(function(i){ return byId[i]; }); if (ids.length) state.set = ids; }
+// ?idea=<key> shows one fresh idea: what the bench found, then its cards (keys are in lab/fresh_ideas.json)
+if (P.get("idea")) (DATA.fresh||[]).forEach(function(f){ if (f.key===P.get("idea")){ state.idea = f; state.set = f.cards.filter(function(i){ return byId[i]; }); } });
+if (P.get("sort")) state.sorted = true;
+syncChips(); render();
+if (state.set && !state.idea && els[state.set[0]]){ var c0 = byId[state.set[0]], d0 = els[c0.id].querySelector("details"), r0 = els[c0.id].querySelector("input[type=range]");
+  // ?knob=cautious|balanced|wide puts the opened card's slider on that setting; ?proof=0 leaves the proof closed
+  if (P.get("knob") && r0){ c0.curve.forEach(function(p,i){ if (p.label===P.get("knob")){ r0.value = i; r0.dispatchEvent(new Event("input")); } }); }
+  if (P.get("proof")!=="0") d0.open = true; }
+})();
+</script>
+</body>
+</html>

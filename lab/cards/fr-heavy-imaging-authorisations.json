@@ -1,0 +1,769 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.1902,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 10.13,
+   "lift": 4.88,
+   "lo": 2.35
+  },
+  "lift_vs_random_days": {
+   "hi": 1.35,
+   "lift": 0.91,
+   "lo": 0.62
+  },
+  "matched_orgs_same_days": 0.0371,
+  "matched_orgs_used": 231,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.2082,
+  "same_orgs_window_before": 0.1899,
+  "signals_compared": 205
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "205 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "19%, 95% interval 14% to 25% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 0.91 (95% interval 0.62 to 1.35) over a baseline of 21%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 4.88 (95% interval 2.35 to 10.13) over a baseline of 3.7%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "890 of 890 dates are estimates; scored 365 days later, the latest day they can have become public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 216.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-01-20: before 14% (21 of 146), after 31% (18 of 59)",
+   "ok": true
+  }
+ ],
+ "claimed": {
+  "baseline": null,
+  "hit_rate": 0.13,
+  "median_lead_days": 220,
+  "n_signals": 366,
+  "text": "13% of new public authorisations are followed by an own tender visible on BOAMP; 23 dated cases, median 220 days; most devices are bought through central purchasing bodies or a private radiology partner, and what is visible is often the building work",
+  "verdict": "PARTIAL",
+  "where": "signals/proof/fr-heavy-equipment.md; signals_summary.csv row fr-heavy-equipment"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 344017,
+  "extra": {
+   "added": 26191,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/fr-boamp-imaging-notices.jsonl",
+   "from": "2015-03-02",
+   "tenders": 26191,
+   "to": "2026-11-27"
+  },
+  "from": "2015-03-02",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 72,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 69
+  },
+  "missed": 12560,
+  "period": [
+   "2015-01-01",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FRA"
+   ]
+  },
+  "share_caught": 0.0057,
+  "tenders_in_scope": 12632
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2015-03-06",
+   "happened": "no matching tender in the corpus by 2017-03-05",
+   "identifier": "721426236",
+   "organisation": "CENTRE HOSPITALIER DE SAINT-PALAIS",
+   "url": "https://www.data.gouv.fr/datasets/finess-extraction-des-autorisations-dequipements-materiels-lourds",
+   "what": "authorisation to operate a CT scanner (CT), departement 64; in service 2014-10-10; first seen in the open register file of 20141231"
+  },
+  {
+   "date": "2018-11-24",
+   "happened": "no matching tender in the corpus by 2020-11-23",
+   "identifier": "841925439",
+   "organisation": "CENTRE HOSPITALIER DE DIE",
+   "url": "https://www.data.gouv.fr/datasets/finess-extraction-des-autorisations-dequipements-materiels-lourds",
+   "what": "authorisation to operate a CT scanner (CT), departement 26; in service 2018-10-15; first seen in the open register file of 20181231"
+  },
+  {
+   "date": "2022-09-28",
+   "happened": "no matching tender in the corpus by 2024-09-27",
+   "identifier": "522229436",
+   "organisation": "INSTITUT DE CANCEROLOGIE DE L'OUEST",
+   "url": "https://www.data.gouv.fr/datasets/finess-extraction-des-autorisations-dequipements-materiels-lourds",
+   "what": "authorisation to operate a CT scanner (CT), departement 49; in service 2021-10-01; first seen in the open register file of 20221231"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825910-2026",
+   "tender": "T26_4009 - ACCORDS-CADRES TRAVAUX 2027-2030 DES DIVERS ETABLISSEMENTS DES HOSPICES CIVILS DE LYON, DU GHT VAL RHONE CENTRE ET DU GCS BLANCHISSERIE - RELANCE DU LOT 9 SERRURERIE - MENUISERIE ACIER/ALU – METALLERIE",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825910-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826404-2026",
+   "tender": "Fourniture de réactifs avec mise a disposition d un automate prenant en charge le process complet de la préparation de librairies NGS, et analyses bio informatiques locales pour le laboratoire de génétique somatique des tumeurs solides du CHU de Nantes",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826404-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:827109-2026",
+   "tender": "PRESTATIONS DE MAINTENANCE PREVENTIVE ET CORRECTIVE DES POSTES HAUTE TENSION ET DE LEURS EQUIPEMENTS AUXILIAIRES DES ETABLISSEMENTS DU GHT49",
+   "url": "https://ted.europa.eu/en/notice/-/detail/827109-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "ASSISTANCE PUBLIQUE HOPITAUX DE PARIS",
+    "date": "2017-01-19",
+    "days_after_signal": 603,
+    "in_viran_dataset": false,
+    "notice": "BOAMP-17-9402",
+    "tender": "Création IRM n o2 Hôpital Avicenne",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:17-9402"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a hospital gets an authorisation for a heavy imaging device, expect a national-bulletin contract notice from that hospital naming the device within 730 days. Window closes 2017-05-26.",
+   "saw": {
+    "date": "2015-05-27",
+    "identifier": "111426457",
+    "organisation": "ASSISTANCE PUBLIQUE-HOPITAUX DE PARIS",
+    "url": "https://www.data.gouv.fr/datasets/finess-extraction-des-autorisations-dequipements-materiels-lourds",
+    "what": "authorisation to operate a MRI scanner (IRM), departement 75; in service 2014-09-10; first seen in the open register file of 20141231"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "ASSISTANCE PUBLIQUE HOPITAUX DE PARIS",
+    "date": "2017-01-19",
+    "days_after_signal": 406,
+    "in_viran_dataset": false,
+    "notice": "BOAMP-17-9402",
+    "tender": "Création IRM n o2 Hôpital Avicenne",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:17-9402"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a hospital gets an authorisation for a heavy imaging device, expect a national-bulletin contract notice from that hospital naming the device within 730 days. Window closes 2017-12-09.",
+   "saw": {
+    "date": "2015-12-10",
+    "identifier": "111514371",
+    "organisation": "ASSISTANCE PUBLIQUE-HOPITAUX DE PARIS",
+    "url": "https://www.data.gouv.fr/datasets/finess-extraction-des-autorisations-dequipements-materiels-lourds",
+    "what": "authorisation to operate a MRI scanner (IRM), departement 75; in service 2015-05-11; first seen in the open register file of 20151231"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "ASSISTANCE PUBLIQUE HOPITAUX DE PARIS",
+    "date": "2021-08-05",
+    "days_after_signal": 133,
+    "in_viran_dataset": false,
+    "notice": "BOAMP-21-107790",
+    "tender": "Prestations de contrôle, de maintenance préventive, corrective et fourniture des pièces détachées pour équipements de scanographie et d'IRM pour l'ensemble des établissements de l'AP-HP",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:21-107790"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a hospital gets an authorisation for a heavy imaging device, expect a national-bulletin contract notice from that hospital naming the device within 730 days. Window closes 2023-03-25.",
+   "saw": {
+    "date": "2021-03-25",
+    "identifier": "112123765",
+    "organisation": "ASSISTANCE PUBLIQUE-HOPITAUX DE PARIS",
+    "url": "https://www.data.gouv.fr/datasets/finess-extraction-des-autorisations-dequipements-materiels-lourds",
+    "what": "authorisation to operate a MRI scanner (IRM), departement 75; in service 2020-03-25; first seen in the open register file of 20211231"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Assistance publique hôpitaux de Paris",
+    "date": "2021-05-21",
+    "days_after_signal": 41,
+    "in_viran_dataset": false,
+    "notice": "ted:254055-2021",
+    "tender": "Fourniture, livraison, installation et mise en service d'un scanographe à orientation cardiologique à l'hôpital de la Pitié-Salpêtrière de l'assistance publique — hôpitaux de Paris",
+    "url": "https://ted.europa.eu/en/notice/-/detail/254055-2021"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a hospital gets an authorisation for a heavy imaging device, expect a national-bulletin contract notice from that hospital naming the device within 730 days. Window closes 2023-04-10.",
+   "saw": {
+    "date": "2021-04-10",
+    "identifier": "112103917",
+    "organisation": "ASSISTANCE PUBLIQUE-HOPITAUX DE PARIS",
+    "url": "https://www.data.gouv.fr/datasets/finess-extraction-des-autorisations-dequipements-materiels-lourds",
+    "what": "authorisation to operate a CT scanner (CT), departement 75; in service 2020-04-11; first seen in the open register file of 20201231"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Centre Hospitalier",
+    "date": "2024-11-25",
+    "days_after_signal": 216,
+    "in_viran_dataset": false,
+    "notice": "BOAMP-24-132789",
+    "tender": "Construction d'une Galerie de Liaison entre Le Service de Radiologie Conventionnelle et le Scanner au Centre Hospitalier de Péronne.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:24-132789"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a hospital gets an authorisation for a heavy imaging device, expect a national-bulletin contract notice from that hospital naming the device within 730 days. Window closes 2026-04-23.",
+   "saw": {
+    "date": "2024-04-23",
+    "identifier": "752524579",
+    "organisation": "CENTRE HOSPITALIER DE LA COTE BASQUE",
+    "url": "https://www.data.gouv.fr/datasets/finess-extraction-des-autorisations-dequipements-materiels-lourds",
+    "what": "authorisation to operate a CT scanner (CT), departement 64; in service 2024-09-30; first seen in the open register file of 20241231"
+   }
+  }
+ ],
+ "family": "fr-heavy-equipment",
+ "hit_rate": {
+  "came_true": 39,
+  "ci95": [
+   0.1424,
+   0.2495
+  ],
+  "of": 205,
+  "rate": 0.1902
+ },
+ "id": "fr-heavy-imaging-authorisations",
+ "idea": "A French hospital needs a dated authorisation from its regional health agency before it can install an MRI, CT, PET or gamma camera; its tender for the device or the room follows.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 2,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 1,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 4,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 5,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 16,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 11,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 216.0,
+  "n": 39,
+  "p10": 41.0,
+  "p25": 146.0,
+  "p75": 414.0,
+  "p90": 608.4,
+  "share_30_days_or_more": 0.923,
+  "share_90_days_or_more": 0.821
+ },
+ "leakage": {
+  "hits_within_7_days": 2,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 158,
+   "rate": 0.1899,
+   "with_matching_tender": 30
+  },
+  "share_hits_within_7_days": 0.051,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 890,
+  "signals_with_any_linked_tender": 40,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 62,
+  "by_key_words": 36,
+  "by_name_inside_name": 29,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "Centre Hospitalier Louis Giorgi 84104 ORANGE CEDEX"
+    ],
+    "org": "CH LOUIS GIORGI D'ORANGE"
+   },
+   {
+    "matched": [
+     "Centre Hospitalier Haute Gironde Blaye",
+     "ch Haute Gironde Blaye",
+     "ch Haute Gironde Blaye, établissement parti du Ght Alliance de Gironde"
+    ],
+    "org": "CH DE LA HAUTE GIRONDE"
+   },
+   {
+    "matched": [
+     "Gie Imagerie Medicale De Pertuis",
+     "Gie Imagerie Medicale Chateaudun",
+     "GIE D'IMAGERIE MEDICALE DE NEUILLY - P"
+    ],
+    "org": "GIE GROUPEMENT D'IMAGERIE MEDICALE"
+   },
+   {
+    "matched": [
+     "centre Hospitalier Avranches Granville",
+     "Centre Hospitalier Avranches Granville"
+    ],
+    "org": "CH D' AVRANCHES-GRANVILLE"
+   },
+   {
+    "matched": [
+     "Gie Imagerie Medicale De Pertuis",
+     "Gie Imagerie Medicale Chateaudun",
+     "GIE D'IMAGERIE MEDICALE DE NEUILLY - P"
+    ],
+    "org": "GIE IMAGERIE MEDICALE DU LUNEVILLOIS"
+   },
+   {
+    "matched": [
+     "groupement de Coopération Sanitaire D''Imagerie Médicale",
+     "Gie Imagerie Medicale De Pertuis",
+     "Gie Imagerie Medicale Chateaudun"
+    ],
+    "org": "SA  CENTRE D'IMAGERIE MEDICALE"
+   },
+   {
+    "matched": [
+     "l'Université Claude Bernard Lyon 1",
+     "Université Claude Bernard",
+     "université Claude Bernard Lyon 1"
+    ],
+    "org": "SA CLINIQUE CLAUDE BERNARD"
+   },
+   {
+    "matched": [
+     "ght bresse haut bugey",
+     "haut-Bugey Agglomération",
+     "HAUT BUGEY AGGLOMERATION"
+    ],
+    "org": "CH DU HAUT BUGEY"
+   }
+  ],
+  "not_found_examples": [
+   "CHU DE NANCY",
+   "CLINIQUE DE CHAMPAGNE SA",
+   "SA POLYCLINIQUE DE COURLANCY",
+   "G.I.E. IRM DE CHAMPAGNE-ARDENNE",
+   "SAS CLINIQUE RHONE DURANCE",
+   "CH D'AVIGNON HENRI DUFFAUT",
+   "GIE POSITON POITOU-CHARENTES",
+   "S.A. POLYCLINIQUE DU MAINE",
+   "CHD LA ROCHE SUR YON LUCON MONTAIGU",
+   "S.A. CLINIQUE DU  PRE PASTEUR",
+   "CTRE D'IMAGERIE MEDICALE DE BRG",
+   "SAS POLYCLINIQUE DE LIMOGES",
+   "SCANNER MANIN CRIMÉE",
+   "CIMPM SCANNER ST THIEBAULT",
+   "HOPITAUX PRIVES DE METZ"
+  ],
+  "not_found_in_corpus": 410,
+  "organisations": 537,
+  "resolved": 127
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 18,
+   "hit_ci": [
+    0.2025,
+    0.4315
+   ],
+   "hit_rate": 0.3051,
+   "lift_random_days": {
+    "hi": 4.96,
+    "lift": 2.34,
+    "lo": 1.1
+   },
+   "median_lead_days": 235.0,
+   "predictions": 59
+  },
+  "before": {
+   "came_true": 21,
+   "hit_ci": [
+    0.096,
+    0.2099
+   ],
+   "hit_rate": 0.1438,
+   "lift_random_days": {
+    "hi": 0.97,
+    "lift": 0.6,
+    "lo": 0.37
+   },
+   "median_lead_days": 159.0,
+   "predictions": 146
+  },
+  "cut_date": "2023-01-20",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a hospital gets an authorisation for a heavy imaging device, expect a national-bulletin contract notice from that hospital naming the device within 730 days.",
+ "signal_file": "lab/signals/existing/fr-heavy-imaging-authorisations.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 890,
+  "estimated_dates_scored_days_later": 365,
+  "first": "2015-01-01",
+  "in_file": 890,
+  "last": "2026-01-30",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 890 authorisations for MRI, CT, PET and gamma cameras that the earlier run treated as new (first appearing in a yearly register file from 2014 on), public and private holders, hits and non-hits. source says the holder type and whether the register shows the device already in service before the authorisation date (those are renewals or re-registrations, 51 rows).",
+  "scoreable": 205,
+  "usable": 890
+ },
+ "source": {
+  "date_late_by_days": 365,
+  "date_late_why": "authorisation date; the open-data register is a yearly extract",
+  "how_dated": "dateautor = the authorisation date in the register. The register file is a yearly extract (first_snap in the event text), so the day the authorisation became visible in open data is later; the decision itself is published in the regional gazette near that date. Marked estimated.",
+  "name": "FINESS open register, authorisations for heavy equipment (yearly files) ",
+  "url": "https://www.data.gouv.fr/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "France: regional health agency authorisations to operate a heavy imaging device",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 37,
+    "hit_ci": [
+     0.1584,
+     0.2793
+    ],
+    "hit_rate": 0.2126,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 9.93,
+     "lift": 4.75,
+     "lo": 2.27
+    },
+    "lift_random_days": {
+     "hi": 1.35,
+     "lift": 0.91,
+     "lo": 0.62
+    },
+    "median_lead_days": 216.0,
+    "org_level": {
+     "matched_org_rate": 0.0425,
+     "n": 174,
+     "random_day_rate": 0.2337,
+     "signal_rate": 0.2126
+    },
+    "predictions": 174,
+    "share_of_tenders_caught": 0.0056,
+    "tenders_caught": 71,
+    "tenders_in_scope": 12632,
+    "value": [
+     "public new"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 39,
+    "hit_ci": [
+     0.1424,
+     0.2495
+    ],
+    "hit_rate": 0.1902,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 10.13,
+     "lift": 4.88,
+     "lo": 2.35
+    },
+    "lift_random_days": {
+     "hi": 1.35,
+     "lift": 0.91,
+     "lo": 0.62
+    },
+    "median_lead_days": 216.0,
+    "org_level": {
+     "matched_org_rate": 0.0371,
+     "n": 205,
+     "random_day_rate": 0.2082,
+     "signal_rate": 0.1902
+    },
+    "predictions": 205,
+    "share_of_tenders_caught": 0.0057,
+    "tenders_caught": 72,
+    "tenders_in_scope": 12632,
+    "value": [
+     "public new",
+     "private new"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 39,
+    "hit_ci": [
+     0.1383,
+     0.2427
+    ],
+    "hit_rate": 0.1848,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 10.14,
+     "lift": 4.88,
+     "lo": 2.35
+    },
+    "lift_random_days": {
+     "hi": 1.34,
+     "lift": 0.91,
+     "lo": 0.62
+    },
+    "median_lead_days": 216.0,
+    "org_level": {
+     "matched_org_rate": 0.036,
+     "n": 211,
+     "random_day_rate": 0.2029,
+     "signal_rate": 0.1848
+    },
+    "predictions": 211,
+    "share_of_tenders_caught": 0.0057,
+    "tenders_caught": 72,
+    "tenders_in_scope": 12632,
+    "value": [
+     "private already in service",
+     "private new",
+     "public already in service",
+     "public new"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 37,
+    "hit_ci": [
+     0.1584,
+     0.2793
+    ],
+    "hit_rate": 0.2126,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 9.93,
+     "lift": 4.75,
+     "lo": 2.27
+    },
+    "lift_random_days": {
+     "hi": 1.35,
+     "lift": 0.91,
+     "lo": 0.62
+    },
+    "median_lead_days": 216.0,
+    "org_level": {
+     "matched_org_rate": 0.0425,
+     "n": 174,
+     "random_day_rate": 0.2337,
+     "signal_rate": 0.2126
+    },
+    "predictions": 174,
+    "share_of_tenders_caught": 0.0056,
+    "tenders_caught": 71,
+    "tenders_in_scope": 12632,
+    "value": [
+     "public new"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 39,
+    "hit_ci": [
+     0.1424,
+     0.2495
+    ],
+    "hit_rate": 0.1902,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 10.13,
+     "lift": 4.88,
+     "lo": 2.35
+    },
+    "lift_random_days": {
+     "hi": 1.35,
+     "lift": 0.91,
+     "lo": 0.62
+    },
+    "median_lead_days": 216.0,
+    "org_level": {
+     "matched_org_rate": 0.0371,
+     "n": 205,
+     "random_day_rate": 0.2082,
+     "signal_rate": 0.1902
+    },
+    "predictions": 205,
+    "share_of_tenders_caught": 0.0057,
+    "tenders_caught": 72,
+    "tenders_in_scope": 12632,
+    "value": [
+     "public new",
+     "private new"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 39,
+    "hit_ci": [
+     0.1383,
+     0.2427
+    ],
+    "hit_rate": 0.1848,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 10.14,
+     "lift": 4.88,
+     "lo": 2.35
+    },
+    "lift_random_days": {
+     "hi": 1.34,
+     "lift": 0.91,
+     "lo": 0.62
+    },
+    "median_lead_days": 216.0,
+    "org_level": {
+     "matched_org_rate": 0.036,
+     "n": 211,
+     "random_day_rate": 0.2029,
+     "signal_rate": 0.1848
+    },
+    "predictions": 211,
+    "share_of_tenders_caught": 0.0057,
+    "tenders_caught": 72,
+    "tenders_in_scope": 12632,
+    "value": [
+     "private already in service",
+     "private new",
+     "public already in service",
+     "public new"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "keep only the strictest source",
+   "fewer_misses": "add the looser sources",
+   "knob": "source",
+   "label": "which authorisations count: only new ones of public hospitals, or also private holders and renewals"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 0.91, interval 0.62 to 1.35, a lift of 1.5 is ruled out"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

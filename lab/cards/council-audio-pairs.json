@@ -1,0 +1,759 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.37,
+   "lift": 1.05,
+   "lo": 0.8
+  },
+  "lift_vs_random_days": {
+   "hi": 2.05,
+   "lift": 1.32,
+   "lo": 0.85
+  },
+  "matched_orgs_same_days": 0.95,
+  "matched_orgs_used": 10,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.7419,
+  "same_orgs_window_before": 1.0,
+  "signals_compared": 8
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "only signals already matched to a tender: no hit rate can be computed",
+   "ok": false
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "8 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "100%, 95% interval 68% to 100% (lower end must reach 10%); not a hit rate, the list holds only signals someone already matched",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.32 (95% interval 0.85 to 2.05) over a baseline of 74%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.05 (95% interval 0.80 to 1.37) over a baseline of 95%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 3.0 days (need 30)",
+   "ok": false
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-04-08: before 100% (5 of 5), after 100% (3 of 3); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": {
+  "baseline": null,
+  "hit_rate": null,
+  "median_lead_days": null,
+  "n_signals": null,
+  "text": "11 pairs in the proof table, lead 3 to 230 days; agenda items 'tarjouspyynnön hyväksyminen' followed by a TED notice in 3-8 days (4 of 4)",
+  "verdict": "PARTIAL",
+  "where": "signals_summary.csv row council-audio; WRITEUP.md section 3"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 39286,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 560,
+  "in_viran_dataset": {
+   "caught": 65,
+   "tenders_in_scope": 95
+  },
+  "missed": 363,
+  "period": [
+   "2024-12-10",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FIN"
+   ]
+  },
+  "share_caught": 0.6067,
+  "tenders_in_scope": 923
+ },
+ "demand": "both",
+ "example_signals_without_tender": [],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-26",
+   "notice": "ted:824333-2026",
+   "tender": "Paloveneet",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824333-2026"
+  },
+  {
+   "date": "2026-11-23",
+   "notice": "ted:812889-2026",
+   "tender": "Virtain pelastus- ja ensihoitoaseman hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/812889-2026"
+  },
+  {
+   "date": "2026-11-23",
+   "notice": "ted:813738-2026",
+   "tender": "Ruoveden pelastus- ja ensihoitoaseman hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/813738-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "HUS-yhtymä",
+    "date": "2024-12-17",
+    "days_after_signal": 7,
+    "in_viran_dataset": false,
+    "notice": "ted:772370-2024",
+    "tender": "HENKILÖHYGIENIA",
+    "url": "https://ted.europa.eu/en/notice/-/detail/772370-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish council meeting mentions a coming purchase, expect a competition notice from the same body within 365 days. Window closes 2025-12-10.",
+   "saw": {
+    "date": "2024-12-10",
+    "identifier": null,
+    "organisation": "Etelä-Karjalan hyvinvointialue",
+    "url": "https://www.youtube.com/watch?v=9_lsd5dXqSU&t=8053s",
+    "what": "Etelä-Karjala hva | object: Etelä-Karjalan pelastuslaitoksen nostolava-auton koritöiden hankinta"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "HUS-yhtymä",
+    "date": "2025-01-29",
+    "days_after_signal": 1,
+    "in_viran_dataset": false,
+    "notice": "ted:62521-2025",
+    "tender": "Peritoneaalidialyysipaketit (uusi ilmoitus)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/62521-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish council meeting mentions a coming purchase, expect a competition notice from the same body within 365 days. Window closes 2026-01-28.",
+   "saw": {
+    "date": "2025-01-28",
+    "identifier": null,
+    "organisation": "Etelä-Karjalan hyvinvointialue",
+    "url": "https://www.youtube.com/watch?v=Nm4sLWdcQcQ&t=1420s",
+    "what": "Etelä-Karjala hva | object: Etelä-Karjalan hyvinvointialueen uusi Sote-keskus"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "HUS-yhtymä",
+    "date": "2025-03-05",
+    "days_after_signal": 1,
+    "in_viran_dataset": false,
+    "notice": "ted:144226-2025",
+    "tender": "Kompressiosukat, -hihat ja -vaatteet sekä pukemisen ja riisumisen apuvälineet",
+    "url": "https://ted.europa.eu/en/notice/-/detail/144226-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish council meeting mentions a coming purchase, expect a competition notice from the same body within 365 days. Window closes 2026-03-04.",
+   "saw": {
+    "date": "2025-03-04",
+    "identifier": null,
+    "organisation": "Etelä-Karjalan hyvinvointialue",
+    "url": "https://www.youtube.com/watch?v=JjpJ-XLZTYY&t=3356s",
+    "what": "Etelä-Karjala hva | object: Henkilökohtainen apu"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "HUS-yhtymä",
+    "date": "2025-04-14",
+    "days_after_signal": 6,
+    "in_viran_dataset": false,
+    "notice": "ted:239391-2025",
+    "tender": "Välinehuollon koneiden dynaaminen hankintajärjestelmä",
+    "url": "https://ted.europa.eu/en/notice/-/detail/239391-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish council meeting mentions a coming purchase, expect a competition notice from the same body within 365 days. Window closes 2026-04-08.",
+   "saw": {
+    "date": "2025-04-08",
+    "identifier": null,
+    "organisation": "Etelä-Karjalan hyvinvointialue",
+    "url": "https://www.youtube.com/watch?v=o4KLiUF0gjs&t=1415s",
+    "what": "Etelä-Karjala hva | object: Vammaisten henkilöiden asumispalvelut"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Sansia Oy",
+    "date": "2025-09-12",
+    "days_after_signal": 3,
+    "in_viran_dataset": false,
+    "notice": "ted:598197-2025",
+    "tender": "Urologiset tarvikkeet 2",
+    "url": "https://ted.europa.eu/en/notice/-/detail/598197-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish council meeting mentions a coming purchase, expect a competition notice from the same body within 365 days. Window closes 2026-09-09.",
+   "saw": {
+    "date": "2025-09-09",
+    "identifier": null,
+    "organisation": "Etelä-Karjalan hyvinvointialue",
+    "url": "https://www.youtube.com/watch?v=rkJOQux7kFY&t=1613s",
+    "what": "Etelä-Karjala hva | object: Uusi sote-keskushanke, Etelä-Karjalan hyvinvointialue"
+   }
+  }
+ ],
+ "family": "council-audio",
+ "hit_rate": {
+  "came_true": 8,
+  "ci95": [
+   0.6756,
+   1.0
+  ],
+  "of": 8,
+  "rate": 1.0
+ },
+ "id": "council-audio-pairs",
+ "idea": "Something said in a streamed council meeting comes before the buyer's tender.",
+ "join": "org",
+ "lead_days": {
+  "all_links_median": 3.0,
+  "histogram": [
+   {
+    "from": 0,
+    "n": 8,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 3.0,
+  "n": 8,
+  "p10": 1.0,
+  "p25": 2.5,
+  "p75": 6.2,
+  "p90": 7.0,
+  "share_30_days_or_more": 0.0,
+  "share_90_days_or_more": 0.0
+ },
+ "leakage": {
+  "hits_within_7_days": 6,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 8,
+   "rate": 1.0,
+   "with_matching_tender": 8
+  },
+  "share_hits_within_7_days": 0.75,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 11,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 5,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 5,
+  "resolved": 5
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 3,
+   "hit_ci": [
+    0.4385,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 2.69,
+    "lift": 1.27,
+    "lo": 0.6
+   },
+   "median_lead_days": 3.0,
+   "predictions": 3
+  },
+  "before": {
+   "came_true": 5,
+   "hit_ci": [
+    0.5655,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 2.36,
+    "lift": 1.32,
+    "lo": 0.74
+   },
+   "median_lead_days": 3.0,
+   "predictions": 5
+  },
+  "cut_date": "2025-04-08",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Finnish council meeting mentions a coming purchase, expect a competition notice from the same body within 365 days.",
+ "signal_file": "lab/signals/existing/council-audio-pairs.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": false,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2024-12-10",
+  "in_file": 11,
+  "last": "2026-09-08",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Only the 11 statements that were already matched to a tender by hand (proof_table.csv, family council-audio). The complete statement list is in meetings-fi-spoken-tender-plans.",
+  "scoreable": 8,
+  "usable": 11
+ },
+ "source": {
+  "how_dated": "meeting date of the recording",
+  "name": "YouTube captions of Finnish council meetings (hand-checked pairs)",
+  "url": "https://www.youtube.com/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Finland: council audio, the 11 hand-kept pairs",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 11,
+    "hit_ci": [
+     0.7412,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.6,
+     "lift": 1.19,
+     "lo": 0.88
+    },
+    "lift_random_days": {
+     "hi": 2.09,
+     "lift": 1.4,
+     "lo": 0.94
+    },
+    "median_lead_days": 3.0,
+    "org_level": {
+     "matched_org_rate": 0.8364,
+     "n": 11,
+     "random_day_rate": 0.7008,
+     "signal_rate": 1.0
+    },
+    "predictions": 11,
+    "share_of_tenders_caught": 0.1473,
+    "tenders_caught": 136,
+    "tenders_in_scope": 923,
+    "value": 60,
+    "window_days": [
+     0,
+     60
+    ]
+   },
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.7225,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.62,
+     "lift": 1.18,
+     "lo": 0.86
+    },
+    "lift_random_days": {
+     "hi": 1.96,
+     "lift": 1.33,
+     "lo": 0.9
+    },
+    "median_lead_days": 3.0,
+    "org_level": {
+     "matched_org_rate": 0.84,
+     "n": 10,
+     "random_day_rate": 0.7407,
+     "signal_rate": 1.0
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.2795,
+    "tenders_caught": 258,
+    "tenders_in_scope": 923,
+    "value": 120,
+    "window_days": [
+     0,
+     120
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.7008,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.5,
+     "lift": 1.12,
+     "lo": 0.83
+    },
+    "lift_random_days": {
+     "hi": 1.88,
+     "lift": 1.27,
+     "lo": 0.86
+    },
+    "median_lead_days": 3.0,
+    "org_level": {
+     "matched_org_rate": 0.8889,
+     "n": 9,
+     "random_day_rate": 0.7727,
+     "signal_rate": 1.0
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.4518,
+    "tenders_caught": 417,
+    "tenders_in_scope": 923,
+    "value": 242,
+    "window_days": [
+     0,
+     242
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.6756,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.37,
+     "lift": 1.05,
+     "lo": 0.8
+    },
+    "lift_random_days": {
+     "hi": 2.05,
+     "lift": 1.32,
+     "lo": 0.85
+    },
+    "median_lead_days": 3.0,
+    "org_level": {
+     "matched_org_rate": 0.95,
+     "n": 8,
+     "random_day_rate": 0.7419,
+     "signal_rate": 1.0
+    },
+    "predictions": 8,
+    "share_of_tenders_caught": 0.6067,
+    "tenders_caught": 560,
+    "tenders_in_scope": 923,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.5655,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.41,
+     "lift": 1.0,
+     "lo": 0.71
+    },
+    "lift_random_days": {
+     "hi": 1.58,
+     "lift": 1.06,
+     "lo": 0.71
+    },
+    "median_lead_days": 3.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 5,
+     "random_day_rate": 0.9378,
+     "signal_rate": 1.0
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.6414,
+    "tenders_caught": 592,
+    "tenders_in_scope": 923,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.6598,
+    "tenders_caught": 609,
+    "tenders_in_scope": 923,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.6598,
+    "tenders_caught": 609,
+    "tenders_in_scope": 923,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.7225,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.62,
+     "lift": 1.18,
+     "lo": 0.86
+    },
+    "lift_random_days": {
+     "hi": 1.96,
+     "lift": 1.33,
+     "lo": 0.9
+    },
+    "median_lead_days": 3.0,
+    "org_level": {
+     "matched_org_rate": 0.84,
+     "n": 10,
+     "random_day_rate": 0.7407,
+     "signal_rate": 1.0
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.2795,
+    "tenders_caught": 258,
+    "tenders_in_scope": 923,
+    "value": 120,
+    "window_days": [
+     0,
+     120
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.6756,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.37,
+     "lift": 1.05,
+     "lo": 0.8
+    },
+    "lift_random_days": {
+     "hi": 2.05,
+     "lift": 1.32,
+     "lo": 0.85
+    },
+    "median_lead_days": 3.0,
+    "org_level": {
+     "matched_org_rate": 0.95,
+     "n": 8,
+     "random_day_rate": 0.7419,
+     "signal_rate": 1.0
+    },
+    "predictions": 8,
+    "share_of_tenders_caught": 0.6067,
+    "tenders_caught": 560,
+    "tenders_in_scope": 923,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.6598,
+    "tenders_caught": 609,
+    "tenders_in_scope": 923,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: complete signal list (only signals already matched to a tender: no hit rate can be computed)",
+  "fails: enough signals (8 scoreable signals (need 30))",
+  "fails: hit rate (100%, 95% interval 68% to 100% (lower end must reach 10%); not a hit rate, the list holds only signals someone already matched)",
+  "fails: beats the same organisations on random days (lift 1.32 (95% interval 0.85 to 2.05) over a baseline of 74%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.05 (95% interval 0.80 to 1.37) over a baseline of 95%; need 1.5 with the lower end above 1.2)",
+  "fails: lead time (median 3.0 days (need 30))",
+  "fails: holds after the cut date (cut 2025-04-08: before 100% (5 of 5), after 100% (3 of 3); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

@@ -1,0 +1,6 @@
+# cn-zhejiang-procurement-intentions
+- Events: /bulk2/runs/prompthack-viran/work/east-asia-prespec/zj_intent.json (2,336 search rows, 2336 distinct intention notices). Date = portal publication date. expected_date = first month named in the notice title.
+- Tender side: lab/corpus_extra/cn-zhejiang-tender-notices.jsonl = 6363 distinct notices from zj_tender.json (same keyword searches).
+- Match: same buyer name (exact Chinese string) + the device keyword that found the intention. The earlier run matched on project-name similarity (28% followed, median 60 days); the keyword match here is looser.
+- Skeptic: keyword-filtered on both sides; a hospital that buys the same device class twice gets false matches; buyer names must match exactly (agencies tendering on behalf of a hospital are missed); signal URLs were not stored.
+- Bench verdict (card of 28 Nov, read 17:20 UTC): PARTIAL. 1859 of 2336 signals scoreable; 1270 of 1859 followed (68.3%), median lead 57 days. Earlier claim: PARTIAL. Main difference: 68% against 28% claimed: the bench matches same buyer plus device key word, the claim needed the same project title; lift over random days is only 1.2 because these hospitals tender such devices all the time.

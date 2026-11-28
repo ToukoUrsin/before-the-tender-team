@@ -1,0 +1,847 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.9671,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 2.1,
+   "lift": 1.94,
+   "lo": 1.8
+  },
+  "lift_vs_random_days": {
+   "hi": 1.04,
+   "lift": 1.02,
+   "lo": 0.99
+  },
+  "matched_orgs_same_days": 0.4975,
+  "matched_orgs_used": 70,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.9519,
+  "same_orgs_window_before": 0.9567,
+  "signals_compared": 669
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "669 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "97%, 95% interval 95% to 98% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.02 (95% interval 0.99 to 1.04) over a baseline of 95%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.94 (95% interval 1.80 to 2.10) over a baseline of 50%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 83.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-06-13: before 97% (598 of 616), after 92% (49 of 53)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 4227,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 836,
+  "in_viran_dataset": {
+   "caught": 185,
+   "tenders_in_scope": 240
+  },
+  "missed": 1008,
+  "period": [
+   "2023-01-12",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FIN"
+   ]
+  },
+  "share_caught": 0.4534,
+  "tenders_in_scope": 1844
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2023-05-31",
+   "happened": "no matching tender in the corpus by 2024-11-21",
+   "identifier": "RCF-354885",
+   "organisation": "Lapin yliopisto",
+   "url": "https://research.fi/en/results/funding/78523",
+   "what": "Research Council of Finland, Academy projects: Post-anthropocentric water relations in the Bothnian Bay"
+  },
+  {
+   "date": "2023-06-12",
+   "happened": "no matching tender in the corpus by 2024-12-03",
+   "identifier": "RCF-358276",
+   "organisation": "Suomen ympäristökeskus",
+   "url": "https://research.fi/en/results/funding/78749",
+   "what": "Research Council of Finland, Strategic Research Funding: Kohti hiilivapaita koteja: Asukaskeskeiset ratkaisut lähiöiden ja maaseudun\nilmastoviisaaseen asumiseen (DECARBON-HOME)"
+  },
+  {
+   "date": "2024-06-13",
+   "happened": "no matching tender in the corpus by 2025-12-05",
+   "identifier": "RCF-363604",
+   "organisation": "Taideyliopisto",
+   "url": "https://research.fi/en/results/funding/81337",
+   "what": "Research Council of Finland, Academy projects: ExoSound: Artistic, Technological and Social Prospects for Environmental Sonic Arts"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-05-15",
+   "notice": "ted:330963-2026",
+   "tender": "Deep Eutectic Solvent test environment System",
+   "url": "https://ted.europa.eu/en/notice/-/detail/330963-2026"
+  },
+  {
+   "date": "2026-05-15",
+   "notice": "v:hilma:FI:49092_20260515",
+   "tender": "Deep Eutectic Solvent test environment System",
+   "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/32680/enotice/49092/"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Helsingin yliopisto",
+    "date": "2023-06-30",
+    "days_after_signal": 58,
+    "in_viran_dataset": false,
+    "notice": "ted:394605-2023",
+    "tender": "Laboratoriotarvikkeiden, kemikaalien ja eläinsairaalan tarvikkeiden puitejärjestely",
+    "url": "https://ted.europa.eu/en/notice/-/detail/394605-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish university, research institute or hospital receives a Research Council of Finland research grant with its own share of EUR 500,000 or more, expect that organisation to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) 30 to 540 days after the decision. Window closes 2024-10-24.",
+   "saw": {
+    "date": "2023-05-03",
+    "identifier": "RCF-354649",
+    "organisation": "Helsingin yliopisto",
+    "url": "https://research.fi/en/results/funding/77826",
+    "what": "Research Council of Finland, Academy research fellows: Long Live the King! Ageing, sedentarity and fasting: what can King penguins tell us?"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Jyväskylän yliopisto",
+    "date": "2023-12-20",
+    "days_after_signal": 224,
+    "in_viran_dataset": false,
+    "notice": "ted:773833-2023",
+    "tender": "High-resolution mass spectrometer (MS/MS) equipped with electrospray ion source and ultra high-performance liquid chromatographic (UHPLC) inlet",
+    "url": "https://ted.europa.eu/en/notice/-/detail/773833-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish university, research institute or hospital receives a Research Council of Finland research grant with its own share of EUR 500,000 or more, expect that organisation to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) 30 to 540 days after the decision. Window closes 2024-10-31.",
+   "saw": {
+    "date": "2023-05-10",
+    "identifier": "RCF-356143",
+    "organisation": "Jyväskylän yliopisto",
+    "url": "https://research.fi/en/results/funding/77863",
+    "what": "Research Council of Finland, Academy research fellows: Data representations and the rise of workplace surveillance and monitoring."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "University of Helsinki",
+    "date": "2023-10-16",
+    "days_after_signal": 35,
+    "in_viran_dataset": false,
+    "notice": "ted:626077-2023",
+    "tender": "GC-MS/dFPD and GC-MS/MS",
+    "url": "https://ted.europa.eu/en/notice/-/detail/626077-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish university, research institute or hospital receives a Research Council of Finland research grant with its own share of EUR 500,000 or more, expect that organisation to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) 30 to 540 days after the decision. Window closes 2025-03-04.",
+   "saw": {
+    "date": "2023-09-11",
+    "identifier": "RCF-358972",
+    "organisation": "Helsingin yliopisto",
+    "url": "https://research.fi/en/results/funding/78835",
+    "what": "Research Council of Finland, Strategic Research Funding: Pathways out of Energy Crises to a Resilient and Just Energy System – PHOENIX"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Ilmatieteen laitos",
+    "date": "2024-09-04",
+    "days_after_signal": 83,
+    "in_viran_dataset": false,
+    "notice": "ted:529685-2024",
+    "tender": "Analysaattori vuomittauksiin oheislaitteineen",
+    "url": "https://ted.europa.eu/en/notice/-/detail/529685-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish university, research institute or hospital receives a Research Council of Finland research grant with its own share of EUR 500,000 or more, expect that organisation to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) 30 to 540 days after the decision. Window closes 2025-12-05.",
+   "saw": {
+    "date": "2024-06-13",
+    "identifier": "RCF-364034",
+    "organisation": "Ilmatieteen laitos",
+    "url": "https://research.fi/en/results/funding/81515",
+    "what": "Research Council of Finland, Academy research fellows: Enhanced monitoring of arctic and boreal soils using remote sensing methods in support of carbon cycle science"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Oulun yliopisto",
+    "date": "2024-10-16",
+    "days_after_signal": 125,
+    "in_viran_dataset": false,
+    "notice": "ted:625915-2024",
+    "tender": "120 keV Transmission Electron Microscope",
+    "url": "https://ted.europa.eu/en/notice/-/detail/625915-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish university, research institute or hospital receives a Research Council of Finland research grant with its own share of EUR 500,000 or more, expect that organisation to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) 30 to 540 days after the decision. Window closes 2025-12-05.",
+   "saw": {
+    "date": "2024-06-13",
+    "identifier": "RCF-361431",
+    "organisation": "Oulun yliopisto",
+    "url": "https://research.fi/en/results/funding/81302",
+    "what": "Research Council of Finland, Academy projects: Mechanisms of normalising friendship violence of young peo-ple"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 647,
+  "ci95": [
+   0.9507,
+   0.9782
+  ],
+  "of": 669,
+  "rate": 0.9671
+ },
+ "id": "fi-research-council-grants-equipment",
+ "idea": "A Finnish university group that has just won a large Research Council grant will need instruments, so the university tenders laboratory equipment within a year and a half.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 388,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 160,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 86,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 13,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 83.0,
+  "n": 647,
+  "p10": 35.0,
+  "p25": 58.0,
+  "p75": 125.0,
+  "p90": 226.8,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 0.403
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 669,
+   "rate": 0.9567,
+   "with_matching_tender": 640
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 1669,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 36,
+  "by_key_words": 1,
+  "by_name_inside_name": 3,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "Suomen Syöpäyhdistys - Cancerföreningen i Finland ry"
+    ],
+    "org": "Suomen Syöpäyhdistys ry"
+   }
+  ],
+  "not_found_examples": [
+   "NUORISOTUTKIMUSSEURA RY UNGDOMSFORSKNINGSSALLSKAPET RF",
+   "Elinkeinoelämän tutkimuslaitoksen kannatusyhdistys r.y.",
+   "Demos Helsinki Oy",
+   "Suomalainen Lääkäriseura Duodecim ry",
+   "Pellervon taloustutkimus PTT ry",
+   "Siirtolaisuusinstituutti",
+   "Akordi Oy",
+   "e2 tutkimus",
+   "Meriturvallisuuden ja -liikenteen tutkimusyhdistys",
+   "Helsingin Diakonissalaitoksen säätiö sr",
+   "Samfundet Folkhälsan",
+   "BIOS-tutkimusyksikkö osk",
+   "Työn ja talouden tutkimus LABOREn kannatusyhdistys ry"
+  ],
+  "not_found_in_corpus": 13,
+  "organisations": 53,
+  "resolved": 40
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 49,
+   "hit_ci": [
+    0.8214,
+    0.9703
+   ],
+   "hit_rate": 0.9245,
+   "lift_random_days": {
+    "hi": 1.19,
+    "lift": 1.05,
+    "lo": 0.92
+   },
+   "median_lead_days": 82.0,
+   "predictions": 53
+  },
+  "before": {
+   "came_true": 598,
+   "hit_ci": [
+    0.9543,
+    0.9814
+   ],
+   "hit_rate": 0.9708,
+   "lift_random_days": {
+    "hi": 1.04,
+    "lift": 1.01,
+    "lo": 0.99
+   },
+   "median_lead_days": 83.5,
+   "predictions": 616
+  },
+  "cut_date": "2024-06-13",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Finnish university, research institute or hospital receives a Research Council of Finland research grant with its own share of EUR 500,000 or more, expect that organisation to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) 30 to 540 days after the decision.",
+ "signal_file": "lab/signals/fresh/fi-research-council-grants-equipment.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2023-01-12",
+  "in_file": 1756,
+  "last": "2025-12-16",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Every Research Council of Finland funding decision with approval date 2023-01-01 to 2026-03-31 on research.fi (2,557 sub-project rows; the register holds only one row for 2026 so far), one event per sub-project and organisation with a share of EUR 300,000 or more: 1,756 events. Left out by rule: 577 shares below EUR 300k and the 222 infrastructure grants (funding type 80), which are the subject of the separate file fi-research-infra-grants. value_eur is the organisation's share.",
+  "scoreable": 669,
+  "usable": 1756
+ },
+ "source": {
+  "how_dated": "fundingApprovalDate (decision date) from the register. The Council publishes its funding decisions on the decision day or shortly after; the date rests on the register field only",
+  "name": "research.fi funding API, funder Research Council of Finland (Suomen Akatemia), all funding types except 80 \"Research infrastructure\"",
+  "url": "https://research.fi/en/results/fundings"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "38",
+   "33"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Finland: Research Council research grants of EUR 300k+ (not infrastructure grants), then a lab-equipment tender",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 69,
+    "hit_ci": [
+     0.903,
+     0.9922
+    ],
+    "hit_rate": 0.9718,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.45,
+     "lift": 1.94,
+     "lo": 1.53
+    },
+    "lift_random_days": {
+     "hi": 1.1,
+     "lift": 1.02,
+     "lo": 0.95
+    },
+    "median_lead_days": 76.0,
+    "org_level": {
+     "matched_org_rate": 0.4986,
+     "n": 71,
+     "random_day_rate": 0.9509,
+     "signal_rate": 0.9718
+    },
+    "predictions": 71,
+    "share_of_tenders_caught": 0.1508,
+    "tenders_caught": 278,
+    "tenders_in_scope": 1844,
+    "value": 1000000,
+    "window_days": [
+     30,
+     540
+    ]
+   },
+   {
+    "came_true": 118,
+    "hit_ci": [
+     0.8889,
+     0.9726
+    ],
+    "hit_rate": 0.944,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.34,
+     "lift": 1.95,
+     "lo": 1.62
+    },
+    "lift_random_days": {
+     "hi": 1.11,
+     "lift": 1.03,
+     "lo": 0.96
+    },
+    "median_lead_days": 81.0,
+    "org_level": {
+     "matched_org_rate": 0.4832,
+     "n": 125,
+     "random_day_rate": 0.9134,
+     "signal_rate": 0.944
+    },
+    "predictions": 125,
+    "share_of_tenders_caught": 0.1866,
+    "tenders_caught": 344,
+    "tenders_in_scope": 1844,
+    "value": 807000.0,
+    "window_days": [
+     30,
+     540
+    ]
+   },
+   {
+    "came_true": 272,
+    "hit_ci": [
+     0.936,
+     0.9806
+    ],
+    "hit_rate": 0.9645,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.21,
+     "lift": 1.96,
+     "lo": 1.73
+    },
+    "lift_random_days": {
+     "hi": 1.06,
+     "lift": 1.02,
+     "lo": 0.99
+    },
+    "median_lead_days": 82.0,
+    "org_level": {
+     "matched_org_rate": 0.4922,
+     "n": 282,
+     "random_day_rate": 0.9418,
+     "signal_rate": 0.9645
+    },
+    "predictions": 282,
+    "share_of_tenders_caught": 0.2722,
+    "tenders_caught": 502,
+    "tenders_in_scope": 1844,
+    "value": 630000.0,
+    "window_days": [
+     30,
+     540
+    ]
+   },
+   {
+    "came_true": 400,
+    "hit_ci": [
+     0.9527,
+     0.985
+    ],
+    "hit_rate": 0.9732,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.2,
+     "lift": 1.99,
+     "lo": 1.8
+    },
+    "lift_random_days": {
+     "hi": 1.05,
+     "lift": 1.02,
+     "lo": 0.99
+    },
+    "median_lead_days": 82.0,
+    "org_level": {
+     "matched_org_rate": 0.4891,
+     "n": 411,
+     "random_day_rate": 0.9549,
+     "signal_rate": 0.9732
+    },
+    "predictions": 411,
+    "share_of_tenders_caught": 0.346,
+    "tenders_caught": 638,
+    "tenders_in_scope": 1844,
+    "value": 586000.0,
+    "window_days": [
+     30,
+     540
+    ]
+   },
+   {
+    "came_true": 647,
+    "hit_ci": [
+     0.9507,
+     0.9782
+    ],
+    "hit_rate": 0.9671,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.1,
+     "lift": 1.94,
+     "lo": 1.8
+    },
+    "lift_random_days": {
+     "hi": 1.04,
+     "lift": 1.02,
+     "lo": 0.99
+    },
+    "median_lead_days": 83.0,
+    "org_level": {
+     "matched_org_rate": 0.4975,
+     "n": 669,
+     "random_day_rate": 0.9519,
+     "signal_rate": 0.9671
+    },
+    "predictions": 669,
+    "share_of_tenders_caught": 0.4534,
+    "tenders_caught": 836,
+    "tenders_in_scope": 1844,
+    "value": 500000,
+    "window_days": [
+     30,
+     540
+    ]
+   },
+   {
+    "came_true": 809,
+    "hit_ci": [
+     0.9481,
+     0.9739
+    ],
+    "hit_rate": 0.9631,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.03,
+     "lift": 1.9,
+     "lo": 1.77
+    },
+    "lift_random_days": {
+     "hi": 1.04,
+     "lift": 1.02,
+     "lo": 1.0
+    },
+    "median_lead_days": 85.0,
+    "org_level": {
+     "matched_org_rate": 0.5071,
+     "n": 840,
+     "random_day_rate": 0.9451,
+     "signal_rate": 0.9631
+    },
+    "predictions": 840,
+    "share_of_tenders_caught": 0.5629,
+    "tenders_caught": 1038,
+    "tenders_in_scope": 1844,
+    "value": 450000.0,
+    "window_days": [
+     30,
+     540
+    ]
+   },
+   {
+    "came_true": 979,
+    "hit_ci": [
+     0.9438,
+     0.9686
+    ],
+    "hit_rate": 0.9579,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.0,
+     "lift": 1.88,
+     "lo": 1.77
+    },
+    "lift_random_days": {
+     "hi": 1.04,
+     "lift": 1.02,
+     "lo": 1.0
+    },
+    "median_lead_days": 85.0,
+    "org_level": {
+     "matched_org_rate": 0.5086,
+     "n": 1022,
+     "random_day_rate": 0.943,
+     "signal_rate": 0.9579
+    },
+    "predictions": 1022,
+    "share_of_tenders_caught": 0.7457,
+    "tenders_caught": 1375,
+    "tenders_in_scope": 1844,
+    "value": 355000.0,
+    "window_days": [
+     30,
+     540
+    ]
+   },
+   {
+    "came_true": 1082,
+    "hit_ci": [
+     0.9432,
+     0.9671
+    ],
+    "hit_rate": 0.9567,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.98,
+     "lift": 1.87,
+     "lo": 1.76
+    },
+    "lift_random_days": {
+     "hi": 1.04,
+     "lift": 1.02,
+     "lo": 1.0
+    },
+    "median_lead_days": 85.0,
+    "org_level": {
+     "matched_org_rate": 0.5116,
+     "n": 1131,
+     "random_day_rate": 0.9411,
+     "signal_rate": 0.9567
+    },
+    "predictions": 1131,
+    "share_of_tenders_caught": 0.7847,
+    "tenders_caught": 1447,
+    "tenders_in_scope": 1844,
+    "value": 300000,
+    "window_days": [
+     30,
+     540
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 69,
+    "hit_ci": [
+     0.903,
+     0.9922
+    ],
+    "hit_rate": 0.9718,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.45,
+     "lift": 1.94,
+     "lo": 1.53
+    },
+    "lift_random_days": {
+     "hi": 1.1,
+     "lift": 1.02,
+     "lo": 0.95
+    },
+    "median_lead_days": 76.0,
+    "org_level": {
+     "matched_org_rate": 0.4986,
+     "n": 71,
+     "random_day_rate": 0.9509,
+     "signal_rate": 0.9718
+    },
+    "predictions": 71,
+    "share_of_tenders_caught": 0.1508,
+    "tenders_caught": 278,
+    "tenders_in_scope": 1844,
+    "value": 1000000,
+    "window_days": [
+     30,
+     540
+    ]
+   },
+   {
+    "came_true": 647,
+    "hit_ci": [
+     0.9507,
+     0.9782
+    ],
+    "hit_rate": 0.9671,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.1,
+     "lift": 1.94,
+     "lo": 1.8
+    },
+    "lift_random_days": {
+     "hi": 1.04,
+     "lift": 1.02,
+     "lo": 0.99
+    },
+    "median_lead_days": 83.0,
+    "org_level": {
+     "matched_org_rate": 0.4975,
+     "n": 669,
+     "random_day_rate": 0.9519,
+     "signal_rate": 0.9671
+    },
+    "predictions": 669,
+    "share_of_tenders_caught": 0.4534,
+    "tenders_caught": 836,
+    "tenders_in_scope": 1844,
+    "value": 500000,
+    "window_days": [
+     30,
+     540
+    ]
+   },
+   {
+    "came_true": 1082,
+    "hit_ci": [
+     0.9432,
+     0.9671
+    ],
+    "hit_rate": 0.9567,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.98,
+     "lift": 1.87,
+     "lo": 1.76
+    },
+    "lift_random_days": {
+     "hi": 1.04,
+     "lift": 1.02,
+     "lo": 1.0
+    },
+    "median_lead_days": 85.0,
+    "org_level": {
+     "matched_org_rate": 0.5116,
+     "n": 1131,
+     "random_day_rate": 0.9411,
+     "signal_rate": 0.9567
+    },
+    "predictions": 1131,
+    "share_of_tenders_caught": 0.7847,
+    "tenders_caught": 1447,
+    "tenders_in_scope": 1844,
+    "value": 300000,
+    "window_days": [
+     30,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "raise the minimum value: keep only large signals",
+   "fewer_misses": "lower the minimum value: let smaller signals through",
+   "knob": "min_value",
+   "label": "smallest grant share we act on (EUR)"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 1.02, interval 0.99 to 1.04, a lift of 1.5 is ruled out",
+  "these organisations publish such a tender anyway: 95% of random days are followed by one inside the window, so the best possible lift is 1.05 and the measured one is 1.02"
+ ],
+ "window_days": [
+  30,
+  540
+ ]
+}

@@ -1,0 +1,74 @@
+# National health programme or technology decision -> equipment tenders (hta-coverage)
+
+Written 28 Nov 2026, about 40 minutes of work. Everything was checked today unless marked "not checked".
+
+## Verdict
+PARTIAL: proven where the national decision becomes a named, funded programme that tender texts cite (Romania CLARA cervical screening, Spain Plan INVEAT); dead as a generic "HTA/screening decision" signal (Germany's lung CT screening: zero tenders cite it).
+
+## Rule
+1. When a national body signs or approves a named programme that equips several named hospitals or regions (a screening programme financing contract, a national equipment plan), list every partner named in the decision; each partner is expected to publish its own equipment tender, first ones 3 to 4 months after the public announcement, the rest within 9 months (Romania) to 18 months (Spain).
+2. Search new notices for the programme name or code ("CLARA", SMIS 353063, "INVEAT"); a partner that has not yet tendered is an open lead. Contact: the procurement office and the head of the clinical unit named in the decision (screening centre, oncology institute, radiology service) of each partner that has not tendered yet.
+
+Plain screening decisions (G-BA, HTA, national recommendation) without a named equipment budget did not produce citing tenders: German LDCT screening is done by office-based radiologists, who are not public buyers.
+
+## Sources (where the signal is public and how the date is known)
+- **Romania, CLARA** ("Controlul cancerului de coL uterin ... consolidarea capacității programului național de screening", SMIS 353063). Financing contract 155357 of 29.12.2025 with the Ministry of Investments and European Projects, 46 months Dec 2025 to Oct 2029, RON 258.4m eligible. Press release by the lead beneficiary UMF Carol Davila: https://umfcd.ro/wp-content/uploads/2026/PROIECTE/FSE/CLARA/COMUNICATE_DE_PRESA/Comunicat_presa_lansare%20proiect%20CLARA.pdf . Public date 2026-02-05 = PDF CreationDate (pdfinfo) and the text says "Bucureşti, februarie 2026". The release names all 10 partners: INSP, SCJU Craiova, IO Cluj-Napoca, SCMU Timișoara, SCJU Târgu Mureș, IRO Iași, SCJU "Sf. Apostol Andrei" Constanța, IO "Al. Trestioreanu" București, SJU Pitești, two NGOs; 5 new regional prevention centres (București-Ilfov, Sud-Vest, Sud-Est, Vest) plus re-equipping 4 existing ones. Same project also on Kohesio (https://kohesio.ec.europa.eu/ro/proiecte/Q3098556, returned 403 to our fetch, not checked).
+- **Spain, Plan INVEAT** (national plan for high-technology equipment, EUR 796.1m, 845+ units, Recovery Plan component 18). Council of Ministers authorised the regional split 22 June 2021 (reference: https://www.lamoncloa.gob.es/consejodeministros/referencias/documents/2021/refc20210622.pdf), Consejo Interterritorial approved 30 June 2021 (https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/sanidad14/Paginas/2021/300621-altatecnolog-a.aspx). Second tranche: Council of Ministers 31 May 2022, CISNS 15 June 2022 (dates from search summary, URL not opened: not checked). Funds transferred 20 Aug 2021.
+- **Czechia, lung cancer early detection** (pilot from 1 Jan 2022; methodology Věstník MZ 1/2022, CT accreditation conditions Věstník MZ 8/2021): https://mzd.gov.cz/category/programy-a-strategie/screeningove-programy/pilotni-program-casneho-zachytu-karcinomu-plic/ . Ministry says it becomes a national programme from 1 Jan 2027, ages 50 to 79 (from search summary of https://mzd.gov.cz/?p=228616, not opened).
+- **Germany, LDCT lung screening**: Verordnung in force 1 Jul 2024; G-BA decision 18 Jun 2025 (https://www.g-ba.de/downloads/39-261-7301/2025-06-18_KFE-RL_Einf-Lungenkrebsfrueherkennung-Niedrigdosis-CT-Raucher.pdf), in force 5 Sep 2025, service from April 2026.
+- **Finland, breast screening extension**: national screening steering group recommended widening to ages 46 to 74, phased 2026 to 2032 (Syöpäjärjestöt release, March 2025: https://www.sttinfo.fi/tiedote/70982494/uusi-suositus-rintasyovan-seulonta-laajennettava-46-74-vuotiaisiin). Decree change: not found, not checked.
+- Tenders: TED search API full text (FT ~ "...") and Viran's documents.parquet (regex over tender documents).
+
+## Measured numbers
+- **CLARA**: 19 TED notices cite the project (query `FT ~ ("proiect CLARA" OR "proiectului CLARA")`), 11 distinct procedures, from 6 of the 10 named partners (IRO Iași, IO Cluj, SCJU Mureș, SCMU Timișoara, SCJU Constanța, UMF lead). First tender 90 days after the public press release (130 days after the contract), median for the 9 first notices listed below 222 days. 6 of 9 are medical equipment. Partners with no TED notice yet: SCJU Craiova, IO București, SJU Pitești (INSP and NGOs are not expected to buy equipment).
+- **INVEAT**: 161 Spanish TED notices cite "INVEAT" since June 2021 (135 award notices, 17 competition, 3 PIN, 6 modifications), from 27 distinct buyers in 13 regions plus the national nuclear regulator. Monthly volume: 10 notices in the 11 months before the 2nd tranche decision, 125 in Jun to Dec 2022 (after the 31 May 2022 tranche decision), 26 since 2023. Days from 22 Jun 2021 to the notice: median 454, p10 365, p90 724 (inflated: most matches are award notices, published after the tender). Pre-2021 and Hungarian "INVEAT" matches were removed as false hits.
+- **Germany LDCT**: TED full text for "Lungenkrebsfrüherkennung" 0 hits, "Lungenkrebs*" 27 hits, none a CT tender citing screening (they are bronchoscopy robots and research). German CT competition notices (CPV 33115000) by half-year: 2023 H1 13, H2 26; 2024 H1 15, H2 29; 2025 H1 17, H2 25; 2026 H1 34, H2 31 (to 27 Nov). A 2026 rise, but no title mentions screening, so not attributable (inferred at best).
+- **Viran's documents.parquet** (55k documents, mostly June 2026 onward): searched in 15 languages for screening programme terms; 4 tenders cite a national screening programme (Ostrava, Karolinska, Timișoara CLARA, ASL Roma 4 screening services). Finland Pohjois-Pohjanmaa screening mammography units (TED 145698-2026, 2026-03-03) does not mention the age extension in its documents: no link.
+- Misses: Italy "screening polmonare" 1 TED hit (data services), Sweden colorectal screening 0 TED full-text hits, Czech "karcinomu plic" 10 hits all drugs.
+
+## Cases
+| Signal date | Signal URL | Tender date | Tender | Object | Days | Link type |
+|---|---|---|---|---|---|---|
+| 2026-02-05 | [link](https://umfcd.ro/wp-content/uploads/2026/PROIECTE/FSE/CLARA/COMUNICATE_DE_PRESA/Comunicat_presa_lansare%20proiect%20CLARA.pdf) | 2026-05-06 | [310037-2026](https://ted.europa.eu/en/notice/-/detail/310037-2026) | Institutul Regional de Oncologie Iași, medical and lab equipment (CPV 38000000, 33162200) | 90 | tender text names the project (TED full text "proiect CLARA") |
+| 2026-02-05 | [link](https://umfcd.ro/wp-content/uploads/2026/PROIECTE/FSE/CLARA/COMUNICATE_DE_PRESA/Comunicat_presa_lansare%20proiect%20CLARA.pdf) | 2026-05-27 | [358292-2026](https://ted.europa.eu/en/notice/-/detail/358292-2026) | Institutul Oncologic Cluj-Napoca, "analizor automat standalone - proiect CLARA" | 111 | tender title names the project |
+| 2026-02-05 | [link](https://umfcd.ro/wp-content/uploads/2026/PROIECTE/FSE/CLARA/COMUNICATE_DE_PRESA/Comunicat_presa_lansare%20proiect%20CLARA.pdf) | 2026-05-27 | [361808-2026](https://ted.europa.eu/en/notice/-/detail/361808-2026) | SCJU Târgu Mureș, 3D laparoscopy tower with ICG, for project "Controlul cancerului..." | 111 | tender title names the project |
+| 2026-02-05 | [link](https://umfcd.ro/wp-content/uploads/2026/PROIECTE/FSE/CLARA/COMUNICATE_DE_PRESA/Comunicat_presa_lansare%20proiect%20CLARA.pdf) | 2026-07-10 | [476285-2026](https://ted.europa.eu/en/notice/-/detail/476285-2026) | SCMU Timișoara, "Echipamente medicale - proiect CLARA" (docs: automated HPV rtPCR system for HPV screening) | 155 | tender title names the project |
+| 2026-02-05 | [link](https://umfcd.ro/wp-content/uploads/2026/PROIECTE/FSE/CLARA/COMUNICATE_DE_PRESA/Comunicat_presa_lansare%20proiect%20CLARA.pdf) | 2026-09-15 | [633132-2026](https://ted.europa.eu/en/notice/-/detail/633132-2026) | SCJU Sf. Apostol Andrei Constanța, equipment for the regional cervical cancer prevention centre | 222 | tender text names the project; buyer is a named partner |
+| 2026-02-05 | [link](https://umfcd.ro/wp-content/uploads/2026/PROIECTE/FSE/CLARA/COMUNICATE_DE_PRESA/Comunicat_presa_lansare%20proiect%20CLARA.pdf) | 2026-10-15 | [714504-2026](https://ted.europa.eu/en/notice/-/detail/714504-2026) | Institutul Regional de Oncologie Iași, operating-theatre devices | 252 | tender text names the project |
+| 2026-02-05 | [link](https://umfcd.ro/wp-content/uploads/2026/PROIECTE/FSE/CLARA/COMUNICATE_DE_PRESA/Comunicat_presa_lansare%20proiect%20CLARA.pdf) | 2026-10-13 | [704702-2026](https://ted.europa.eu/en/notice/-/detail/704702-2026) | SCMU Timișoara, IT equipment (tablets) - proiect CLARA | 250 | tender title names the project (not medtech) |
+| 2026-02-05 | [link](https://umfcd.ro/wp-content/uploads/2026/PROIECTE/FSE/CLARA/COMUNICATE_DE_PRESA/Comunicat_presa_lansare%20proiect%20CLARA.pdf) | 2026-11-06 | [773368-2026](https://ted.europa.eu/en/notice/-/detail/773368-2026) | UMF Carol Davila (lead), servers for the CLARA screening registry | 274 | tender title names the project (not medtech) |
+| 2026-02-05 | [link](https://umfcd.ro/wp-content/uploads/2026/PROIECTE/FSE/CLARA/COMUNICATE_DE_PRESA/Comunicat_presa_lansare%20proiect%20CLARA.pdf) | 2026-11-06 | [774714-2026](https://ted.europa.eu/en/notice/-/detail/774714-2026) | IRO Iași, prior notice: cervical cancer screening and diagnosis services | 274 | tender text names the project (services) |
+| 2021-06-22 | [link](https://www.lamoncloa.gob.es/consejodeministros/referencias/documents/2021/refc20210622.pdf) | 2021-11-08 | [568408-2021](https://ted.europa.eu/en/notice/-/detail/568408-2021) | Consorci Mar Parc de Salut de Barcelona, gamma cameras (award notice) | 139 | tender text names the plan ("INVEAT") |
+| 2021-06-22 | [link](https://www.lamoncloa.gob.es/consejodeministros/referencias/documents/2021/refc20210622.pdf) | 2021-12-24 | [660088-2021](https://ted.europa.eu/en/notice/-/detail/660088-2021) | Servei Català de la Salut, medical equipment | 185 | tender text names the plan |
+| 2021-06-22 | [link](https://www.lamoncloa.gob.es/consejodeministros/referencias/documents/2021/refc20210622.pdf) | 2021-12-28 | [669644-2021](https://ted.europa.eu/en/notice/-/detail/669644-2021) | Servicio de Salud de las Illes Balears, radiotherapy devices | 189 | tender text names the plan |
+| 2021-06-22 | [link](https://www.lamoncloa.gob.es/consejodeministros/referencias/documents/2021/refc20210622.pdf) | 2022-01-14 | [17688-2022](https://ted.europa.eu/en/notice/-/detail/17688-2022) | Servei Català de la Salut, MRI unit | 206 | tender text names the plan |
+| 2021-06-22 | [link](https://www.lamoncloa.gob.es/consejodeministros/referencias/documents/2021/refc20210622.pdf) | 2022-03-30 | [165055-2022](https://ted.europa.eu/en/notice/-/detail/165055-2022) | Servicio de Salud de las Illes Balears, MRI unit | 281 | tender text names the plan |
+| 2022-01 (Věstník MZ 1/2022) | [link](https://mzd.gov.cz/vestnik/vestnik-c-1-2022/) | 2026-09-17 | tenderarena.cz/profil/FakultninemocniceOstrava (Viran dataset) | FN Ostrava, EBUS/rEBUS bronchoscopy tower; documents say small lung lesions rise "in connection with the ongoing lung cancer screening programme at FNO" | ~1700 | tender text names the programme (downstream device, not the CT) |
+| not dated (Socialstyrelsen recommendation 2014; regional rollout from 2021) | [link](https://www.socialstyrelsen.se (not checked)) | 2026-10-02 | [680990-2026](https://ted.europa.eu/en/notice/-/detail/680990-2026) | Karolinska University Hospital, automated envelope opening, "linked to the national colorectal cancer screening programme" (FIT kits returned by post) | n/a | tender text names the programme; signal date not defensible |
+
+## Open predictions
+- **CLARA, partners not yet on TED** (window: now to mid-2027, each partner tenders its regional prevention centre: colposcopes, HPV PCR analysers, liquid-based cytology, IT): SCJU Craiova (Sud-Vest centre), Institutul Oncologic "Al. Trestioreanu" București (București-Ilfov centre), SJU Pitești (Sud-Muntenia). Searched TED by project name only; national SEAP notices below TED thresholds not checked. Also repeat tenders: Constanța relaunched (633132 then 686287), so reopenings follow.
+- **Czechia**: lung cancer screening becomes a national programme from 1 Jan 2027 with ages 50 to 79 (more scans): expect CT and bronchoscopy/EBUS tenders at accredited centres 2027 to 2028 (inferred, no citing tender counted yet beyond Ostrava).
+- **Finland**: breast screening extension to 46 to 74 phased 2026 to 2032, if decreed: screening mammography units and services at wellbeing areas 2027 to 2029 (decree not checked; inferred).
+- **Germany**: LDCT screening from April 2026; buyers are mostly private practices, so public tenders will stay rare (negative prediction).
+Count: 3 named CLARA partners (short lead) + 2 country-level forecasts.
+
+## Other countries
+The same source exists wherever national programmes are funded by EU cohesion or recovery money with named beneficiaries: Romania (Programul Sănătate, MySMIS codes, other screening projects for breast and colorectal cancer under the same priority: not checked), Poland (FERS/FEnIKS health projects), Bulgaria, Hungary, Croatia, Slovakia, Spain (PRTR component 18). Outside the EU: not checked.
+
+## Limits
+- Only 2 programmes give a hard link; both are funded programmes, which Viran may count as "funding decisions". The new part is the partner list: the decision names which hospitals will buy, so every partner becomes a lead on day one.
+- TED full text misses tenders that cite the programme only in the documents; Viran's documents cover mainly June 2026 onward.
+- INVEAT lead times are measured to the TED notice (mostly award notices), not to the first tender.
+- TED API was heavily rate-limited (one 4-query batch took 17 minutes), so the query set is small.
+
+## How to rerun
+```
+cd /home/ubuntu/work/prompthack-viran/hackathon/signals/proof/hta-coverage
+python3 -I tedq.py ro_clara2 'FT ~ ("proiect CLARA" OR "proiectului CLARA")'
+python3 -I tedq.py es_inveat 'FT ~ (INVEAT)'
+python3 -I tedq.py de_ct 'classification-cpv IN (33115000) AND buyer-country IN (DEU) AND publication-date>=20230101 AND notice-type IN (cn-standard)' 1000
+python3 -I tedq.py t3 'FT ~ (Lungenkrebs*)'
+/bulk2/runs/prompthack-viran/venv/bin/python -I docs_search.py '<regex>'   # Viran documents, regex over text
+```
+Results: /bulk2/runs/prompthack-viran/work/hta-coverage/results/*.json (cache in tedcache/). CLARA press release copy: /bulk2/runs/prompthack-viran/work/hta-coverage/clara/umf_launch.pdf.

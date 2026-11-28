@@ -1,0 +1,7 @@
+# fi-research-infra-grants
+- Events: /bulk2/runs/prompthack-viran/work/nordic-research-infra/researchfi/infra.json (485 grant rows pulled from the research.fi API on 28 Nov 2026). Instrument classes = the 18 regexes of proof/nordic-research-infra/instr_match.py applied to grant title + English abstract; 147 events (grant row x organisation), 431 rows without a class left out as not being signals of this rule.
+- Date: fundingApprovalDate; press releases checked for three decision rounds confirm same-day or next-day publication.
+- Unit differs from the earlier claim: the write-up counted 23 infrastructures (consortium rows merged by name and month) in the 2021-12..2025-01 cohort; this file has one event per grant row and organisation over 2019-2026, so n is larger and a consortium counts once per member. The hit must come from the event's own organisation, not from any consortium member.
+- Earlier claim: 14 of 23 (61%) within 1,100 days, baseline 8 of 23 (35%) before the grant, median 171 days.
+- Skeptic: class regexes such as "X-ray" or "PET" are broad; universities buy such instruments regularly (hence the 35% baseline). Only people's organisations are used; grant holders' names are not in the file.
+- Bench verdict (card of 28 Nov, read 17:20 UTC): DEAD. 43 of 147 signals scoreable; 30 of 43 followed (69.8%), median lead 230.5 days. Earlier claim: PROVEN. Main difference: hit rate 70% (claim 61%), but the same universities publish a matching instrument tender after 70% of random days: lift 1.0, so the claim PROVEN does not hold.

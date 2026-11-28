@@ -1,0 +1,8 @@
+# se-vgr-procurement-plan-2026
+- Family: portal-lag-exhaust (Part 2b). Events: parsed for this file from /bulk2/runs/prompthack-viran/work/portal-lag-exhaust/se_plans/vgr2026.pdf.txt (script /bulk2/runs/prompthack-viran/work/w3-lab/T1/vgr1.py; rows saved in /bulk2/runs/prompthack-viran/work/w3-lab/T1/vgr_rows.json, 153 rows in 11 categories); the earlier run only kept its 29 matched pairs (proof/portal-lag-exhaust/vgr_pairs.json). 69 events = every row of the five medical categories.
+- Date: 2026-02-11, server Last-Modified of the PDF (created 2026-02-05). Single plan, so the out-of-time check has nothing to split on.
+- Match: regex from the row name (two longest word stems plus c-arm/CT synonyms); the earlier 22 hits were hand-matched, two of them inferred.
+- Earlier claim: 22 of 35 spring rows (63%), median 203 days.
+- Skeptic: one plan, 9.5 months of follow-up, right-censored; several rows are recurring consumable frameworks; TED notices filed under a hospital name instead of the region are missed. The health-services CPV 85 is allowed because the plan has teleradiology rows.
+- Window set to 285 days (was 365) after the first bench run: the plan is dated 2026-02-11 and the corpus ends 2026-11-27, so a 365-day window is not closed and nothing could be scored; 285 days is the observation period of the earlier claim ("within 9.5 months").
+- Bench verdict (card of 28 Nov, read 17:20 UTC): PARTIAL. 69 of 69 signals scoreable; 42 of 69 followed (60.9%), median lead 110 days. Earlier claim: PROVEN. Main difference: after the window fix 61% of all 69 rows against 63% of the 35 spring rows claimed, lead 110 against 203 days (key-word match, looser than the hand match); lift over random days 1.3, under 1.5.

@@ -1,0 +1,767 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.31,
+   "lift": 1.12,
+   "lo": 0.96
+  },
+  "lift_vs_random_days": {
+   "hi": 1.45,
+   "lift": 1.19,
+   "lo": 0.97
+  },
+  "matched_orgs_same_days": 0.888,
+  "matched_orgs_used": 123,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.8364,
+  "same_orgs_window_before": 0.9333,
+  "signals_compared": 22
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "only signals already matched to a tender: no hit rate can be computed",
+   "ok": false
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "25 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "100%, 95% interval 87% to 100% (lower end must reach 10%); not a hit rate, the list holds only signals someone already matched",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.19 (95% interval 0.97 to 1.45) over a baseline of 84%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.12 (95% interval 0.96 to 1.31) over a baseline of 89%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 49.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-05-15: before 100% (15 of 15), after 100% (10 of 10)",
+   "ok": true
+  }
+ ],
+ "claimed": {
+  "baseline": null,
+  "hit_rate": null,
+  "median_lead_days": 120,
+  "n_signals": null,
+  "text": "Buyer-level cohort 2023H1-2024H1: 56 of 105 buyers with a planning notice later tendered equipment (53%) vs 604 of 1,241 other CPV-71 buyers of the same types (49%); Germany 52% vs 31%; median 120 days to first; covers 2.8% of equipment tenders",
+  "verdict": "PARTIAL",
+  "where": "signals/proof/medtech-planners.md; work/medtech-planners/measure.json"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 137540,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 2453,
+  "in_viran_dataset": {
+   "caught": 8,
+   "tenders_in_scope": 82
+  },
+  "missed": 6251,
+  "period": [
+   "2018-01-09",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "AUT",
+    "DEU",
+    "IRL",
+    "MLT",
+    "NOR",
+    "POL",
+    "SWE"
+   ]
+  },
+  "share_caught": 0.2818,
+  "tenders_in_scope": 8704
+ },
+ "demand": "new",
+ "example_signals_without_tender": [],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824721-2026",
+   "tender": "Medical furniture for the health companies in Norway",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824721-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824986-2026",
+   "tender": "PCR/ NAAT based microbiological rapid diagnostics for Helse Bergen HF",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824986-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825243-2026",
+   "tender": "Portable units for the ambulance service in Norway",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825243-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Health Service Executive (HSE)",
+    "date": "2022-02-11",
+    "days_after_signal": 49,
+    "in_viran_dataset": false,
+    "notice": "ted:73839-2022",
+    "tender": "RFI Cytology Slide Processor Solution",
+    "url": "https://ted.europa.eu/en/notice/-/detail/73839-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer tenders medical-technology or lab planning services, expect its equipment competition within 730 days. Window closes 2023-12-24.",
+   "saw": {
+    "date": "2021-12-24",
+    "identifier": null,
+    "organisation": "Health Service Executive (HSE)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/659759-2021",
+    "what": "TED planning-services notice 659759-2021 (med-tech planner) | object: Mini-Competition for Civil/Structural Engineering for the Decentralization of the Campus Central Heating System at University Hospital Galway"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Erzgebirgsklinikum gGmbH, Haus Annaberg",
+    "date": "2022-09-23",
+    "days_after_signal": 17,
+    "in_viran_dataset": false,
+    "notice": "ted:518133-2022",
+    "tender": "Patientenlifter und Bettenwaage",
+    "url": "https://ted.europa.eu/en/notice/-/detail/518133-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer tenders medical-technology or lab planning services, expect its equipment competition within 730 days. Window closes 2024-09-05.",
+   "saw": {
+    "date": "2022-09-06",
+    "identifier": null,
+    "organisation": "Erzgebirgsklinikum gGmbH",
+    "url": "https://ted.europa.eu/en/notice/-/detail/484886-2022",
+    "what": "TED planning-services notice 484886-2022 (med-tech planner) | object: Erzgebirgsklinikum Haus Olbernhau - Ersatzbeschaffung Computertomograph"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Region Skåne, Koncernstab inköp och ekonomistyrning",
+    "date": "2022-09-09",
+    "days_after_signal": 3,
+    "in_viran_dataset": false,
+    "notice": "ted:489775-2022",
+    "tender": "Kontrastmedel 2023",
+    "url": "https://ted.europa.eu/en/notice/-/detail/489775-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer tenders medical-technology or lab planning services, expect its equipment competition within 730 days. Window closes 2024-09-05.",
+   "saw": {
+    "date": "2022-09-06",
+    "identifier": null,
+    "organisation": "Region Skåne, Koncernstab inköp och ekonomistyrning",
+    "url": "https://ted.europa.eu/en/notice/-/detail/483873-2022",
+    "what": "TED planning-services notice 483873-2022 (med-tech planner) | object: SPECT och SPECT-CT"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Schwarzwald-Baar-Klinikum Villingen-Schwenningen GmbH",
+    "date": "2024-01-31",
+    "days_after_signal": 261,
+    "in_viran_dataset": false,
+    "notice": "ted:64391-2024",
+    "tender": "Technische Ausrüstung Radioonkologie Schwarzwald-Baar Klinikum",
+    "url": "https://ted.europa.eu/en/notice/-/detail/64391-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer tenders medical-technology or lab planning services, expect its equipment competition within 730 days. Window closes 2025-05-14.",
+   "saw": {
+    "date": "2023-05-15",
+    "identifier": null,
+    "organisation": "Schwarzwald-Baar Klinikum Villingen-Schwenningen GmbH",
+    "url": "https://ted.europa.eu/en/notice/-/detail/286931-2023",
+    "what": "2023-05-15 | object: SBK / Beschaffung einer Lösung zur Saalvernetzung im Bereich OP-Säle im Krankenhausbetrieb (OP-DVMS)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+    "date": "2025-01-27",
+    "days_after_signal": 172,
+    "in_viran_dataset": false,
+    "notice": "ted:56469-2025",
+    "tender": "mIRA München - VE02 Ver- u. Entsorgung und 50Hz EEA DB Fernverkehr AG (losweise)(Neuausschreibung)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/56469-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer tenders medical-technology or lab planning services, expect its equipment competition within 730 days. Window closes 2026-08-08.",
+   "saw": {
+    "date": "2024-08-08",
+    "identifier": null,
+    "organisation": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/477759-2024",
+    "what": "TED planning-services notice 477759-2024 (med-tech planner) | object: BIM Planungsleistung für die EÜ An der Petersburg in Osnabrück Lph.1-3 übertr.; Lph. 4+6-7 opt."
+   }
+  }
+ ],
+ "family": "medtech-planners",
+ "hit_rate": {
+  "came_true": 25,
+  "ci95": [
+   0.8668,
+   1.0
+  ],
+  "of": 25,
+  "rate": 1.0
+ },
+ "id": "medtech-planners-pairs",
+ "idea": "A hospital that tenders medical-technology planning services will tender the equipment itself later.",
+ "join": "org",
+ "lead_days": {
+  "all_links_median": 66.0,
+  "histogram": [
+   {
+    "from": 0,
+    "n": 6,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 3,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 6,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 5,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 4,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 1,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 49.0,
+  "n": 25,
+  "p10": 3.0,
+  "p25": 17.0,
+  "p75": 172.0,
+  "p90": 295.2,
+  "share_30_days_or_more": 0.64,
+  "share_90_days_or_more": 0.4
+ },
+ "leakage": {
+  "hits_within_7_days": 5,
+  "same_procedure_as_signal": 1,
+  "same_window_before_signal": {
+   "n": 15,
+   "rate": 0.9333,
+   "with_matching_tender": 14
+  },
+  "share_hits_within_7_days": 0.2,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 39,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 39,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 37,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 37,
+  "resolved": 37
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 10,
+   "hit_ci": [
+    0.7225,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 1.62,
+    "lift": 1.18,
+    "lo": 0.86
+   },
+   "median_lead_days": 151.0,
+   "predictions": 10
+  },
+  "before": {
+   "came_true": 15,
+   "hit_ci": [
+    0.7961,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 1.59,
+    "lift": 1.19,
+    "lo": 0.89
+   },
+   "median_lead_days": 35.0,
+   "predictions": 15
+  },
+  "cut_date": "2023-05-15",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a buyer tenders medical-technology or lab planning services, expect its equipment competition within 730 days.",
+ "signal_file": "lab/signals/existing/medtech-planners-pairs.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": false,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2018-01-09",
+  "in_file": 39,
+  "last": "2026-08-10",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Only signals that the earlier run had already matched to a tender: 39 distinct signals from the 62 pairs of this family in submission/proof_table.csv (0 rows dropped for lack of a usable date or buyer). Hits only, so no hit rate can be read from this file. The 105-buyer cohort could be rebuilt with measure.py (one full-text pass over CPV-71 notices).",
+  "scoreable": 25,
+  "usable": 39
+ },
+ "source": {
+  "how_dated": "TED publication date of the planning-services notice",
+  "name": "TED planning-services notices (CPV 71) naming medical-technology or lab planning",
+  "url": "https://ted.europa.eu/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "33",
+   "38",
+   "39"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "A planning-services notice for medical or lab technology (matched pairs)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 25,
+    "hit_ci": [
+     0.6372,
+     0.9081
+    ],
+    "hit_rate": 0.8065,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.54,
+     "lift": 1.15,
+     "lo": 0.86
+    },
+    "lift_random_days": {
+     "hi": 1.34,
+     "lift": 1.04,
+     "lo": 0.8
+    },
+    "median_lead_days": 25.0,
+    "org_level": {
+     "matched_org_rate": 0.6968,
+     "n": 31,
+     "random_day_rate": 0.7776,
+     "signal_rate": 0.8065
+    },
+    "predictions": 31,
+    "share_of_tenders_caught": 0.0647,
+    "tenders_caught": 563,
+    "tenders_in_scope": 8704,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 27,
+    "hit_ci": [
+     0.8229,
+     0.9937
+    ],
+    "hit_rate": 0.9643,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.39,
+     "lift": 1.15,
+     "lo": 0.95
+    },
+    "lift_random_days": {
+     "hi": 1.44,
+     "lift": 1.18,
+     "lo": 0.97
+    },
+    "median_lead_days": 37.0,
+    "org_level": {
+     "matched_org_rate": 0.8357,
+     "n": 28,
+     "random_day_rate": 0.8141,
+     "signal_rate": 0.9643
+    },
+    "predictions": 28,
+    "share_of_tenders_caught": 0.1358,
+    "tenders_caught": 1182,
+    "tenders_in_scope": 8704,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 27,
+    "hit_ci": [
+     0.8754,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.32,
+     "lift": 1.13,
+     "lo": 0.97
+    },
+    "lift_random_days": {
+     "hi": 1.41,
+     "lift": 1.18,
+     "lo": 0.99
+    },
+    "median_lead_days": 47.0,
+    "org_level": {
+     "matched_org_rate": 0.8815,
+     "n": 27,
+     "random_day_rate": 0.8426,
+     "signal_rate": 1.0
+    },
+    "predictions": 27,
+    "share_of_tenders_caught": 0.2137,
+    "tenders_caught": 1860,
+    "tenders_in_scope": 8704,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 25,
+    "hit_ci": [
+     0.8668,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.31,
+     "lift": 1.12,
+     "lo": 0.96
+    },
+    "lift_random_days": {
+     "hi": 1.45,
+     "lift": 1.19,
+     "lo": 0.97
+    },
+    "median_lead_days": 49.0,
+    "org_level": {
+     "matched_org_rate": 0.888,
+     "n": 22,
+     "random_day_rate": 0.8364,
+     "signal_rate": 1.0
+    },
+    "predictions": 25,
+    "share_of_tenders_caught": 0.2818,
+    "tenders_caught": 2453,
+    "tenders_in_scope": 8704,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 20,
+    "hit_ci": [
+     0.8389,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.18,
+     "lift": 1.04,
+     "lo": 0.92
+    },
+    "lift_random_days": null,
+    "median_lead_days": 48.0,
+    "org_level": {
+     "matched_org_rate": 0.96,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 20,
+    "share_of_tenders_caught": 0.4283,
+    "tenders_caught": 3728,
+    "tenders_in_scope": 8704,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.7008,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.27,
+     "lift": 1.02,
+     "lo": 0.82
+    },
+    "lift_random_days": null,
+    "median_lead_days": 7.0,
+    "org_level": {
+     "matched_org_rate": 0.9778,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.5718,
+    "tenders_caught": 4977,
+    "tenders_in_scope": 8704,
+    "value": 1460,
+    "window_days": [
+     0,
+     1460
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.7068,
+    "tenders_caught": 6152,
+    "tenders_in_scope": 8704,
+    "value": 2190,
+    "window_days": [
+     0,
+     2190
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 27,
+    "hit_ci": [
+     0.8229,
+     0.9937
+    ],
+    "hit_rate": 0.9643,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.39,
+     "lift": 1.15,
+     "lo": 0.95
+    },
+    "lift_random_days": {
+     "hi": 1.44,
+     "lift": 1.18,
+     "lo": 0.97
+    },
+    "median_lead_days": 37.0,
+    "org_level": {
+     "matched_org_rate": 0.8357,
+     "n": 28,
+     "random_day_rate": 0.8141,
+     "signal_rate": 0.9643
+    },
+    "predictions": 28,
+    "share_of_tenders_caught": 0.1358,
+    "tenders_caught": 1182,
+    "tenders_in_scope": 8704,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 25,
+    "hit_ci": [
+     0.8668,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.31,
+     "lift": 1.12,
+     "lo": 0.96
+    },
+    "lift_random_days": {
+     "hi": 1.45,
+     "lift": 1.19,
+     "lo": 0.97
+    },
+    "median_lead_days": 49.0,
+    "org_level": {
+     "matched_org_rate": 0.888,
+     "n": 22,
+     "random_day_rate": 0.8364,
+     "signal_rate": 1.0
+    },
+    "predictions": 25,
+    "share_of_tenders_caught": 0.2818,
+    "tenders_caught": 2453,
+    "tenders_in_scope": 8704,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.7008,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.27,
+     "lift": 1.02,
+     "lo": 0.82
+    },
+    "lift_random_days": null,
+    "median_lead_days": 7.0,
+    "org_level": {
+     "matched_org_rate": 0.9778,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.5718,
+    "tenders_caught": 4977,
+    "tenders_in_scope": 8704,
+    "value": 1460,
+    "window_days": [
+     0,
+     1460
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "these organisations publish such a tender anyway: 84% of random days are followed by one inside the window, so the best possible lift is 1.20 and the measured one is 1.19"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

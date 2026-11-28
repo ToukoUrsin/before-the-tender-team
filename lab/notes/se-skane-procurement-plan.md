@@ -1,0 +1,7 @@
+# se-skane-procurement-plan
+- Events: parsed plan rows in /bulk2/runs/prompthack-viran/work/nordic-device-plans/ted/*_rows.json (made by proof/nordic-device-plans/parse_skane.py / parse_halland.py from the plan PDFs in dl1..dl5). 74 events, every device/lab row of every plan held.
+- Dates are first Wayback captures (lower bound on how long the plan had been public; the PDFs are 1 to 6 weeks older). expected_date = first day of the planned quarter (not used as the anchor).
+- Device match: object_regex built mechanically from the row name (the earlier matcher's synonyms plus the two longest word stems). The earlier hit rates were hand-confirmed row by row ("hard" vs "inferred"); the bench's regex match is looser for generic names and stricter for renamed tenders.
+- Earlier claim: Skåne 54 to 57% of rows reached TED (2024 and 2025 plans), Halland 22%, median lead about 250 to 290 days; all four plan-years together 65 of 146 = 45% (AUDIT).
+- Skeptic: many rows are recurring framework re-tenders the region would publish anyway (no baseline was measured before); Halland rows below the EU threshold never reach TED. Västra Götaland's plan lives in family portal-lag-exhaust.
+- Bench verdict (card of 28 Nov, read 17:20 UTC): PARTIAL. 56 of 74 signals scoreable; 36 of 56 followed (64.3%), median lead 200.5 days. Earlier claim: PROVEN. Main difference: 64% against 55% claimed (the bench matches by key word, the claim by hand), lead 200 against 273 days; lift over random days 1.35, under the 1.5 needed.

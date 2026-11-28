@@ -1,0 +1,794 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.2857,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 4.65,
+   "lift": 1.36,
+   "lo": 0.4
+  },
+  "lift_vs_random_days": {
+   "hi": 1.98,
+   "lift": 0.74,
+   "lo": 0.28
+  },
+  "matched_orgs_same_days": 0.2,
+  "matched_orgs_used": 279,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.4,
+  "same_orgs_window_before": 0.4286,
+  "signals_compared": 14
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "14 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "29%, 95% interval 12% to 55% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 0.74 (95% interval 0.28 to 1.98) over a baseline of 40%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.36 (95% interval 0.40 to 4.65) over a baseline of 20%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "4 of 70 dates are estimates; scored 31 days later, the latest day they can have become public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 395.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-02-20: before 40% (4 of 10), after 0% (0 of 4); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": {
+  "baseline": 0.12,
+  "hit_rate": 0.14,
+  "median_lead_days": 579.5,
+  "n_signals": 70,
+  "text": "owner join: PB 840/980 owners 6/10 vs 47/162 owners of other makes; Siemens owners 3/49 vs 17/258; Getinge HLM owners 1/7 vs 3/118; CS300 0/4 vs 1/10. Class level: heart-lung machine tenders x3.0 vs four control classes 18-21 months after the exit",
+  "verdict": "PARTIAL",
+  "where": "signals_summary.csv row supplier-exit; supplier-exit.md owner join"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 181623,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 20,
+  "in_viran_dataset": {
+   "caught": 1,
+   "tenders_in_scope": 85
+  },
+  "missed": 3453,
+  "period": [
+   "2024-02-20",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "BGR",
+    "DEU",
+    "FIN",
+    "FRA",
+    "HRV",
+    "HUN",
+    "ITA",
+    "MDA",
+    "MKD",
+    "POL",
+    "PRT",
+    "ROU",
+    "SVK",
+    "SVN"
+   ]
+  },
+  "share_caught": 0.0058,
+  "tenders_in_scope": 3473
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-02-20",
+   "happened": "no matching tender in the corpus by 2026-02-19",
+   "identifier": null,
+   "organisation": "ARNAS \"G. Brotzu\"",
+   "url": "https://news.medtronic.com/Ventilator-Business-Changes-February-2024",
+   "what": "Medtronic exits ventilators (Puritan Bennett 840/980). Owner known from its own TED notices naming the product (240054-2023; first 2023-04-21). Predicted: ICU ventilator tender."
+  },
+  {
+   "date": "2024-02-20",
+   "happened": "no matching tender in the corpus by 2026-02-19",
+   "identifier": null,
+   "organisation": "Spitalul Clinic de Pneumoftiziologie Iasi",
+   "url": "https://news.medtronic.com/Ventilator-Business-Changes-February-2024",
+   "what": "Medtronic exits ventilators (Puritan Bennett 840/980). Owner known from its own TED notices naming the product (122678-2023, 465161-2023, 289364-2023; first 2023-01-09). Predicted: ICU ventilator tender."
+  },
+  {
+   "date": "2024-06-01",
+   "happened": "no matching tender in the corpus by 2026-06-01",
+   "identifier": null,
+   "organisation": "10 Wojskowy Szpital Kliniczny z Polikliniką Samodzielny Publiczny Zakład Opieki Zdrowotnej",
+   "url": "https://www.getinge.com/dam/hospital/documents/english/dms-0014894_cs300_service_support_extension_through_2027-98929-en.pdf",
+   "what": "Getinge CS300 intra-aortic balloon pump no longer manufactured (FDA letter May 2024). Owner known from its own TED notices naming the product (765753-2023; first 2023-12-18). Predicted: intra-aortic balloon pump tender."
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824677-2026",
+   "tender": "Avannetarvikkeet",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824677-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824762-2026",
+   "tender": "furnizare tenecteplazum 5000U(5mg/ml)-pulb.pt.sol.inj. x 5ml x 1fl",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824762-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825499-2026",
+   "tender": "Доставка на Система за роботизирана спинална декомпресия за нуждите на Медицински университет – Варна",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825499-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "SPITAL CLINIC DE BOLI INFECTIOASE \"SF. PARASCHEVA\", IASI",
+    "date": "2025-01-24",
+    "days_after_signal": 339,
+    "in_viran_dataset": false,
+    "notice": "ted:50376-2025",
+    "tender": "ACORD CADRU DE FURNIZARE APARATURA SI DISPOZITIVE MEDICALE IN SPITALUL CLINIC DE BOLI INFECTIOASE ,,SF.PARASCHEVA’’ IASI-CU CLAUZA SUSPENSIVA",
+    "url": "https://ted.europa.eu/en/notice/-/detail/50376-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a maker announces it leaves a capital device line, expect each known owner to publish a competition notice for that device class (CPV 33 or 38) within 730 days. Window closes 2026-02-19.",
+   "saw": {
+    "date": "2024-02-20",
+    "identifier": null,
+    "organisation": "SPITAL CLINIC DE BOLI INFECTIOASE \"SF. PARASCHEVA\", IASI",
+    "url": "https://news.medtronic.com/Ventilator-Business-Changes-February-2024",
+    "what": "Medtronic exits ventilators (Puritan Bennett 840/980). Owner known from its own TED notices naming the product (165563-2023, 366659-2023, 34987-2023; first 2023-01-18). Predicted: ICU ventilator tender."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Wojewódzki Szpital Zespolony w Kielcach",
+    "date": "2024-03-18",
+    "days_after_signal": 27,
+    "in_viran_dataset": false,
+    "notice": "ted:160051-2024",
+    "tender": "Zakup i dostawa różnego sprzętu jednorazowego użytku dla potrzeb Wojewódzkiego Szpitala Zespolonego w Kielcach",
+    "url": "https://ted.europa.eu/en/notice/-/detail/160051-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a maker announces it leaves a capital device line, expect each known owner to publish a competition notice for that device class (CPV 33 or 38) within 730 days. Window closes 2026-02-19.",
+   "saw": {
+    "date": "2024-02-20",
+    "identifier": null,
+    "organisation": "Wojewódzki Szpital Zespolony w Kielcach",
+    "url": "https://news.medtronic.com/Ventilator-Business-Changes-February-2024",
+    "what": "Medtronic exits ventilators (Puritan Bennett 840/980). Owner known from its own TED notices naming the product (715904-2023; first 2023-11-24). Predicted: ICU ventilator tender."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "SPITALUL MUNICIPAL DR. ALEXANDRU SIMIONESCU HUNEDOARA",
+    "date": "2025-05-16",
+    "days_after_signal": 451,
+    "in_viran_dataset": false,
+    "notice": "ted:315168-2025",
+    "tender": "MATERIALE SANITARE 2",
+    "url": "https://ted.europa.eu/en/notice/-/detail/315168-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a maker announces it leaves a capital device line, expect each known owner to publish a competition notice for that device class (CPV 33 or 38) within 730 days. Window closes 2026-02-19.",
+   "saw": {
+    "date": "2024-02-20",
+    "identifier": null,
+    "organisation": "SPITALUL MUNICIPAL DR. ALEXANDRU SIMIONESCU HUNEDOARA",
+    "url": "https://news.medtronic.com/Ventilator-Business-Changes-February-2024",
+    "what": "Medtronic exits ventilators (Puritan Bennett 840/980). Owner known from its own TED notices naming the product (135586-2023; first 2023-03-06). Predicted: ICU ventilator tender."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "SPITALUL CLINIC NICOLAE MALAXA",
+    "date": "2026-02-17",
+    "days_after_signal": 728,
+    "in_viran_dataset": false,
+    "notice": "ted:113153-2026",
+    "tender": "Materiale sanitare/dispozitive medicale",
+    "url": "https://ted.europa.eu/en/notice/-/detail/113153-2026"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a maker announces it leaves a capital device line, expect each known owner to publish a competition notice for that device class (CPV 33 or 38) within 730 days. Window closes 2026-02-19.",
+   "saw": {
+    "date": "2024-02-20",
+    "identifier": null,
+    "organisation": "SPITALUL CLINIC NICOLAE MALAXA",
+    "url": "https://news.medtronic.com/Ventilator-Business-Changes-February-2024",
+    "what": "Medtronic exits ventilators (Puritan Bennett 840/980). Owner known from its own TED notices naming the product (392222-2023; first 2023-06-30). Predicted: ICU ventilator tender."
+   }
+  }
+ ],
+ "family": "supplier-exit",
+ "hit_rate": {
+  "came_true": 4,
+  "ci95": [
+   0.1172,
+   0.5465
+  ],
+  "of": 14,
+  "rate": 0.2857
+ },
+ "id": "supplier-exit-owners",
+ "idea": "When a maker stops making or supporting a capital device, the hospitals that own it tender a replacement of that device class.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 1,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 1,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 2,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 395.0,
+  "n": 4,
+  "p10": 120.6,
+  "p25": 261.0,
+  "p75": 520.2,
+  "p90": 644.9,
+  "share_30_days_or_more": 0.75,
+  "share_90_days_or_more": 0.75
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 14,
+   "rate": 0.4286,
+   "with_matching_tender": 6
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 4,
+  "signals_with_any_linked_tender": 8,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 69,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 69,
+  "resolved": 69
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    0.0,
+    0.4899
+   ],
+   "hit_rate": 0.0,
+   "lift_random_days": {
+    "hi": 41.22,
+    "lift": 1.0,
+    "lo": 0.02
+   },
+   "median_lead_days": null,
+   "predictions": 4
+  },
+  "before": {
+   "came_true": 4,
+   "hit_ci": [
+    0.1682,
+    0.6873
+   ],
+   "hit_rate": 0.4,
+   "lift_random_days": {
+    "hi": 1.79,
+    "lift": 0.74,
+    "lo": 0.3
+   },
+   "median_lead_days": 395.0,
+   "predictions": 10
+  },
+  "cut_date": "2024-02-20",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a maker announces it leaves a capital device line, expect each known owner to publish a competition notice for that device class (CPV 33 or 38) within 730 days.",
+ "signal_file": "lab/signals/existing/supplier-exit-owners.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 4,
+  "estimated_dates_scored_days_later": 31,
+  "first": "2024-02-20",
+  "in_file": 70,
+  "last": "2025-01-28",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "One event per (exit, owner): all 70 public buyers whose own TED notice (2023 to the exit date, medical/lab CPV) names the exiting product, for the 4 exits of owner_join.py: Getinge heart-lung 7, Medtronic PB 840/980 ventilators 10, Siemens ADVIA/Dimension 49, Getinge CS300 4. Complete for owners visible on TED, which is a small part of the real installed base. object_regex = the device-class regex of classes.py.",
+  "scoreable": 14,
+  "usable": 70
+ },
+ "source": {
+  "date_late_by_days": 31,
+  "date_late_why": "one notice is dated by its month",
+  "how_dated": "date of the maker's announcement or regulator notice; the CS300 date (2024-05-01) is the month of an FDA letter, not a fetched page",
+  "name": "Maker announcements (Getinge year-end report 2024, Medtronic release Feb 2024, ANSM notice on Siemens Dimension Vista, Getinge CS300 letter) joined to owners named in TED notices",
+  "url": "https://news.cision.com/getinge/r/getinge-year-end-report-2024--strong-order-intake-and-increased-sales-contributed-to-sharp-improveme,c4090524"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "33",
+   "38"
+  ],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "A maker leaves a product line: owners named on TED must re-buy",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.0147,
+     0.1186
+    ],
+    "hit_rate": 0.0429,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 7.77,
+     "lift": 1.52,
+     "lo": 0.3
+    },
+    "lift_random_days": {
+     "hi": 3.53,
+     "lift": 0.87,
+     "lo": 0.22
+    },
+    "median_lead_days": 72.0,
+    "org_level": {
+     "matched_org_rate": 0.0257,
+     "n": 70,
+     "random_day_rate": 0.0501,
+     "signal_rate": 0.0429
+    },
+    "predictions": 70,
+    "share_of_tenders_caught": 0.0017,
+    "tenders_caught": 6,
+    "tenders_in_scope": 3473,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.0309,
+     0.1566
+    ],
+    "hit_rate": 0.0714,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 6.86,
+     "lift": 1.77,
+     "lo": 0.46
+    },
+    "lift_random_days": {
+     "hi": 2.43,
+     "lift": 0.82,
+     "lo": 0.28
+    },
+    "median_lead_days": 79.0,
+    "org_level": {
+     "matched_org_rate": 0.0371,
+     "n": 70,
+     "random_day_rate": 0.0882,
+     "signal_rate": 0.0714
+    },
+    "predictions": 70,
+    "share_of_tenders_caught": 0.0023,
+    "tenders_caught": 8,
+    "tenders_in_scope": 3473,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.0493,
+     0.1923
+    ],
+    "hit_rate": 0.1,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.72,
+     "lift": 1.32,
+     "lo": 0.47
+    },
+    "lift_random_days": {
+     "hi": 2.24,
+     "lift": 0.89,
+     "lo": 0.35
+    },
+    "median_lead_days": 217.0,
+    "org_level": {
+     "matched_org_rate": 0.0743,
+     "n": 70,
+     "random_day_rate": 0.1136,
+     "signal_rate": 0.1
+    },
+    "predictions": 70,
+    "share_of_tenders_caught": 0.004,
+    "tenders_caught": 14,
+    "tenders_in_scope": 3473,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.1172,
+     0.5465
+    ],
+    "hit_rate": 0.2857,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 4.65,
+     "lift": 1.36,
+     "lo": 0.4
+    },
+    "lift_random_days": {
+     "hi": 1.98,
+     "lift": 0.74,
+     "lo": 0.28
+    },
+    "median_lead_days": 395.0,
+    "org_level": {
+     "matched_org_rate": 0.2,
+     "n": 14,
+     "random_day_rate": 0.4,
+     "signal_rate": 0.2857
+    },
+    "predictions": 14,
+    "share_of_tenders_caught": 0.0058,
+    "tenders_caught": 20,
+    "tenders_in_scope": 3473,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.1172,
+     0.5465
+    ],
+    "hit_rate": 0.2857,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 4.27,
+     "lift": 1.29,
+     "lo": 0.39
+    },
+    "lift_random_days": {
+     "hi": 1.78,
+     "lift": 0.69,
+     "lo": 0.27
+    },
+    "median_lead_days": 395.0,
+    "org_level": {
+     "matched_org_rate": 0.2143,
+     "n": 13,
+     "random_day_rate": 0.4615,
+     "signal_rate": 0.3077
+    },
+    "predictions": 14,
+    "share_of_tenders_caught": 0.0072,
+    "tenders_caught": 25,
+    "tenders_in_scope": 3473,
+    "value": 865,
+    "window_days": [
+     0,
+     865
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.1682,
+     0.6873
+    ],
+    "hit_rate": 0.4,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 4.73,
+     "lift": 1.45,
+     "lo": 0.45
+    },
+    "lift_random_days": {
+     "hi": 1.68,
+     "lift": 0.64,
+     "lo": 0.24
+    },
+    "median_lead_days": 395.0,
+    "org_level": {
+     "matched_org_rate": 0.26,
+     "n": 8,
+     "random_day_rate": 0.625,
+     "signal_rate": 0.375
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.0081,
+    "tenders_caught": 28,
+    "tenders_in_scope": 3473,
+    "value": 1000,
+    "window_days": [
+     0,
+     1000
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.0081,
+    "tenders_caught": 28,
+    "tenders_in_scope": 3473,
+    "value": 1500,
+    "window_days": [
+     0,
+     1500
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.0309,
+     0.1566
+    ],
+    "hit_rate": 0.0714,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 6.86,
+     "lift": 1.77,
+     "lo": 0.46
+    },
+    "lift_random_days": {
+     "hi": 2.43,
+     "lift": 0.82,
+     "lo": 0.28
+    },
+    "median_lead_days": 79.0,
+    "org_level": {
+     "matched_org_rate": 0.0371,
+     "n": 70,
+     "random_day_rate": 0.0882,
+     "signal_rate": 0.0714
+    },
+    "predictions": 70,
+    "share_of_tenders_caught": 0.0023,
+    "tenders_caught": 8,
+    "tenders_in_scope": 3473,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.1172,
+     0.5465
+    ],
+    "hit_rate": 0.2857,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 4.65,
+     "lift": 1.36,
+     "lo": 0.4
+    },
+    "lift_random_days": {
+     "hi": 1.98,
+     "lift": 0.74,
+     "lo": 0.28
+    },
+    "median_lead_days": 395.0,
+    "org_level": {
+     "matched_org_rate": 0.2,
+     "n": 14,
+     "random_day_rate": 0.4,
+     "signal_rate": 0.2857
+    },
+    "predictions": 14,
+    "share_of_tenders_caught": 0.0058,
+    "tenders_caught": 20,
+    "tenders_in_scope": 3473,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.1682,
+     0.6873
+    ],
+    "hit_rate": 0.4,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 4.73,
+     "lift": 1.45,
+     "lo": 0.45
+    },
+    "lift_random_days": {
+     "hi": 1.68,
+     "lift": 0.64,
+     "lo": 0.24
+    },
+    "median_lead_days": 395.0,
+    "org_level": {
+     "matched_org_rate": 0.26,
+     "n": 8,
+     "random_day_rate": 0.625,
+     "signal_rate": 0.375
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.0081,
+    "tenders_caught": 28,
+    "tenders_in_scope": 3473,
+    "value": 1000,
+    "window_days": [
+     0,
+     1000
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long after the exit we wait"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (14 scoreable signals (need 30))",
+  "fails: beats the same organisations on random days (lift 0.74 (95% interval 0.28 to 1.98) over a baseline of 40%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.36 (95% interval 0.40 to 4.65) over a baseline of 20%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2024-02-20: before 40% (4 of 10), after 0% (0 of 4); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

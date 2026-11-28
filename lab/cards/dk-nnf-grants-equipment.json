@@ -1,0 +1,807 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.9841,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.03,
+   "lift": 1.0,
+   "lo": 0.96
+  },
+  "lift_vs_random_days": {
+   "hi": 1.03,
+   "lift": 1.0,
+   "lo": 0.97
+  },
+  "matched_orgs_same_days": 0.9889,
+  "matched_orgs_used": 32,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.9848,
+  "same_orgs_window_before": 0.9921,
+  "signals_compared": 126
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "126 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "98%, 95% interval 94% to 100% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.00 (95% interval 0.97 to 1.03) over a baseline of 98%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.00 (95% interval 0.96 to 1.03) over a baseline of 99%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "331 of 331 dates are estimates; scored 0 days later, the latest day they can have become public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 9.0 days (need 30)",
+   "ok": false
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-12-31: before 98% (60 of 61), after 98% (64 of 65)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 2683,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 98,
+  "in_viran_dataset": {
+   "caught": 15,
+   "tenders_in_scope": 15
+  },
+  "missed": 1,
+  "period": [
+   "2023-12-31",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "DNK"
+   ]
+  },
+  "share_caught": 0.9899,
+  "tenders_in_scope": 99
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2023-12-31",
+   "happened": "no matching tender in the corpus by 2025-06-23",
+   "identifier": "NNF-2023-0021",
+   "organisation": "Roskilde Universitet",
+   "url": "https://novonordiskfonden.dk/en/grant-recipient/",
+   "what": "Novo Nordisk Foundation grant 2023, DKK 13,126,765 (Science and Environment): Assemble Against Resistance"
+  },
+  {
+   "date": "2024-12-31",
+   "happened": "no matching tender in the corpus by 2026-06-24",
+   "identifier": "NNF-2024-0077",
+   "organisation": "IT-Universitetet i København",
+   "url": "https://novonordiskfonden.dk/en/grant-recipient/",
+   "what": "Novo Nordisk Foundation grant 2024, DKK 10,980,914: CHEeTAh: CHallenges of Evaluating Teams and Algorithms"
+  }
+ ],
+ "example_tenders_without_signal": [],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Aarhus Universitet",
+    "date": "2024-01-31",
+    "days_after_signal": 31,
+    "in_viran_dataset": false,
+    "notice": "ted:64058-2024",
+    "tender": "Dentale forbrugsartikler - 2023-0501981",
+    "url": "https://ted.europa.eu/en/notice/-/detail/64058-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Danish university received a Novo Nordisk Foundation grant of DKK 10 million (EUR 1.34m) or more in a calendar year, expect that university to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) within 540 days after the end of that year. Window closes 2025-06-23.",
+   "saw": {
+    "date": "2023-12-31",
+    "identifier": "NNF-2023-0079",
+    "organisation": "Aarhus Universitet",
+    "url": "https://novonordiskfonden.dk/en/grant-recipient/",
+    "what": "Novo Nordisk Foundation grant 2023, DKK 14,999,917: Overcoming Roadblocks in Biological Nitrogen Fixation for Sustainable Agriculture by Disentangling the Microbiome: NSECURE"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Danmarks Tekniske Universitet - DTU",
+    "date": "2024-10-28",
+    "days_after_signal": 302,
+    "in_viran_dataset": false,
+    "notice": "ted:655135-2024",
+    "tender": "Udbud af flere varegrupper indenfor laboratorieforbrugsartikler til danske universiteter (KU, AU, AAU, DTU, SDU)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/655135-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Danish university received a Novo Nordisk Foundation grant of DKK 10 million (EUR 1.34m) or more in a calendar year, expect that university to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) within 540 days after the end of that year. Window closes 2025-06-23.",
+   "saw": {
+    "date": "2023-12-31",
+    "identifier": "NNF-2023-0049",
+    "organisation": "Københavns Universitet",
+    "url": "https://novonordiskfonden.dk/en/grant-recipient/",
+    "what": "Novo Nordisk Foundation grant 2023, DKK 18,281,569: “Deep Fetal Development: AI for Fetal Development Analysis and Impact on Future Health of Mother and Child”"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Syddansk Universitet",
+    "date": "2025-01-09",
+    "days_after_signal": 9,
+    "in_viran_dataset": false,
+    "notice": "ted:12966-2025",
+    "tender": "Udbud af glasvarer",
+    "url": "https://ted.europa.eu/en/notice/-/detail/12966-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Danish university received a Novo Nordisk Foundation grant of DKK 10 million (EUR 1.34m) or more in a calendar year, expect that university to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) within 540 days after the end of that year. Window closes 2026-06-24.",
+   "saw": {
+    "date": "2024-12-31",
+    "identifier": "NNF-2024-0086",
+    "organisation": "Københavns Universitet",
+    "url": "https://novonordiskfonden.dk/en/grant-recipient/",
+    "what": "Novo Nordisk Foundation grant 2024, DKK 10,999,214 (Globe Institute): Leveraging genomics and deep learning for biodiversity conservation"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Syddansk Universitet",
+    "date": "2025-01-09",
+    "days_after_signal": 9,
+    "in_viran_dataset": false,
+    "notice": "ted:12966-2025",
+    "tender": "Udbud af glasvarer",
+    "url": "https://ted.europa.eu/en/notice/-/detail/12966-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Danish university received a Novo Nordisk Foundation grant of DKK 10 million (EUR 1.34m) or more in a calendar year, expect that university to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) within 540 days after the end of that year. Window closes 2026-06-24.",
+   "saw": {
+    "date": "2024-12-31",
+    "identifier": "NNF-2024-0031",
+    "organisation": "Københavns Universitet",
+    "url": "https://novonordiskfonden.dk/en/grant-recipient/",
+    "what": "Novo Nordisk Foundation grant 2024, DKK 14,700,000: BioGLUE: Unified Danish ELIXIR Infrastructure for Seamless Data and Tool Interoperability"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Syddansk Universitet",
+    "date": "2025-01-09",
+    "days_after_signal": 9,
+    "in_viran_dataset": false,
+    "notice": "ted:12966-2025",
+    "tender": "Udbud af glasvarer",
+    "url": "https://ted.europa.eu/en/notice/-/detail/12966-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Danish university received a Novo Nordisk Foundation grant of DKK 10 million (EUR 1.34m) or more in a calendar year, expect that university to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) within 540 days after the end of that year. Window closes 2026-06-24.",
+   "saw": {
+    "date": "2024-12-31",
+    "identifier": "NNF-2024-0001",
+    "organisation": "Københavns Universitet",
+    "url": "https://novonordiskfonden.dk/en/grant-recipient/",
+    "what": "Novo Nordisk Foundation grant 2024, DKK 150,000,000 (Niels Bohr Institute): Copenhagen Center for Biomedical Quantum Sensing"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 124,
+  "ci95": [
+   0.944,
+   0.9956
+  ],
+  "of": 126,
+  "rate": 0.9841
+ },
+ "id": "dk-nnf-grants-equipment",
+ "idea": "When the Novo Nordisk Foundation gives a Danish university a large grant, that university soon tenders laboratory or scientific equipment.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 12,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 65,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 19,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 28,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 9.0,
+  "n": 124,
+  "p10": 9.0,
+  "p25": 9.0,
+  "p75": 31.0,
+  "p90": 302.0,
+  "share_30_days_or_more": 0.379,
+  "share_90_days_or_more": 0.226
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 126,
+   "rate": 0.9921,
+   "with_matching_tender": 125
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 331,
+  "signals_with_any_linked_tender": 328,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 7,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 7,
+  "resolved": 7
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 64,
+   "hit_ci": [
+    0.9179,
+    0.9973
+   ],
+   "hit_rate": 0.9846,
+   "lift_random_days": {
+    "hi": 1.03,
+    "lift": 0.99,
+    "lo": 0.94
+   },
+   "median_lead_days": 9.0,
+   "predictions": 65
+  },
+  "before": {
+   "came_true": 60,
+   "hit_ci": [
+    0.9128,
+    0.9971
+   ],
+   "hit_rate": 0.9836,
+   "lift_random_days": {
+    "hi": 1.08,
+    "lift": 1.01,
+    "lo": 0.95
+   },
+   "median_lead_days": 33.5,
+   "predictions": 61
+  },
+  "cut_date": "2023-12-31",
+  "holds": false,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Danish university received a Novo Nordisk Foundation grant of DKK 10 million (EUR 1.34m) or more in a calendar year, expect that university to publish a competition for laboratory, scientific or medical equipment (CPV 38 or 33) within 540 days after the end of that year.",
+ "signal_file": "lab/signals/fresh/dk-nnf-grants-equipment.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 331,
+  "estimated_dates_scored_days_later": 0,
+  "first": "2023-12-31",
+  "in_file": 331,
+  "last": "2025-12-31",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Every grant of DKK 5 million or more in the foundation's 2023, 2024 and 2025 listings whose location is one of the Danish universities (331 grants; list pulled 28 Nov 2026: 630 + 655 + 809 grants in the three years, one 2023 record could not be read because the foundation's server fails on it). Left out by rule: grants below DKK 5m, grants located at hospitals (the regions buy for them) and at non-Danish or non-university bodies. DKK converted at 7.46 per EUR.",
+  "scoreable": 126,
+  "usable": 331
+ },
+ "source": {
+  "date_late_by_days": 0,
+  "date_late_why": "dated 31 December of the award year, the latest possible day",
+  "how_dated": "the list gives only the award YEAR; every event is dated 31 December of its award year (the last day the award can have been made), so the real award is up to 12 months earlier than the date used",
+  "name": "Novo Nordisk Foundation grant listings (public list of every grant, by year)",
+  "url": "https://novonordiskfonden.dk/en/grant-recipient/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "38",
+   "33"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Denmark: Novo Nordisk Foundation grants to universities, then a lab-equipment tender",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 19,
+    "hit_ci": [
+     0.8318,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.1,
+     "lift": 1.0,
+     "lo": 0.91
+    },
+    "lift_random_days": {
+     "hi": 1.1,
+     "lift": 1.0,
+     "lo": 0.91
+    },
+    "median_lead_days": 9.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 19,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 19,
+    "share_of_tenders_caught": 0.8485,
+    "tenders_caught": 84,
+    "tenders_in_scope": 99,
+    "value": 6700000,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 21,
+    "hit_ci": [
+     0.8454,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.09,
+     "lift": 1.0,
+     "lo": 0.91
+    },
+    "lift_random_days": {
+     "hi": 1.09,
+     "lift": 1.0,
+     "lo": 0.91
+    },
+    "median_lead_days": 9.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 21,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 21,
+    "share_of_tenders_caught": 0.8687,
+    "tenders_caught": 86,
+    "tenders_in_scope": 99,
+    "value": 5330000.0,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 45,
+    "hit_ci": [
+     0.9213,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.04,
+     "lift": 1.0,
+     "lo": 0.96
+    },
+    "lift_random_days": {
+     "hi": 1.04,
+     "lift": 1.0,
+     "lo": 0.96
+    },
+    "median_lead_days": 9.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 45,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 45,
+    "share_of_tenders_caught": 0.9596,
+    "tenders_caught": 95,
+    "tenders_in_scope": 99,
+    "value": 2220000.0,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 72,
+    "hit_ci": [
+     0.9264,
+     0.9976
+    ],
+    "hit_rate": 0.9863,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.04,
+     "lift": 1.0,
+     "lo": 0.95
+    },
+    "lift_random_days": {
+     "hi": 1.05,
+     "lift": 1.0,
+     "lo": 0.95
+    },
+    "median_lead_days": 9.0,
+    "org_level": {
+     "matched_org_rate": 0.989,
+     "n": 73,
+     "random_day_rate": 0.9863,
+     "signal_rate": 0.9863
+    },
+    "predictions": 73,
+    "share_of_tenders_caught": 0.9596,
+    "tenders_caught": 95,
+    "tenders_in_scope": 99,
+    "value": 1680000.0,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 124,
+    "hit_ci": [
+     0.944,
+     0.9956
+    ],
+    "hit_rate": 0.9841,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.03,
+     "lift": 1.0,
+     "lo": 0.96
+    },
+    "lift_random_days": {
+     "hi": 1.03,
+     "lift": 1.0,
+     "lo": 0.97
+    },
+    "median_lead_days": 9.0,
+    "org_level": {
+     "matched_org_rate": 0.9889,
+     "n": 126,
+     "random_day_rate": 0.9848,
+     "signal_rate": 0.9841
+    },
+    "predictions": 126,
+    "share_of_tenders_caught": 0.9899,
+    "tenders_caught": 98,
+    "tenders_in_scope": 99,
+    "value": 1340000,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 147,
+    "hit_ci": [
+     0.9524,
+     0.9963
+    ],
+    "hit_rate": 0.9866,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.02,
+     "lift": 1.0,
+     "lo": 0.97
+    },
+    "lift_random_days": {
+     "hi": 1.03,
+     "lift": 1.0,
+     "lo": 0.97
+    },
+    "median_lead_days": 9.0,
+    "org_level": {
+     "matched_org_rate": 0.9906,
+     "n": 149,
+     "random_day_rate": 0.9872,
+     "signal_rate": 0.9866
+    },
+    "predictions": 149,
+    "share_of_tenders_caught": 1.0,
+    "tenders_caught": 99,
+    "tenders_in_scope": 99,
+    "value": 1020000.0,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 169,
+    "hit_ci": [
+     0.9584,
+     0.9968
+    ],
+    "hit_rate": 0.9883,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.02,
+     "lift": 1.0,
+     "lo": 0.97
+    },
+    "lift_random_days": {
+     "hi": 1.03,
+     "lift": 1.0,
+     "lo": 0.97
+    },
+    "median_lead_days": 9.0,
+    "org_level": {
+     "matched_org_rate": 0.9918,
+     "n": 171,
+     "random_day_rate": 0.9888,
+     "signal_rate": 0.9883
+    },
+    "predictions": 171,
+    "share_of_tenders_caught": 1.0,
+    "tenders_caught": 99,
+    "tenders_in_scope": 99,
+    "value": 804000.0,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 196,
+    "hit_ci": [
+     0.9639,
+     0.9972
+    ],
+    "hit_rate": 0.9899,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.02,
+     "lift": 1.0,
+     "lo": 0.98
+    },
+    "lift_random_days": {
+     "hi": 1.02,
+     "lift": 1.0,
+     "lo": 0.98
+    },
+    "median_lead_days": 9.0,
+    "org_level": {
+     "matched_org_rate": 0.9929,
+     "n": 198,
+     "random_day_rate": 0.989,
+     "signal_rate": 0.9899
+    },
+    "predictions": 198,
+    "share_of_tenders_caught": 1.0,
+    "tenders_caught": 99,
+    "tenders_in_scope": 99,
+    "value": 670000,
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 19,
+    "hit_ci": [
+     0.8318,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.1,
+     "lift": 1.0,
+     "lo": 0.91
+    },
+    "lift_random_days": {
+     "hi": 1.1,
+     "lift": 1.0,
+     "lo": 0.91
+    },
+    "median_lead_days": 9.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 19,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 19,
+    "share_of_tenders_caught": 0.8485,
+    "tenders_caught": 84,
+    "tenders_in_scope": 99,
+    "value": 6700000,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 124,
+    "hit_ci": [
+     0.944,
+     0.9956
+    ],
+    "hit_rate": 0.9841,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.03,
+     "lift": 1.0,
+     "lo": 0.96
+    },
+    "lift_random_days": {
+     "hi": 1.03,
+     "lift": 1.0,
+     "lo": 0.97
+    },
+    "median_lead_days": 9.0,
+    "org_level": {
+     "matched_org_rate": 0.9889,
+     "n": 126,
+     "random_day_rate": 0.9848,
+     "signal_rate": 0.9841
+    },
+    "predictions": 126,
+    "share_of_tenders_caught": 0.9899,
+    "tenders_caught": 98,
+    "tenders_in_scope": 99,
+    "value": 1340000,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 196,
+    "hit_ci": [
+     0.9639,
+     0.9972
+    ],
+    "hit_rate": 0.9899,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.02,
+     "lift": 1.0,
+     "lo": 0.98
+    },
+    "lift_random_days": {
+     "hi": 1.02,
+     "lift": 1.0,
+     "lo": 0.98
+    },
+    "median_lead_days": 9.0,
+    "org_level": {
+     "matched_org_rate": 0.9929,
+     "n": 198,
+     "random_day_rate": 0.989,
+     "signal_rate": 0.9899
+    },
+    "predictions": 198,
+    "share_of_tenders_caught": 1.0,
+    "tenders_caught": 99,
+    "tenders_in_scope": 99,
+    "value": 670000,
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "raise the minimum value: keep only large signals",
+   "fewer_misses": "lower the minimum value: let smaller signals through",
+   "knob": "min_value",
+   "label": "smallest grant we act on (EUR)"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 1.00, interval 0.97 to 1.03, a lift of 1.5 is ruled out",
+  "these organisations publish such a tender anyway: 98% of random days are followed by one inside the window, so the best possible lift is 1.02 and the measured one is 1.00"
+ ],
+ "window_days": [
+  0,
+  540
+ ]
+}

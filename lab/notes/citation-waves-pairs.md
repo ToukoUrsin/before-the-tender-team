@@ -1,0 +1,6 @@
+# citation-waves-pairs
+- Events: the citation-waves rows of /home/ubuntu/work/prompthack-viran/hackathon/submission/proof_table.csv (45 pairs, 35 distinct signals). Matched pairs only: events_complete=false, no hit rate.
+- Date = announcement date of the trigger (one global date per trigger), buyer = the citing buyer: the 'signal' is not buyer-specific, so each event is really 'this buyer later cited it'.
+- Complete, testable version for SAP: citation-waves-sap-installed-base.
+- The rule has no object filter beyond what is stated (pairs were matched by hand or by text citation), so the bench can check dates and whether the tenders exist in the TED copy, not predictive power.
+- Bench (card written 16:59 UTC on 2026-11-28): PARTIAL. 0 of 35 signals scoreable; a matching tender followed n/a (0/0); same organisations on random days n/a; lift n/a; median lead None days. Difference from the earlier claim: hits-only list (events_complete=false), so the bench cannot give a hit rate; it only shows that these organisations publish such tenders anyway on n/a of random days. No test of the idea. Here no signal is scoreable at all: the trigger dates (2020) are before the corpus and the window is still open.

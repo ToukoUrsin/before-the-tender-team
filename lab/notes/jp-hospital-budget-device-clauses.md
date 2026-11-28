@@ -1,0 +1,11 @@
+# jp-hospital-budget-device-clauses
+- Families japan-budget-scale and japan-upstream (same signal; japan-upstream was the hand-read pilot on 6 plans and has no separate file).
+- Events: proof/japan-budget-scale/m1_rows.jsonl and m2_rows.jsonl (device rows parsed from budget PDFs by parse_budgets.py; 87 distinct rows, 17 with a match in the earlier run).
+- Date: bill submission date found by the earlier run; several are PDF creation dates (estimated).
+- Tender side is the JETRO local register, not TED: lab/corpus_extra/jp-jetro-local-notices-2026.jsonl (7,187 notices, 2026 only).
+- Match: buyer = city or prefecture name; device class pattern from proof/japan-budget-scale/match_jetro.py with look-behind removed (so "CT" also needs a non-letter before it).
+- Earlier claim: 14 of 21 FY2026 rows (67%), median 144 days, baseline 10%.
+- Skeptic: FY2021 to FY2025 rows cannot be judged (register starts January 2026) and will look like misses unless the knob is at its cautious setting; class-level matching gave 1 wrong match in 14; fiscal year ends March 2027, so FY2026 is right-censored.
+- Window set to 260 days (was 420) and the balanced setting to fiscal-2026 rows after the first bench run: the tender file covers only 2026-01-05 to 2026-11-26, so fiscal-2026 bills (February to March 2026) had no closed 420-day window and fiscal-2025 bills (February 2025) have most of their window before the tender file starts; fiscal-2025 rows stay in the file and are scored only in the wide setting, where they count as misses for lack of tender data. 16 of 24 buyers are not in the tender register at all (source "not covered").
+- Window shortened again (260 to 238 days, 28 Nov 17:20 UTC): the bench now scores the estimated budget dates 30 days later, and the tender register file ends on 26 November 2026; 238 days is the longest window that still closes for the fiscal-2026 rows.
+- Bench verdict (card of 28 Nov, read 17:20 UTC): PARTIAL. 24 of 87 signals scoreable; 14 of 24 followed (58.3%), median lead 118 days. Earlier claim: PARTIAL to PROVEN. Main difference: with a 238-day window 58% (14 of 24) against 67% (14 of 21) claimed, lead 118 against 144 days; little lift over random days and fewer than 30 scoreable rows.
