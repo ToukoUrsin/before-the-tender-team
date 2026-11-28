@@ -9,6 +9,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 BASE = json.loads((HERE / 'base_model.json').read_text())
 NF = len(BASE['features']); COUNTRIES = list(BASE['country_offset'])
 EXPECT = [c.strip() for c in re.split(r'[,;\s]+', os.environ.get('FED_CLIENTS', '')) if c.strip()]
+OUT = pathlib.Path('/data/radar') if pathlib.Path('/data').is_dir() else HERE / 'out'  # /data persists on Maritime
 ROUNDS = int(os.environ.get('FED_ROUNDS', '20')); TIMEOUT = float(os.environ.get('FED_ROUND_TIMEOUT', '600'))
 NONNEG = np.array(BASE.get('nonneg', [True] * NF))
 state = dict(round=1, vec=np.concatenate([BASE['w'], [BASE['b0']], [BASE['country_offset'][c] for c in COUNTRIES]]),
@@ -35,8 +36,8 @@ def aggregate():
     state['vec'] = v; state['got'] = {}; state['round'] += 1; state['started'] = time.time()
     if state['round'] > ROUNDS:
         state['done'] = True
-        (HERE / 'out').mkdir(exist_ok=True)
-        (HERE / 'out' / 'swarm_global.json').write_text(json.dumps(dict(model_json(), log=state['log']), indent=1))
+        OUT.mkdir(exist_ok=True)
+        (OUT / 'swarm_global.json').write_text(json.dumps(dict(model_json(), log=state['log']), indent=1))
 
 
 def watchdog():
@@ -87,3 +88,5 @@ if __name__ == '__main__':
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     while not state['done']: time.sleep(1)
     time.sleep(3); print('ALL ROUNDS DONE', flush=True)
+    if os.environ.get('PORT'):  # on Maritime a process exit counts as a crash: keep serving /status and /round
+        while True: time.sleep(3600)
