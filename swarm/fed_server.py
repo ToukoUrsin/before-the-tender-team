@@ -8,7 +8,7 @@ import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent
 BASE = json.loads((HERE / 'base_model.json').read_text())
 NF = len(BASE['features']); COUNTRIES = list(BASE['country_offset'])
-EXPECT = [c.strip() for c in re.split(r'[,;s]+', os.environ.get('FED_CLIENTS', '')) if c.strip()]
+EXPECT = [c.strip() for c in re.split(r'[,;\s]+', os.environ.get('FED_CLIENTS', '')) if c.strip()]
 ROUNDS = int(os.environ.get('FED_ROUNDS', '20')); TIMEOUT = float(os.environ.get('FED_ROUND_TIMEOUT', '600'))
 NONNEG = np.array(BASE.get('nonneg', [True] * NF))
 state = dict(round=1, vec=np.concatenate([BASE['w'], [BASE['b0']], [BASE['country_offset'][c] for c in COUNTRIES]]),
