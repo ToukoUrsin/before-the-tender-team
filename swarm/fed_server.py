@@ -2,13 +2,13 @@
 Clients pull the current round, train locally, and push a MASKED, row-weighted update plus row counts.
 The server never receives data rows, only the sum of masked vectors (masks cancel when all clients report).
 Endpoints: GET /health, GET /round, POST /update, GET /status, POST /chat (Maritime agent contract)."""
-import json, os, sys, threading, time, pathlib
+import re, json, os, sys, threading, time, pathlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent
 BASE = json.loads((HERE / 'base_model.json').read_text())
 NF = len(BASE['features']); COUNTRIES = list(BASE['country_offset'])
-EXPECT = [c.strip() for c in os.environ.get('FED_CLIENTS', '').split(',') if c.strip()]
+EXPECT = [c.strip() for c in re.split(r'[,;s]+', os.environ.get('FED_CLIENTS', '')) if c.strip()]
 ROUNDS = int(os.environ.get('FED_ROUNDS', '20')); TIMEOUT = float(os.environ.get('FED_ROUND_TIMEOUT', '600'))
 NONNEG = np.array(BASE.get('nonneg', [True] * NF))
 state = dict(round=1, vec=np.concatenate([BASE['w'], [BASE['b0']], [BASE['country_offset'][c] for c in COUNTRIES]]),
