@@ -14,7 +14,7 @@ Every other chapter is one press away: type its number (two digits, or one digit
 
 ## The long slot
 
-Say the opening, press V for the whole film (4:21), then talk 6:18 on the chapters marked "long", or 2:50 on the ones marked "short".
+Say the opening, press V for the whole film (4:21), then talk 6:28 on the chapters marked "long", or 3:00 on the ones marked "short".
 
 After the film the Stage lands on chapter 1 "Thirty days". The timer in the corner counts from the first press; T sets it to zero.
 
@@ -30,7 +30,7 @@ After the film the Stage lands on chapter 1 "Thirty days". The timer in the corn
 | 7 What is said in meetings | 25 s | skip |
 | 8 Seen from orbit | 25 s | 20 s |
 | 9 Construction | 30 s | 24 s |
-| 10 What goes inside | 25 s | 14 s |
+| 10 What goes inside | 35 s | 24 s |
 | 11 A failed tender comes back | 15 s | skip |
 | 12 Viran's own data | 20 s | skip |
 | 13 Finland, start to finish | 20 s | skip |
@@ -38,7 +38,7 @@ After the film the Stage lands on chapter 1 "Thirty days". The timer in the corn
 | 15 How we tested | 30 s | 24 s |
 | 16 Frozen a year ago | 18 s | 10 s |
 | 17 The forecast | 30 s | 26 s |
-| Talk in total | 6:18 | 2:50 |
+| Talk in total | 6:28 | 3:00 |
 
 ## 0. The film
 
@@ -177,13 +177,14 @@ Do: Four presses: Finland, Italy, the forecast count, the Finnish list. Enter op
 
 On screen: "A new building also tells you what goes inside." · 1,720 new buildings due to buy furniture and equipment now of 3,787 new buildings tendered since January 2024
 
-Time: long 25 s, short 14 s. Presses: 3.
+Time: long 35 s, short 24 s. Presses: 4.
 
 - A new building also tells you what goes inside.
 - A German hospital hires its equipment planner 37 months before the first equipment tender.
+- Signals add up. A Finnish building with one signal gets its equipment tender 11 percent of the time. With five signals, 30 percent. A design tender plus bare ground seen from orbit, 45 percent. By chance it is 1 to 6 percent.
 - Today 1,720 new buildings are due to buy furniture and equipment.
 
-Do: Second press: the timeline, left to right. Third: the number. Enter opens the proof. After the number, → goes back to the methods.
+Do: Second press: the timeline, left to right. Third: signals add up, three steps. Fourth: the number. Enter opens the proof. After the number, → goes back to the methods.
 
 ## 11. A failed tender comes back
 
