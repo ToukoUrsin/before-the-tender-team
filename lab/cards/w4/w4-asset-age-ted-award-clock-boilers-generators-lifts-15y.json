@@ -1,0 +1,885 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 0.0936,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.41,
+   "lift": 0.9,
+   "lo": 0.58
+  },
+  "lift_vs_random_days": {
+   "hi": 1.86,
+   "lift": 1.12,
+   "lo": 0.67
+  },
+  "matched_orgs_same_days": 0.1011,
+  "matched_orgs_used": 380,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.0837,
+  "same_orgs_window_before": 0.0873,
+  "signals_compared": 299
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "362 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "9.1%, 95% interval 6.6% to 13% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.12 (95% interval 0.67 to 1.86) over a baseline of 8.4%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 0.90 (95% interval 0.58 to 1.41) over a baseline of 10%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 235.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-02-17: before 9.1% (23 of 254), after 9.3% (10 of 108)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 7769,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 56,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 3
+  },
+  "missed": 294,
+  "period": [
+   "2021-01-02",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "AUT",
+    "BEL",
+    "BGR",
+    "CHE",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DNK",
+    "EST",
+    "ESP",
+    "FIN",
+    "FRA",
+    "GBR",
+    "GRC",
+    "HUN",
+    "IRL",
+    "ISL",
+    "ITA",
+    "LTU",
+    "LVA",
+    "NLD",
+    "NOR",
+    "POL",
+    "PRT",
+    "ROU",
+    "SWE",
+    "SVN",
+    "SVK"
+   ]
+  },
+  "share_caught": 0.16,
+  "tenders_in_scope": 350
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-01-08",
+   "happened": "no matching tender in the corpus by 2023-01-08",
+   "identifier": null,
+   "organisation": "Azienda Ospedaliero Universitaria Pisana",
+   "url": "https://ted.europa.eu/en/notice/-/detail/5621-2007",
+   "what": "boilers, generators and lifts (award notice of 2007-01-08, CPV 31122000)"
+  },
+  {
+   "date": "2023-01-16",
+   "happened": "no matching tender in the corpus by 2025-01-15",
+   "identifier": null,
+   "organisation": "Spitalul Judetean de Urgenta \"Sf. Pantelimon\" Focsani",
+   "url": "https://ted.europa.eu/en/notice/-/detail/15665-2009",
+   "what": "boilers, generators and lifts (award notice of 2009-01-16, CPV 42416100)"
+  },
+  {
+   "date": "2024-01-29",
+   "happened": "no matching tender in the corpus by 2026-01-28",
+   "identifier": null,
+   "organisation": "CEA - Centre de Cadarache",
+   "url": "https://ted.europa.eu/en/notice/-/detail/29133-2010",
+   "what": "boilers, generators and lifts (award notice of 2010-01-28, CPV 31127000)"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-26",
+   "notice": "ted:821937-2026",
+   "tender": "Доставка на крепежни елементи за нагревни повърхности за котлоагрегати ПК 38-4 и Еп 670-140 (П-62)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/821937-2026"
+  },
+  {
+   "date": "2026-11-24",
+   "notice": "ted:816729-2026",
+   "tender": "IH KW Imst-Haiming - 800kVA Notstromdieselaggregat",
+   "url": "https://ted.europa.eu/en/notice/-/detail/816729-2026"
+  },
+  {
+   "date": "2026-11-17",
+   "notice": "ted:798572-2026",
+   "tender": "Project TPS Zeeland - Levering NSA en inbedrijfstelling (nieuwe procedure)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/798572-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Stadt Nürnberg, U-Bahnbauamt",
+    "date": "2023-12-21",
+    "days_after_signal": 235,
+    "in_viran_dataset": false,
+    "notice": "ted:775379-2023",
+    "tender": "U-Bahn Nürnberg U3 SW BA 2.2 - Aufzugsanlagen",
+    "url": "https://ted.europa.eu/en/notice/-/detail/775379-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's TED award notice shows it bought boilers, generators and lifts, expect its call for the same class (same first five CPV digits) within one year either side of the 15th anniversary of that award. Window closes 2025-04-29.",
+   "saw": {
+    "date": "2023-04-30",
+    "identifier": null,
+    "organisation": "Stadt Nürnberg; U-Bahnbauamt",
+    "url": "https://ted.europa.eu/en/notice/-/detail/119397-2009",
+    "what": "boilers, generators and lifts (award notice of 2009-04-29, CPV 42416400)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Toulon Habitat Méditerranée - OPH de la métropole Toulon Provence Méditerranée",
+    "date": "2024-09-25",
+    "days_after_signal": 495,
+    "in_viran_dataset": false,
+    "notice": "ted:577707-2024",
+    "tender": "Marché d'entretien, de désincarcération et de dépannage d'ascenseurs équipant le parc de Toulon Habitat Méditerranée",
+    "url": "https://ted.europa.eu/en/notice/-/detail/577707-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's TED award notice shows it bought boilers, generators and lifts, expect its call for the same class (same first five CPV digits) within one year either side of the 15th anniversary of that award. Window closes 2025-05-18.",
+   "saw": {
+    "date": "2023-05-19",
+    "identifier": null,
+    "organisation": "CA Toulon Provence Méditerranée",
+    "url": "https://ted.europa.eu/en/notice/-/detail/137240-2009",
+    "what": "boilers, generators and lifts (award notice of 2009-05-18, CPV 42416100)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Kliniken Landkreis Heidenheim gGmbH",
+    "date": "2023-08-01",
+    "days_after_signal": 67,
+    "in_viran_dataset": false,
+    "notice": "ted:465261-2023",
+    "tender": "0041 - Klinikum Heidenheim, BA3a - Förderanlagen",
+    "url": "https://ted.europa.eu/en/notice/-/detail/465261-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's TED award notice shows it bought boilers, generators and lifts, expect its call for the same class (same first five CPV digits) within one year either side of the 15th anniversary of that award. Window closes 2025-05-25.",
+   "saw": {
+    "date": "2023-05-26",
+    "identifier": null,
+    "organisation": "Kliniken Landkreis Heidenheim gGmbH",
+    "url": "https://ted.europa.eu/en/notice/-/detail/142953-2009",
+    "what": "boilers, generators and lifts (award notice of 2009-05-25, CPV 42416100)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Stadt Nürnberg, U-Bahnbauamt",
+    "date": "2024-01-22",
+    "days_after_signal": 7,
+    "in_viran_dataset": false,
+    "notice": "ted:42036-2024",
+    "tender": "U-Bahn Nürnberg U3 SW BA 2.2 - Aufzugsanlagen",
+    "url": "https://ted.europa.eu/en/notice/-/detail/42036-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's TED award notice shows it bought boilers, generators and lifts, expect its call for the same class (same first five CPV digits) within one year either side of the 15th anniversary of that award. Window closes 2026-01-14.",
+   "saw": {
+    "date": "2024-01-15",
+    "identifier": null,
+    "organisation": "Stadt Nürnberg; U-Bahnbauamt",
+    "url": "https://ted.europa.eu/en/notice/-/detail/11651-2010",
+    "what": "boilers, generators and lifts (award notice of 2010-01-14, CPV 42416100)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Wodociągi Białostockie Sp. z o.o.",
+    "date": "2025-03-05",
+    "days_after_signal": 361,
+    "in_viran_dataset": false,
+    "notice": "ted:144515-2025",
+    "tender": "Dostawę, montaż i uruchomienie agregatów kogeneracyjnych w istniejącej kotłowni na terenie Oczyszczalni Ścieków w Białymstoku.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/144515-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's TED award notice shows it bought boilers, generators and lifts, expect its call for the same class (same first five CPV digits) within one year either side of the 15th anniversary of that award. Window closes 2026-03-09.",
+   "saw": {
+    "date": "2024-03-09",
+    "identifier": null,
+    "organisation": "Wodociągi Białostockie Sp. z o.o. w Białymstoku",
+    "url": "https://ted.europa.eu/en/notice/-/detail/75235-2010",
+    "what": "boilers, generators and lifts (award notice of 2010-03-09, CPV 31120000)"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 33,
+  "ci95": [
+   0.0656,
+   0.1253
+  ],
+  "of": 362,
+  "rate": 0.0912
+ },
+ "id": "w4-asset-age-ted-award-clock-boilers-generators-lifts-15y",
+ "idea": "The buyer's own award notice is the birth certificate of the asset: 15 years later it is due for replacement.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 4,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 3,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 2,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 6,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 10,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 8,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 235.0,
+  "n": 33,
+  "p10": 7.6,
+  "p25": 67.0,
+  "p75": 361.0,
+  "p90": 495.0,
+  "share_30_days_or_more": 0.788,
+  "share_90_days_or_more": 0.727
+ },
+ "leakage": {
+  "hits_within_7_days": 3,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 252,
+   "rate": 0.0873,
+   "with_matching_tender": 22
+  },
+  "share_hits_within_7_days": 0.091,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 542,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 41,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 205,
+  "by_key_words": 44,
+  "by_name_inside_name": 91,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "Politsei- ja Piirivalveamet"
+    ],
+    "org": "Piirivalveamet"
+   },
+   {
+    "matched": [
+     "Communauté d'Agglomération Sarreguemines Confluences"
+    ],
+    "org": "Communauté d'agglomération de Sarreguemines"
+   },
+   {
+    "matched": [
+     "Federal Office for Defence Procurement armasuisse",
+     "Office fédéral de l’armement armasuisse"
+    ],
+    "org": "Armasuisse Office fédéral des systèmes d'armes; des véhicules et du matériel"
+   },
+   {
+    "matched": [
+     "job Jenaer Objektmanagement- und Betriebsgesellschaft (job)"
+    ],
+    "org": "job Jenaer Objektmanagement- und Betriebsgesellschaft mbH"
+   },
+   {
+    "matched": [
+     "Hessisches Baumanagement, Regionalniederlassung Mitte, CC Vergabe und Vertragswesen Friedberg",
+     "Land Hessen vertreten durch Hessisches Baumanagement,  Regionalniederlassung Mitte, CC Vergabe und Vertragswesen Friedberg"
+    ],
+    "org": "Hessisches Baumanagement - Regionalniederlassung Nord - Vergabebereich Fulda"
+   },
+   {
+    "matched": [
+     "Comisión Ejecutiva del Consorcio para el Diseño, Construcción, Equipamiento y Explotación del Centro de Láseres Pulsados Ultracortos Ultraintensos",
+     "Consorcio para el Diseño, Construcción, Equipamiento y Explotación del Sistema de Observación Costero de las Illes Balears",
+     "Consorcio para la Construcción, Equipamiento y Explotación del Laboratorio de Luz Sincrotrón"
+    ],
+    "org": "Consorcio para la Construcción; Equipamiento y Explotación del Laboratorio de Luz de Sincrotrón (en adelante; CELLS)."
+   },
+   {
+    "matched": [
+     "illwerke vkw AG und Vorarlberger Energienetze GmbH"
+    ],
+    "org": "Vorarlberger Illwerke AG"
+   },
+   {
+    "matched": [
+     "Ústřední vojenská nemocnice - Vojenská fakultní nemocnice Praha"
+    ],
+    "org": "Ústřední vojenská nemocnice Praha"
+   }
+  ],
+  "not_found_examples": [
+   "Terna Energy SA",
+   "Energiaki Servouniou SA",
+   "Kiviristin Lämpö Oy",
+   "Mid Cheshire Hospitals NHS Trust",
+   "Enel S.p.A.",
+   "Aston University",
+   "EnBW Kraftwerke AG",
+   "DGA/DE/CEAT",
+   "Ullevål universitetssykehus HF; Eiendom",
+   "Battle Field Infrastructure IPT",
+   "Cardiff and Vale NHS Trust; Planning and Asset Management Department",
+   "Beschaffungsamt der Bundeszollverwaltung",
+   "Empa Dübendorf; Laboratoire fédéral d’essai des matériaux et de recherche Laboratoire \"Moteurs à combustion\" 137",
+   "EnBW Kraftwerk AG",
+   "Elektrownia \"Kozienice\" Spółka Akcyjna"
+  ],
+  "not_found_in_corpus": 165,
+  "organisations": 505,
+  "resolved": 340
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 10,
+   "hit_ci": [
+    0.0511,
+    0.1621
+   ],
+   "hit_rate": 0.0926,
+   "lift_random_days": {
+    "hi": 2.14,
+    "lift": 0.96,
+    "lo": 0.43
+   },
+   "median_lead_days": 101.5,
+   "predictions": 108
+  },
+  "before": {
+   "came_true": 23,
+   "hit_ci": [
+    0.0611,
+    0.1322
+   ],
+   "hit_rate": 0.0906,
+   "lift_random_days": {
+    "hi": 2.35,
+    "lift": 1.23,
+    "lo": 0.64
+   },
+   "median_lead_days": 238.0,
+   "predictions": 254
+  },
+  "cut_date": "2024-02-17",
+  "holds": false,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a buyer's TED award notice shows it bought boilers, generators and lifts, expect its call for the same class (same first five CPV digits) within one year either side of the 15th anniversary of that award.",
+ "signal_file": "lab/signals/w4-asset-age-ted-award-clock-boilers-generators-lifts-15y.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": 0,
+  "first": "2021-01-02",
+  "in_file": 542,
+  "last": "2024-11-26",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every TED award notice with a winner, supplies or works, main CPV in 4216, 3112, 42416, whose 15-year anniversary falls between 2022-01-01 and 2025-11-27; one event per buyer, class and award year",
+  "scoreable": 362,
+  "usable": 542
+ },
+ "source": {
+  "date_late_by_days": 0,
+  "how_dated": "event date = the day the alert is issued, one year before the anniversary of the award; the award notice itself (date in the event text) was public years earlier, so this date is a safe upper bound",
+  "name": "TED contract award notices 2006-2023 (Commission TED CSV open data) ",
+  "url": "https://data.europa.eu/data/datasets/ted-csv"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "4216",
+   "3112",
+   "42416"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": 5,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Asset age from the buyer's own past award: boilers, generators and lifts, 15 years on",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 27,
+    "hit_ci": [
+     0.0518,
+     0.1063
+    ],
+    "hit_rate": 0.0746,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.81,
+     "lift": 1.08,
+     "lo": 0.64
+    },
+    "lift_random_days": {
+     "hi": 2.56,
+     "lift": 1.45,
+     "lo": 0.82
+    },
+    "median_lead_days": 172.0,
+    "org_level": {
+     "matched_org_rate": 0.0691,
+     "n": 362,
+     "random_day_rate": 0.0509,
+     "signal_rate": 0.0746
+    },
+    "predictions": 362,
+    "share_of_tenders_caught": 0.1086,
+    "tenders_caught": 38,
+    "tenders_in_scope": 350,
+    "value": 90,
+    "window_days": [
+     -365,
+     90
+    ]
+   },
+   {
+    "came_true": 31,
+    "hit_ci": [
+     0.061,
+     0.119
+    ],
+    "hit_rate": 0.0856,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.75,
+     "lift": 1.08,
+     "lo": 0.67
+    },
+    "lift_random_days": {
+     "hi": 2.38,
+     "lift": 1.41,
+     "lo": 0.84
+    },
+    "median_lead_days": 185.0,
+    "org_level": {
+     "matched_org_rate": 0.079,
+     "n": 362,
+     "random_day_rate": 0.0602,
+     "signal_rate": 0.0856
+    },
+    "predictions": 362,
+    "share_of_tenders_caught": 0.1371,
+    "tenders_caught": 48,
+    "tenders_in_scope": 350,
+    "value": 180,
+    "window_days": [
+     -365,
+     180
+    ]
+   },
+   {
+    "came_true": 32,
+    "hit_ci": [
+     0.0633,
+     0.1221
+    ],
+    "hit_rate": 0.0884,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.54,
+     "lift": 0.97,
+     "lo": 0.61
+    },
+    "lift_random_days": {
+     "hi": 1.98,
+     "lift": 1.2,
+     "lo": 0.73
+    },
+    "median_lead_days": 210.0,
+    "org_level": {
+     "matched_org_rate": 0.0912,
+     "n": 358,
+     "random_day_rate": 0.0718,
+     "signal_rate": 0.0866
+    },
+    "predictions": 362,
+    "share_of_tenders_caught": 0.1571,
+    "tenders_caught": 55,
+    "tenders_in_scope": 350,
+    "value": 272,
+    "window_days": [
+     -365,
+     272
+    ]
+   },
+   {
+    "came_true": 33,
+    "hit_ci": [
+     0.0656,
+     0.1253
+    ],
+    "hit_rate": 0.0912,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.41,
+     "lift": 0.9,
+     "lo": 0.58
+    },
+    "lift_random_days": {
+     "hi": 1.86,
+     "lift": 1.12,
+     "lo": 0.67
+    },
+    "median_lead_days": 235.0,
+    "org_level": {
+     "matched_org_rate": 0.1011,
+     "n": 299,
+     "random_day_rate": 0.0837,
+     "signal_rate": 0.0936
+    },
+    "predictions": 362,
+    "share_of_tenders_caught": 0.16,
+    "tenders_caught": 56,
+    "tenders_in_scope": 350,
+    "value": 365,
+    "window_days": [
+     -365,
+     365
+    ]
+   },
+   {
+    "came_true": 28,
+    "hit_ci": [
+     0.0698,
+     0.1402
+    ],
+    "hit_rate": 0.0996,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.45,
+     "lift": 0.9,
+     "lo": 0.56
+    },
+    "lift_random_days": {
+     "hi": 2.78,
+     "lift": 1.22,
+     "lo": 0.54
+    },
+    "median_lead_days": 251.5,
+    "org_level": {
+     "matched_org_rate": 0.111,
+     "n": 120,
+     "random_day_rate": 0.0744,
+     "signal_rate": 0.0917
+    },
+    "predictions": 281,
+    "share_of_tenders_caught": 0.1743,
+    "tenders_caught": 61,
+    "tenders_in_scope": 350,
+    "value": 548,
+    "window_days": [
+     -365,
+     548
+    ]
+   },
+   {
+    "came_true": 24,
+    "hit_ci": [
+     0.0755,
+     0.1593
+    ],
+    "hit_rate": 0.1106,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.38,
+     "lift": 0.84,
+     "lo": 0.51
+    },
+    "lift_random_days": null,
+    "median_lead_days": 276.5,
+    "org_level": {
+     "matched_org_rate": 0.1327,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 217,
+    "share_of_tenders_caught": 0.1886,
+    "tenders_caught": 66,
+    "tenders_in_scope": 350,
+    "value": 730,
+    "window_days": [
+     -365,
+     730
+    ]
+   },
+   {
+    "came_true": 12,
+    "hit_ci": [
+     0.0707,
+     0.2
+    ],
+    "hit_rate": 0.1212,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.83,
+     "lift": 0.9,
+     "lo": 0.44
+    },
+    "lift_random_days": null,
+    "median_lead_days": 294.0,
+    "org_level": {
+     "matched_org_rate": 0.1354,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 99,
+    "share_of_tenders_caught": 0.2057,
+    "tenders_caught": 72,
+    "tenders_in_scope": 350,
+    "value": 1095,
+    "window_days": [
+     -365,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 31,
+    "hit_ci": [
+     0.061,
+     0.119
+    ],
+    "hit_rate": 0.0856,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.75,
+     "lift": 1.08,
+     "lo": 0.67
+    },
+    "lift_random_days": {
+     "hi": 2.38,
+     "lift": 1.41,
+     "lo": 0.84
+    },
+    "median_lead_days": 185.0,
+    "org_level": {
+     "matched_org_rate": 0.079,
+     "n": 362,
+     "random_day_rate": 0.0602,
+     "signal_rate": 0.0856
+    },
+    "predictions": 362,
+    "share_of_tenders_caught": 0.1371,
+    "tenders_caught": 48,
+    "tenders_in_scope": 350,
+    "value": 180,
+    "window_days": [
+     -365,
+     180
+    ]
+   },
+   {
+    "came_true": 33,
+    "hit_ci": [
+     0.0656,
+     0.1253
+    ],
+    "hit_rate": 0.0912,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.41,
+     "lift": 0.9,
+     "lo": 0.58
+    },
+    "lift_random_days": {
+     "hi": 1.86,
+     "lift": 1.12,
+     "lo": 0.67
+    },
+    "median_lead_days": 235.0,
+    "org_level": {
+     "matched_org_rate": 0.1011,
+     "n": 299,
+     "random_day_rate": 0.0837,
+     "signal_rate": 0.0936
+    },
+    "predictions": 362,
+    "share_of_tenders_caught": 0.16,
+    "tenders_caught": 56,
+    "tenders_in_scope": 350,
+    "value": 365,
+    "window_days": [
+     -365,
+     365
+    ]
+   },
+   {
+    "came_true": 24,
+    "hit_ci": [
+     0.0755,
+     0.1593
+    ],
+    "hit_rate": 0.1106,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.38,
+     "lift": 0.84,
+     "lo": 0.51
+    },
+    "lift_random_days": null,
+    "median_lead_days": 276.5,
+    "org_level": {
+     "matched_org_rate": 0.1327,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 217,
+    "share_of_tenders_caught": 0.1886,
+    "tenders_caught": 66,
+    "tenders_in_scope": 350,
+    "value": 730,
+    "window_days": [
+     -365,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how far after the anniversary we still wait"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: hit rate (9.1%, 95% interval 6.6% to 13% (lower end must reach 10%))",
+  "fails: beats the same organisations on random days (lift 1.12 (95% interval 0.67 to 1.86) over a baseline of 8.4%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 0.90 (95% interval 0.58 to 1.41) over a baseline of 10%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2024-02-17: before 9.1% (23 of 254), after 9.3% (10 of 108))"
+ ],
+ "window_days": [
+  -365,
+  365
+ ]
+}

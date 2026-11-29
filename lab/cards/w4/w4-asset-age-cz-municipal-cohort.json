@@ -1,0 +1,658 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 0.3793,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.36,
+   "lift": 0.79,
+   "lo": 0.46
+  },
+  "lift_vs_random_days": {
+   "hi": 3.54,
+   "lift": 1.61,
+   "lo": 0.74
+  },
+  "matched_orgs_same_days": 0.329,
+  "matched_orgs_used": 32,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.2286,
+  "same_orgs_window_before": 0.371,
+  "signals_compared": 29
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "62 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "26%, 95% interval 17% to 38% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.61 (95% interval 0.74 to 3.54) over a baseline of 23%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 0.79 (95% interval 0.46 to 1.36) over a baseline of 33%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 165.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-02-05: before 24% (11 of 45), after 29% (5 of 17)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 492,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 53,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 42,
+  "period": [
+   "2024-02-05",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "CZE"
+   ]
+  },
+  "share_caught": 0.5579,
+  "tenders_in_scope": 95
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-07-12",
+   "happened": "no matching tender in the corpus by 2026-10-29",
+   "identifier": "CZ-MUNICIPAL-00005886-2012",
+   "organisation": "Dopravní podnik hl. m. Prahy, akciová společnost",
+   "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+   "what": "1 winter-maintenance / road / refuse vehicles first registered 2012 (MERCEDES-BENZ ACTROS 1832 L) operated by Dopravní podnik hl. m. Prahy, akciová společnost; they reach age 14 in 2026"
+  },
+  {
+   "date": "2024-02-05",
+   "happened": "no matching tender in the corpus by 2025-10-29",
+   "identifier": "CZ-MUNICIPAL-25410784-2011",
+   "organisation": "Technické služby města Duchcova, s.r.o.",
+   "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+   "what": "1 winter-maintenance / road / refuse vehicles first registered 2011 (HAKO CITYMASTER 1200) operated by Technické služby města Duchcova, s.r.o.; they reach age 14 in 2025"
+  },
+  {
+   "date": "2024-02-05",
+   "happened": "no matching tender in the corpus by 2024-10-29",
+   "identifier": "CZ-MUNICIPAL-60108631-2010",
+   "organisation": "Vodovody a kanalizace Pardubice, a.s.",
+   "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+   "what": "1 winter-maintenance / road / refuse vehicles first registered 2010 (MAN TGL 8.180 4X2 BB) operated by Vodovody a kanalizace Pardubice, a.s.; they reach age 14 in 2024"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-25",
+   "notice": "ted:818087-2026",
+   "tender": "Obnova zametačů pro SSÚD",
+   "url": "https://ted.europa.eu/en/notice/-/detail/818087-2026"
+  },
+  {
+   "date": "2026-11-20",
+   "notice": "ted:808257-2026",
+   "tender": "Malý vůz pro sběr odpadků SSÚD Rozvadov",
+   "url": "https://ted.europa.eu/en/notice/-/detail/808257-2026"
+  },
+  {
+   "date": "2026-11-06",
+   "notice": "ted:774648-2026",
+   "tender": "Obnova zametačů pro SSÚD",
+   "url": "https://ted.europa.eu/en/notice/-/detail/774648-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Pražské služby, a.s.",
+    "date": "2024-07-19",
+    "days_after_signal": 165,
+    "in_viran_dataset": false,
+    "notice": "ted:435908-2024",
+    "tender": "Speciální vozidla pro komunální údržbu",
+    "url": "https://ted.europa.eu/en/notice/-/detail/435908-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If winter-maintenance / road / refuse vehicles operated by a Czech public buyer reach age 14 (first registration + 14 years), expect that buyer's winter, road-maintenance or refuse vehicle tender (CPV 34143*, 341444*, 341445*) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Window closes 2024-10-29.",
+   "saw": {
+    "date": "2024-02-05",
+    "identifier": "CZ-MUNICIPAL-60194120-2010",
+    "organisation": "Pražské služby, a.s.",
+    "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+    "what": "5 winter-maintenance / road / refuse vehicles first registered 2010 (MERCEDES-BENZ ATEGO 1324 LKO) operated by Pražské služby, a.s.; they reach age 14 in 2024"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Technické služby města Nového Jičína, příspěvková organizace",
+    "date": "2024-04-23",
+    "days_after_signal": 78,
+    "in_viran_dataset": false,
+    "notice": "ted:238613-2024",
+    "tender": "Vozidla pro Technické služby města Nového Jičína, příspěvkovou organizaci",
+    "url": "https://ted.europa.eu/en/notice/-/detail/238613-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If winter-maintenance / road / refuse vehicles operated by a Czech public buyer reach age 14 (first registration + 14 years), expect that buyer's winter, road-maintenance or refuse vehicle tender (CPV 34143*, 341444*, 341445*) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Window closes 2025-10-29.",
+   "saw": {
+    "date": "2024-02-05",
+    "identifier": "CZ-MUNICIPAL-00417688-2011",
+    "organisation": "Technické služby města Nového Jičína, příspěvková organizace",
+    "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+    "what": "1 winter-maintenance / road / refuse vehicles first registered 2011 (MAN TGM 18.250 4X2 BL) operated by Technické služby města Nového Jičína, příspěvková organizace; they reach age 14 in 2025"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Technické služby Zlín, s.r.o.",
+    "date": "2024-12-16",
+    "days_after_signal": 315,
+    "in_viran_dataset": false,
+    "notice": "ted:769806-2024",
+    "tender": "Vozidlo s pohonem 4 x 4 s vybavením pro ZÚ - 2 kusy",
+    "url": "https://ted.europa.eu/en/notice/-/detail/769806-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If winter-maintenance / road / refuse vehicles operated by a Czech public buyer reach age 14 (first registration + 14 years), expect that buyer's winter, road-maintenance or refuse vehicle tender (CPV 34143*, 341444*, 341445*) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Window closes 2025-10-29.",
+   "saw": {
+    "date": "2024-02-05",
+    "identifier": "CZ-MUNICIPAL-60711086-2011",
+    "organisation": "Technické služby Zlín, s.r.o.",
+    "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+    "what": "1 winter-maintenance / road / refuse vehicles first registered 2011 (MERCEDES-BENZ ACTROS 2532 L 6X2) operated by Technické služby Zlín, s.r.o.; they reach age 14 in 2025"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "SmP - Odpady a.s.",
+    "date": "2024-02-23",
+    "days_after_signal": 18,
+    "in_viran_dataset": false,
+    "notice": "ted:115045-2024",
+    "tender": "Svozové vozidlo 2024",
+    "url": "https://ted.europa.eu/en/notice/-/detail/115045-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If winter-maintenance / road / refuse vehicles operated by a Czech public buyer reach age 14 (first registration + 14 years), expect that buyer's winter, road-maintenance or refuse vehicle tender (CPV 34143*, 341444*, 341445*) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Window closes 2024-10-29.",
+   "saw": {
+    "date": "2024-02-05",
+    "identifier": "CZ-MUNICIPAL-27547230-2010",
+    "organisation": "SmP - Odpady a.s.",
+    "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+    "what": "1 winter-maintenance / road / refuse vehicles first registered 2010 (MERCEDES-BENZ AXOR 1833 L) operated by SmP - Odpady a.s.; they reach age 14 in 2024"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Ředitelství silnic a dálnic s. p.",
+    "date": "2025-01-31",
+    "days_after_signal": 361,
+    "in_viran_dataset": false,
+    "notice": "ted:67008-2025",
+    "tender": "Nákup techniky pro vykonávání zimní údržby (Sypače)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/67008-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If winter-maintenance / road / refuse vehicles operated by a Czech public buyer reach age 14 (first registration + 14 years), expect that buyer's winter, road-maintenance or refuse vehicle tender (CPV 34143*, 341444*, 341445*) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Window closes 2025-10-29.",
+   "saw": {
+    "date": "2024-02-05",
+    "identifier": "CZ-MUNICIPAL-65993390-2011",
+    "organisation": "Ředitelství silnic a dálnic s. p.",
+    "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+    "what": "1 winter-maintenance / road / refuse vehicles first registered 2011 (PAUS .) operated by Ředitelství silnic a dálnic s. p.; they reach age 14 in 2025"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 16,
+  "ci95": [
+   0.1655,
+   0.3788
+  ],
+  "of": 62,
+  "rate": 0.2581
+ },
+ "id": "w4-asset-age-cz-municipal-cohort",
+ "idea": "The Czech vehicle register lists every vehicle with its first-registration date and, for organisations, the owner's registration number; when a group of winter-maintenance / road / refuse vehicles registered in the same year reaches the age at which such vehicles usually leave a public fleet (14 years, measured), that buyer should publish a replacement tender.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 1,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 1,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 2,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 5,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 5,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 2,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 165.0,
+  "n": 16,
+  "p10": 29.0,
+  "p25": 87.8,
+  "p75": 326.5,
+  "p90": 462.0,
+  "share_30_days_or_more": 0.875,
+  "share_90_days_or_more": 0.75
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 62,
+   "rate": 0.371,
+   "with_matching_tender": 23
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 111,
+  "signals_with_any_linked_tender": 32,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 14,
+  "tender_on_or_before_signal_only": 7
+ },
+ "organisations": {
+  "by_exact_name": 3,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 82,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 85,
+  "resolved": 85
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 5,
+   "hit_ci": [
+    0.1328,
+    0.5313
+   ],
+   "hit_rate": 0.2941,
+   "lift_random_days": {
+    "hi": 2.95,
+    "lift": 1.07,
+    "lo": 0.39
+   },
+   "median_lead_days": 133.0,
+   "predictions": 17
+  },
+  "before": {
+   "came_true": 11,
+   "hit_ci": [
+    0.1424,
+    0.3867
+   ],
+   "hit_rate": 0.2444,
+   "lift_random_days": {
+    "hi": 8.98,
+    "lift": 2.6,
+    "lo": 0.75
+   },
+   "median_lead_days": 253.0,
+   "predictions": 45
+  },
+  "cut_date": "2024-02-05",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If winter-maintenance / road / refuse vehicles operated by a Czech public buyer reach age 14 (first registration + 14 years), expect that buyer's winter, road-maintenance or refuse vehicle tender (CPV 34143*, 341444*, 341445*) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04.",
+ "signal_file": "lab/signals/w4-asset-age-cz-municipal-cohort.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2024-02-05",
+  "in_file": 111,
+  "last": "2025-07-12",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Every registration-year cohort of winter-maintenance / road / refuse vehicles that was in the fleet of a Czech TED buyer (any buyer id seen on TED 2021-01-04..2024-02-04, 2830 ids) on 2024-02-05 and reaches age 14 in 2024-2027. 111 cohorts. Replacement age 14 = median exit age of 243 vehicles that left such fleets 2015-2024 (quartiles 11.6-18.1).",
+  "scoreable": 62,
+  "usable": 111
+ },
+ "source": {
+  "how_dated": "An event is dated the day its cohort comes within 24 months of the expected exit date, but never before 2024-02-05 = first Wayback capture of the open-data section (dataovozidlech.cz/otevrenaData). We parsed the monthly file of 2026-11-01; its ownership history (Datum od / Datum do) rebuilds each buyer's fleet as it stood on the signal day, and first-registration dates never change. We could not open the Feb 2024 file itself. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Proof of 2024-11-04: a printout of the ministry page www.dataovozidlech.cz/otevrenaData/vypisy made on that day lists 'Vlastník a provozovatel vozidla (01.10.2024)' among the files to download (https://www.burzaspravcu.cz/wp-content/uploads/2024/11/technicky-prukaz-elektronicky.pdf). Event dates before that day show what the register would have shown, not what was proven public; the 2024-02-05 floor is not an archive copy (the audit found none readable).",
+  "name": "Registr silničních vozidel, otevřená data (Ministry of Transport CZ): Vozidla - technické údaje + Vlastník a provozovatel vozidla",
+  "url": "https://download.dataovozidlech.cz/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "34143",
+   "341444",
+   "341445"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Czechia: winter-maintenance / road / refuse vehicles reaching replacement age in a public buyer's fleet (national vehicle register, open data)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.1682,
+     0.6873
+    ],
+    "hit_rate": 0.4,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.29,
+     "lift": 0.88,
+     "lo": 0.34
+    },
+    "lift_random_days": {
+     "hi": 43.35,
+     "lift": 5.0,
+     "lo": 0.58
+    },
+    "median_lead_days": 154.5,
+    "org_level": {
+     "matched_org_rate": 0.46,
+     "n": 3,
+     "random_day_rate": 0.0667,
+     "signal_rate": 1.0
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.3158,
+    "tenders_caught": 30,
+    "tenders_in_scope": 95,
+    "value": 0.5,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 16,
+    "hit_ci": [
+     0.1655,
+     0.3788
+    ],
+    "hit_rate": 0.2581,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.36,
+     "lift": 0.79,
+     "lo": 0.46
+    },
+    "lift_random_days": {
+     "hi": 3.54,
+     "lift": 1.61,
+     "lo": 0.74
+    },
+    "median_lead_days": 165.0,
+    "org_level": {
+     "matched_org_rate": 0.329,
+     "n": 29,
+     "random_day_rate": 0.2286,
+     "signal_rate": 0.3793
+    },
+    "predictions": 62,
+    "share_of_tenders_caught": 0.5579,
+    "tenders_caught": 53,
+    "tenders_in_scope": 95,
+    "value": 0.25,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 16,
+    "hit_ci": [
+     0.1655,
+     0.3788
+    ],
+    "hit_rate": 0.2581,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.36,
+     "lift": 0.79,
+     "lo": 0.46
+    },
+    "lift_random_days": {
+     "hi": 3.54,
+     "lift": 1.61,
+     "lo": 0.74
+    },
+    "median_lead_days": 165.0,
+    "org_level": {
+     "matched_org_rate": 0.329,
+     "n": 29,
+     "random_day_rate": 0.2286,
+     "signal_rate": 0.3793
+    },
+    "predictions": 62,
+    "share_of_tenders_caught": 0.5579,
+    "tenders_caught": 53,
+    "tenders_in_scope": 95,
+    "value": 0.0,
+    "window_days": [
+     -730,
+     120
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.1682,
+     0.6873
+    ],
+    "hit_rate": 0.4,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.29,
+     "lift": 0.88,
+     "lo": 0.34
+    },
+    "lift_random_days": {
+     "hi": 43.35,
+     "lift": 5.0,
+     "lo": 0.58
+    },
+    "median_lead_days": 154.5,
+    "org_level": {
+     "matched_org_rate": 0.46,
+     "n": 3,
+     "random_day_rate": 0.0667,
+     "signal_rate": 1.0
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.3158,
+    "tenders_caught": 30,
+    "tenders_in_scope": 95,
+    "value": 0.5,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 16,
+    "hit_ci": [
+     0.1655,
+     0.3788
+    ],
+    "hit_rate": 0.2581,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.36,
+     "lift": 0.79,
+     "lo": 0.46
+    },
+    "lift_random_days": {
+     "hi": 3.54,
+     "lift": 1.61,
+     "lo": 0.74
+    },
+    "median_lead_days": 165.0,
+    "org_level": {
+     "matched_org_rate": 0.329,
+     "n": 29,
+     "random_day_rate": 0.2286,
+     "signal_rate": 0.3793
+    },
+    "predictions": 62,
+    "share_of_tenders_caught": 0.5579,
+    "tenders_caught": 53,
+    "tenders_in_scope": 95,
+    "value": 0.25,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 16,
+    "hit_ci": [
+     0.1655,
+     0.3788
+    ],
+    "hit_rate": 0.2581,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.36,
+     "lift": 0.79,
+     "lo": 0.46
+    },
+    "lift_random_days": {
+     "hi": 3.54,
+     "lift": 1.61,
+     "lo": 0.74
+    },
+    "median_lead_days": 165.0,
+    "org_level": {
+     "matched_org_rate": 0.329,
+     "n": 29,
+     "random_day_rate": 0.2286,
+     "signal_rate": 0.3793
+    },
+    "predictions": 62,
+    "share_of_tenders_caught": 0.5579,
+    "tenders_caught": 53,
+    "tenders_in_scope": 95,
+    "value": 0.0,
+    "window_days": [
+     -730,
+     120
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "raise the confidence threshold: keep only the signals the source or the extraction is sure about",
+   "fewer_misses": "lower the confidence threshold",
+   "knob": "confidence",
+   "label": "minimum cohort size (confidence = vehicles in the cohort / 4, capped at 1)"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: beats the same organisations on random days (lift 1.61 (95% interval 0.74 to 3.54) over a baseline of 23%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 0.79 (95% interval 0.46 to 1.36) over a baseline of 33%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  -730,
+  120
+ ]
+}

@@ -1,0 +1,804 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.9893,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 2.47,
+   "lift": 2.37,
+   "lo": 2.28
+  },
+  "lift_vs_random_days": {
+   "hi": 1.16,
+   "lift": 1.15,
+   "lo": 1.13
+  },
+  "matched_orgs_same_days": 0.4171,
+  "matched_orgs_used": 81,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.8608,
+  "same_orgs_window_before": 0.9912,
+  "signals_compared": 3540
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "3547 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "22%, 95% interval 20% to 23% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "218 of 1068 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.15 (95% interval 1.13 to 1.16) over a baseline of 86%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "10% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": false
+  },
+  {
+   "check": "lead time",
+   "detail": "median 136.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2021-05-03: before 24% (607 of 2483), after 15% (164 of 1064)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 92736,
+  "extra": {
+   "added": 239024,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/ca-canadabuys-tender-notices-full-ids.jsonl",
+   "from": "2010-03-16",
+   "tenders": 239024,
+   "to": "2026-11-28"
+  },
+  "from": "2010-03-16",
+  "notices": 4720359,
+  "to": "2026-11-28"
+ },
+ "coverage": {
+  "caught": 805,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 88993,
+  "period": [
+   "2011-01-07",
+   "2026-11-28"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "CAN"
+   ]
+  },
+  "share_caught": 0.009,
+  "tenders_in_scope": 89798
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2011-01-07",
+   "happened": "no matching tender in the corpus by 2012-06-30",
+   "identifier": "E60PD-10SB01",
+   "organisation": "Public Works and Government Services Canada",
+   "url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/pw-13-00123598",
+   "what": "INFORMATION PRODUCTS (SUBSCRIPTIONS | request for information, solicitation number E60PD-10SB01/C | GSIN D317E Information Products"
+  },
+  {
+   "date": "2017-02-23",
+   "happened": "no matching tender in the corpus by 2018-08-17",
+   "identifier": "W8475-155257",
+   "organisation": "Public Works and Government Services Canada",
+   "url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/pw-bq-164-26195",
+   "what": "Tactical Control Radar systems (TCR) | request for information, solicitation number W8475-155257/B | GSIN N5840 Radar Equipment, Except Airborne"
+  },
+  {
+   "date": "2021-03-08",
+   "happened": "no matching tender in the corpus by 2022-08-30",
+   "identifier": "W8474-21-DB08",
+   "organisation": "Department of National Defence",
+   "url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/pw-21-00948919",
+   "what": "NOTICE OF PROPOSED PROCUREMENT (NPP) | request for information, solicitation number W8474-21-DB08 | GSIN D302A Informatics Professional Services"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "canadabuys:MX-243100906764",
+   "tender": "RFQ 26-153 - Cisco ISE Hardware, Software and Associated Support",
+   "url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/mx-243100906764"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "canadabuys:WS5195525785-Doc6010822905",
+   "tender": "K8F13-260084 _B - Mobile Lab Trailer",
+   "url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/ws5195525785-doc6010822905"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "canadabuys:WS5784017105-Doc6009171943",
+   "tender": "F6839-245629-B - RISO - Building Materials – CCG",
+   "url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/ws5784017105-doc6009171943"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Public Works and Government Services Canada",
+    "date": "2012-06-01",
+    "days_after_signal": 36,
+    "in_viran_dataset": false,
+    "notice": "canadabuys:PW-__PV-924-60610",
+    "tender": "Mobile Large Scale Non-Intrusive Inspection Syst",
+    "url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/pw-pv-924-60610"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a federal buyer publishes a request for information, expect a call for tenders with the same solicitation number root within 540 days. Window closes 2013-10-18.",
+   "saw": {
+    "date": "2012-04-26",
+    "identifier": "47064-128639",
+    "organisation": "Public Works and Government Services Canada",
+    "url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/pw-pv-924-60346",
+    "what": "Request For Information (RFI) - Mobile Large Scale Non-Intrusive Systems | request for information, solicitation number 47064-128639/B | GSIN N6665 Hazard-Detecting Instruments and Apparatus"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Public Works and Government Services Canada",
+    "date": "2013-04-11",
+    "days_after_signal": 136,
+    "in_viran_dataset": false,
+    "notice": "canadabuys:PW-__PR-751-62564",
+    "tender": "LAND OPERATIONS TEMPERATE BOOTS",
+    "url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/pw-pr-751-62564"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a federal buyer publishes a request for information, expect a call for tenders with the same solicitation number root within 540 days. Window closes 2014-05-20.",
+   "saw": {
+    "date": "2012-11-26",
+    "identifier": "W8476-113039",
+    "organisation": "Public Works and Government Services Canada",
+    "url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/pw-pr-751-61610",
+    "what": "LAND OPERATIONS TEMPERATE | request for information, solicitation number W8476-113039/B | GSIN N8430 Footwear, Men's"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Public Works and Government Services Canada",
+    "date": "2016-07-04",
+    "days_after_signal": 242,
+    "in_viran_dataset": false,
+    "notice": "canadabuys:PW-__ZL-107-30327",
+    "tender": "AUTO FINGERPRINT ID SYSTEM SOLUTION",
+    "url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/pw-zl-107-30327"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a federal buyer publishes a request for information, expect a call for tenders with the same solicitation number root within 540 days. Window closes 2017-04-28.",
+   "saw": {
+    "date": "2015-11-05",
+    "identifier": "M7594-153234",
+    "organisation": "Public Works and Government Services Canada",
+    "url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/pw-zl-107-29586",
+    "what": "AUTO FINGERPRINT ID SYSTEM SOLUTION | request for information, solicitation number M7594-153234/A | GSIN N5895 Miscellaneous Communications Equipment"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Public Works and Government Services Canada",
+    "date": "2017-08-24",
+    "days_after_signal": 364,
+    "in_viran_dataset": false,
+    "notice": "canadabuys:PW-__XL-129-31753",
+    "tender": "DISABILITY CASE MANAGEMENT SYSTEM",
+    "url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/pw-xl-129-31753"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a federal buyer publishes a request for information, expect a call for tenders with the same solicitation number root within 540 days. Window closes 2018-02-16.",
+   "saw": {
+    "date": "2016-08-25",
+    "identifier": "M7594-164700",
+    "organisation": "Public Works and Government Services Canada",
+    "url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/pw-xl-129-30420",
+    "what": "DISABILITY CASE MANAGEMENT SYSTEM | request for information, solicitation number M7594-164700/A | GSIN N7030 ADP Software"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Public Works and Government Services Canada",
+    "date": "2018-12-07",
+    "days_after_signal": 70,
+    "in_viran_dataset": false,
+    "notice": "canadabuys:PW-__XE-677-34308",
+    "tender": "ITQ Benefits Delivery Modernization (BDM)",
+    "url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/pw-xe-677-34308"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a federal buyer publishes a request for information, expect a call for tenders with the same solicitation number root within 540 days. Window closes 2020-03-21.",
+   "saw": {
+    "date": "2018-09-28",
+    "identifier": "G9292-176824",
+    "organisation": "Public Works and Government Services Canada",
+    "url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/pw-xe-677-33891",
+    "what": "RFI - Benefits Delivery Modernization (BDM) | request for information, solicitation number G9292-176824/C | GSIN D302A Informatics Professional Services"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 771,
+  "ci95": [
+   0.2041,
+   0.2312
+  ],
+  "of": 3547,
+  "rate": 0.2174
+ },
+ "id": "ca-canadabuys-rfi-same-solicitation-root",
+ "idea": "A federal buyer asks the market for information before it buys; the call for tenders later carries the same solicitation number with the next letter.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 11,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 56,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 177,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 232,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 221,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 74,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 136.0,
+  "n": 771,
+  "p10": 36.0,
+  "p25": 71.0,
+  "p75": 242.5,
+  "p90": 364.0,
+  "share_30_days_or_more": 0.913,
+  "share_90_days_or_more": 0.686
+ },
+ "leakage": {
+  "hits_within_7_days": 9,
+  "identifier_in_a_call_on_or_before_signal": 218,
+  "identifier_in_a_notice_on_or_before_signal": 872,
+  "identifier_only_in_awards_or_prior_notices": 709,
+  "identifier_seen_in_a_call": 1068,
+  "identifier_seen_in_any_notice": 1777,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 3539,
+   "rate": 0.9912,
+   "with_matching_tender": 3508
+  },
+  "share_hits_within_7_days": 0.012,
+  "share_not_ahead": 0.103,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 1068,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 218,
+  "tender_on_or_before_signal_only": 110
+ },
+ "organisations": {
+  "by_exact_name": 172,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "Buyer not stated in the open data row"
+  ],
+  "not_found_in_corpus": 1,
+  "organisations": 173,
+  "resolved": 172
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 164,
+   "hit_ci": [
+    0.1337,
+    0.1771
+   ],
+   "hit_rate": 0.1541,
+   "lift_random_days": {
+    "hi": 1.62,
+    "lift": 1.55,
+    "lo": 1.48
+   },
+   "median_lead_days": 161.0,
+   "predictions": 1064
+  },
+  "before": {
+   "came_true": 607,
+   "hit_ci": [
+    0.228,
+    0.2618
+   ],
+   "hit_rate": 0.2445,
+   "lift_random_days": {
+    "hi": 1.05,
+    "lift": 1.04,
+    "lo": 1.03
+   },
+   "median_lead_days": 133.0,
+   "predictions": 2483
+  },
+  "cut_date": "2021-05-03",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a federal buyer publishes a request for information, expect a call for tenders with the same solicitation number root within 540 days.",
+ "signal_file": "lab/signals/ca-canadabuys-rfi-same-solicitation-root.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2011-01-07",
+  "in_file": 3955,
+  "last": "2026-11-27",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "All 3955 notices of type Request for Information in the federal list, 2012 to 27 Nov 2026, hits and non-hits, all sectors. id = root of the solicitation number (upper case, the part before the first '/': E60PD-10SB01/C gives E60PD-10SB01; a number without '/' is its own root). 127 events have a root that cannot serve as an identifier (fewer than 6 letters and digits, or no digit); they stay in the list and count as misses. 7 rows have no buyer name in the open data.",
+  "scoreable": 3547,
+  "usable": 3955
+ },
+ "source": {
+  "how_dated": "publication date of the notice in the open CSV files (publicationDate)",
+  "name": "CanadaBuys tender notices, open data (notice type Request for Information; includes letters of interest and expressions of interest filed under that type)",
+  "url": "https://canadabuys.canada.ca/en/tender-opportunities"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Canada (federal): request for information, then the call for tenders with the same solicitation number root",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 264,
+    "hit_ci": [
+     0.0604,
+     0.0763
+    ],
+    "hit_rate": 0.0679,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 4.04,
+     "lift": 3.83,
+     "lo": 3.63
+    },
+    "lift_random_days": {
+     "hi": 1.37,
+     "lift": 1.34,
+     "lo": 1.32
+    },
+    "median_lead_days": 51.0,
+    "org_level": {
+     "matched_org_rate": 0.2563,
+     "n": 3879,
+     "random_day_rate": 0.7301,
+     "signal_rate": 0.9807
+    },
+    "predictions": 3886,
+    "share_of_tenders_caught": 0.0029,
+    "tenders_caught": 263,
+    "tenders_in_scope": 89798,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 495,
+    "hit_ci": [
+     0.1195,
+     0.1408
+    ],
+    "hit_rate": 0.1298,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 3.4,
+     "lift": 3.24,
+     "lo": 3.09
+    },
+    "lift_random_days": {
+     "hi": 1.32,
+     "lift": 1.29,
+     "lo": 1.27
+    },
+    "median_lead_days": 86.0,
+    "org_level": {
+     "matched_org_rate": 0.3038,
+     "n": 3808,
+     "random_day_rate": 0.761,
+     "signal_rate": 0.9856
+    },
+    "predictions": 3815,
+    "share_of_tenders_caught": 0.0053,
+    "tenders_caught": 477,
+    "tenders_in_scope": 89798,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 704,
+    "hit_ci": [
+     0.179,
+     0.2044
+    ],
+    "hit_rate": 0.1914,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.81,
+     "lift": 2.7,
+     "lo": 2.58
+    },
+    "lift_random_days": {
+     "hi": 1.23,
+     "lift": 1.22,
+     "lo": 1.2
+    },
+    "median_lead_days": 121.0,
+    "org_level": {
+     "matched_org_rate": 0.3668,
+     "n": 3671,
+     "random_day_rate": 0.8136,
+     "signal_rate": 0.9888
+    },
+    "predictions": 3678,
+    "share_of_tenders_caught": 0.008,
+    "tenders_caught": 717,
+    "tenders_in_scope": 89798,
+    "value": 360,
+    "window_days": [
+     0,
+     360
+    ]
+   },
+   {
+    "came_true": 771,
+    "hit_ci": [
+     0.2041,
+     0.2312
+    ],
+    "hit_rate": 0.2174,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.47,
+     "lift": 2.37,
+     "lo": 2.28
+    },
+    "lift_random_days": {
+     "hi": 1.16,
+     "lift": 1.15,
+     "lo": 1.13
+    },
+    "median_lead_days": 136.0,
+    "org_level": {
+     "matched_org_rate": 0.4171,
+     "n": 3540,
+     "random_day_rate": 0.8608,
+     "signal_rate": 0.9893
+    },
+    "predictions": 3547,
+    "share_of_tenders_caught": 0.009,
+    "tenders_caught": 805,
+    "tenders_in_scope": 89798,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 803,
+    "hit_ci": [
+     0.2149,
+     0.2426
+    ],
+    "hit_rate": 0.2284,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.35,
+     "lift": 2.27,
+     "lo": 2.18
+    },
+    "lift_random_days": {
+     "hi": 1.16,
+     "lift": 1.14,
+     "lo": 1.13
+    },
+    "median_lead_days": 143.0,
+    "org_level": {
+     "matched_org_rate": 0.4367,
+     "n": 3508,
+     "random_day_rate": 0.8685,
+     "signal_rate": 0.9903
+    },
+    "predictions": 3515,
+    "share_of_tenders_caught": 0.0095,
+    "tenders_caught": 850,
+    "tenders_in_scope": 89798,
+    "value": 635,
+    "window_days": [
+     0,
+     635
+    ]
+   },
+   {
+    "came_true": 825,
+    "hit_ci": [
+     0.2251,
+     0.2535
+    ],
+    "hit_rate": 0.239,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.28,
+     "lift": 2.19,
+     "lo": 2.11
+    },
+    "lift_random_days": {
+     "hi": 1.14,
+     "lift": 1.13,
+     "lo": 1.11
+    },
+    "median_lead_days": 150.0,
+    "org_level": {
+     "matched_org_rate": 0.4527,
+     "n": 3445,
+     "random_day_rate": 0.8803,
+     "signal_rate": 0.9927
+    },
+    "predictions": 3452,
+    "share_of_tenders_caught": 0.0097,
+    "tenders_caught": 872,
+    "tenders_in_scope": 89798,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 833,
+    "hit_ci": [
+     0.2466,
+     0.2771
+    ],
+    "hit_rate": 0.2615,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.02,
+     "lift": 1.95,
+     "lo": 1.89
+    },
+    "lift_random_days": {
+     "hi": 1.07,
+     "lift": 1.06,
+     "lo": 1.05
+    },
+    "median_lead_days": 164.0,
+    "org_level": {
+     "matched_org_rate": 0.5107,
+     "n": 3178,
+     "random_day_rate": 0.9401,
+     "signal_rate": 0.9975
+    },
+    "predictions": 3185,
+    "share_of_tenders_caught": 0.0102,
+    "tenders_caught": 917,
+    "tenders_in_scope": 89798,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 495,
+    "hit_ci": [
+     0.1195,
+     0.1408
+    ],
+    "hit_rate": 0.1298,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 3.4,
+     "lift": 3.24,
+     "lo": 3.09
+    },
+    "lift_random_days": {
+     "hi": 1.32,
+     "lift": 1.29,
+     "lo": 1.27
+    },
+    "median_lead_days": 86.0,
+    "org_level": {
+     "matched_org_rate": 0.3038,
+     "n": 3808,
+     "random_day_rate": 0.761,
+     "signal_rate": 0.9856
+    },
+    "predictions": 3815,
+    "share_of_tenders_caught": 0.0053,
+    "tenders_caught": 477,
+    "tenders_in_scope": 89798,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 771,
+    "hit_ci": [
+     0.2041,
+     0.2312
+    ],
+    "hit_rate": 0.2174,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.47,
+     "lift": 2.37,
+     "lo": 2.28
+    },
+    "lift_random_days": {
+     "hi": 1.16,
+     "lift": 1.15,
+     "lo": 1.13
+    },
+    "median_lead_days": 136.0,
+    "org_level": {
+     "matched_org_rate": 0.4171,
+     "n": 3540,
+     "random_day_rate": 0.8608,
+     "signal_rate": 0.9893
+    },
+    "predictions": 3547,
+    "share_of_tenders_caught": 0.009,
+    "tenders_caught": 805,
+    "tenders_in_scope": 89798,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 825,
+    "hit_ci": [
+     0.2251,
+     0.2535
+    ],
+    "hit_rate": 0.239,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.28,
+     "lift": 2.19,
+     "lo": 2.11
+    },
+    "lift_random_days": {
+     "hi": 1.14,
+     "lift": 1.13,
+     "lo": 1.11
+    },
+    "median_lead_days": 150.0,
+    "org_level": {
+     "matched_org_rate": 0.4527,
+     "n": 3445,
+     "random_day_rate": 0.8803,
+     "signal_rate": 0.9927
+    },
+    "predictions": 3452,
+    "share_of_tenders_caught": 0.0097,
+    "tenders_caught": 872,
+    "tenders_in_scope": 89798,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the call"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: the code is not in tenders before the signal (218 of 1068 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.15 (95% interval 1.13 to 1.16) over a baseline of 86%; need 1.5 with the lower end above 1.2)",
+  "fails: signal really ahead of the tender (10% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%))"
+ ],
+ "window_days": [
+  0,
+  540
+ ]
+}

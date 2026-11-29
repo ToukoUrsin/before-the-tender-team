@@ -1,45 +1,65 @@
 # Route A, more countries: project codes that show up in later tenders (wave 3)
 
-Status at 2026-11-28 17:55 UTC. WORK IN PROGRESS: sections are added as each register is measured. Still being measured by parallel workers: national tender portals of Croatia, Lithuania, Latvia, Slovakia, Bulgaria, Poland, Czechia and Hungary, and a third pass outside Europe (Guatemala, Canada, Costa Rica, Honduras, Argentina, Philippines).
+Status at 2026-11-28 22:20 UTC. Final: every register below is measured and all sub-passes are finished.
 
-**The method in one paragraph.** When a public project is funded or approved it gets an identifier, the identifier sits in an open register, and the tender that later spends the money quotes it. We collected every code-like token from 3.3 million TED notices (2023-01 to 2026-11) and from national portals, reduced each token to its shape (digit to 9, letter to A), counted shapes per country, and chased each repeating shape to the body that issues it. A pair is counted only when the register entry was public on a date before the tender, both ends were fetched live, and the join is the exact code.
+**Totals.** 38 register rows in the table below; 21 buyer countries have at least 20 verified pairs each. The CSV holds 48,124 pairs in 37 buyer countries (39,541 distinct tender links, where all Zambian rows share one open-data file and are told apart by tender id; 5,919 rows medical, laboratory or instrument by keyword flag; every row has a positive lead and both links; median lead over all rows 209 days, 40,585 rows at 30 days or more). A pair is one signal and one notice, so a project followed on TED and on its national portal appears twice. Largest groups: Guatemala 13,116, Hungary 7,819, Bulgaria 5,311, USA 3,550, Greece 3,443, Zambia 3,024, Czechia 2,606, Colombia 2,111, Brazil 1,334, Peru 1,190, Lithuania 1,160, Poland 1,111, Romania 814.
 
-**Registers measured so far**
+**The three findings that matter most.**
+1. The trace is far stronger on national portals than on TED, because most funded purchases are below the EU threshold. Same cohort, TED alone against TED plus the national portal: Greece, decisions of 2025: 167 against 1,040 of 2,663; Hungary regional programmes 182 against 2,139 of 11,185; Latvia 64 against 263 of 1,977; Lithuania 61 against 135 of 1,144; Bulgaria public bodies 639 against 1,154 of 6,240; Czechia 528 against 1,120 of 24,133; Poland 100 against 137 of 383.
+2. It is a real signal, not a coincidence of shared strings: control groups from the same registers are near zero. Interreg applications not selected 0 of 436; Colombian royalties projects entered but not approved 1 of 830 (approved: 208 of 523); Bulgarian rejected projects 0 of 37 and reserve list 10 of 2,178; Greek codes in the months before their decision 0 of 1,255; Hungarian projects in the year before the decision 58 against 770 in the year after.
+3. For medical equipment it is close to a schedule: in Greece 35 of 46 medical supply decisions of 2025 were followed by a national tender within 365 days (40 of 46 counting TED), the first open tender a median 124 days after the decision.
+
+**The method in one paragraph.** When a public project is funded or approved it gets an identifier, the identifier sits in an open register, and the tender that later spends the money quotes it. We collected every code-like token from 3.3 million TED notices (2023-01 to 2026-11) and from national portals, reduced each token to its shape (digit to 9, letter to A), counted shapes per country, and chased each repeating shape to the body that issues it. A pair is counted only when the register entry was public on a date before the tender, both ends were fetched live, and the join is the exact code (in Guatemala, Rwanda and Zambia part or all of the rows use a one-sentence rule, stated in each row).
+
+**Registers measured**
 
 | # | Register (issuer) | Countries | Status | Codes quoted in tenders | Verified pairs in CSV | Median lead, days | Hit rate (signals followed by a tender) |
 |---|---|---|---|---|---|---|---|
 | 1 | EU Funding & Tenders Portal grant numbers, 9 non-Horizon programmes (European Commission) | EU-wide | WORKS | 322 grants with a competition notice | 446 | 272.5 over all 322 (20 negative) | 276 of 4,774 (5.8%); customs equipment 28 of 85 (32.9%), rescEU 26 of 192, anti-fraud 19 of 127, CEF 104 of 887 |
 | 2 | Thüringen ERDF project numbers (Thüringer Aufbaubank list of operations) | Germany | PARTIAL | 55 with a competition notice | 21 | -59 over all 55 from first listing; 88 over the 21 positive; 158 from project start date | research-equipment line FGI: 32 of 77 (42%) |
-| 3 | Portugal 2030 operation codes (AD&C list of approved operations) | Portugal | WEAK on TED | 34 with a competition notice | 14 | -22 over all 34; 184.5 over the 14 positive | 8 of 5,309 on TED (0.15%) |
+| 3 | Portugal 2030 operation codes (AD&C list of approved operations) | Portugal | WEAK (TED and national journal) | 34 with a competition notice | 43 (14 TED + 29 national journal) | -22 over all 34; 184.5 over the 14 positive | 8 of 5,309 on TED (0.15%); with the national journal, title search only: 15 of 5,309 |
 | 4 | Interreg Lithuania-Poland project numbers (programme Joint Secretariat) | Lithuania, Poland | WORKS, medical | 26 with a competition notice | 51 (23 medical) | 233 over all 26 (7 negative) | 24 of 104 (23%) |
-| 4b | Interreg 2021-27 project numbers, 13 more programmes (programme secretariats: Romania-Hungary, Poland-Ukraine, Romania-Bulgaria, Romania-Serbia, Romania-Moldova, Romania-Ukraine, Poland-Slovakia, Hungary-Slovakia and others) | Romania, Hungary, Poland, Bulgaria, Ukraine, Slovakia, Serbia, Moldova, Croatia | WORKS for 7 programmes, PARTIAL for 4, DEAD for 2; dates are upload times, file dates or Wayback captures | 608 TED competition notices, 162 numbers (155 in a dated list); 224 Romanian national notices | 696 (565 TED + 131 Romanian national; 189 medical or laboratory) | 300 over all 155 numbers (6 zero or negative) | 138 of 540 on TED (25.6%); 177 of 540 with the Romanian national portal (32.8%). Placebo: applications published with a number but not selected, 0 of 436 |
-| 5 | Croatia recovery-plan (NPOO) funding decisions on fondovieu.gov.hr | Croatia | WORKS, publication date proven | 215 with a competition notice | 190 | 179 over the 190 positive (25 negative) | 171 of 2,099; primary-school call 72 of 207 |
-| 6 | Romania Health Programme list of contracted projects (SMIS codes, mfe.gov.ro) | Romania | WORKS, medical, publication date proven | 136 with a competition notice | 85 (68 medical) | 77 over the 89 positive (47 negative) | TED 66 of 227 (29%); with the national portal SEAP 74 of 227 (32.6%) |
-| 7 | Lithuania esinvesticijos.lt project register | Lithuania | WORKS, date = contract effective date | 290 with a competition notice | 276 (65 medical/lab) | 199.5 over the 276 positive (14 negative) | 61 of 1,144; public-body projects 55 of 351 |
-| 8 | Latvia CFLA project lists on data.gov.lv | Latvia | WORKS, date = agreement signing date | 81 pairs | 81 | 208 over the 81 positive (6 negative) | 64 of 1,977; municipalities 30 of 450 |
-| 9 | Romania 2014-20 lists of contracted projects on data.gov.ro (SMIS codes) | Romania | WORKS but weak | 179 codes on TED | 74 | 317 over the 74 positive (30 negative) | 40 of 3,651 (1.1%) on TED; large-infrastructure list with SEAP 54 of 1,097 (4.9%) |
-| 10 | Romania Health Programme list of ADR Sud-Est | Romania | PARTIAL (8 pairs) | 11 with a competition notice | 5 | 130 | no cohort old enough |
-| 11 | Slovakia recovery-plan project codes in the Central Register of Contracts (crz.gov.sk) | Slovakia | WORKS, instruments, publication date proven | 42 with a competition notice | 63 (32 instruments) | 363 over all 42 (0 negative) | 42 of 876 (4.8%); research-infrastructure call 4 of 6, large research projects 6 of 19 |
-| 11b | Greece project codes (MIS / ΟΠΣ) in Diavgeia inclusion decisions, against TED and the national register KIMDIS | Greece | WORKS, largest, publication date proven | 774 with a TED competition notice; 2,130 with a 2026 national notice | 2,306 (986 TED + 1,320 national; 357 instruments) | TED: 232 over all 774 (2 negative). National open tenders: 195 (n=654) | TED: 412 of 7,089 (5.8%). National register: 895 of 2,680 (33.4%); medical supply decisions 26 of 46 (56.5%), 32 of 46 with TED |
-| 11d | Greece Public Investment Programme project codes in the Finance Ministry's collective decisions (Diavgeia) | Greece | WORKS, publication date proven, all decisions of the year read | 10,838 national notices of 2026 (2,994 codes); 697 new 2026 codes with a notice | 553 new pairs (55 instruments) | 50 over all 697 (9 negative); 65 to the first open procedure (n=435) | new 2026 codes listed by 31 May: 255 of 935 (27.3%); before the decision day 8 of 935 |
-| 11c | Hungary project numbers in the register of supported projects (palyazat.gov.hu) | Hungary | WORKS, large, exact number; date = decision date | 572 with a competition notice | 550 (75 instruments) | 476 over all 572 (7 negative) | recovery plan 80 of 7,055 (1.1%), public bodies 47 of 512; single calls up to 13 of 14 (national laboratories), hospital equipment call 8 of 13 |
-| 12 | Texas STIP highway project numbers (CSJ, Texas Department of Transportation) | USA | WORKS | 230 pairs | 230 | 395.5 to bid opening (n=194); 269 to advertising date (n=21) | FY2025 projects 117 of 246 (48%); TxDOT-sponsored 63 of 77 (82%) |
-| 13 | US military construction project numbers in the budget books (Navy, Army) | USA | WORKS, small n | 26 pairs | 26 | Navy 353.5 (n=20); Army 329.5 (n=6) | Navy FY2024 book 13 of 34; Army 6 of 39 |
-| 14 | New York City Capital Commitment Plan project IDs | USA | WORKS, low recall | 90 projects | 91 | 584.5 (n=44 with a known first listing) | 22 of 2,017 |
-| 15 | Brazil federal grant agreements (convênio number, Transferegov / Portal da Transparência) | Brazil | WORKS | 120,461 pairs in the bulk data | 661 (61 opened live at both ends) | 343 (n=124,928, 3.6% negative) | 2021 cohort 9,837 of 14,055 (70.0%) |
-| 16 | Peru investment codes (CUI, Invierte.pe, Ministry of Economy and Finance) | Peru | WORKS on bulk files; portal pages not opened | 23,713 pairs in the bulk data | 1,200 | 260 (n=23,723, 10 negative) | 2024-H1 cohort 3,533 of 10,166 (34.8%); equipment investments 1,566 of 3,039 |
-| 17 | Colombia project bank codes (BPIN), Boyacá department register | Colombia | PARTIAL (one department has day-level dates) | 212 pairs | 212 | 121 | 149 of 273 (54.6%) |
-| 18 | Chile investment codes (código BIP, Banco Integrado de Proyectos) | Chile | PARTIAL (code is free text in 0.81% of tenders) | 185 pairs | 185 | 196 | floor 88 of 2,042 |
-| 19 | California SHOPP project numbers (district + EA, California Transportation Commission) | USA | WORKS, publication date proven (Wayback) | 523 pairs | 523 | 862 (2022 book 897, 2024 book 520) | programme year 2022-23: 175 of 209 (83.7%); 2023-24: 176 of 231 (76.2%) |
-| 20 | Florida STIP item numbers (financial project number, Florida Department of Transportation) | USA | WORKS, most tender dates are bid-opening dates | 601 pairs | 601 | 487 to bid opening; 237 to the exact advert date (n=160, 2025 capture) | first construction funds FY2026: 215 of 458 (46.9%) |
-| 21 | North Carolina STIP numbers (NCDOT) | USA | WORKS, long lead | 424 pairs | 424 | 991 | first construction year 2017: 56 of 102 (54.9%); 2018: 70 of 160 (43.8%) |
-| 22 | Indiana DES numbers in the STIP project listing (INDOT) | USA | WORKS, publication date proven (Wayback), advert date printed | 1,655 pairs | 1,655 | 553 (2020 listing 651, 2024 listing 483) | first construction funds FY2022: 493 of 583 (84.6%); FY2025 (2024 listing): 197 of 262 (75.2%) |
-| 23 | Bulgaria UMIS list of operations (2020.eufunds.bg, Council of Ministers administration) | Bulgaria | WORKS, date = contract start date; rows go public a median 7 days later (measured on 1,636 new rows) | 2,095 competition notices quote a dated code (6.5% of Bulgarian competition notices quote a code) | 1,753 (477 medical or laboratory) | 169 (n=886, 54 negative) | public bodies 639 of 6,240 (10.2%); research and higher education 47 of 184; companies 10 of 10,318. Year after start vs year before: 376 vs 35 notices |
-| 24 | Bulgaria housing-renovation approved list of 22 Dec 2023 (Ministry of Regional Development) | Bulgaria | WORKS, publication date proven three ways | 162 codes with a competition notice | 286 | 546 (0 negative) | approved 162 of 756 (21.4%); reserve list 2 of 2,178; terminated 1 of 119 |
-| 25 | Bulgaria UMIS ranking lists, dated by the official announcement (before the grant contract) | Bulgaria | WORKS | 152 codes with a competition notice | 306 | 390.5 (0 negative) | approved 97 of 503 (19.3%); rejected 0 of 37 |
-| 26 | Bulgaria National Science Fund notice of signed contracts (3 Jan 2023); Labour ministry list of funding decisions | Bulgaria | WORKS (9 umbrella programmes) / PARTIAL | 8 of 9 codes; 33 of 81 codes | 397 (243 medical or laboratory) + 66 | 694; 163.5 | 8 of 9; 14 of 62 from the proven date |
+| 5 | Interreg 2021-27 project numbers, 13 more programmes (programme secretariats: Romania-Hungary, Poland-Ukraine, Romania-Bulgaria, Romania-Serbia, Romania-Moldova, Romania-Ukraine, Poland-Slovakia, Hungary-Slovakia and others) | Romania, Hungary, Poland, Bulgaria, Ukraine, Slovakia, Serbia, Moldova, Croatia | WORKS for 7 programmes, PARTIAL for 4, DEAD for 2; dates are upload times, file dates or Wayback captures | 608 TED competition notices, 162 numbers (155 in a dated list); 224 Romanian national notices | 696 (565 TED + 131 Romanian national; 189 medical or laboratory) | 300 over all 155 numbers (6 zero or negative) | 138 of 540 on TED (25.6%); 177 of 540 with the Romanian national portal (32.8%). Placebo: applications published with a number but not selected, 0 of 436 |
+| 6 | Croatia recovery-plan (NPOO) funding decisions on fondovieu.gov.hr | Croatia | WORKS, publication date proven | 215 with a competition notice | 236 (190 TED + 46 national portal) | 179 over the 190 positive (25 negative) | 171 of 2,099 on TED; with the national portal EOJN (title search only) 194 of 2,099; primary-school call 72 of 207 |
+| 7 | Romania Health Programme list of contracted projects (SMIS codes, mfe.gov.ro) | Romania | WORKS, medical, publication date proven | 136 with a competition notice | 85 (68 medical) | 77 over the 89 positive (47 negative) | TED 66 of 227 (29%); with the national portal SEAP 74 of 227 (32.6%) |
+| 8 | Lithuania esinvesticijos.lt project register | Lithuania | WORKS, date = contract effective date | 290 with a competition notice | 1,136 (276 TED + 860 national portal; 180 medical or laboratory) | 199.5 over the 276 positive (14 negative) | TED 61 of 1,144 (5.3%); with the national portal CVP IS 135 of 1,144 (11.8%); projects with letter P in the number: TED 55 of 351, with the national portal 118 of 351 (33.6%) |
+| 9 | Latvia CFLA project lists on data.gov.lv | Latvia | WORKS, date = agreement signing date | 81 pairs | 548 (81 TED + 467 national journal) | 208 over the 81 positive (6 negative) | TED 64 of 1,977; with the national journal IUB 263 of 1,977 (13.3%); municipalities 107 of 450 (23.8%); Recovery Fund projects 123 of 424 (29.0%) |
+| 10 | Romania 2014-20 lists of contracted projects on data.gov.ro (SMIS codes) | Romania | WORKS but weak | 179 codes on TED | 74 | 317 over the 74 positive (30 negative) | 40 of 3,651 (1.1%) on TED; large-infrastructure list with SEAP 54 of 1,097 (4.9%) |
+| 11 | Romania Health Programme list of ADR Sud-Est | Romania | PARTIAL (8 pairs) | 11 with a competition notice | 5 | 130 | no cohort old enough |
+| 12 | Slovakia recovery-plan project codes in the Central Register of Contracts (crz.gov.sk) | Slovakia | WORKS, instruments, publication date proven | 42 with a competition notice | 117 (63 TED + 54 national journal; 65 instruments) | 363 over all 42 (0 negative) | 42 of 876 (4.8%) on TED, 49 of 876 with the national journal; research-infrastructure call 4 of 6, large research projects 6 of 19 |
+| 13 | Greece project codes (MIS / ΟΠΣ) in Diavgeia inclusion decisions, against TED and the national register KIMDIS | Greece | WORKS, largest, publication date proven | 774 with a TED competition notice; 2,130 with a 2026 national notice | 2,735 (986 TED + 1,749 national; 415 instruments) | TED: 232 over all 774 (2 negative). National open tenders: 195 (n=654) | TED: 412 of 7,089 (5.8%). National register, decisions of 2025 with a full year of follow-up: 833 of 2,663 within 365 days (31.3%), 1,012 to date (38.0%); medical supply decisions 35 of 46 within 365 days (76.1%), 40 of 46 with TED. Before the decision: 0 of 1,255 |
+| 14 | Greece Public Investment Programme project codes in the Finance Ministry's collective decisions (Diavgeia) | Greece | WORKS, publication date proven, all decisions of the year read | 10,838 national notices of 2026 (2,994 codes); 697 new 2026 codes with a notice | 698 (59 instruments) | 50 over all 697 (9 negative); 65 to the first open procedure (n=435) | new 2025 codes, full year of follow-up: 487 of 1,385 within 365 days (35.2%), 582 to date (42.0%); before the decision day 22 of 1,385. New 2026 codes listed by 31 May: 255 of 935 (27.3%) so far |
+| 15 | Hungary project numbers in the register of supported projects (palyazat.gov.hu) | Hungary | WORKS, large, exact number; date = decision date | 572 with a competition notice | 7,713 (550 TED + 7,163 national portal EKR; 292 medical or laboratory) | 476 over all 572 (7 negative) | recovery plan 80 of 7,055 (1.1%), public bodies 47 of 512; single calls up to 13 of 14 (national laboratories), hospital equipment call 8 of 13 . With the national portal EKR: 2021-27 regional programmes 2,139 of 11,185 (19.1%; TED alone 182), public bodies 2,035 of 4,527 (45.0%); 31.0% of national call notices quote a project number. Year after the decision vs year before: 770 vs 58 of 5,872 |
+| 16 | Texas STIP highway project numbers (CSJ, Texas Department of Transportation) | USA | WORKS | 230 pairs | 230 | 395.5 to bid opening (n=194); 269 to advertising date (n=21) | FY2025 projects 117 of 246 (48%); TxDOT-sponsored 63 of 77 (82%) |
+| 17 | US military construction project numbers in the budget books (Navy, Army) | USA | WORKS, small n | 26 pairs | 26 | Navy 353.5 (n=20); Army 329.5 (n=6) | Navy FY2024 book 13 of 34; Army 6 of 39 |
+| 18 | New York City Capital Commitment Plan project IDs | USA | WORKS, low recall | 90 projects | 91 | 584.5 (n=44 with a known first listing) | 22 of 2,017 |
+| 19 | Brazil federal grant agreements (convênio number, Transferegov / Portal da Transparência) | Brazil | WORKS | 120,461 pairs in the bulk data | 661 (61 opened live at both ends) | 343 (n=124,928, 3.6% negative) | 2021 cohort 9,837 of 14,055 (70.0%) |
+| 20 | Peru investment codes (CUI, Invierte.pe, Ministry of Economy and Finance) | Peru | WORKS on bulk files; portal pages not opened | 23,713 pairs in the bulk data | 1,200 | 260 (n=23,723, 10 negative) | 2024-H1 cohort 3,533 of 10,166 (34.8%); equipment investments 1,566 of 3,039 |
+| 21 | Colombia project bank codes (BPIN), Boyacá department register | Colombia | PARTIAL (one department has day-level dates) | 212 pairs | 212 | 121 | 149 of 273 (54.6%) |
+| 22 | Chile investment codes (código BIP, Banco Integrado de Proyectos) | Chile | PARTIAL (code is free text in 0.81% of tenders) | 185 pairs | 185 | 196 | floor 88 of 2,042 |
+| 23 | California SHOPP project numbers (district + EA, California Transportation Commission) | USA | WORKS, publication date proven (Wayback) | 523 pairs | 523 | 862 (2022 book 897, 2024 book 520) | programme year 2022-23: 175 of 209 (83.7%); 2023-24: 176 of 231 (76.2%) |
+| 24 | Florida STIP item numbers (financial project number, Florida Department of Transportation) | USA | WORKS, most tender dates are bid-opening dates | 601 pairs | 601 | 487 to bid opening; 237 to the exact advert date (n=160, 2025 capture) | first construction funds FY2026: 215 of 458 (46.9%) |
+| 25 | North Carolina STIP numbers (NCDOT) | USA | WORKS, long lead | 424 pairs | 424 | 991 | first construction year 2017: 56 of 102 (54.9%); 2018: 70 of 160 (43.8%) |
+| 26 | Indiana DES numbers in the STIP project listing (INDOT) | USA | WORKS, publication date proven (Wayback), advert date printed | 1,655 pairs | 1,655 | 553 (2020 listing 651, 2024 listing 483) | first construction funds FY2022: 493 of 583 (84.6%); FY2025 (2024 listing): 197 of 262 (75.2%) |
+| 27 | Bulgaria UMIS list of operations (2020.eufunds.bg, Council of Ministers administration) | Bulgaria | WORKS, date = contract start date; rows go public a median 7 days later (measured on 1,636 new rows) | 2,095 competition notices quote a dated code (6.5% of Bulgarian competition notices quote a code) | 3,742 (1,753 TED + 1,989 national portal) | 169 (n=886, 54 negative) | public bodies: TED 639 of 6,240 (10.2%), with the national portal CAIS EOP 1,154 of 6,240 (18.5%); research and higher education 47 of 184; companies 10 of 10,318. Year after start vs year before: 376 vs 35 notices |
+| 28 | Bulgaria housing-renovation approved list of 22 Dec 2023 (Ministry of Regional Development) | Bulgaria | WORKS, publication date proven three ways | 162 codes with a competition notice | 437 (286 TED + 151 national portal) | 546 (0 negative) | approved: TED 162 of 756 (21.4%), with the national portal 235 of 756 (31.1%); reserve list 10 of 2,178; terminated 1 of 119 |
+| 29 | Bulgaria UMIS ranking lists, dated by the official announcement (before the grant contract) | Bulgaria | WORKS | 152 codes with a competition notice | 569 (306 TED + 263 national portal) | 390.5 (0 negative) | approved: TED 97 of 503 (19.3%), with the national portal 161 of 503 (32.0%); rejected 0 of 37 |
+| 30 | Bulgaria National Science Fund notice of signed contracts (3 Jan 2023); Labour ministry list of funding decisions | Bulgaria | WORKS (9 umbrella programmes) / PARTIAL | 8 of 9 codes; 33 of 81 codes | 397 (243 medical or laboratory) + 66 | 694; 163.5 | 8 of 9; 14 of 62 from the proven date |
+| 31 | Guatemala public investment codes (SNIP, planning secretariat SEGEPLAN) against Guatecompras tenders | Guatemala | WORKS, short lead; date = approval date on record (57 pairs proven public by Wayback) | 35,139 of 39,888 tenders with a SNIP slip linked to a register project (6,338 by exact identifier) | 13,116 (2,287 exact identifier, 10,829 by the title rule; 289 health facilities) | 33 (n=13,079, approval date); 57 (n=57, snapshot-proven) | Development Council projects approved for one budget year, 2021-24: 4,412 of 5,613 (78.6%), 3,983 within 90 days. Baselines: municipal own-funded 1,129 of 8,360 (13.5%); pending opinion 45 of 470; rejected 0 of 14 |
+| 32 | Rwanda procurement-plan line numbers (Umucyo, Rwanda Public Procurement Authority) | Rwanda | WORKS on Wayback snapshots only (the list shows no date); a plan register, weaker cousin | 49,296 of 49,630 tenders carry a plan-line number | 135 (22 medical or laboratory) | 33 (n=135) | 138 of 251 lines not yet tendered on the capture day (55.0%); no baseline |
+| 33 | Poland project numbers on dated funding lists (programme institutions), followed on the national bulletin BZP | Poland | WORKS; date = Last-Modified of the list file | 10,061 of 464,831 national notices quote a project number (3,092 numbers; 178 on a dated list) | 850 (405 medical or laboratory; 326 from selected-for-funding lists) | 227.5 over all 178 (14 zero or negative) | selected projects: TED 100, national 100, either 137 of 383 (35.8%). Numbers only on negative lists: 8 of 235 on the national bulletin |
+| 34 | Czechia registration numbers in the monthly list of operations (dotaceeu.cz), followed on the national portals (VVZ, NEN, Tender arena) | Czechia | WORKS; date = first monthly list showing the project | 6,125 of 558,314 national records quote a project code (1,524 codes) | 2,592 (503 medical or laboratory; 2,235 verified live) | 139 over all 1,450 (317 zero or negative) | TED 528, national 982, either 1,120 of 24,133 (4.6%); hospitals 124 of 415 (29.9%), research and universities 154 of 462 (33.3%). Year after listing vs year before: 229 vs 105 of 12,598 |
+| 35 | Colombia royalties (SGR) approvals by the regional boards and OCAD Paz: BPIN project codes in dated agreements (national planning department DNP), followed in SECOP II | Colombia | WORKS; publication day proven by the server date of the agreement PDF for part, approval date for the rest | 477 of 1,839 approved codes have a SECOP II process (3,563 pairs measured) | 535 competitive tenders (119 dated by the PDF, 416 by approval date; 61 medical or laboratory) | 95 to the first process per code (n=467); 81 over all 3,563; 152 for the CSV rows | approvals 2022-24: 208 of 523 (39.8%); regional boards 102 of 149 (68.5%), OCAD Paz 106 of 374. Baseline, projects entered but not approved: 1 of 830 |
+| 36 | Colombia science board (OCAD CTeI, Minciencias): BPIN codes in dated approval agreements, followed in SECOP II | Colombia | WORKS; date = server date of the approval PDF. The tender end is mostly purchase records of universities (95 open competitive tenders) | 422 of 476 approved codes have a SECOP II process (31,365 pairs measured) | 1,367 (1,294 medical or laboratory) | 253 to the first process per code (n=417); 742 for the CSV rows | 2022 approvals: 177 of 186, 155 within 365 days. Baseline, disapproved: 4 of 29 |
+| 37 | Zambia annual procurement plan lines (Zambia Public Procurement Authority e-GP), followed in the e-GP tender data | Zambia | WORKS at plan-line level; a plan register, weaker cousin (lines are budget envelopes with loose wording) | 7,315 of 7,415 tenders after the plan date match a plan line exactly | 3,035 (first tender per plan line; 229 medical or laboratory) | 61 (n=3,035); 81 over all 7,315 | 3,035 of 18,826 lines in under 5 months (16.1%); lines due by 30 April 1,748 of 9,078 (19.3%); baseline, lines planned for later: 401 of 4,881 (8.2%) |
+| 38 | Brazil public-works register (Obrasgov / CIPI project ids, Ministry of Management), followed on PNCP and Compras.gov.br | Brazil | PARTIAL: the notice does not quote the id (three-hop join) and the registration date is not proven public | 0 of 851 PNCP notices carry a valid id; join through contract records | 673 competitive tenders (69 medical or laboratory) | 240 for the CSV rows; -41 over all links | only 31.5% of linked tenders come after registration; 2024 lower bound 128 of 17,705 |
 
-**Dead or too thin so far (measured on TED, 2023-01 to 2026-11)**
+**Three worked examples (both links; many more in the sections).**
+1. Greece, CT scanner. Decision including "Προμήθεια Αξονικού Τομογράφου 128 τομών από το Γ.Ν. Λαμίας" in the regional programme, project code 6049938, posted on Diavgeia 2026-06-22: https://diavgeia.gov.gr/doc/Ψ6ΓΨ7ΛΗ-4Ψ2 → Γενικό Νοσοκομείο Λαμίας, open tender for one 128-slice CT scanner (EUR 427,419), national notice 26PROC019878763 of 2026-09-29: https://cerpp.eprocurement.gov.gr/khmdhs-opendata/notice/attachment/26PROC019878763 , same day on TED: https://ted.europa.eu/en/notice/-/detail/668779-2026 . Lead 99 days; the notice quotes code 6049938.
+2. Hungary, linear accelerator. Project EFOP-2.2.23-21-2022-00012 of the University of Pécs, funding decision dated 2022-07-27 in the register of supported projects: https://www.palyazat.gov.hu/eredmenyek/tamogatott-projektek/3606100201 → TED 103246-2023 of 2023-02-17, purchase of a linear accelerator: https://ted.europa.eu/en/notice/-/detail/103246-2023 . Lead 205 days.
+3. Interreg Poland-Ukraine, CT scanner. Project PLUA.02.01-IP.01-0048/23 on the list of selected health projects, captured by the Wayback Machine on 2024-04-20: https://web.archive.org/web/20240420080959/https://pl-ua.eu/files/uploads/pages_en/pbu2021-2027/I%20nab%C3%B3r/PL_UA%20I%20nab%C3%B3r%20ZDROWIE%20-%20PL%20zestawienie.pdf → regional hospital in Białystok, CT scanner with cardiology software, TED 567077-2026 of 2026-08-17: https://ted.europa.eu/en/notice/-/detail/567077-2026 . Lead 849 days.
+
+**Dead, too thin or not joined (European items measured on TED 2023-01 to 2026-11 unless stated)**
 
 - France: no repeating national project-code shape in tenders; only EU grant numbers (covered by register 1). DEAD.
 - Sweden diarienummer: the numbers in Swedish notices are the buyer's own case numbers, issued when the purchase file is opened, not by a funder. DEAD as a Route A trace.
@@ -61,8 +81,23 @@ Status at 2026-11-28 17:55 UTC. WORK IN PROGRESS: sections are added as each reg
 - US federal grant award numbers (FAIN) in SAM.gov: 0 hits in 1,246,642 notices. DEAD.
 - India rural roads (PMGSY) package numbers: the tender portal showed "Portal Under Maintenance" from the box and from a home IP on 28 Nov (checked twice, last 17:25 UTC) and the project register did not resolve. DEAD for now.
 - Queensland (Australia) QTRIP investment IDs: 334 IDs reach the transport department's "proposed works to tender" list a median 182 days after the open dataset, but that list is a plan, not a tender; tender notices carry contract numbers only. PARTIAL, no pairs in the CSV.
+- Quebec (Canada) infrastructure dashboard: its project number is not quoted anywhere in the SEAO tender data (58,670 records of 2025, no project field). DEAD.
+- Costa Rica: the MIDEPLAN project code sits only inside a PDF attached to the SICOP request, no field to join on. DEAD for a bulk join.
+- Honduras: the budget id in the tender data is the tender's own id. DEAD.
+- Argentina: the public-works dataset has a project-bank column holding small integers and no procurement process number. DEAD.
+- Philippines: the public-works contract id is created at procurement; no earlier dated register found and the ministry site returns empty pages to our machines. NOT PROVEN.
+- Indonesia: plan and tender hosts time out or answer 403 from the box and from a home IP. DEAD from here.
+- Nigeria: 97,557 of 98,866 records carry a budget project id but only compiled records are published, so the planning date is lost once a tender exists. DEAD (no signal date).
+- Tanzania: 258,770 planning records and 342,747 tender records with no shared id. DEAD.
+- Moldova MTender: plan and tender records are created together (median lead -46 days). DEAD.
+- South Korea order plans and Kazakhstan plans: the open APIs answer 401 without a registered key. NOT MEASURED.
+- Ghana: the plan search form was not harvested. NOT MEASURED.
+- Uganda, Kenya: the open tender data has no planning block. South Africa: no project ids. Liberia: the project id is the tender number. DEAD.
+- Taiwan: 8 records in the open file and no planning block; the portal itself was not examined further. Thailand (Bangkok): planning records only, no tenders. Nigerian states: 3 to 20 records each. Kyrgyzstan: data ends 2022. Georgia: data ends 2019. DEAD or too thin.
+- Australia, Portland (Oregon), Brazil federal purchasing plans, Kosovo, Albania: no planning ids in the open tender data. DEAD.
 - New York State DOT project numbers (PIN): the construction notice list has no PIN field. NOT MEASURED. Ohio PID: no open letting list found. NOT MEASURED.
 - Kohesio (EU-wide list of cohesion operations) was already measured DEAD by an earlier lane and was not repeated.
+- Italy project codes (CUP, OpenCUP register), Poland project numbers and Czech registration numbers were measured by other lanes (`w4-matrix.md`, `poland-ids.md`, `cee-fund-registers.md`) and are not repeated here, except for their national-portal follow-up where stated.
 
 
 ## EU Funding & Tenders Portal grant numbers (EU-wide, all sectors) — WORKS
@@ -140,7 +175,7 @@ Picture (hit rate by programme and lead-time histogram): `/bulk2/runs/prompthack
 Files: `/bulk2/runs/prompthack-viran/work/w3-codes-wide/west/de/` (list versions, `th_register.json`, `th_pairs.json`), scripts `scripts/de_scan.py`, `th_join.py`.
 
 
-## Portugal 2030 operation codes — WEAK on TED (14 pairs, national notices not yet checked)
+## Portugal 2030 operation codes — WEAK on TED (14 pairs); the national journal is measured in the national-portals section below
 
 **What the trace is.** Every operation approved under Portugal 2030 (EU cohesion funds 2021-27) gets a code such as `NORTE2030-FEDER-03357900` or `PACS-FC-00256500`. Some Portuguese buyers quote the code in the tender title.
 
@@ -581,7 +616,20 @@ Status: WORKS, the largest European trace in this lane, publication date proven,
 - **Forward hit rate, decisions posted 2025-07-01 to 2026-05-31: 895 of 2,680 (33.4%) were followed by a national notice in 2026; 654 (24.4%) by an open-procedure tender, median 195 days after the decision (middle half 120 to 264).** Counting TED as well: 919 of 2,680 (34.3%).
 - Supply decisions: 107 of 286 (37.4%), 91 by open procedure.
 - **Medical supply decisions (subject names a supply and a hospital or medical equipment): 26 of 46 (56.5%) were followed by an open-procedure tender in the national register; 32 of 46 (69.6%) counting TED.**
-- These are floors: notices published in the second half of 2025 are not in the harvest.
+- The 2026-only figures above are floors: they do not count notices published in 2025. The next block removes that limit.
+- **Full-year test, decisions of 2025 with the national notices of 2025 and 2026.** We then harvested every national notice of 2025 as well (231,943 notices on 361 of 365 days; the open API failed twice on 6 May, 9 May, 21 July and 31 August 2025, so those four days are missing and the counts below are floors by that much). Over the two years 16,163 live national notices quote an EU-fund project code (3,752 codes). Cohort: the 2,663 codes whose first inclusion decision was posted between 1 January and 27 November 2025, so each has at least 365 days of follow-up.
+  - Followed by a national notice within 365 days: **833 of 2,663 (31.3%)**; within 180 days 446 (16.7%); at any later date up to 27 November 2026: 1,012 (38.0%).
+  - Followed by an open-procedure tender within 365 days: 606 (22.8%); at any later date 747, a median 222 days after the decision (middle half 138 to 336).
+  - TED competition notice: 167 (6.3%). National or TED within 365 days: 852 (32.0%); at any later date 1,040 (39.1%).
+  - Supply decisions: 129 of 287 within 365 days (44.9%); 135 with TED. Medical decisions: 53 of 114 (46.5%); 55 with TED.
+  - **Medical supply decisions: 35 of 46 within 365 days (76.1%), 38 of 46 at any later date (82.6%), 40 of 46 counting TED (87.0%)**; first open tender a median 124 days after the decision (n=38, middle half 74 to 293).
+  - Baseline, the same codes before the signal: of the 1,255 codes first decided between 1 July and 27 November 2025, **0 had a live national notice between 1 January 2025 and the decision day**; 478 had one afterwards, a median 195 days later (443 at 30 days or more, 35 at 0 to 29, 0 negative).
+  - **429 more verified pairs from the 2025 notices** (58 medical or laboratory; median lead 175 days, all 35 days or more): decisions of 2024 and 2025 whose code is not already a row, joined to their first open-procedure (or instrument) notice of 2025. 444 were checked from a cloud machine on 28 November; 15 failed because the national register's API timed out and are left out. Examples, each decision → national notice:
+    - Linear accelerator, Γ.Ν. Πατρών «Ο Άγιος Ανδρέας»: code 6002267, decision posted 2024-06-21 https://diavgeia.gov.gr/doc/900Υ7Λ6-ΝΔΣ → KIMDIS 25PROC016201481, 2025-01-24, EUR 3.23 M without VAT, https://cerpp.eprocurement.gov.gr/khmdhs-opendata/notice/attachment/25PROC016201481 . Lead 217 days.
+    - CT scanner (more than 600 slices), Πανεπιστημιακό Γ.Ν. Λάρισας: code 6018987, decision posted 2025-01-02 https://diavgeia.gov.gr/doc/6Μ687ΛΡ-ΑΕ0 → KIMDIS 25PROC016589549, 2025-04-04, EUR 2.75 M, https://cerpp.eprocurement.gov.gr/khmdhs-opendata/notice/attachment/25PROC016589549 . Lead 92 days.
+    - MRI scanner, Γ.Ν. Καρδίτσας: code 6018785, decision posted 2024-12-20 https://diavgeia.gov.gr/doc/ΨΡΦΦ7ΛΡ-ΡΜΝ → KIMDIS 25PROC016670196, 2025-04-16, EUR 1.77 M, https://cerpp.eprocurement.gov.gr/khmdhs-opendata/notice/attachment/25PROC016670196 . Lead 117 days.
+    - High-resolution electron microscope, Πολυτεχνείο Κρήτης: code 6010732, decision posted 2025-03-04 https://diavgeia.gov.gr/doc/Ψ2ΜΞ7ΛΚ-Ρ1Π → KIMDIS 25PROC017226387, 2025-07-16, EUR 1.85 M, https://cerpp.eprocurement.gov.gr/khmdhs-opendata/notice/attachment/25PROC017226387 . Lead 134 days.
+  - Script: `/bulk2/runs/prompthack-viran/work/w3-codes-wide/scripts/gr_full_year.py`; 2025 harvest in `/bulk2/runs/prompthack-viran/work/w3-codes-wide/west/gr/kimdis_api/notice/`.
 - Baseline: 33.4% for all decisions against 56.5% to 69.6% for medical supplies; and 5.8% on TED alone against 33.4% in the national register for the same kind of signal.
 
 **Pairs in the CSV.**
@@ -616,17 +664,25 @@ Files: `/bulk2/runs/prompthack-viran/work/w3-codes-wide/west/gr/` (`cohort.jsonl
 - New codes first listed by 31 May 2026: 935. Followed by a live national notice by 27 November: **255 (27.3%)**; by an open-procedure notice: 159 (17.0%); by a TED competition notice: 7; by either: 258 (27.6%).
 - Before/after check on the same 935: 8 were already in a notice on or before the decision day, 255 only after.
 - By code family: ΝΑ 40 of 71, ΑΠ 31 of 63, ΕΠ 107 of 262, ΑΤ 16 of 57, ΣΕ 52 of 282, ΝΠ 8 of 9, ΤΑ 3 of 8, ΣΜ 1 of 178, ΜΠ 0 of 5.
-- Year 2025, same method (1,839 decisions, 1,857 new codes): of 436 codes first listed by 31 May 2025, 87 have a national notice in 2026 and 7 a TED notice (90 either). This is a floor: our national harvest holds only 2026 notices, so tenders published during 2025 are not counted.
+- **Year 2025, full follow-up** (1,839 decisions read, 1,857 new codes; national notices of 2025 and 2026 harvested, 19,072 notices quote a programme code, 4,373 codes; four days of 2025 are missing from the harvest, see the first Greek register). Cohort: the 1,385 new 2025 codes first listed between 1 January and 27 November 2025, each with at least 365 days of follow-up.
+  - Followed by a national notice within 365 days: **487 of 1,385 (35.2%)**; within 180 days 318 (23.0%); at any later date up to 27 November 2026: 582 (42.0%).
+  - Followed by an open-procedure tender within 365 days: 331 (23.9%); at any later date 399, a median 196 days after the decision (middle half 88 to 324).
+  - TED competition notice: 24. National or TED within 365 days: 493 (35.6%); at any later date 588 (42.5%).
+  - Already in a live national notice on or before the decision day: 22 of 1,385 (1.6%).
+  - By programme family (any later date): ΝΠ 127 of 250, ΝΑ 180 of 391, ΕΠ 189 of 432, ΣΕ 81 of 291, ΤΑ 5 of 21.
+  - The 436 codes first listed by 31 May 2025: 148 within 365 days (33.9%), 196 at any later date (45.0%). With 2026 notices only this cohort showed 87: more than half of the follow-up had been invisible.
+- New 2025 codes to their first live national notice, all codes with one: median 140.5 days (n=794, middle half 63 to 272); 680 at 30 days or more, 77 at 0 to 29, 37 negative.
 
 **Lead.**
 - From the first collective decision to the first live national notice, over all 697 new 2026 codes that have one: median 50 days (quartiles 22 and 104); 472 at 30 days or more, 216 at 0 to 29, 9 negative.
 - To the first open-procedure notice after the decision: median 65 days (n=435; 329 at 30 days or more).
-- 2025 codes to their first 2026 notice: median 247 days (n=519).
 - The code is often public earlier than the collective decision. For every code seen in a tender we asked Diavgeia for the earliest posted document of any kind holding it (3,290 of 3,297 codes found). For 2026 codes the first document precedes the first national notice by a median 63 days (n=698; 552 at 30 days or more, 146 at 0 to 29, none negative). The first document is an expenditure or works act (type Ε.4) for 1,470 codes, an EU-programme inclusion decision for 776, a collective decision for 633.
 
 **Medical and laboratory.** 45 new 2026 codes and 46 new 2025 codes have a national notice with a medical or laboratory CPV (33 or 38) after the decision.
 
 **Pairs in the CSV.** 553 (284 with 2026 codes, 269 with 2025 codes; 55 medical or laboratory; median lead 148 days; all 30 days or more). Rule for a row: first open-procedure notice (or instrument notice of EUR 30,000 or more) at least 30 days after the decision, and not already a row of the first Greek register. Both ends checked live on 28 Nov: the decision PDF was downloaded and the code found in its text, the Diavgeia API returned the publish date, and the KIMDIS API returned the notice with the code and the date. 1 of 554 failed (connection closed) and is left out.
+
+A second batch adds **145 pairs from the 2025 notices** (4 medical or laboratory; median lead 98 days, all 30 days or more): new 2025 codes not already a row, joined to their first open-procedure notice of 2025. 147 were checked from a cloud machine on 28 November; 2 failed (the register record no longer shows the code) and are left out. Total for this register: 698 pairs.
 
 **Three worked examples.**
 1. Code 2025ΕΠ00870154, collective decision posted 2025-08-04: https://diavgeia.gov.gr/doc/ΨΞ4ΘΗ-ΣΓΖ → Papageorgiou General Hospital, Thessaloniki, international open tender for the supply and installation of a hybrid haemodynamic suite, KIMDIS 26PROC018752896, 2026-04-01: https://cerpp.eprocurement.gov.gr/khmdhs-opendata/notice/attachment/26PROC018752896 . Lead 240 days.
@@ -637,7 +693,7 @@ Files: `/bulk2/runs/prompthack-viran/work/w3-codes-wide/west/gr/` (`cohort.jsonl
 
 **What failed or is weak.**
 - The table rows in the PDFs are laid out in columns, so the project title next to a code comes out scrambled; we do not classify projects by title here (the first Greek register does that from the decision subject).
-- Year-2025 hit rates are floors (national notices of 2025 not harvested).
+- Four days of 2025 (6 May, 9 May, 21 July, 31 August) are missing from the national harvest because the open API failed on them; year-2025 hit rates are floors by that much.
 - No outside baseline was built; the before/after count above is the only control.
 
 Files: `/bulk2/runs/prompthack-viran/work/w3-codes-wide/west/gr/pde_sa_2026.jsonl`, `pde_sa_2025.jsonl`, `pde_diav.jsonl`, `pde_kimdis.jsonl`, `pde_ted.jsonl`, `pde_pairs_2026.json`, `pde_verify.json`; scripts `/bulk2/runs/prompthack-viran/work/w3-codes-wide/scripts/gr_pde_scan.py`, `gr_pde_ted.py`, `gr_pde_sa.py`, `gr_pde_diav.py`, `gr_pde_join.py`, `gr_pde_csv.py`.
@@ -1204,6 +1260,633 @@ Estonian tenders do quote project numbers (shapes 2021-2027.4.04.24-0004 and 201
 Files: `/bulk2/runs/prompthack-viran/work/w3-codes-wide/west/ro/seap.jsonl`, scripts `/bulk2/runs/prompthack-viran/work/w3-codes-wide/scripts/ro_seap.py`, `ro_seap_pairs.py`.
 
 
+## National tender portals, first group: Croatia, Lithuania, Latvia, Slovakia, Portugal
+
+| register | country | status | pairs in pairs.csv | median lead, all matched codes | forward hit rate, same cohort as before (TED / national / either) |
+|---|---|---|---|---|---|
+| NPOO funding decisions vs EOJN RH | Croatia | PARTIAL (title level only) | 46 rows (48 pairs, 30 codes) | 48 d (n 37) | 171 / 30 / 194 of 2,099; only national 23 |
+| esinvesticijos.lt project numbers vs CVP IS | Lithuania | PROVEN | 860 (462 projects) | 188.5 d (n 486) | 61 / 119 / 135 of 1,144; only national 74 |
+| CFLA project numbers vs IUB | Latvia | PROVEN | 467 (278 projects) | 203.5 d (n 436) | 64 / 253 / 263 of 1,977; only national 199 |
+| CRZ recovery-plan codes vs UVO journal | Slovakia | PROVEN (adds little) | 54 (43 codes) | 275.5 d (n 46) | 42 / 43 / 49 of 876; only national 7 |
+| Portugal 2030 codes vs BASE / Diário da República | Portugal | PARTIAL (title level only) | 29 (21 codes) | 91.5 d (n 26) | 8 / 9 / 15 of 5,309; only national 7 |
+
+pairs.csv has 1,456 rows, all with lead above 0 and both ends fetched today. 187 are medical or laboratory (Lithuania 115, Latvia 34, Slovakia 33, Croatia 3, Portugal 2).
+
+**Main finding.** Where the national portal can be read at notice-body level (Latvia in bulk, Lithuania page by page), it shows two to four times as many followed projects as TED: Latvia 253 against 64, Lithuania 119 against 61. Where only titles can be searched (Croatia, Portugal), the national portal adds a handful. In Slovakia the journal can be searched in full text and adds almost nothing (43 against 42).
+
+**Caveat on dates.** Slovakia, Croatia and Portugal have a true public date for the signal (register publication day, document Last-Modified). For Latvia and Lithuania only the signing or effective date exists; the day the register row went online is not proven.
+
+Hungary is in the second group below.
+
+
+### Croatia: NPOO funding decisions against EOJN RH - PARTIAL (works at title level, small; the notice body cannot be searched in bulk)
+
+**What the trace is.** Projects funded from the Croatian recovery plan (NPOO) get a code such as NPOO.C3.2.R3-I1.04.0287. The funding decision or the list of signed grant contracts is published as a document on the call page of fondovieu.gov.hr. Some buyers later write the same code into the title of their procurement on the national portal EOJN RH. The earlier report measured this on TED only.
+
+**Issuers.** Signal: the ministries and agencies that run each NPOO call, published on fondovieu.gov.hr (Ministry of Regional Development and EU Funds). Tenders: Narodne novine d.d., operator of EOJN RH (Elektronički oglasnik javne nabave Republike Hrvatske).
+
+**Is the national notice list open in bulk?** Partly.
+- **Old platform (notices until the end of 2023): yes.** There is an official machine-readable export, one ZIP of XML per month, at https://eojn.nn.hr/SPIN/application/ipn/Oglasnik/PreuzimanjeObavijesti.aspx (a form post per month; published under Article 68 of the Public Procurement Act).
+  - It holds metadata: buyer, title, lot names, CPV, value, dates and the public URL of each notice, not the full notice text.
+  - 24 months (2022-01 to 2023-12) were downloaded today: 245,787 notices.
+  - The two 2026 monthly files I downloaded (August, September) are almost empty; the grid data on eojn.hr starts on 2024-01-04.
+- **New platform (eojn.hr): no official export or documented API.** The public search pages are fed by an undocumented grid interface that works with an anonymous session:
+  - Call: `GET https://eojn.hr/api/searchgrid/TenderNotices/get?skip=0&take=100&requireTotalCount=true&filter=["TenderName","contains","NPOO"]`, with the header `UserToken` taken from the hidden field `uiUserToken` of https://eojn.hr/ and the session cookies.
+  - Grids used: TenderNotices 169,713 notices; TendersAll 62,711 procurements; VContractRegisterPublic 493,582 contracts.
+  - The list rows carry the title, buyer, form type, dates and CPV, not the notice body.
+  - The site rate-limits hard: this client was blocked with HTTP 429 twice today (for about an hour after paging the grid quickly, and again after five page requests seven seconds apart). I did not route around the block; I waited and went slower.
+- **Public pages without login.** New platform: `https://eojn.hr/tender-eo/<TenderId>` (prints title, buyer, "Broj i datum objave" = notice number and publication date, CPV). Old platform: `https://eojn.nn.hr/SPIN/APPLICATION/IPN/DocumentManagement/DokumentPodaciFrm.aspx?id=<id>` (prints "Datum objave").
+
+**How the date is known.** Signal date = the later of the HTTP Last-Modified of the decision document and the document's update date on the call page. It comes from the earlier report's register of 2,519 dated codes (1,896 read from the PDF text, 623 by OCR of scanned decisions). It is the day the document that names the project was public, not the approval day. Tender date = publication date of the first competition notice of the procurement (forms F02, F05 and "JavPoz" on the new platform, "Obavijest o nadmetanju" on the old one).
+
+**How joined.** Exact project code, after normalising dots, commas, spaces and dash variants. Regex: `NPOO[.,]?\s*C\d[.,]\s*\d[.,]\s*R\d\s*-\s*I\d[.,]\s*\d\d(-V\d)?[.,]\s*\d{4}`. Title level only: the code is matched in the procurement title (and lot names on the old platform).
+
+**Numbers.**
+- **New platform, notices:** 529 of 169,713 have "NPOO" in the title (F14 corrections 194, F03 awards 126, F02 competitions 123, F20 modifications 64, JavPoz 14, F06 5, F05 3); 307 of them carry a full project code.
+- **New platform, procurements:** 180 of 62,711 have "NPOO" in the title or reference number; 69 carry a full project code in the title.
+- **Old platform, 2022-2023:** 212 of 245,787 notices mention NPOO anywhere in the export; 15 carry a full project code (7 of them competition notices).
+- **Contract register:** it does not help. Its field for EU financing holds no project code (0 of 493,582 rows contain "NPOO").
+- **Matched procurements:** 76 have a full code in the title and a competition date. They carry 38 distinct codes, of which 37 are in our dated register. 10 of the 38 are also quoted on TED (TED quotes 265 register codes in total).
+- **Lead**, decision document public to first EOJN procurement with the code in the title, all 37 matched codes: median 48 days; 21 at least 30 days; 8 between 0 and 29; 8 negative (the tender came before the document was online).
+- **Forward hit rate**, same cohort as the earlier report (document public by 2025-11-28, N 2,099): TED 171 (8.1%), EOJN title-level 30 (1.4%), either 194 (9.2%). Visible only on the national portal: 23 projects.
+- **By call:**
+
+  | call | N | TED | EOJN | either |
+  |---|---|---|---|---|
+  | C6.1.R1-I1.04 (energy renovation of public buildings) | 252 | 7 | 13 | 19 |
+  | C3.1.R1-I1.02 (kindergartens) | 113 | 12 | 5 | 16 |
+  | C3.1.R1-I1.01 (kindergartens) | 238 | 17 | 3 | 19 |
+  | C2.3.R3-I7.01 (spatial-plan digitalisation) | 661 | 4 | 4 | 8 |
+  | C3.1.R1-I2.01 | 207 | 72 | 0 | 72 |
+
+- **Baseline:** none built (a title-level trace on 38 codes is too thin).
+- **Pairs:** 48 (30 codes), all with lead above 0.
+  - First notice per code: median 87 days, 22 of 30 at least 30 days. Median over the 46 csv rows: 154.5 days.
+  - The csv holds 46 rows, because two procurements each quote two codes from the same document.
+  - 42 of the 46 new-platform pairs are below the EU threshold, so they are not sent to TED.
+  - 23 of the 30 codes have no TED competition notice.
+- **Medical or laboratory (CPV 33 or 38):** 3 rows, all one project of a clinical hospital.
+
+**Verification.**
+- **Signals:** all 17 decision documents behind the 48 pairs were downloaded today (HTTP 200, PDF, Last-Modified read). For 23 pairs the code is in the text layer of today's copy; for the other 25 the document is a scan and the code was read by OCR when the register was built.
+- **Tenders:** every pair was fetched today through the portal's own search grid (title with the code and publication date). After the block lifted, the public page of every procurement was opened one by one at a slow pace (45 distinct pages: 43 on eojn.hr 25 seconds apart, 2 on the old platform). All returned HTTP 200 without login, with the code in the title and the publication date equal to the data, for all 48 pairs.
+
+**Worked examples.**
+1. **Medical equipment.** Klinički bolnički centar Sestre milosrdnice, project NPOO.C3.2.R3-I1.04.0287.
+   - Signal: list of funded projects public 2024-10-15: https://api-fondovieu.gov.hr/api/v1/public/getDownloadUrl/1D489CC8-AAC8-4210-A54B-4D72676B6E55?redirect=true (PDF, Last-Modified 2024-10-15, code in the text).
+   - Tender 2025-04-11, wide-field fundus camera with integrated OCT for the eye clinic (CPV 33100000, above the EU threshold): https://eojn.hr/tender-eo/43647 . Lead 178 days.
+   - Two more tenders of the same project followed: a computerised visual-field device on 2025-06-18 (https://eojn.hr/tender-eo/48567, below the threshold, lead 246 days) and medical consumables on 2026-02-26 (https://eojn.hr/tender-eo/75544, lead 499 days).
+2. **Works, below the EU threshold, not on TED.** Grad Đurđevac, project NPOO.C6.1.R1-I1.04.0021 (energy renovation of a school building).
+   - Signal: list of signed grant contracts public 2024-01-26: https://api-fondovieu.gov.hr/api/v1/public/getDownloadUrl/1D9CEF36-7E11-43F3-B95B-DD9D5313E334?redirect=true (PDF, Last-Modified 2024-01-26, code in the text).
+   - Tender 2024-03-07: https://eojn.hr/tender-eo/3818 . Lead 41 days.
+3. **Old platform.** Grad Bjelovar, project NPOO.C3.1.R1-I1.01.0059 (kindergarten).
+   - Signal: funding decision public 2022-12-06: https://api-fondovieu.gov.hr/api/v1/public/getDownloadUrl/4C49D40B-C67E-4BDB-B17E-0E3FD2973E94?redirect=true (scanned PDF, Last-Modified 2022-12-06, code read by OCR).
+   - Competition notice 2023/S 0F2-0049708 of 2023-11-27, construction and fitting-out of the kindergarten (estimated value 1,806,000.00 as printed on the page): https://eojn.nn.hr/SPIN/APPLICATION/IPN/DocumentManagement/DokumentPodaciFrm.aspx?id=8309817 . Lead 356 days.
+   - The furniture tender of the same project followed on 2025-04-15 on the new platform (https://eojn.hr/tender-eo/44019, lead 861 days).
+
+**What it means.** On the Croatian national portal only buyers who put the code in the title can be followed, which is 30 of 2,099 projects. Together with TED the hit rate moves from 8.1% to 9.2%. The 23 national-only projects are small works and equipment purchases of towns, schools and health centres.
+
+**What failed and why.**
+1. The notice body is not searchable in bulk on the new platform. The grid has no body field, and reading 62,711 procurement pages one by one is not possible under the rate limit. A third-party note says the rendered-notice endpoint exists only for notices that also went to TED; I did not test it. So the true national number is higher than measured and is unknown.
+2. Simple procurements below the national threshold are, per the same third-party note, published on each buyer's own website rather than on EOJN; I did not check this.
+3. The HTTP 429 blocks cost about two hours. The grid was then read with 11 calls seven seconds apart and the pages 25 seconds apart.
+
+Files: `scripts/hr_min.py`, `hr_open_dl.py`, `hr_old_scan.py`, `hr_join.py`, `hr_verify.py`; `data/hr/f_notices_npoo.jsonl`, `f_tenders_npoo.jsonl`, `old/` (monthly ZIPs), `old_hits.jsonl`, `pairs.json`, `verify.json`, `csv_rows.json`, `sig/` (decision documents).
+
+### Lithuania: esinvesticijos.lt project numbers against the national portal CVP IS - PROVEN (the national portal doubles what TED shows)
+
+**What the trace is.** Every EU-funded project in Lithuania gets a project number (shape `\d\d-\d\d\d-[PKTJF]-\d\d\d\d`, for example 09-010-P-0031) and a public page on esinvesticijos.lt with the day the grant contract took effect. When the beneficiary buys for the project, the national procurement notice names the project number, mostly in the section on EU funds of the notice, sometimes in the title.
+
+**Issuers.** Signal: Central Project Management Agency (CPVA), esinvesticijos.lt. Tenders: Public Procurement Office (Viešųjų pirkimų tarnyba), Central Public Procurement Information System (CVP IS).
+
+**Is the national notice list open in bulk?** No bulk file or API was found for notices. Both portal generations have open search pages and public notice pages without login.
+- **New CVP IS (since 2024-12-01).**
+  - List: `https://viesiejipirkimai.lt/epps/viewCFTSAction.do?mode=search&isFTS=true&type=cftFTS&publicationFromDate=dd/mm/yyyy&publicationUntilDate=dd/mm/yyyy` (10 rows a page; add `&description=<text>` to search title and description).
+  - Public call page: `https://viesiejipirkimai.lt/epps/cft/prepareViewCfTWS.do?resourceId=<id>` (prints publication date, "ES finansavimas" yes or no, above or below the international threshold, CPV).
+  - Notice PDF without login: `https://viesiejipirkimai.lt/epps/cft/downloadNoticeForAdvSearch.do?resourceId=<id>`.
+  - All 58,288 entries from 2024-12-01 to 2026-11-28 were listed in weekly windows: 44,503 tender calls and 13,785 market consultations. Consultation pages need a login and are not tenders, so they are left out.
+- **Old CVP IS (until 2024-11-29).**
+  - List of national contract notices: `https://cvpp.eviesiejipirkimai.lt/?NoticeTypeIds=2&PublicationTypeIds=1|3&PublishedFromDate=...&PublishedToDate=...&PageSize=100`.
+  - Notice page: `https://cvpp.eviesiejipirkimai.lt/Notice/Details/<id>` (prints "finansuojama Europos Sąjungos lėšomis: taip/ne", the project text, publication date, CPV).
+  - 33,738 notices were listed for 2023-01-02 to 2024-11-29 (21,224 low-value, 12,514 simplified).
+  - 28,312 notice pages were read: all 15,968 notices of buyers that are beneficiaries in the register, and 12,344 of the 17,770 other notices.
+  - The 5,426 unread pages are of buyers that are not register beneficiaries. In the 12,344 read pages of that group 60 quoted a project number (0.5%), against 550 of 15,968 for beneficiary buyers, so little is missed.
+- **Signal page:** `https://esinvesticijos.lt/sutartys/<slug>` (prints "Projekto numeris" and "Sutarties įsigaliojimo data").
+
+**How the date is known.** Signal date = "Sutarties įsigaliojimo data" (the day the grant contract took effect) on the project page. The day the page itself went online is NOT proven; only the effective date exists. Tender date = publication date printed on the national notice or call page.
+
+**How joined.** Exact project number (dash variants and soft hyphens normalised). It is looked for in three places: title or description of the call (list search), the notice page (old portal), the notice PDF (new portal).
+
+**Numbers.**
+- **Register:** 5,938 projects with number and effective date.
+- **New portal, title level:** 503 of 44,503 tender calls carry a project number in the title or description.
+- **New portal, notice body:** the PDFs were read for the 12,737 tender calls of buyers that are beneficiaries of the sample cohort.
+  - 3,580 of them are marked EU-funded; 995 carry a project number in the notice PDF (28% of the EU-funded ones).
+  - For 691 the number is in the PDF only, not in the title; 726 of the 995 are below the international threshold.
+  - A random sample of 400 portal entries gave the same picture: 319 public tender calls, 50 EU-funded, 7 with a project number in the PDF, 0 in the title.
+- **Old portal:** of 28,312 notice pages read, 2,833 are marked EU-funded and 610 quote a project number.
+- **Together:** 1,804 national notices quote a project number, 1,794 of them a number from our register (1,191 new portal, 603 old portal); denominator 72,815 notices looked at. That is 490 distinct numbers, 486 in the register (454 of type P, 24 K, 4 T, 2 J, 2 F).
+- **Lead**, effective date to first national notice, all 486 matched projects: median 188.5 days; 431 at least 30 days; 28 between 0 and 29; 27 negative.
+- **Forward hit rate**, same cohort as the earlier report (random sample of the register, effective by 2025-11-28, N 1,144): TED 61 (5.3%), national 119 (10.4%; old portal 28, new portal 99), either 135 (11.8%). Visible only on the national portal: 74 projects.
+  - Projects with letter P in the number (N 351): TED 55 (15.7%), national 105 (29.9%), either 118 (33.6%).
+  - Letter K (N 624): TED 4, national 10, either 12. Letter T (N 161): 1, 2, 3.
+  - Without reading the notice PDFs the national figure would be 67 and "either" 101: 52 of the 119 national hits are found only through the PDF.
+- **Whole register, effective by 2025-11-28 (N 4,509):** TED 246, national 436, either 516, only national 270. This is a floor: the PDF pass covered only the buyers of the sample cohort.
+- **Whole register, effective 2023-01-01 to 2024-08-31 (N 2,444):** TED 106, national 155 (old portal 105, new portal 79), either 203, only national 97.
+- **Baseline:** among EU-funded tender calls in a random sample of the portal, 7 of 50 name a project number; among EU-funded calls of register beneficiaries, 995 of 3,580. No baseline for "a tender follows anyway" was built.
+- **Pairs:** 860 (462 projects; 646 on the new portal, 214 on the old one), all with lead above 0.
+  - First notice per project: median 200 days, 434 of 462 at least 30 days. Median over the 860 rows: 233 days.
+  - 701 rows are below the international threshold (487 new portal, 214 old portal) and are not sent to TED.
+  - 289 projects (497 rows) have no TED competition notice at all.
+- **Medical or laboratory (CPV 33 or 38):** 115 rows.
+- **Earlier pre-tender signal seen on the way:** 76 market consultations on the new portal carry a project number in the title (36 register projects). Their pages need a login, so they are not in the pairs.
+
+**Verification.**
+- **Signals:** all 462 project pages behind the rows were fetched today, HTTP 200, number and effective date seen.
+- **Tenders, number in the title or on the notice page (456 rows):** page fetched today, HTTP 200, number and publication date seen.
+- **Tenders, number only in the notice PDF (404 rows):** the PDF and the call page were fetched today by the body pass (PDF HTTP 200, number in the PDF text, date on the call page). 12 of them were fetched a second time from a separate machine: 12 of 12 confirmed. For these rows the tender link in the csv is the PDF link, and the call page link is in the column `tender_verified`.
+
+**Worked examples** (both ends fetched again at 19:44 UTC).
+1. **Medical equipment, old portal, low value, not on TED.** Skuodo rajono savivaldybės administracija, project 09-010-P-0031.
+   - Grant contract in effect 2024-06-07: https://esinvesticijos.lt/sutartys/mobilios-komandos-teikiamu-paslaugu-kokybes-ir-prieinamumo-gerinimas-skuodo-rajono-savivaldybeje
+   - Notice 2024-10-01 "Medicininės įrangos ir priemonių pirkimas Mosėdžio PSPC" (CPV 33100000): https://cvpp.eviesiejipirkimai.lt/Notice/Details/2024-649115 . Lead 116 days.
+2. **Medical equipment, new portal, below the threshold, number only in the notice PDF.** Telšių rajono savivaldybės administracija, project 28-405-P-0001.
+   - In effect 2025-03-20: https://esinvesticijos.lt/sutartys/socialines-globos-ir-slaugos-paslaugu-asmenims-su-proto-ir-psichikos-negalia-infrastukturos-sukurimas-telsiu-mieste
+   - Call 2026-09-11 "Medicininė įranga (supaprastintas atviras konkursas)" (CPV 33100000): call page https://viesiejipirkimai.lt/epps/cft/prepareViewCfTWS.do?resourceId=9565064 , notice PDF https://viesiejipirkimai.lt/epps/cft/downloadNoticeForAdvSearch.do?resourceId=9565064 . Lead 540 days.
+3. **Measuring instrument, new portal, below the threshold.** Šakių rajono savivaldybės administracija, project 24-207-P-0001 (air monitoring).
+   - In effect 2025-07-31: https://esinvesticijos.lt/sutartys/sakiu-rajono-savivaldybes-oro-monitoringo-stiprinimas
+   - Call 2026-04-07 for a stationary air-quality measuring station (CPV 38344000): call page https://viesiejipirkimai.lt/epps/cft/prepareViewCfTWS.do?resourceId=6464255 , notice PDF https://viesiejipirkimai.lt/epps/cft/downloadNoticeForAdvSearch.do?resourceId=6464255 . Lead 250 days.
+
+**What it means.** In Lithuania the national portal about doubles the TED figure: 61 followed projects on TED, 119 on the national portal, 135 together, of 1,144. For projects with letter P, one in three is followed by a tender that names the project. Most of the national-only tenders are below the threshold: medical equipment for municipal clinics, school equipment, small works.
+
+**What failed / limits.**
+- No bulk export, so the PDF pass could be run only for the buyers of the sample cohort (12,737 calls), not for all 44,503 calls.
+- Above-threshold notices of the old portal were not listed (they are on TED).
+- The publication day of the project page is not proven.
+- 5,426 old-portal pages of buyers outside the register were not read.
+
+Files: `scripts/lt_epps.py`, `lt_epps_body.py`, `lt_epps_sample.py`, `lt_cvpp.py`, `lt_cvpp_gap.py`, `lt_cvpp_det.py`, `lt_cvpp_fly.py`, `lt_join.py`, `lt_verify.py`, `lt_recheck_fly.py`; `data/lt/epps_list.jsonl`, `epps_body.jsonl`, `list.json`, `details_*.jsonl`, `pairs.json`, `verify.json`, `recheck_out.json`, `csv_rows.json`; `data/logs/lt_join_final.log`.
+
+### Latvia: CFLA project numbers against the national journal of IUB - PROVEN
+
+**What the trace is.** The Central Finance and Contracting Agency (CFLA) lists every EU-funded project with its project number and the day the grant agreement was signed. When the beneficiary later buys something for the project, the notice in the national journal of the Procurement Monitoring Bureau (IUB) quotes the same project number. The earlier report measured this on TED only. Here it is measured on the national journal, which also holds below-threshold notices and the notices of private funding recipients.
+
+**Issuers.** Signal: CFLA (project lists on data.gov.lv). Tenders: IUB (Iepirkumu uzraudzības birojs).
+
+**Is the national notice list open in bulk?** Yes, fully, no key, licence CC0.
+- **e-forms notices since 2023-10-25,** one JSON file per day: `https://open.iub.gov.lv/data/notice/YYYY/MM/DD-MM-YYYY.json` (field list: https://open.iub.gov.lv/data/publiskie_iepirkumi_metadata.json). 1,127 daily files downloaded (1.2 GB).
+- **Old-format notices,** one archive per day: `https://open.iub.gov.lv/data/xml/YYYY/MM_YYYY/DD_MM_YYYY.tar.gz`. 871 archives downloaded for 2023-01 to 2025-12.
+- **Public notice page without login:** `https://eformsb.pvs.iub.gov.lv/show/<notice UUID>` (e-forms) and `https://pvs.iub.gov.lv/show/<number>` (old format). Both print the publication date.
+- **Signal row, open API:** `https://data.gov.lv/dati/api/3/action/datastore_search?resource_id=<list>&filters={"ProjektaNumurs":"<code>"}`. Lists: 2021-27 `80aca232-54ad-4a9e-b1e3-c06623c1020b`, Recovery Fund `bfcae357-328c-423f-9835-215e7fd3db4e`, 2014-20 `9c2d6bf2-41a4-4a58-a5ba-3a4ad6d7e79f`.
+
+**Identifier shape (regex):** `\d{1,2}\.\d{1,2}\.\d{1,2}\.\d{1,2}(\.[a-z]\.\d)?(/[0-9A-Za-z]{1,6}){2,5}`, then exact membership in the CFLA register. Example: 4.1.1.3.i.0/1/23/I/CFLA/010.
+
+**How the dates are known.** S = "LigumaNoslegsanasDatums" (grant agreement signing date) in the CFLA row. The day the row itself went public is NOT proven (same caveat as in the earlier report). T = the publication day of the IUB notice: the daily file it came in, and the same date printed on the public notice page.
+
+**How joined.** Exact string match of the project number anywhere in the notice (the EU-funds field of each lot, title, description).
+
+**Numbers** (IUB window 2023-01-01 to 2026-11-27).
+- **Denominator:** 212,159 IUB notices (173,660 e-forms + 38,499 old format). 63,344 of them are competition-type notices (contract notice, planned-contract notice, funding-recipient notice, social services, utilities, design contest).
+- **Notices that quote a CFLA-shaped code:** 4,505 (competition-type: 1,612). Notices that quote a code found in the register: 4,055 (competition-type: 1,566).
+- **Distinct register codes seen in IUB notices:** 625; in competition-type notices: 436. TED had 81 pairs for Latvia.
+- **Which notice types carry the code** (competition-type, register code): contract notice 633, funding-recipient notice old format 253, contract notice old format 211, funding-recipient notice e-forms 163, planned-contract (below threshold) 87, social services 66, planned-contract old format 65, social services old format 55, utilities 22 + 4 + 3, design contest 2, defence 2.
+- **Lead** from signing date to the first IUB competition notice, over all matched register codes: n = 436, median 203.5 days, 378 have 30 days or more, 31 have 0 to 29 days, 27 are negative. The negative group is tenders before signing, including old 2014-20 projects whose first tender predates the data window.
+- **Same, only projects signed on or after 2023-01-01:** n = 291, median 113 days, 233 have 30 days or more, 31 have 0 to 29 days, 27 negative.
+- **Forward hit rate**, same cohort as the earlier report (projects signed 2023-01-01 to 2025-11-28, N = 1,977): TED 64; national journal 253; either 263. Visible only on the national journal: 199. Of the followed projects, 138 were followed by a notice type that never goes to TED (below-threshold or funding-recipient notice).
+- **By beneficiary type:**
+
+  | beneficiary type | N | TED | IUB | either |
+  |---|---|---|---|---|
+  | municipalities | 450 | 30 | 100 | 107 |
+  | limited companies | 454 | 6 | 77 | 77 |
+  | derived public persons | 127 | 10 | 16 | 16 |
+  | state administration | 83 | 6 | 19 | 19 |
+  | associations | 149 | 0 | 12 | 12 |
+  | natural persons | 516 | 0 | 0 | 0 |
+
+- **By list:**
+
+  | list | N | TED | IUB | either |
+  |---|---|---|---|---|
+  | 2021-27 programme | 1,468 | 38 | 130 | 136 |
+  | Recovery Fund | 424 | 25 | 120 | 123 |
+  | 2014-20 | 85 | 1 | 3 | 4 |
+
+- **Baseline:** the cohort itself is the baseline. 13.3% of all projects (263 of 1,977) are followed by a notice; for municipalities 23.8% (107 of 450), for Recovery Fund projects 29.0% (123 of 424). Natural persons (516 projects) never tender, so removing them gives 263 of 1,461.
+- **Pairs with lead above 0** (projects signed from 2023-01-01, first notice of each distinct procedure, at most 3 procedures per project): 509 pairs over 278 projects. Median lead of the first notice per project 126.5 days; 242 of 278 have 30 days or more. 210 of the 278 projects have no TED competition notice at all.
+- **Medical / laboratory (CPV 33 or 38):** 34 pairs.
+
+**Live verification today.** All 278 signal rows were fetched from the data.gov.lv API (HTTP 200, code and signing date seen). All 494 distinct notice pages were fetched (HTTP 200); the printed publication date equals the data date for all 509 pairs; the project number is visible on the public page for 452. pairs.csv keeps the 467 rows where code and date were both seen on the public page (34 medical/lab; 331 rows belong to projects with no TED competition notice).
+
+**Worked examples** (both ends fetched today).
+1. **Medical, national only.** Project 4.1.1.3.i.0/1/23/I/CFLA/010, SIA "Aizkraukles slimnīca" (hospital).
+   - Signed 2024-01-15: https://data.gov.lv/dati/api/3/action/datastore_search?resource_id=bfcae357-328c-423f-9835-215e7fd3db4e&filters=%7B%22ProjektaNumurs%22%3A%20%224.1.1.3.i.0/1/23/I/CFLA/010%22%7D
+   - Tender 2025-02-25, supply of an operating table for proctology: https://eformsb.pvs.iub.gov.lv/show/62aeeb3b-2fed-43d9-acd6-0f01ae7f7b80 . Lead 407 days. No TED competition notice quotes this code.
+2. **Municipality, below EU threshold, medical.** Project 4.1.1.3/2/25/A/041, Ventspils novada dome.
+   - Signed 2025-09-30: https://data.gov.lv/dati/api/3/action/datastore_search?resource_id=80aca232-54ad-4a9e-b1e3-c06623c1020b&filters=%7B%22ProjektaNumurs%22%3A%20%224.1.1.3/2/25/A/041%22%7D
+   - Planned-contract notice 2026-09-23, medical technology for a new family doctor practice: https://eformsb.pvs.iub.gov.lv/show/ef4a12aa-1333-4332-ac16-cae81d2c0693 . Lead 358 days. National only.
+3. **Private funding recipient.** Project 1.2.1.2.i.2/1/24/A/CFLA/002, SIA "GVF BIO".
+   - Signed 2024-07-05: https://data.gov.lv/dati/api/3/action/datastore_search?resource_id=bfcae357-328c-423f-9835-215e7fd3db4e&filters=%7B%22ProjektaNumurs%22%3A%20%221.2.1.2.i.2/1/24/A/CFLA/002%22%7D
+   - Funding-recipient procurement notice 2026-07-31, drive for a pilot production line: https://eformsb.pvs.iub.gov.lv/show/3b175ba1-1f8c-433e-b5aa-c3bce674b42a . Lead 756 days. This notice type exists only on the national journal.
+
+**What failed / limits.** EIS (the e-tender system) was not needed: IUB already holds the notices. 42 pairs were dropped from the csv because the project number sits in a field the public page does not print. Old-format archives were taken for 2023-01 to 2025-12 only.
+
+**Open predictions** (cheap, organisations only; `scripts/lv_open.py`). Health measure 4.1.1 has 311 projects in the register. Of the 191 signed 2023-01-01 to 2025-11-28, 29 were followed by an IUB competition notice. 128 projects signed since 2025-06-01 have no IUB competition notice yet. Largest recent ones (amount as in the register row):
+- 4.1.1.4/1/26/I/002 Slimību profilakses un kontroles centrs, signed 2026-10-30, cancer screening register, 1,200,000.
+- 4.1.1.3/3/26/A/024 AS "Veselības centru apvienība", signed 2026-11-25, 400,600.
+- 4.1.1.3/3/26/A/012 SIA "VESELĪBAS CENTRS BIĶERNIEKI", signed 2026-11-09, 150,000.
+- 4.1.1.3/3/26/A/033 Cēsu novada pašvaldība, signed 2026-11-17, 60,000.
+
+### Slovakia: recovery-plan project codes (Central Register of Contracts) against the national journal of UVO - PROVEN (small volume, adds little over TED)
+
+**What the trace is.** Every recovery-plan grant contract is published in the Central Register of Contracts (CRZ) and its contract number contains the project code (shape `\d\dI\d\d-\d\d-V\d\d-\d{5}`, for example 09I05-03-V02-00042). When the grant recipient later buys for the project, the notice in the national procurement journal (Vestník verejného obstarávania) of the Office for Public Procurement (UVO) has a field "Kód projektu" with the same code.
+
+**Issuers.** Signal: Government Office of the Slovak Republic (CRZ, crz.gov.sk). Tenders: Úrad pre verejné obstarávanie (uvo.gov.sk).
+
+**Is the national notice list open in bulk?** No bulk file or API was found. The journal has an open full-text search that also searches the notice body, and every notice has a public page without login.
+- **List:** `https://www.uvo.gov.sk/vestnik-a-registre/vestnik/oznamenia?text=<search text>&limit=100&page=N`, searched for each of the 17 recovery-plan component prefixes found in the register and on TED (for example 09I03).
+- **Notice page:** `https://www.uvo.gov.sk/vestnik-a-registre/vestnik/oznamenie/detail/<id>?cHash=<hash>` (the link with its hash comes from the list). It prints "Vestník č. N/YYYY - dd.mm.yyyy" (journal date), "Typ formulára" (Súťaž = competition, Výsledok = result, Zmena = change) and "Kód projektu".
+- **Reading speed:** the site allows only slow reading (one request at a time, about 3 seconds a page). All 1,256 listed notices were read today, one by one.
+- **Signal page:** `https://www.crz.gov.sk/zmluva/<id>/` prints "Dátum zverejnenia" (publication day) and the contract number with the code.
+
+**How the date is known.** Signal date = "Dátum zverejnenia" of the earliest funding contract with that code in CRZ. This is a true publication day (the register is the publication). Tender date = journal date printed on the notice.
+
+**How joined.** Exact project code.
+
+**Numbers** (all from today's read).
+- **Notices returned by the 17 prefix searches:** 1,256 (746 results, 371 competitions, 67 changes, 72 other or older layout without a form-type line). The total number of notices in the journal was not counted, so there is no share of all notices.
+- **Notices that quote a full project code:** 722 (517 results, 178 competitions, 19 changes, 8 without form type). Journal dates of these notices: 2023-05-30 to 2026-11-04.
+- **Notices that quote a code from our dated register:** 339 (278 results, 57 competitions, 3 changes, 1 without form type).
+- **Distinct project codes in UVO notices:** 241, of which 128 are in our dated register (1,194 CRZ rows). In competition notices: 98 codes, 46 in the register. Of the 241 codes, 172 are also on TED.
+- **Lead**, CRZ publication to first UVO competition notice, all 46 matched codes: median 275.5 days; 43 at least 30 days; 0 between 0 and 29; 3 negative (the competition came before the contract was in CRZ).
+- **Forward hit rate**, same cohort as the earlier report (codes published in CRZ by 2025-06-30, N 876): TED 42 (4.8%), UVO 43 (4.9%), either 49 (5.6%). Visible only on the national journal: 7. Visible only on TED: 6 (no UVO competition notice with the code was found by the prefix search).
+- **Cohort codes with any later UVO notice** (competition, result or change): 127 of 876. Most of the trace is in result notices, which come too late to be a signal.
+- **Journal series of the competition notices that quote a register code:** MST 46, IOX 23, WYT 4, WYP 3, MUT 2, WNT 2, MSS 1, WNS 1.
+- **Baseline:** none could be built for the national journal.
+- **Pairs:** 54 (43 project codes), every one with lead above 0. Median lead over the 54 rows 299 days; median of the first notice per code 289 days; 43 of 43 at least 30 days. 7 codes (7 rows) have no TED competition notice.
+- **Medical or laboratory:** 33 of 54 rows.
+  - The UVO page prints CPV labels, not numbers, so the flag is set from the label of the main CPV of any lot (medical equipment, laboratory, optical and precision instruments, spectrometers, microscopes, measuring instruments, radiation detectors).
+  - Most are research instruments bought by universities and institutes of the Slovak Academy of Sciences.
+
+**Verification.** For all 54 rows the CRZ contract page was fetched today (HTTP 200, code and "Dátum zverejnenia" equal to the signal date) and the UVO notice page was read today (code and journal date in the text). The three examples below were fetched a second time at 19:09 UTC: all HTTP 200, code and date seen.
+
+**Worked examples.**
+1. **Laboratory equipment, only on the national journal.** Centrum pre využitie pokročilých materiálov Slovenskej akadémie vied, code 09I01-03-V04-00001.
+   - Grant contract published in CRZ 2024-07-24: https://www.crz.gov.sk/zmluva/9542363/
+   - Competition "Zariadenia pre pokročilé elektrochemické testovanie batérií 2" (main CPV label "Detektory žiarenia"), journal notice 12966 - WYT of 2025-08-08: https://www.uvo.gov.sk/vestnik-a-registre/vestnik/oznamenie/detail/1359244?cHash=ec271ddca255ef8f77caf826135a50e8 . Lead 380 days. No TED competition notice quotes the code.
+2. **Research infrastructure, only on the national journal.** Technická univerzita v Košiciach, code 09I05-03-V02-00042.
+   - CRZ 2025-03-06: https://www.crz.gov.sk/zmluva/10514333/
+   - Competition "Výskumná infraštruktúra pre projekt 09I05-03-V02-00042", notice 2738 - WYT of 2026-02-20: https://www.uvo.gov.sk/vestnik-a-registre/vestnik/oznamenie/detail/1390359?cHash=b211e02e80fe5ade73bccae1efcc6713 . Lead 351 days.
+3. **Works for a social-care day centre, only on the national journal.** Spišská katolícka charita, code 13I01-22-V02-00158.
+   - CRZ 2024-09-18: https://www.crz.gov.sk/zmluva/9774863/
+   - Competition "Rekonštrukcia jestvujúceho objektu za účelom vytvorenia denného stacionára - Liptovský Mikuláš (Okoličné)", notice 1458 - WYP of 2025-01-22: https://www.uvo.gov.sk/vestnik-a-registre/vestnik/oznamenie/detail/1333685?cHash=1f55b70a39c1e3c66a3c6a1d0444bab1 . Lead 126 days.
+
+**What it means.** In Slovakia the national journal adds almost nothing to TED for this register: 43 against 42 followed projects, 49 together. The trace is real and long (median about nine months) but thin (5.6% of projects).
+
+**What failed.** No bulk export. The count of all journal notices was not collected. 72 notices in the older page layout have no form-type line and were not counted as competitions (8 of them quote a full code).
+
+Files: `scripts/sk_uvo.py`, `sk_join.py`, `sk_verify.py`; `data/sk/list.json`, `detail/`, `pairs.json`, `verify.json`, `csv_rows.json`.
+
+### Portugal: Portugal 2030 operation codes against the national journal (Diário da República, through BASE) - PARTIAL (works, small: title-level only)
+
+**What the trace is.** Every operation approved under Portugal 2030 gets a code such as NORTE2030-FEDER-02568000. The earlier report found it weak on TED (14 pairs, 8 of 5,309 followed). Here the same dated codes are looked up in the national procurement announcements that are published in Diário da República and mirrored in the BASE portal.
+
+**Issuers.** Signal: AD&C and the programme authorities ("Lista de Operações Aprovadas", every past version kept on lisboa.portugal2030.pt). Tenders: IMPIC (BASE portal, base.gov.pt) and Diário da República (INCM).
+
+**Is the national notice list open in bulk?** Partly. BASE has no documented bulk file for announcements, but the JSON endpoint behind its own public search answers without login or key.
+- **Search:** `POST https://www.base.gov.pt/Base4/pt/resultados/` with form fields `type=search_anuncios`, `query=texto=<word>` (also `tipoacto=1`, `desdedatapublicacao=YYYY-MM-DD`, `atedatapublicacao=YYYY-MM-DD`), `sort=-drPublicationDate`, `page=N`, `size=50`.
+- **One announcement:** same address with `type=detail_anuncios&id=<id>` (gives CPV, announcement number, and the address of the Diário da República PDF).
+- **Public page:** `https://www.base.gov.pt/Base4/pt/detalhe/?type=anuncios&id=<id>`. The announcement itself: `https://files.diariodarepublica.pt/cp_hora/YYYY/MM/NNN/<number>.pdf` (opens without login).
+- **Limit:** the text search looks at the announcement title only. A code quoted only inside the body of an announcement is not found this way.
+
+**Identifier shape** (regex, after removing spaces and unifying dash characters): `(NORTE2030|CENTRO2030|LISBOA2030|ALT2030|ALGARVE|ACORES2030|M2030|COMPETE2030|PESSOAS|MAR2030|PACS|PAT2030)-(FEDER|FSE\+|FC|FTJ|FEAMPA)-?\d{8}`, then exact membership in the register of 23,270 codes. Buyers type the code loosely ("NORTE 2030 – FEDER 02105100"), so spaces and dashes are normalised before the exact comparison.
+
+**How the dates are known.** S = HTTP Last-Modified of the first published list version that contains the code (the day that file was put on the site; re-checked today with a HEAD request: 5 files, all HTTP 200, same Last-Modified). T = publication date in Diário da República (field `drPublicationDate` of the BASE record; the PDF header prints the same date).
+
+**Numbers.**
+- **Denominator:** BASE holds 255,943 announcements in all. 75,009 were published 2024-02-29 to 2026-11-28, of which 65,199 are procedure announcements ("Anúncio de procedimento").
+- **Search yield:** 32 word searches (FEDER, 2030, FSE, PACS, each programme name, "candidatura", "operação n" and others) returned 3,724 distinct announcements. 49 of them carry a Portugal 2030 code in the title; 48 carry a code that is in the register (41 procedure announcements, 7 change notices). That is 41 of 65,199 procedure announcements: buyers very rarely put the code in the title.
+- **Distinct register codes in BASE announcements:** 28; in procedure announcements: 26. Only 6 of the 26 are also on TED.
+- **Lead** from first list version online to first BASE procedure announcement, over all 26 matched codes: median 91.5 days; 17 have 30 days or more; 2 have 0 to 29 days; 7 are negative. The negative ones are tenders that came before the list version that first showed the code; lists are refreshed only every 2 to 7 months.
+- **Forward hit rate**, same cohort as the earlier report (ERDF and Cohesion Fund codes listed by 2025-09-19, N = 5,309): TED 8; BASE 9; either 15; visible only on BASE 7.
+- **All codes listed by 2025-09-19 (N = 14,919):** TED 8; BASE 12; either 18; only BASE 10.
+- **By programme:**
+
+  | programme | N | TED | either |
+  |---|---|---|---|
+  | NORTE2030 | 1,387 | 2 | 7 |
+  | LISBOA2030 | 458 | 2 | 3 |
+  | CENTRO2030 | 745 | 1 | 2 |
+  | PACS | 77 | 2 | 2 |
+  | ALT2030 | 297 | 1 | 1 |
+  | COMPETE2030 | 1,426 | 0 | 0 |
+
+- **Baseline:** none built (too few hits to compare).
+- **Pairs with lead above 0:** 29 pairs over 21 codes (first three procedure announcements per code). Median lead of the first per code 106 days; 17 of 21 have 30 days or more. 18 of the 21 codes have no TED competition notice.
+- **Medical / laboratory (CPV 33 or 38):** 2 pairs (same hospital group, leads 17 and 20 days).
+
+**Live verification today.** All 29 Diário da República PDFs were fetched (HTTP 200, operation code and announcement number seen in the text). All 29 BASE records were fetched by the detail call. The 5 list files answer HTTP 200 with the stated Last-Modified, and the code is in the copy downloaded today.
+
+**Worked examples** (both ends fetched today).
+1. **NORTE2030-FEDER-02568000, Município de Chaves.**
+   - First in the list version put online 2025-09-19: https://lisboa.portugal2030.pt/wp-content/uploads/sites/14/2025/09/Lisboa2030-Lista-Operacoes-a-Publicar_31-_agosto-2025.xlsx
+   - Tender 2026-06-25, one urban tactical tanker and one command vehicle (fire service), anúncio de procedimento n.º 16297/2026: https://files.diariodarepublica.pt/cp_hora/2026/06/121/419965116.pdf . Lead 279 days.
+   - A second tender under the same code (four video-surveillance systems) followed on 2026-11-16: https://files.diariodarepublica.pt/cp_hora/2026/11/222/419977531.pdf (423 days).
+2. **LISBOA2030-FEDER-01454900, EMAC - Empresa Municipal de Ambiente de Cascais.**
+   - First in the list version put online 2025-02-20: https://lisboa.portugal2030.pt/wp-content/uploads/sites/14/2025/02/Lisboa2030-Lista-Operacoes-aprovadas-_31-janeiro-2025.xlsx
+   - Tender 2026-02-19, hydrological restoration works of Ribeira das Vinhas, n.º 4041/2026: https://files.diariodarepublica.pt/cp_hora/2026/02/035/419951714.pdf . Lead 364 days. National only.
+3. **Medical: NORTE2030-FEDER-02105100, Unidade Local de Saúde de Trás-os-Montes e Alto Douro.**
+   - First in the list version put online 2025-09-19 (same file as example 1).
+   - Tender 2025-10-09, resuscitator and blood-pressure monitor, n.º 26638/2025: https://files.diariodarepublica.pt/cp_hora/2025/10/195/419638819.pdf . Lead 20 days (short: the list came out only weeks before the tender).
+
+**What failed / limits.** Title-level only: BASE search does not look inside the announcement body, and there is no bulk download of announcement texts. The recovery plan (PRR) is not covered: its codes in tenders are call numbers, not project numbers.
+
+### Files
+
+Everything is under `/bulk2/runs/prompthack-viran/work/w3-codes-wide/natl/`:
+- `pairs.csv` (1,456 rows; Lithuania 860, Latvia 467, Slovakia 54, Croatia 46, Portugal 29)
+- `data/notes.txt` (running copy of this report)
+- `scripts/` (`merge_csv.py` builds pairs.csv from `data/*/csv_rows.json`)
+- `data/{hr,lt,lv,sk,pt}/` (raw data) and `data/logs/`
+- `img/pt_diario_republica_anuncio_16297_2026_NORTE2030-FEDER-02568000-1.png`
+
+
+## National tender portals, second group: Bulgaria, Poland, Czechia, Hungary
+
+**Route A holds on the national portal in all four countries, and the national portal sees more follow-ups than TED in each of them.** All four notice lists are open without login, and `pairs.csv` has 13,008 rows with a positive lead.
+
+One thing to know before reading the numbers:
+- **Bulgaria, register A signal end:** I could not re-fetch it. The UMIS site answered every attempt (box, three home IPs, Fly; 18:37 to 19:50 UTC) with a firewall challenge page, so those values come from the export the earlier lane downloaded today at 16:42 UTC.
+
+| register | country | status | pairs in CSV | median lead, first national notice (all matched codes) | forward hit rate: TED / national / either of N |
+|---|---|---|---|---|---|
+| A. UMIS list of operations x CAIS EOP | BGR | PROVEN; date = contract start date; signal end not re-fetched by me | 1,989 | 137.5 d (n=1,342; 87.6% at 30 d or more; 80 negative) | public bodies 639 / 902 / 1,154 of 6,240 |
+| B. Regional ministry approved list (22 Dec 2023) x CAIS EOP | BGR | PROVEN, publication date proven | 151 | 487 d (n=137; 100%; 0 negative) | 162 / 137 / 235 of 756 |
+| C. UMIS ranking lists dated by announcement x CAIS EOP | BGR | PROVEN | 263 | 289 d (n=148; 95.9%; 4 negative) | 97 / 131 / 161 of 503 |
+| Dated funding lists x BZP | POL | PROVEN | 850 | 227.5 d (n=178; 89.3%; 14 zero or negative) | selected projects 100 / 100 / 137 of 383 |
+| Monthly list of operations x VVZ, NEN, Tender arena | CZE | PROVEN | 2,592 | 139 d (n=1,450; 71.6%; 317 zero or negative) | 528 / 982 / 1,120 of 24,133 |
+| Register of supported projects x EKR | HUN | PROVEN; date = decision date, publication date unproven | 7,163 | 513 d (n=4,109; 97.2%; 102 negative) | 2021-27 regional programmes 182 / 2,002 / 2,139 of 11,185; recovery plan 81 / 130 / 162 of 7,055 |
+
+Followed projects visible only on the national portal:
+- **Bulgaria A:** 527 of 1,181.
+- **Poland:** 37 of 137.
+- **Czechia:** 592 of 1,120.
+- **Hungary:** 1,957 of 2,139 (regional programmes) and 81 of 162 (recovery plan).
+
+### Bulgaria: CAIS EOP (app.eop.bg)
+
+**Is the notice list open in bulk?** Yes, with no login.
+- Daily open-data buckets: `https://storage.eop.bg/open-data-YYYY-MM-DD/`. Each row has the tender id, publication date, subject, CPV, buyer, EU-funded flag and TED link.
+- The project code is usually in the short description, which only this call serves: `https://service.eop.bg/api/v1/PublishedTenders/GetPublishedTenderDetails?tenderId=<id>&ianaTimeZone=Europe/Kiev`.
+- Public page: `https://app.eop.bg/today/<tenderId>` (opened in headless Chrome without login).
+- Issuer: Public Procurement Agency. aop.bg was not needed.
+
+**Identifier.** `(BG-RRP-\d{1,2}\.\d{3}-\d{4}|BG\d{2}[A-Z]{4}\d{3}-\d{1,2}\.\d{3}-\d{4})`, after normalising dashes and Cyrillic look-alike capitals.
+
+**How many national notices quote a code.**
+- 138,146 competition notices in all years; 88,524 since 2023.
+- I read the details of all 17,614 EU-flagged or coded procedures since 2023 (17,611 usable).
+- 2,865 notices quote a UMIS project code (3.2% of the 88,524). 1,208 of them also carry a TED link; 1,657 are national-only.
+- 1,378 distinct codes, 1,342 in the dated register. The TED side had 1,028 and 993.
+
+**Register A (list of operations, date = contract start date).**
+- The register does not record when a row went public. The earlier lane measured a median lag of 7 days, so the CSV keeps only leads above 60 days and start dates not on day 1 of a month.
+- Lead to first national notice: n=1,342, median 137.5 d, 87.6% at 30 d or more, 80 negative.
+- Start dates since 2023-01-02 only: n=1,238, median 124.5 d, 86.6%, 80 negative.
+- First notice with CPV 33/38: n=58, median 253 d, none negative.
+
+Forward cohort, start date 2023-01-02 to 2025-06-30:
+
+| group | N | TED | national | either | national-only |
+|---|---|---|---|---|---|
+| all rows | 20,832 | 654 | 920 | 1,181 | 527 |
+| public bodies | 6,240 | 639 | 902 | 1,154 | 515 (22 with a CPV 33/38 notice) |
+| municipalities | 3,235 | 473 | 610 | 805 | 332 |
+| schools / culture | 2,310 | 54 | 192 | 207 | 153 |
+| research / higher education | 184 | 47 | 40 | 54 | 7 |
+| health | 157 | 8 | 17 | 18 | 10 |
+| companies | 10,318 | 10 | 9 | 16 | 6 |
+
+- Baseline: of 4,837 public-body projects started 2024-01-02 to 2025-06-30, 555 have a national notice in the 365 days after the start date and 41 in the 365 days before.
+
+**Register B (approved list for BG-RRP-4.023, published 2023-12-22).**
+- I fetched the PDF today: HTTP 200, Last-Modified 22 Dec 2023 13:48:48 GMT, 756 codes.
+- Approved, N=756: TED 162, national 137, either 235, national-only 73.
+- Controls: reserve list N=2,178 gives 2 / 8 / 10; terminated N=119 gives 1 / 0 / 1.
+
+**Register C (ranking lists, dated by the managing body's announcement).**
+- Cohort announced by 2025-06-30, approved N=503: TED 97, national 131, either 161, national-only 64.
+- Reserve N=117: 44 / 43 / 51. Rejected N=37: 0.
+- All 10 announcement pages returned HTTP 200 today; 9 show the procedure number.
+
+**Worked examples.**
+1. Register A: Lom municipality, equipment for a home for the elderly, `BG-RRP-11.010-0078`.
+   - Signal: start date 2024-08-28, `https://2020.eufunds.bg/bg/0/0/Operations1060/ExportToXml`
+   - Tender: 00116-2025-0002, 2025-01-09, `https://app.eop.bg/today/453938` (134 d, no TED link)
+2. Register B: Elhovo municipality, energy renovation of three housing blocks, `BG-RRP-4.023-0236`.
+   - Signal: approved list of 2023-12-22, on mrrb.bg (full URL in the `signal_url` column)
+   - Tender: 00660-2025-0013, 2025-04-08, `https://app.eop.bg/today/483637` (473 d, no TED link)
+3. Register C: State Satirical Theatre, Sofia, design for energy renovation, `BG-RRP-4.020-0001`.
+   - Signal: announced 2023-12-21, `https://www.mrrb.bg/bg/nad-188-mln-lv-ot-pvu-ste-budat-vlojeni-v-merki-za-energijna-efektivnost-na-sportni-i-kulturni-sgradi-v-stranata/`
+   - Tender: 00829-2024-0001, 2024-05-22, `https://app.eop.bg/today/385994` (153 d, no TED link)
+
+**Limits.**
+- The tender end of every CSV row was confirmed today through the details API.
+- The medical/lab flag uses lot-level CPV 33/38, so it also catches school laboratory equipment and displays.
+- No open-predictions file was built for Bulgaria.
+
+### Poland: BZP on e-Zamowienia
+
+**Is the notice list open in bulk?** Yes, through a public JSON API with no login (no bulk file).
+- List: `https://ezamowienia.gov.pl/mo-board/api/v1/notice?NoticeType=ContractNotice&PublicationDateFrom=..&PublicationDateTo=..&PageSize=500`
+- Notice text: `https://ezamowienia.gov.pl/mo-board/api/v1/Board/GetNoticeHtmlBodyById?noticeId=<objectId>`
+- Public page: `https://ezamowienia.gov.pl/mo-client-board/bzp/notice-details/id/<objectId>` (opens in headless Chrome without login).
+
+**Identifier.** `[A-Z]{3,5}\.\d\d\.\d\d(?:\.\d\d)?-[A-Z]{2}\.\d\d-[0-9A-Z]{3,4}/\d\d`; four digits before the slash means a project number.
+
+**How the date is known.** HTTP Last-Modified of the list file on the programme institution's site. Where the server sends none, the PDF creation date is used, and the row says so.
+
+**Counts.**
+- 464,831 contract notices from 2023-06-01 to 2026-11-28; 63,110 flagged EU-funded.
+- 13,445 quote a fund code, 10,061 a project number; 3,092 distinct project numbers.
+- 178 of those numbers are on a dated list (TED had 180).
+
+**Lead from list to first BZP notice.**
+- All matched: n=178, median 227.5 d, 89.3% at 30 d or more, 14 zero or negative.
+- Selected projects only: n=102, median 226 d, 86.3%, 13 zero or negative.
+- First notices with CPV 33/38: n=55, median 236 d, all at 30 d or more.
+
+**Forward, projects on a "selected for funding" list.**
+- N=383: TED 100, BZP 100 after the list date (102 at any time), either 137, BZP-only 37.
+- Listed by 2025-11-30, N=333: 95 / 95 / 129, BZP-only 34.
+
+| list | N | TED | BZP | either |
+|---|---|---|---|---|
+| Long-term care (KPOD.07.08), 2025-02-28 | 83 | 20 | 22 | 31 |
+| Hospitals (KPOD.07.02), 2025-03-10 | 66 | 24 | 16 | 26 |
+| FERS.03.01, 2025-06-24 | 51 | 2 | 19 | 19 |
+| KPOD.01.19, 2023-08-25 | 28 | 14 | 11 | 14 |
+| FENG.02.07, 2025-02-20 | 28 | 0 | 0 | 0 |
+
+- Baseline: 235 ids that appear only on negative lists give 8 on BZP and 3 on TED. 1,466 applied-or-ranked-only ids give 68 on BZP, 77 on TED, 95 on either.
+- Medical/lab: 405 pairs over 85 codes carry CPV 33/38.
+
+**CSV.** 850 rows. 326 come from selected-for-funding lists; 524 come from ranking or assessed-application lists, which are not funding decisions (stated in each note). All 700 notices were re-read today with the number in the text, and all 25 list files returned HTTP 200 with the number seen.
+
+**Open predictions.** 245 selected projects with no notice yet: `/bulk2/runs/prompthack-viran/work/w3-codes-wide/natl2/data/pl/out/pl_open.csv`.
+
+**Worked examples.**
+1. Bochnia county hospital, geriatric medical equipment, `KPOD.07.08-IP.10-0078/24`.
+   - Signal: list of 2025-02-28, `https://www.gov.pl/attachment/61862a35-f875-4e61-8918-a3b823976096`
+   - Tender: 2026/BZP 00187056, 2026-04-07, `https://ezamowienia.gov.pl/mo-client-board/bzp/notice-details/id/08de9498-0fa4-e10e-5fad-95000119509a` (403 d, not on TED)
+2. University Clinical Hospital in Białystok, gynaecology devices, `KPOD.07.02-IP.10-0190/24`.
+   - Signal: list of 2025-03-10, `https://www.gov.pl/attachment/0abc785b-6a9d-4453-abfd-fe45621bd4a3`
+   - Tender: 2026/BZP 00141406, 2026-03-05, `https://ezamowienia.gov.pl/mo-client-board/bzp/notice-details/id/08de7aa6-aa38-14be-056e-e50001ac361f` (360 d)
+3. Institute of Human Genetics (Polish Academy of Sciences), hypoxia culture chamber, `FENG.02.04-IP.04-0025/24`.
+   - Signal: list of 2024-10-11, `https://opi.org.pl/feng/wp-content/uploads/2024/10/Lista-projektow-wybranych-do-II-etapu-oceny-inst.-sieciowe.pdf`
+   - Tender: 2025/BZP 00197317, 2025-04-17, `https://ezamowienia.gov.pl/mo-client-board/bzp/notice-details/id/08dd7dd5-1d06-0c52-eaaa-350001a37c60` (188 d, not on TED)
+
+### Czechia: VVZ, NEN, Tender arena
+
+**Is the notice list open in bulk?** Yes.
+- Register of public contracts open data: `https://isvz.nipez.cz/opendata/nova`, monthly zips `https://isvz.nipez.cz/sites/default/files/content/opendata-rvz/VZ-MM-YYYY.zip`. It starts in February 2024, so national hits for older projects are a floor.
+- VVZ open API: `https://api.vvz.nipez.cz/api/submissions/search?...&variableId=<form number>`. Its answers contain personal fields, which I did not store.
+- Public pages, no login:
+  - `https://vvz.nipez.cz/vyhledat-formular/<uuid>`
+  - `https://nen.nipez.cz/verejne-zakazky/detail-zakazky/<N006-..>`
+  - `https://tenderarena.cz/dodavatel/zakazka/<n>` (needs a browser)
+
+**Identifier.** `CZ\.\d\d\.\d\d\.\d\d/\d\d/\d\d_\d{3}/\d{7}`.
+
+**How the date is known.** The first monthly list of operations on dotaceeu.cz that shows the project. All 41 list files returned HTTP 200 with a Last-Modified header equal to the signal date.
+
+**Counts.**
+- 558,314 distinct records: NEN 260,383, Tender arena 236,810, VVZ 60,732.
+- 6,125 quote a project code: VVZ 4,433 of 60,732, NEN 1,211, Tender arena 481.
+- 1,524 distinct codes, 1,450 in the dated register (TED had 845 and 807).
+
+**Lead from first listing to first national notice.**
+- All matched: n=1,450, median 139 d, 71.6% at 30 d or more, 317 zero or negative.
+- VVZ-first: n=1,123, median 145 d.
+- NEN or Tender arena first: n=298, median 100.5 d.
+- CPV 33/38: n=110, median 73.5 d, 66.4%, 27 zero or negative.
+
+**Forward cohort (first listed by 2025-06-30), notices after the listing date.**
+
+| group | N | TED | national | either |
+|---|---|---|---|---|
+| hospitals | 415 | 70 | 103 | 124 |
+| research / universities | 462 | 98 | 147 | 154 |
+| municipalities / regions | 5,458 | 170 | 378 | 426 |
+| other | 17,798 | 190 | 354 | 416 |
+| total | 24,133 | 528 | 982 | 1,120 |
+
+- Counting notices at any time, the total is 670 / 1,110 / 1,353.
+- National-only at any time: 683. Of those, 264 also have no TED-published form in the register record; 2 of the 264 carry CPV 33/38.
+- Stricter variant, code in the start notice text itself: national 523, either 691, national-only 161. In VVZ the code often sits in the register's EU-funds field or later forms; only 1,219 of 2,445 start notices carry it in the text.
+- Baseline, 12,598 projects listed 2025-02-01 to 2025-11-27: 229 with a national notice in the 365 days after, 105 in the 365 days before.
+- Medical/lab: 912 positive pairs over 132 codes.
+
+**CSV.** 2,592 rows: VVZ 1,258 (code in the notice text), NEN 931, Tender arena 403. 2,235 were verified live; the 357 marked "not checked" are Tender arena rows that need a browser (46 of 48 browser checks showed the code).
+
+**Open predictions.** 14,298 codes listed after 2025-06-30 with no notice. The 392 hospital and research rows are in `/bulk2/runs/prompthack-viran/work/w3-codes-wide/natl2/data/cz/cz_open.csv`.
+
+**Worked examples.**
+1. Charles University 1st Faculty of Medicine, fluorescence microscope, `CZ.02.01.01/00/22_012/0005514`.
+   - Signal: list of 2023-10-02, `https://dotaceeu.cz/getmedia/5848034f-5e59-4501-89e6-952ee3c1d40b/2023_10_Seznam-opraci_List-of-Operations_21.xlsx.aspx?ext=.xlsx`
+   - Tender: VVZ F2026-016226, 2026-03-31, `https://vvz.nipez.cz/vyhledat-formular/9a6eafb9-415f-4fa3-8f41-19c0e2a38f6a` (911 d)
+2. Czech Hydrometeorological Institute, instrument renewal, `CZ.05.01.03/05/23_050/0003726`.
+   - Signal: list of 2025-01-07, `https://dotaceeu.cz/getmedia/99b742c3-124a-42a6-a06e-08d2c3b6e245/2025_01_Seznam-operaci_List-of-Operations_21.xlsx.aspx?ext=.xlsx`
+   - Tender: NEN N006/25/V00028249, 2025-09-05, `https://nen.nipez.cz/verejne-zakazky/detail-zakazky/N006-25-V00028249` (241 d)
+3. Institute of Organic Chemistry and Biochemistry, laboratory chemicals, `CZ.02.01.01/00/22_008/0004575`.
+   - Signal: list of 2024-03-07, `https://dotaceeu.cz/getmedia/72708040-55be-4a25-b094-e3a3bfc0c08e/2024_03_Seznam-operaci_List-of-Operations_21.xlsx.aspx?ext=.xlsx`
+   - Tender: Tender arena, 2024-06-24, `https://tenderarena.cz/dodavatel/zakazka/698477` (109 d)
+
+### Hungary: EKR (ekr.gov.hu)
+
+**Is the notice list open in bulk?** The list is; the code is not in it.
+- List: `https://ekr.gov.hu/api/publikus/kozbeszerzesi-hirdetmenyek?oldal=<n>&elemszam=100&rendezes=hirdetmenyKozzetetelDatuma&novekvo=true` (public JSON, no login).
+- The project number is only in the notice PDF: `https://ekr.gov.hu/api/publikus/kozbeszerzesi-hirdetmenyek/<id>/dokumentum-letoltes`. I read all 23,987 national call notices since 2021-01-01; none has a TED id.
+- Procedure page: `https://ekr.gov.hu/portal/kozbeszerzes/eljarasok/<EKR id>/reszletek` (opens without login).
+
+**Identifier.** `(TOP|GINOP|EFOP|KEHOP|VEKOP|RRF|DIMOP|IKOP|KOFOP|VP\d?|...)(?:[_ ]?PLUSZ)?-[0-9A-Z./_-]{4,40}?-\d{4}-\d{5}`, with whitespace around hyphens collapsed and `TOP-PLUSZ` read as `TOP_PLUSZ`.
+
+**How the date is known.** The funding decision date on the project page `https://www.palyazat.gov.hu/eredmenyek/tamogatott-projektek/<id>`. The page does not show when it went online, so the publication date is unproven and the CSV keeps only leads of 30 days or more.
+
+**Counts.**
+- 7,429 of 23,987 national call notices quote a project number (31.0%).
+- 4,778 distinct numbers; 4,109 have a dated register page (TED had 666 and 573).
+- 669 could not be dated. 397 of those are TOP_PLUSZ numbers whose calls are missing from the register list download, so national hits are a floor.
+- 3,920 of the 4,109 matched numbers were never on TED.
+
+**Lead from decision to first national notice.**
+- All matched: n=4,109, median 513 d, 97.2% at 30 d or more, 102 negative.
+- Decisions since 2022-07-01: n=1,776, median 429 d, 94.1%.
+- Recovery plan: n=176, median 376 d. TOP_PLUSZ: n=2,109, median 467 d.
+- CPV 33/38: n=79, median 537 d.
+
+**Forward, list rows decided 2021-01-01 to 2025-06-30.**
+
+| cohort | N | TED | national | either | national-only |
+|---|---|---|---|---|---|
+| 2021-27 regional programmes | 11,185 | 182 | 2,002 | 2,139 | 1,957 (18 with CPV 33/38) |
+| of which public bodies | 4,527 | 148 | 1,919 | 2,035 | 1,887 |
+| recovery plan | 7,055 | 81 | 130 | 162 | 81 |
+| of which public bodies | 512 | 48 | 102 | 118 | 70 |
+
+- The project number was read for every row of every call that any notice quotes: 4,373 regional rows and 254 recovery-plan rows.
+- Best single calls: RRF-1.1.2-21 has 77 of 108 followed; TOP_PLUSZ-1.2.1-21-BO1 has 69 of 80.
+- Baseline, 5,872 dated projects decided 2022-01-01 to 2025-11-27: 770 with a national notice in the 365 days after the decision, 58 in the 365 days before. For the recovery plan alone it is 84 against 2.
+
+**CSV.** 7,163 rows, 4,037 numbers, 217 medical/lab.
+
+**Open predictions.** 744 public-body projects decided since 2025-07-01 with no notice yet: `/bulk2/runs/prompthack-viran/work/w3-codes-wide/natl2/data/hu/hu_open.csv`.
+
+**Worked examples.**
+1. Kétegyháza municipality, green spaces, `TOP_PLUSZ-1.3.2-23-GU1-2025-00010`.
+   - Signal: decision 2025-07-17, `https://www.palyazat.gov.hu/eredmenyek/tamogatott-projektek/3973230201`
+   - Tender: EKR002087722025, notice 18297/2025, 2025-11-10, `https://ekr.gov.hu/api/publikus/kozbeszerzesi-hirdetmenyek/8804705400155/dokumentum-letoltes` (116 d, not on TED)
+2. Paks municipality, school development, `TOP_PLUSZ-3.4.1-23-PA1-2025-00001`.
+   - Signal: decision 2025-05-30, `https://www.palyazat.gov.hu/eredmenyek/tamogatott-projektek/4085230201`
+   - Tender: EKR000673792026, 2026-06-24, `https://ekr.gov.hu/api/publikus/kozbeszerzesi-hirdetmenyek/8805402441051/dokumentum-letoltes` (390 d, not on TED)
+3. Szomolya municipality, primary health care (CPV 33), `TOP_PLUSZ-3.3.2-21-BO1-2022-00027`.
+   - Signal: decision 2022-12-21, `https://www.palyazat.gov.hu/eredmenyek/tamogatott-projektek/3588870201`
+   - Tender: EKR002106182024, 2024-12-05, `https://ekr.gov.hu/api/publikus/kozbeszerzesi-hirdetmenyek/8803797333339/dokumentum-letoltes` (715 d, not on TED)
+
+### Verification
+
+A final random sample of 10 CSV rows per country was re-fetched at both ends between 19:36 and 19:50 UTC.
+
+| country | tender end, code seen | signal end HTTP 200 |
+|---|---|---|
+| Bulgaria | 10 of 10 (2 needed a longer time-out on 5 MB answers) | 6 of 6 for registers B and C; 0 of 4 for register A (firewall) |
+| Poland | 10 of 10 | 10 of 10 |
+| Czechia | 10 of 10 | 10 of 10 |
+| Hungary | 10 of 10 | 10 of 10, number and decision date match |
+
+Hungary also had an earlier sample of 14 pairs, all correct at both ends.
+
+### What failed and why
+
+- **UMIS (2020.eufunds.bg):** firewall challenge or "Request Rejected" from every route tried, including its open-data API. Register A signal values are from the earlier lane's download today.
+- **Hungary, 669 undated numbers:** their calls are not in the register list files; the list API's filter does not support partial matching.
+- **Czechia, Tender arena:** pages need a browser, so only 46 were checked live.
+- **palyazat.gov.hu:** refused connections from one Fly machine after a fast burst; a fresh machine fetched 9,048 pages without trouble.
+
+### Files are in /bulk2/runs/prompthack-viran/work/w3-codes-wide/natl2
+
+- pairs.csv
+- data/notes.txt
+- data/final_sample.log
+- data/bg/join_out.txt
+- data/cz/join_out.txt
+- data/hu/join_out.txt
+- data/hu/base_out.txt
+- data/pl/out/pl_pairs.json
+- scripts/
+- img/
+
+
 ## Latin America: Peru, Brazil, Colombia, Chile, Mexico (parallel worker report)
 
 How far each pair was checked differs by country and is stated per row in the CSV: Chile and 61 Brazil pairs had both pages opened live; Colombia was read through the live open-data API; Peru and 600 Brazil pairs were read from the official bulk files downloaded on 28 Nov (the Peruvian portal pages refused every address we tried).
@@ -1347,7 +2030,7 @@ This register was opened late in the session and is less polished than the other
 - **Dominican Republic:** mirror 49 has none in 1,500 records; api.dgcp.gob.do does not resolve.
 - **Panama:** mirror 72 has none.
 - **Uruguay:** mirror 155 has none in 1,127 records.
-- **Argentina, Costa Rica:** not probed.
+- **Argentina, Costa Rica:** not probed in this pass; both were probed later and are dead (see the dead list at the top).
 
 ### Files
 
@@ -1848,3 +2531,625 @@ DEAD again today (checked 17:25 UTC): `pmgsytenders.gov.in/nicgep/app` redirects
 
 All under `/bulk2/runs/prompthack-viran/work/w3-codes-wide/world2/`: `pairs.csv` (3,203 rows), `report_raw.md`, `scripts/`, `data/ca|fl|nc|in|au/` (raw data, stats logs, `open_predictions_*.csv`), pictures `img/ca_shopp2022_p-242.png`, `img/fl_bsn_CO-10-28-26_p-01.png`, `img/in_stip2020_p-039.png`. Relative paths in this section (`data/...`) are under that directory.
 
+
+
+## Outside Europe, third pass: Guatemala and Rwanda (and nine dead ends)
+
+Two new registers are proven: Guatemala (13,116 pairs) and Rwanda (135 pairs). Everything else I probed is dead or blocked, with the exact reason below. All numbers were measured on 2026-11-28 (UTC) from data fetched that day; nothing is estimated. Finished at 19:58 UTC.
+
+### Status table
+
+| register | country | status | pairs | median lead | hit rate (forward) |
+|---|---|---|---|---|---|
+| SNIP project code (SEGEPLAN) → Guatecompras tender | Guatemala (GTM) | PROVEN | 13,116 (13,059 dated by the approval date, 57 by a Wayback snapshot) | 33 days, 54.1% at ≥30 d (approval-date tier); 57 days, 86% at ≥30 d (snapshot tier) | 4,412 of 5,613 = 78.6%; baselines 1,129 of 8,360 = 13.5% and 45 of 470 = 9.6% |
+| Umucyo procurement-plan line → Umucyo tender | Rwanda (RWA) | PROVEN on snapshots (small sample; the register shows no date) | 135 | 33 days, 53.3% at ≥30 d | 138 of 251 = 55.0%; no baseline built |
+| Tableau de bord des projets d'infrastructure → SEAO | Quebec, Canada | DEAD | 0 | - | - |
+| MIDEPLAN code → SICOP | Costa Rica | DEAD for a bulk join | 0 | - | - |
+| SNIPH / budget code → ONCAE | Honduras | DEAD | 0 | - | - |
+| BAPIN → COMPR.AR / CONTRAT.AR | Argentina | DEAD (not measurable today) | 0 | - | - |
+| DPWH programme → DPWH / PhilGEPS | Philippines | NOT PROVEN (blocked) | 0 | - | - |
+| SIRUP plan id → LPSE | Indonesia | DEAD from here | 0 | - | - |
+| NOCOPO budget project id | Nigeria | DEAD (no signal date) | 0 | - | - |
+| NeST plan → tender | Tanzania | DEAD (no shared id) | 0 | - | - |
+| Cartera de inversión → CompraNet | Mexico | no mirror found | 0 | - | - |
+| Korea, Taiwan, Kenya, South Africa | - | not probed in this pass (probed in the fourth pass below: dead or key required) | 0 | - | - |
+
+The Guatemala hit rate is for projects funded by the Development Councils and approved for one budget year only, 2021–2024. The Rwanda hit rate is for plan lines seen in 2020–2025 captures and not yet tendered that day.
+
+Files: `/bulk2/runs/prompthack-viran/work/w3-codes-wide/world3/` (`pairs.csv`, `data/gt/open_predictions_gt.csv` with 1,192 open Guatemala predictions, `scripts/`, `data/`, `img/`). Relative paths in this section are under that directory.
+
+### 1. Guatemala: SNIP project code → Guatecompras tender. PROVEN.
+
+#### What the trace is
+
+Every public investment project in Guatemala must be registered in the national public investment system (SNIP), run by the planning secretariat SEGEPLAN. The project gets a SNIP code (5 or 6 digits) and, for each budget year, a dated technical opinion (approved, pending, rejected). After approval, the Development Councils and municipalities tender the works on Guatecompras. The tender attaches the project's SNIP slip as a document typed "Boleta de SNIP". So the approval sits in an open register weeks before the tender.
+
+#### Issuer and where it is public
+
+- **Signal register (SEGEPLAN, SNIP):** live listing at https://apps.snip.gt/snipgt/Views/listado.
+  - It is an ASP.NET form needing two postbacks, with filters for budget year, department and technical opinion. The big departments answer HTTP 500 unless also split by project type 1/2/3.
+  - Columns: SNIP code, project name, department, municipality, NOG(s), institution (funder), executing unit, sector, technical opinion with its date (for example "A17/06/2025"), status, dates, amounts, progress.
+  - I pulled all 154 combinations (7 budget years 2020–2026 × 22 departments, opinion = approved): 126,387 rows, 91,694 distinct projects. Raw pages and parsed CSVs are in `.../world3/data/gt/snipgt/`.
+- **Older public views of the same register:**
+  - project page `https://sistemas.segeplan.gob.gt/guest/SNPPKG$PL_PROYECTOS.INFORMACION?prmIdSnip={code}`
+  - list pages `SNPPKG$PL_TERRITORIAL.PROYECTOS`, `SNPPKG$PL_PRIORIDADES.PROYECTOS`, `SNPPKG$PL_PROYECTOS.LISTADO`
+  - These answer 403 (WAF) to this box and the home IP today, but the Wayback Machine holds dated captures.
+- **Tender side (Guatecompras, Ministry of Finance):** official open bulk at https://ocds.guatecompras.gt/files.
+  - One file per month at `https://ocds.guatecompras.gt/file/json/{year}/{month}`, checksum at `https://ocds.guatecompras.gt/file/sha/{year}/{month}`.
+  - I downloaded all 83 monthly files, 2020-01 to 2026-11, today. Tender id = NOG.
+  - The human tender page `https://www.guatecompras.gt/concursos/consultaConcurso.aspx?nog={NOG}&o=5` is behind a Cloudflare bot check. The tender end was therefore verified in the official bulk files, not on that page.
+- **Identifier shapes:** SNIP code `(?<!\d)\d{5,6}(?!\d)` (values seen 30000 to 400000); NOG `\d{7,8}`.
+
+#### How the signal date is known (two tiers, kept apart in pairs.csv)
+
+- **Tier A (13,059 pairs):** the date printed in the register's technical-opinion column. It is the approval date, not a proven publication date: the listing has no "published on" field and I have no snapshot for these rows.
+  - The listing shows only the latest approval on record. Example SNIP 281254: today's listing shows 2025-05-20, while a Wayback capture of its project page lists 2026 | 20/05/2025, 2025 | 13/06/2024, 2024 | 07/12/2023, 2023 | 22/12/2022.
+  - This overwriting removes true pairs (tender after the first approval but before the latest); it cannot create false ones.
+- **Tier W (57 pairs):** the date of the first Wayback capture whose page shows the SNIP code, so proven public that day.
+  - Sources: municipality and national-priority list pages (41 pairs), a project listing query (9), the georeferencing map of 2025-08-01 (4), project pages (3).
+  - I kept only projects with no linked tender on or before the capture date.
+
+#### How signal and tender are joined (link_type column)
+
+| link | what it is | links | pairs |
+|---|---|---|---|
+| L1, exact identifier | the register row lists the project's NOG(s) | 5,720 (5,335 projects; 4,798 found in the 2020–2026 tender files) | 1,170 |
+| L2, exact identifier | the SNIP code is in the file name of the tender's Boleta de SNIP | 3,223 (3,059 found in the register, 2,924 with an identical title) | 1,117 |
+| L3, one-sentence rule | see below | 34,120 | 10,829 |
+
+The L3 rule: the tender title is identical (upper case, accents and punctuation removed) to a SNIP project name that is unique in the register and longer than 25 characters, the buyer is the SNIP executing unit, and the tender attaches a Boleta de SNIP. Its precision against the file-name codes, where both exist, is 2,654 of 2,714 = 97.8%.
+
+#### (1) How many tenders quote the identifier
+
+- All Guatecompras tenders 2020-01 to 2026-11: 1,832,161.
+- Works tenders: 49,089, of which 37,049 attach a Boleta de SNIP.
+- Tenders with a boleta, any category: 39,888. Linked to a register project: 35,139 = 88.1% (6,338 by exact identifier, the rest by the title rule).
+- Register projects with at least one linked tender: 34,570 of 91,694.
+
+| year | works with boleta / all works | linked / with boleta (any category) |
+|---|---|---|
+| 2020 | 4,114 / 5,697 | 3,861 / 4,439 |
+| 2021 | 4,732 / 6,451 | 4,478 / 5,140 |
+| 2022 | 5,041 / 7,452 | 4,828 / 5,454 |
+| 2023 | 5,512 / 7,345 | 5,246 / 5,996 |
+| 2024 | 5,175 / 6,941 | 4,987 / 5,540 |
+| 2025 | 7,070 / 8,637 | 6,784 / 7,560 |
+| 2026 | 5,405 / 6,566 | 4,955 / 5,759 |
+
+#### (2) Lead
+
+- The approval date on record comes before the first linked tender in 13,079 of the 34,570 linked projects. In 21,491 it does not, because the listing shows only the latest approval and many tenders are published before it.
+- **Tier A, n = 13,079:** median 33 days, quartiles 16 and 59, 54.1% at ≥30 days, 13.8% at ≥90 days. pairs.csv holds 13,059 of them under the approval-date source; the other 20 appear as snapshot pairs instead.
+- **Exact-identifier subset, n = 2,281:** median 33 days, 53.1% at ≥30 days.
+- **Tier W, n = 57:** median 57 days, 86% at ≥30 days, range 1 to 580.
+
+| year of tender | n | median lead (days) |
+|---|---|---|
+| 2020 | 2,055 | 34 |
+| 2021 | 2,495 | 37 |
+| 2022 | 2,537 | 34 |
+| 2023 | 1,110 | 40 |
+| 2024 | 1,140 | 29 |
+| 2025 | 900 | 23 |
+| 2026 | 2,842 | 28 |
+
+| funder | projects | linked | approval first | median lead | ≥30 days |
+|---|---|---|---|---|---|
+| Development Councils | 26,365 | 20,554 | 10,153 | 34 | 56.1% |
+| Municipalities (own funds) | 63,641 | 13,443 | 2,865 | 26 | 46.5% |
+| Central government | 1,688 | 573 | 61 | 97 | 88.5% |
+
+#### (3) Forward hit rate
+
+The cohort is Development Council projects that appear in the approved list of exactly one budget year, so the date cannot have been overwritten.
+
+| budget year | followed by a tender / approvals | share |
+|---|---|---|
+| 2020 | 1,025 / 1,580 | 64.9% |
+| 2021 | 1,278 / 1,599 | 79.9% |
+| 2022 | 1,702 / 2,119 | 80.3% |
+| 2023 | 716 / 923 | 77.6% |
+| 2024 | 716 / 972 | 73.7% |
+| 2025 | 177 / 313 | 56.5% |
+| 2026 | 2,507 / 4,680 | 53.6% (not old enough yet) |
+
+Pooled 2021–2024, N = 5,613 approvals:
+- 4,412 (78.6%) were followed by a linked tender published after the approval date; 3,983 (71.0%) within 90 days.
+- 348 had their tender on or before the approval date on record; 853 had no linked tender.
+- Median lead 35 days, 58.9% at ≥30 days.
+
+As seen at the time (snapshot cohorts):
+
+| list captured | codes | already tendered | tendered only after | not linked |
+|---|---|---|---|---|
+| Jutiapa municipality, budget year 2025, captured 2025-04-24 | 43 | 16 | 22 | 5 |
+| Baja Verapaz, budget year 2022, first captured 2022-09-26 | 290 | 119 | 17 | 154 |
+| Budget year 2021 lists, captured 2021-09-24 | 326 | 86 | 1 | 239 |
+
+Late-in-year captures catch little because most tenders are already out. The April capture is the realistic case: 22 of the 27 still-open codes were tendered afterwards.
+
+#### (4) Baselines
+
+- **Municipal own-funded works projects** (names starting CONSTRUCCION / MEJORAMIENTO / AMPLIACION / REPOSICION), one budget year only, 2021–2024: 1,129 of 8,360 = 13.5% were followed by a linked tender after the approval (12.1% to 15.4% per year). 3,802 had the tender on or before the date; 3,429 had no link.
+- **Projects with a "pending requirements" opinion** (budget year 2025 lists): 45 of 470 = 9.6% had a title-rule tender after the opinion date.
+- **Rejected projects:** 0 of 14.
+
+An approved Development Council project is followed by a tender about six times as often as a municipal own-funded one and eight times as often as a not-yet-approved one.
+
+#### Verification done today
+
+- Every tender end in the 13,116 Guatemala rows was matched by NOG and identical publication date in the official monthly files downloaded today (18:26 to 18:32 UTC). 12,914 of the Tier A tenders show the Boleta de SNIP document flag there.
+- A seeded random sample of 22 pairs was re-checked live, one call at a time, and 22 of 22 passed:
+  - **Tier W, 8 of 8:** the Wayback capture returned HTTP 200 and shows the code; the live checksum of the official monthly file equals my copy; the NOG was found with the same date.
+  - **Tier A, 14 of 14:** the live SNIP listing, re-queried between 19:09 and 19:57 UTC, shows the code with an identical approval date; checksum equal; NOG and date found. The live listing took up to 17 minutes per query today.
+  - Results are in `data/gt/verify_sample_part1.jsonl`, `verify_sample_part2.jsonl` and `verify_sample_w.jsonl`.
+- All Tier A signal ends come from listing pages fetched today (the fetch time is in each row's `signal_url_status`). All 57 Tier W captures were fetched from Wayback today.
+
+#### Worked examples (both links)
+
+1. **Medical, snapshot-proven: SNIP 317276 "CONSTRUCCION HEMOCENTRO DE GUATEMALA" (Ministry of Health).** Lead 162 days; the register row lists this NOG.
+   - Signal: seen 2025-11-17 on the national-priority list, `https://web.archive.org/web/20251117202936/https://sistemas.segeplan.gob.gt/guest/SNPPKG$PL_PRIORIDADES.PROYECTOS?prmEjercicio=2023&prmIdPND=2&prmIdMED=1&prmResultadoEval=A`
+   - Tender: NOG 30192722 (consultancy for the pre-investment study of the blood centre), published 2026-04-28, `https://www.guatecompras.gt/concursos/consultaConcurso.aspx?nog=30192722&o=5`; record in `https://ocds.guatecompras.gt/file/json/2026/4`
+2. **Snapshot-proven, municipal water system: SNIP 330982, drinking-water system with well, El Cuje, Jutiapa.** Lead 77 days; title rule.
+   - Signal: seen 2025-04-24, `https://web.archive.org/web/20250424142409/https://sistemas.segeplan.gob.gt/guest/SNPPKG$PL_TERRITORIAL.PROYECTOS?prmEjercicio=2025&prmIdDepartamento=2200&prmIdMunicipio=2201`
+   - Tender: NOG 26966956 by MUNICIPALIDAD DE JUTIAPA, published 2025-07-10, `https://www.guatecompras.gt/concursos/consultaConcurso.aspx?nog=26966956&o=5`; record in `https://ocds.guatecompras.gt/file/json/2025/7`
+3. **Snapshot-proven, long lead: SNIP 355368, wastewater treatment plant, San Sebastian, Retalhuleu.** Lead 287 days; the approval on record is 2026-01-27, seven days before the tender.
+   - Signal: seen 2025-04-22, `https://web.archive.org/web/20250422234144/https://sistemas.segeplan.gob.gt/guest/SNPPKG$PL_PROYECTOS.LISTADO?prmIdSnip=&prmIdDepartamento=0&prmIdMunicipio=0&prmIdUEjecutora=0&prmNombre=planta+de+tratamiento&prmIdEntidad=0&prmDictamen=&prmReturn=BUSQUEDA&prmIdFuncion=0`
+   - Tender: NOG 29207932, published 2026-02-03, `https://www.guatecompras.gt/concursos/consultaConcurso.aspx?nog=29207932&o=5`; record in `https://ocds.guatecompras.gt/file/json/2026/2`
+4. **Approval-date tier, exact code: SNIP 357904, drinking-water system Nim Ja, Totonicapan.** Lead 40 days; SNIP code in the boleta file name.
+   - Signal: approval dated 2026-09-23 in `https://apps.snip.gt/snipgt/Views/listado` (budget year 2026, department 800, opinion approved; fetched 2026-11-28T18:33:56Z)
+   - Tender: NOG 32458487 by MUNICIPALIDAD DE TOTONICAPAN, published 2026-11-02, `https://www.guatecompras.gt/concursos/consultaConcurso.aspx?nog=32458487&o=5`; record in `https://ocds.guatecompras.gt/file/json/2026/11`
+5. **Medical, approval-date tier, exact code: SNIP 358432, health post, Aldea Canamixtoj, San Antonio Ilotenango.** Lead 158 days.
+   - Signal: approval dated 2025-11-07 (same listing, department 1400; fetched 2026-11-28T18:35:09Z)
+   - Tender: NOG 29480086, published 2026-04-14, `https://www.guatecompras.gt/concursos/consultaConcurso.aspx?nog=29480086&o=5`; record in `https://ocds.guatecompras.gt/file/json/2026/4`
+
+#### Medical rows
+
+289 of the 13,116 Guatemala pairs are health facilities by name (hospital, health centre, health post, permanent care centre, blood centre and similar); 3 of them are snapshot-proven. The flag is a name test. I removed streets, cemeteries and community centres that the register files under the health sector. These are building works, not instruments.
+
+#### Open predictions
+
+1,192 Development Council projects have an approval dated 2026-07-01 to 2026-11-27 and no linked tender yet. 18 match a health keyword, and some of those are access roads. The historical rate for this kind of project is 71% tendered within 90 days.
+
+| SNIP | approved | executing unit | object | amount |
+|---|---|---|---|---|
+| 357951 | 2026-10-09 | MUNICIPALIDAD DE QUETZALTENANGO | water system | Q15,393,878 |
+| 358112 | 2026-10-05 | MUNICIPALIDAD DE MORALES | solid-waste treatment | Q15,000,000 |
+| 375531 | 2026-11-09 | MUNICIPALIDAD DE CAHABON | street | Q13,500,000 |
+| 374068 | 2026-10-02 | SAN JOSE ACATEMPA | - | Q12,500,000 |
+| 377977 | 2026-10-23 | CUILAPA | - | Q11,001,000 |
+| 371585 (health) | 2026-11-10 | MUNICIPALIDAD DE FRAIJANES | extension of a permanent care centre | Q3,000,000 |
+| 355338 (health) | 2026-10-29 | MUNICIPALIDAD DE SAN PEDRO PINULA | health-centre improvement | Q2,000,000 |
+
+#### What limits the claim
+
+- The register has no registration or publication date. Tier A rests on the approval date; proven-public dates exist only for the 57 snapshot pairs.
+- The listing overwrites the approval date on re-approval, so 21,491 linked projects show the tender on or before the date on record. This is why the hit rate is measured on single-year cohorts.
+- My tender files start in 2020, so for older multi-year projects the first linked tender I see may not be the first ever.
+- The project page with the full dated opinion history is WAF-blocked from here. With access to it the overwrite problem would disappear.
+- The georeferencing map capture (2025-08-01) lists budget-year-2020 projects only and gave 4 pairs.
+
+### 2. Rwanda: Umucyo procurement-plan line → Umucyo tender. PROVEN on snapshots, small sample.
+
+#### What the trace is
+
+Every procuring entity in Rwanda enters its annual procurement plan in the national e-procurement system Umucyo, run by the Rwanda Public Procurement Authority (RPPA). Each plan line gets a number such as P000069/2024/2025/HUYE (running number / financial year / entity abbreviation). The tender's open-contracting record carries that line number in `planning.budget.projectID`, written with the entity code instead (P000069/2024/2025/4700000000). This is a plan register rather than a funding register, so it is a weaker cousin of Route A, but the identifier is real.
+
+#### Where it is public
+
+- **Signal:** public plan list at `https://www.umucyo.gov.rw/eb/bpp/selectPageProcurementPlan.do?menuId=EB01010100&leftTopFlag=t`.
+  - No login; 10 lines per page; 83,130 plan lines counted on the live list today.
+  - Columns: financial year, plan number, tender type, title, source of funds, method. The list shows no date.
+  - Identifier shape: `P\d{6}/\d{4}/\d{4}/.+`
+- **Tender, live notice page:** `https://www.umucyo.gov.rw/eb/bav/getInvitInfoForGeneralUser.do?tendReferNo={tender number}&tendStageCd=O`. The tender number looks like 000001/G/NCB/2024/2025/4700000000; the page prints it with the entity abbreviation, e.g. 000001/G/NCB/2024/2025/HUYE.
+- **Tender, bulk:** RPPA portal https://ocds.umucyo.gov.rw/ (monthly files at `/opendata/api/v1/ui/data_set/download?year=2024&month_file=09-September-json.zip`). Its copy in the OCP Data Registry is `https://data.open-contracting.org/en/publication/145/download?name=full.jsonl.gz`, downloaded today: 49,630 tenders, tender start dates up to 2026-05-01.
+
+#### How the signal date is known
+
+Only from the Wayback Machine. There are 39 dated captures of the plan list between 2020-10-01 and 2026-09-13, each showing 10 plan lines, 310 distinct lines in all. The capture date proves the line was public that day. All 39 captures were fetched today (`data/rw/wb/o/`).
+
+#### How joined
+
+Rule: the tender has the same plan number and financial year (for example P000069/2024/2025) and its description is identical to the plan-line title. The entity is written as its abbreviation in the public list and as its code in the open data. On the live notice pages, the notice's entity abbreviation equals the plan-line suffix in 122 of 124 fetched notices.
+
+#### The numbers
+
+1. **Tenders quoting the identifier:** 49,296 of 49,630 tender records (99.3%) carry a plan-line number. By financial year it is essentially all of them (2024/2025: 5,217 of 5,220; 2025/2026: 4,205 of 4,214).
+2. **Lead:** 143 plan lines had their tender start after the capture date.
+   - I dropped 8 with a lead under 3 days, because in the official monthly files the first tender release is dated 0 to 2 days before the stated start date (4 tenders checked).
+   - 135 pairs remain: median 33 days, 53.3% at ≥30 days, range 3 to 334; 119 have a lead of 7 days or more.
+   - Tender date = `tender.tenderPeriod.startDate` in the open data.
+3. **Forward hit rate, as seen at the time, captures 2020–2025:** 280 plan lines.
+   - 29 were already tendered on the capture day.
+   - Of the other 251, 138 (55.0%) were followed by a tender with the same number and title: 100 within 90 days, 126 within 180 days. 111 had none; 2 had a tender without a start date.
+   - Loosening the rule to "same number and same buyer" changes nothing material (138 after, 109 none).
+   - The 2026 captures (30 lines) are not measurable: the open-data copy ends at 2026-05-01.
+4. **Baseline:** none built.
+
+| capture year | tendered after / lines seen |
+|---|---|
+| 2020 | 10 / 20 |
+| 2021 | 31 / 60 |
+| 2022 | 19 / 50 |
+| 2023 | 23 / 40 |
+| 2024 | 27 / 50 |
+| 2025 | 28 / 60 |
+
+#### Verification done today
+
+- **Signal end:** all 39 captures fetched today from Wayback (through Fly), with the plan line seen in each.
+- **Tender end:** I fetched the live Umucyo notice page for every pair, one light call each (`data/rw/rw_tn_box.jsonl`).
+  - 124 of 135 returned HTTP 200 with the matching notice number; these are marked "yes, fetched today".
+  - 11 returned HTTP 500 and are marked "not checked"; their tender data come from the OCP copy downloaded today.
+- **Official monthly files:** three tenders were also checked in the RPPA files for 2021-06, 2022-06 and 2025-01 (`data/rw/official/`). Each has tender releases with the same start date and the same plan-line number. Two more downloads were cut off by the timeout.
+- **The RPPA API was not usable today:** `/releases/?ocid=`, `/ui/releases/search_by_ocid` and `/releases/all` all answered HTTP 500, the monthly files download at about 12 KB/s from this box, and the host does not resolve from Fly.
+
+#### Worked examples (both links)
+
+1. **Medical: plan line P000152/2022/2023/RBC "Maintenance And Repairs Ventilators" (Rwanda Biomedical Centre).** Lead 113 days. The same capture also gave anesthesia machines (113 days) and monitoring systems (142 days).
+   - Signal: on the public list 2023-02-05, `https://web.archive.org/web/20230205143539/https://www.umucyo.gov.rw/eb/bpp/selectPageProcurementPlan.do?menuId=EB01010100&leftTopFlag=t`
+   - Tender: 000020/NC/NCB/2022/2023/1605000000, start 2023-05-29, `https://www.umucyo.gov.rw/eb/bav/getInvitInfoForGeneralUser.do?tendReferNo=000020%2FNC%2FNCB%2F2022%2F2023%2F1605000000&tendStageCd=O`
+2. **Laboratory: plan line P000064/2024/2025/RFL "Acquisition of reagents for Next-Generation Sequencing (NGS) equipment" (Rwanda Forensic Institute).** Lead 101 days.
+   - Signal: on the list 2025-05-13, `https://web.archive.org/web/20250513165131/https://www.umucyo.gov.rw/eb/bpp/selectPageProcurementPlan.do?menuId=EB01010100&leftTopFlag=t`
+   - Tender: 000003/G/SS/2024/2025/1305000000, start 2025-08-22, `https://www.umucyo.gov.rw/eb/bav/getInvitInfoForGeneralUser.do?tendReferNo=000003%2FG%2FSS%2F2024%2F2025%2F1305000000&tendStageCd=O`
+3. **Works: plan line P000001/2021/2022/Rwamagana, chip-seal road Karangara – Gishari Flower Park (13.9 km).** Lead 217 days. Its supervision contract (plan line P000002) followed on 2022-03-02, 262 days.
+   - Signal: on the list 2021-06-13, `https://web.archive.org/web/20210613085421/https://www.umucyo.gov.rw/eb/bpp/selectPageProcurementPlan.do?menuId=EB01010100&leftTopFlag=t`
+   - Tender: 000002/W/ICB/2021/2022/4600000000, start 2022-01-16, `https://www.umucyo.gov.rw/eb/bav/getInvitInfoForGeneralUser.do?tendReferNo=000002%2FW%2FICB%2F2021%2F2022%2F4600000000&tendStageCd=O`
+
+#### Medical rows
+
+22 of the 135 pairs are flagged: the buyer is a hospital or the biomedical centre, or the object names medical, laboratory, reagent or drug items. The real instrument cases are:
+- ventilator, anesthesia-machine and patient-monitor maintenance (RBC)
+- NGS reagents (forensic institute)
+- spectrophotometer reagents
+- autoclave installation
+- incinerator maintenance
+
+Several flagged rows are hospitals buying chairs or food.
+
+#### Open predictions
+
+The live list fetched today at 18:10 UTC (`img/live_20261128T1810Z_rwanda_plan_list.html`) shows ten new plan lines of the Rwanda Correctional Service for 2026/2027, P000149 to P000158/2026/2027/rcs. None of them can have a tender in my data yet. They cover three prison building works (Nyamasheke, Nyarugenge, Nyanza), a cadet classroom, training consumables for TVET centres, pesticide for fumigation, a feasibility-study revision and a strategic-plan update.
+
+#### What limits the claim
+
+- The register has no date field. The dated signal exists only because the Wayback Machine captured page one 39 times, which covers 310 of 83,130 plan lines. To use this live you would poll the list daily and date the lines yourself.
+- The join is a rule (number + year + identical title), not a single shared string, because the public list and the open data write the entity differently.
+- A 55% forward hit rate is modest, and there is no baseline.
+
+### 3. Dead or not proven (exact reasons)
+
+- **Quebec (Canada), DEAD:** the Treasury Board's infrastructure project dashboard has dated CSV snapshots on donneesquebec.ca. Its project number (`no_projet`, a short internal number such as 247) is not quoted anywhere in SEAO: the SEAO open-contracting file for 2025 (58,670 records) has no planning block and no project-number field. Transport ministry tenders carry a dossier number (for example 6403-24-0002) that is created at procurement.
+- **Costa Rica, DEAD for a bulk join:** SICOP contract request pages (`CE_SCJ_GSQ003_C.jsp?contract_req_no=SC202006000736`) show the MIDEPLAN code only inside an attached PDF ("Comprobante codigo MIDEPLAN.pdf"). There is no structured field.
+- **Honduras, DEAD:** in the ONCAE open-contracting data for 2025, `planning.budget.id` is the tender's own id (for example 0rw5YG-13-RDSA-2025-1). The finance ministry's data has budget-structure numbers but no SNIPH or project-bank code.
+- **Argentina, DEAD (not measurable today):** the public-works open dataset (`mapainversiones.obraspublicas.gob.ar/opendata/dataset_mop.csv`, 7,285 rows, last modified 2025-05-05) has a "codigobapin" column whose values are small integers (10, 13, 14). It has years only and no procurement process number. datos.gob.ar answered 500/502.
+- **Philippines, NOT PROVEN:** the DPWH contract id (for example 26OH0037) is created at procurement and doubles as the "project identification number". I found no earlier dated register, and dpwh.gov.ph returns ~950-byte shell pages to this box.
+- **Indonesia, DEAD from here:** sirup.lkpp.go.id and the LPSE hosts time out from the box and the home IP; data.inaproc.id and spse.inaproc.id answer 403. The ICW open-contracting file for 2024 has no planning block.
+- **Nigeria (NOCOPO), DEAD (no signal date):** 97,557 of 98,866 records carry `planning.budget.projectID`, but only compiled records are published, so the planning date is lost once a tender exists. nocopo.bpp.gov.ng was unreachable.
+- **Tanzania (NeST), DEAD:** the 2025 file has 258,770 planning-only records and 342,747 tender records, but no shared id between the plan uuid and the tender number.
+- **Mexico:** no mirror found.
+- **Korea, Taiwan, Kenya, South Africa:** not probed in this pass; see the fourth pass below.
+
+
+## Outside Europe, fourth pass: Colombia nation-wide (royalties and science approvals), Zambia, Brazil public works
+
+Three registers give usable pairs and one is partial: `pairs.csv` now holds 5,610 rows (Colombia 1,902, Brazil 673, Zambia 3,035), all with lead > 0 and the 18 required columns. Every number below comes from data fetched today.
+
+| Register | Country | Status | Pairs in pairs.csv | Median lead | Forward hit rate |
+|---|---|---|---|---|---|
+| SGR approvals by regional OCADs and OCAD Paz (DNP), BPIN → SECOP II | COL | PROVEN (publication day proven for part) | 535 competitive (3,563 measured) | 152 d in csv; 81 d all pairs; 95 d first process per BPIN | 208/523 approvals 2022–2024 (regional OCADs 102/149); baseline 1/830 |
+| SGR science OCAD (Minciencias), BPIN → SECOP II | COL | PROVEN (signal date proven by server date; tender end is mostly purchase records) | 1,367 (31,365 measured) | 742 d in csv; 253 d first process per BPIN | 2022 cohort 177/186 (155 within 365 d); baseline 4/29 |
+| ZPPA annual procurement plans → e-GP tenders (ZPPA OCDS) | ZMB | PROVEN at plan-line level (object wording is loose) | 3,035 first tender per plan line (7,315 measured) | 61 d in csv; 81 d all pairs | 3,035/18,826 lines in under 5 months; due lines 1,748/9,078; not-yet-due baseline 401/4,881 |
+| Obrasgov/CIPI project register → PNCP / Compras.gov.br | BRA | PARTIAL | 673 competitive | 240 d for the rows; median over all links is −41 d | Only 31.5% of linked tenders come after registration; forward lower bound 128/17,705 for 2024 |
+| Moldova MTender, Korea order plans, Kazakhstan plans, Ghana, Uganda, Kenya, South Africa, Liberia, Taiwan, Thailand BMA, Nigeria states, Kyrgyzstan, Georgia, others | — | DEAD (reasons in section 5) | 0 | — | — |
+
+Shared limits on the evidence:
+- **Colombia tender pages:** SECOP II notice pages return a reCAPTCHA page, so tender ends were checked through the datos.gov.co API, not the human page.
+- **Zambia tender pages:** closed tender pages redirect to a login, so tender ends were checked in ZPPA's official OCDS file.
+- **Brazil:** the tender notice does not carry the project id; the join is a three-hop chain built after the fact, and the registration date is not proven to be the public date.
+- **Medical/lab flags** are keyword flags, not hand-checked.
+
+### 1. Colombia: SGR approvals by regional OCADs and OCAD Paz → SECOP II
+
+**Trace.** A royalties-funded project gets a BPIN code (13–14 digits, roughly `^20\d{11,12}$`). A regional OCAD or OCAD Paz approves it in a numbered, dated agreement. The executing entity then publishes SECOP II processes that carry the same BPIN.
+
+**Issuer and where public.**
+- Departamento Nacional de Planeación, as SGR technical secretariat.
+- Bases of approved projects (xlsx) on colaboracion.dnp.gov.co, linked from https://www.sgr.gov.co and https://2025.sgr.gov.co, one per OCAD (e.g. `.../OCAD-Regional/caribe/proyectos-aprobados-ocad-regional-caribe-2026-10-09.xlsx`, `.../Convocatorias/base-proyectos-aprobados-sesion-ocad-paz-12-08-2026.xlsx`).
+- Per-session agreement PDFs linked from the seven session pages (e.g. https://2025.sgr.gov.co/Inversión/OCADPAZ/SesionesOCADPAZ.aspx); 277 agreement links fetched.
+
+**How the date is known.**
+- Tier B: "Fecha del Acuerdo" in the base, which is an approval date; the publication day is unproven.
+- Tier A: the HTTP Last-Modified date of the agreement PDF that names the BPIN. For 185 approved BPIN this server date is a median 1 day after the agreement date, and 171/185 fall within 7 days.
+- Some PDFs naming a BPIN are later adjustments, not the approval; 21 pairs whose only dated document came after the tender were dropped.
+
+**Join.** datos.gov.co dataset `d9na-abhe` ("BPIN por Proceso": codigo_bpin → id_portafolio) to `p6dx-8zbt` (Procesos: fecha_de_publicacion_del, modality, urlproceso).
+
+**Numbers.**
+- Signals: 1,839 approved BPIN with a date (OCAD Paz 1,584; six regional OCADs 255).
+- Tenders quoting the code: 477 approved BPIN have SECOP II links. The whole link table has 2,602,016 rows and 82,446 distinct BPIN, against 9,093,716 process rows.
+- 3,575 dated links, 12 on or before approval, leaving 3,563 pairs.
+
+| Subset | n | Median lead | Share ≥30 d |
+|---|---|---|---|
+| All pairs | 3,563 | 81 d | 71.0% |
+| Competitive pairs | 545 | 156 d | 86.6% |
+| First process per BPIN | 467 | 95 d (p25 47, p75 161) | 85.4% |
+| First competitive per BPIN | 204 | 108 d | 83.8% |
+| Tier A, all | 844 | 70 d | 74.8% |
+| Tier A, competitive | 119 | 130 d | 94.1% |
+| Tier A, first competitive per BPIN | 71 | 107 d | 93.0% |
+
+- **Forward, approvals 2022–2024:** 208/523 have any SECOP II process (195 within 365 d; 115 competitive). Regional OCADs: 102/149 (65 competitive). OCAD Paz: 106/374.
+- **Forward by year:** 2022 46/144, 2023 76/164, 2024 86/215, 2025 H1 14/23.
+- **Baseline:** projects that entered but were not approved: 1/830 have any SECOP II process; OCAD Paz eligible-not-approved 0/736.
+- **Verification:** all 3,563 tender dates re-fetched by id at 20:55 UTC, 3,563/3,563 match. Agreement PDFs and xlsx bases returned HTTP 200 today.
+
+**pairs.csv rows.** 535 competitive-modality rows: 119 tier A and 416 tier B (the note column says which). Median 152 d, 86.2% ≥30 d, 200 BPIN, 61 flagged medical/lab. 95 of the 535 come from one project (a genomics lab, BPIN 2021000050015).
+
+**Worked examples.**
+1. BPIN 2022854100011, OCAD Paz Acuerdo 82, approved 2025-09-16.
+   - Signal: https://colaboracion.dnp.gov.co/CDT/Sistema%20General%20de%20las%20Regalas%20SGR/OCAD/acuerdo-sesion-82-ocad-paz.pdf (Last-Modified 17 Sep 2025).
+   - Tender: Municipio de Tauramena, licitación pública de obra CO1.REQ.10215495, published 2026-02-26, 162 d. https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10073578
+2. BPIN 20211301010931, OCAD Paz Acuerdo 79, approved 2025-04-16.
+   - Signal: https://colaboracion.dnp.gov.co/CDT/Sistema%20General%20de%20las%20Regalas%20SGR/OCAD/acuerdo-sesion-79-ocad-paz.pdf (Last-Modified 16 Apr 2025).
+   - Tender: Alcaldía de Mocoa, licitación pública de obra CO1.REQ.9011039, 2025-10-01, 168 d. https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.8876247
+3. Medical: BPIN 2022000060023, new hospital San Juan Bautista (Chaparral), approved 2022-12-29.
+   - Signal: Acuerdo 19 OCAD Centro Sur, a value adjustment, https://colaboracion.dnp.gov.co/CDT/Sistema%20General%20de%20las%20Regalas%20SGR/OCAD/Regional/Acuerdo_sesion_19_OCAD_Regional_Centro_Sur.pdf (Last-Modified 17 Feb 2025).
+   - Tender: construction tender CO1.REQ.8112136, 2025-04-10, 52 d after that document; the object quotes "CÓDIGO BPIN 2022000060023". https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.7989034
+
+**Open predictions.** `data/co_sgr_open_predictions.csv`: 246 approvals since 2025-07-01 with no SECOP II process yet.
+
+**What failed inside Colombia.**
+- DNP datasets `cf9k-55fw` and `mzgh-shtp` have no date.
+- The MapaInversiones open-data page returns an error page.
+- maparegalias.sgr.gov.co does not resolve.
+- Wayback has only a few October 2026 captures of the bases.
+
+### 2. Colombia: SGR science OCAD (Minciencias) → SECOP II
+
+**Trace.** The science, technology and innovation OCAD approves projects in numbered agreements that list each BPIN (shape `^20\d{2}0001\d{5}$`). The executors, mostly universities, then buy lab equipment, reagents and services in SECOP II under the same BPIN.
+
+**Issuer and where public.**
+- Minciencias, index page https://minciencias.gov.co/sgr/ocad_fctei (2 pages).
+- 89 agreement and matrix documents for 2021–2026 fetched, all HTTP 200 with Last-Modified.
+- Matrix of approved projects: https://minciencias.gov.co/sites/default/files/upload/reportes/matriz_de_proyectos_aprobados_ocad_ctei_corte_2026_10_31_a_publicar.xlsx (2,786 rows, 1,295 distinct BPIN since 2012).
+
+**How the date is known.** Signal date is the HTTP Last-Modified of the approval PDF that names the BPIN. For the 467 BPIN with such a PDF, this is a median 2 days after the agreement date (max 6). Nine further BPIN have only the agreement date.
+
+**Join.** Same two datos.gov.co datasets as section 1.
+
+**Numbers.**
+- 476 approved BPIN since 2021 used as signals; 422 have SECOP II links.
+- 31,442 dated links, only 1 on or before the signal date.
+- 31,365 pairs: median 761 d, 100% ≥30 d (minimum 28 d).
+- By modality: special-regime contracting 23,646; direct contracting 7,618; competitive 95.
+
+| Subset | n | Median lead |
+|---|---|---|
+| Goods purchases | 3,916 | 719 d |
+| Competitive tenders | 95 | 543 d |
+| Lab/medical goods | 1,288 | 755 d |
+| First process per BPIN | 417 | 253 d |
+| First goods purchase per BPIN | 243 | 351 d |
+| First lab/medical goods purchase per BPIN | 121 | 457 d |
+
+Forward, by year of the agreement PDF:
+
+| Year | N | Any process | Within 365 d | Goods | Lab/medical goods |
+|---|---|---|---|---|---|
+| 2021 | 211 | 179 | 75 | 89 | 44 |
+| 2022 | 186 | 177 | 155 | 116 | 55 |
+| 2023 | 21 | 20 | 18 | 16 | 9 |
+| 2024 | 9 | 8 | 8 | 3 | 1 |
+| 2025 | 39 | 33 | 30 | 19 | 12 |
+
+SECOP II BPIN links only start in 2022, which depresses the 2021 "within 365 d" figure.
+
+- **Baseline:** of 29 disapproved BPIN looked up, 4 have any SECOP II link.
+- **Caveat:** most processes are special-regime purchase records of universities, often published at or after award. Read them as "the purchase came"; only 95 are open competitive tenders.
+- **Verification:** 1,367/1,367 tender dates re-fetched by id at 21:37 UTC match; 3 PDFs re-opened, HTTP 200, BPIN text seen.
+
+**pairs.csv rows.** 1,367 (the 95 competitive tenders plus lab/medical goods purchases); 1,294 flagged medical/lab; median 742 d.
+
+**Worked examples.**
+1. Acuerdo No. 60 of 2025-09-01, BPIN 2024000100094 (Instituto Tecnológico Metropolitano de Medellín).
+   - Signal: https://minciencias.gov.co/sites/default/files/upload/reportes/acuerdo_no._60_de_2025.pdf (Last-Modified 2 Sep 2025).
+   - Tender: reverse auction "Adquisición de equipos analíticos de laboratorio", CO1.REQ.9666636, 2026-01-15, 135 d. https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.9528924
+2. Same Acuerdo 60, BPIN 2024000100091 (Universidad de Antioquia).
+   - Tender: vacuum infrared spectrometer, CO1.REQ.9413466, 2025-12-10, 99 d. https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.9272470
+3. Acuerdo No. 07 of 2021-07-07, BPIN 2020000100190 (Universidad Pontificia Bolivariana, cardiac patch project).
+   - Signal: https://minciencias.gov.co/sites/default/files/upload/reportes/acuerdo_07f.pdf (Last-Modified 8 Jul 2021).
+   - Tender: lab equipment (pharma-grade refrigerator, biosafety cabinet, CO2 incubator), CO1.REQ.3065398, 2022-06-21, 348 d. https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.2987174
+
+**Open predictions.** `data/co_ctei_open_predictions.csv`: 21 approvals since 2025-07-01 with no lab/medical goods purchase yet.
+
+### 3. Zambia: ZPPA annual procurement plans → e-GP tenders
+
+**Trace.** Each procuring entity publishes its annual plan in the national e-GP system. Every plan line has a reference number and a description. A tender in the same system must hang on a plan line, and ZPPA's OCDS data carries that line as `planning.budget.id` and `planning.budget.description`.
+
+**Issuer and where public.**
+- Zambia Public Procurement Authority.
+- Plan list for 2026: https://eprocure.zppa.org.zm/epps/app/viewPublication.do?cycleId=1012 (77 pages of 10 entities; paging parameter `d-148516-p=N`). Each row shows the organisation, "Published At", and an xls download at `https://eprocure.zppa.org.zm/epps/app/downloadPlanFile.do?submissionId=N&reportType=public`.
+- Tenders: https://data.open-contracting.org/en/publication/3/download?name=2026.jsonl.gz (26,157 records, last release 2026-05-29, file Last-Modified 10 Nov 2026).
+
+**How the date is known.** "Published At" on the public plan list. It equals "Date Last Updated" inside the plan file in 432/432 plans, so it is the date of the plan version now online. I harvested the oldest pages (34–77): 432 plans published in January (298), February (117) and March (17) 2026 and not changed since. That the plan cannot be edited without moving this date is assumed, not proven.
+
+**Tender date.** `tender.tenderPeriod.startDate`. Where a document publication date exists it sits a median 7 seconds from the start date (n 7,458).
+
+**Join rule.** Same entity name, and `planning.budget.id` equals the plan "Ref No", and `planning.budget.description` equals the plan "Description".
+
+**Numbers.**
+- 359 of 432 entities were found in the OCDS file; 73 names did not match and were left out.
+- 21,306 plan rows, 18,826 distinct plan lines.
+- Tenders by these entities after their plan date: 7,415, of which 7,315 (98.7%) match a plan line exactly.
+
+| Subset | n | Median lead | Share ≥30 d |
+|---|---|---|---|
+| All pairs | 7,315 | 81 d | 79.6% |
+| First tender per plan line (the csv rows) | 3,035 | 61 d | 67.1% |
+| Open bidding, all pairs | 1,386 | 78 d | 80.4% |
+| Open bidding, first per line | 379 | 45 d | 61.7% |
+| Medical/lab keyword flag, first per line | 229 | 63 d | 69.0% |
+
+- **Forward, to the data end of 29 May 2026:** 3,035/18,826 lines (16.1%) got a tender.
+- **Due lines** (planned publication between plan date and 30 April): 1,748/9,078 (19.3%).
+- **Baseline, lines planned for after 29 May:** 401/4,881 (8.2%).
+- **Open-bidding lines:** 379/1,600 (23.7%).
+- **Entities with at least one matched tender:** 334/359.
+- **Plan date accuracy:** tender start minus planned publication date is a median +23 d (n 3,034); 1,062 fall within 30 days.
+
+**Caveats.**
+- Plan lines are budget envelopes. The tender title shares two or more content words with the plan description in only 633/3,035 first pairs (one or more: 1,614). Some tenders hang on an unrelated line: one revenue-authority tender for handheld X-ray analysers sits on a line described as a software upgrade.
+- A line can recur from the previous year's plan, and the OCDS record does not say which year's plan it used.
+- The OCDS file stops at 29 May 2026, so nothing after that is measured.
+
+**Verification (17 sampled pairs).**
+- Plan file re-downloaded: 17/17 HTTP 200 with the line present.
+- List "Published At": 17/17 equal.
+- OCDS file re-downloaded: 17/17 records with the same start date.
+- Notice page `/epps/cft/prepareViewCfTWS.do?resourceId=N`: 17/17 redirect to the login page.
+- The public tender search form has a captcha field, so `tender_url` in the csv is the OCDS file and `tender_id` is the ocid.
+
+**Worked examples** (the tender link for all three is the OCDS file above; the notice page needs a login).
+1. Nyimba Town Council, plan published 07/01/2026 15:09.
+   - Signal: https://eprocure.zppa.org.zm/epps/app/downloadPlanFile.do?submissionId=15063&reportType=public, line ref 14, boys' dormitories at a day secondary school, Open Bidding National, planned for 2026-01-26.
+   - Tender: ocid ocds-23g63a01-24283361, started 2026-03-06, 58 d.
+2. Lab instrument: Ronald Ross General Hospital, plan published 09/01/2026 16:37.
+   - Signal: https://eprocure.zppa.org.zm/epps/app/downloadPlanFile.do?submissionId=15278&reportType=public, line ref 11 "Procurement of Lab supplies/fixtures".
+   - Tender: ocid ocds-23g63a01-25744904, electrolyte analyser for the laboratory, 2026-04-28, 109 d.
+3. Medical: Kalulushi Municipal Council, plan published 19/03/2026 06:45.
+   - Signal: https://eprocure.zppa.org.zm/epps/app/downloadPlanFile.do?submissionId=16766&reportType=public, line ref KMC/CDF "Procurement of Ultrasound Machines", Open Bidding National.
+   - Tender: ocid ocds-23g63a01-25551051, four stationary ultrasound machines, 2026-04-22, 34 d, ZMW 1,200,000.
+
+**Open predictions.** `data/zm_open_predictions.csv`: 10 open-bidding lines planned for publication from 2026-11-28 on. It is small because only 53 of the plans updated in November were fetched.
+
+### 4. Brazil: Obrasgov/CIPI project register → PNCP / Compras.gov.br (PARTIAL)
+
+**Trace tested.** A federal works project is registered in Obrasgov and gets a CIPI id (shape `^\d{1,6}\.\d{2}-\d{2}$`) with a registration date. The question was whether the later tender can be tied to it.
+
+**Issuer and where public.** Ministério da Gestão e da Inovação. Open API: `https://api-publica.obrasgov.gestao.gov.br/obras/projeto-investimento?id_projeto_investimento=…` and `/obras/contrato`. The API holds 155,950 projects and says it was last updated 2026-11-25.
+
+**How the date is known.** `dt_cadastro`, the registration date. The day the record became publicly visible is not proven.
+
+**Join.** The tender notice does not carry the CIPI id: in a sample of 851 PNCP notices the `identificadorCipi` field was a placeholder in 590, empty in 261, valid in 0. The join is a chain: Obrasgov contract record → Compras Contratos contract (`https://contratos.comprasnet.gov.br/api/contrato/id/{id}`) → buying unit + modality + tender number → the tender in PNCP or the legacy Compras.gov.br open data. Only 4,515 projects have any contract record (7,626 contracts, 5,738 distinct tender keys).
+
+**Numbers.** I looked up 2,146 of the 5,738 tender keys, one request at a time: 758 in a first batch (low unit codes, not random) and 1,388 in seeded random order from the rest.
+- **Random batch alone:** 1,731 dated project–tender links. Registration comes before tender publication in 595 (34.4%). Median lead over all links is −42 d: registration usually happens after the tender is out. Where the lead is positive the median is 322 d, and 528 are ≥30 d.
+- **Union of both batches:** 2,464 dated links, 776 positive (31.5%), median −41 d.
+
+Random batch by registration year (dated links / registration before tender):
+
+| Year | Dated links | Before tender |
+|---|---|---|
+| 2021 | 527 | 246 |
+| 2022 | 183 | 56 |
+| 2023 | 181 | 41 |
+| 2024 | 585 | 212 |
+| 2025 | 213 | 40 |
+| 2026 | 42 | 0 |
+
+- **Forward, lower bound** (projects with a tender found after registration / all projects registered that year): 2021 129/3,648; 2022 75/12,092; 2023 63/14,455; 2024 128/17,705; 2025 48/55,911. It is a lower bound because only 37% of the tender keys were looked up and only contracts in the federal contract system are linked.
+- **Baseline:** none measured.
+- **Verification:** 22 random rows (12 PNCP, 10 legacy): 22/22 tender id and date match, 22/22 signal id and registration date match. The PNCP human page returned HTTP 200 for 8 of 12 from Fly; the others were connection resets. An earlier sample was 14/14.
+
+**pairs.csv rows.** 673 competitive-modality pairs with lead > 0 from 410 projects: median 240 d, 595 (88.4%) ≥30 d. Tender date is the PNCP publication date for 324, the legacy notice date for 304, and the legacy tender-documents date for 45. 69 are flagged medical/lab.
+
+**Worked examples** (tender and signal records were fetched from the APIs today; these three were not in the random re-check sample).
+1. CIPI 45925.31-07 (Universidade Federal de Minas Gerais, roof reform of a faculty block), registered 2024-11-22.
+   - Signal: https://api-publica.obrasgov.gestao.gov.br/obras/projeto-investimento?id_projeto_investimento=45925.31-07
+   - Tender: PNCP 17217985000104-1-000107/2025, published 2025-05-16, 175 d. https://pncp.gov.br/app/editais/17217985000104/2025/107
+2. Lab building: CIPI 46075.43-73 (Universidade Federal de Santa Maria, laboratory block at Cachoeira do Sul), registered 2024-11-26.
+   - Signal: https://api-publica.obrasgov.gestao.gov.br/obras/projeto-investimento?id_projeto_investimento=46075.43-73
+   - Tender: PNCP 95591764000105-1-000177/2025, 2025-06-03, 189 d. https://pncp.gov.br/app/editais/95591764000105/2025/177
+3. Medical school: CIPI 46040.31-95 (Universidade Federal dos Vales do Jequitinhonha e Mucuri, medicine building at the Mucuri campus), registered 2024-11-25.
+   - Signal: https://api-publica.obrasgov.gestao.gov.br/obras/projeto-investimento?id_projeto_investimento=46040.31-95
+   - Tender: PNCP 16888315000157-1-000014/2025, 2025-06-11, 198 d. https://pncp.gov.br/app/editais/16888315000157/2025/14
+
+**Why PARTIAL.** There is a real forward cohort: federal universities registered projects in late November 2024 and tendered them in mid-2025. But overall the register is filled in after the tender more often than before, the notice does not quote the id, and the public date of the registration is unproven. The old API host api.obrasgov.gestao.gov.br returns a Cloudflare challenge (403).
+
+### 5. Dead traces, with the exact reason
+
+- **Moldova MTender** (2026 file, 179,164 records): tender start minus record creation is a median −46 d; only 867 are ≥30 d. Planning and tender are created together.
+- **South Korea order plans:** `https://apis.data.go.kr/1230000/ao/OrderPlanSttusService/getOrderPlanSttusListThng` returns 401 SERVICE_KEY_IS_NULL. A key is required.
+- **Kazakhstan:** `https://ows.goszakup.gov.kz/v3/plans/all` returns 401 Unauthorized.
+- **Ghana:** the OCDS file has 169 records for 2026; the plan reference appears only inside compiled tender records, with no dated plan release. A plan search form exists at https://www.ghaneps.gov.gh/epps/app/searchPlan.do?searchType=advanced and was not harvested, so this is unmeasured, not disproven.
+- **Uganda GPP** (15,482 records): no planning block.
+- **Kenya PPRA:** no planning block.
+- **South Africa:** planning.budget.description is " - ", no ids.
+- **Liberia:** projectID is the tender's own number.
+- **Taiwan:** 8 records in the registry file, no planning; the national portal was not examined further.
+- **Thailand BMA:** planning only, no tender.
+- **Nigeria states:** 3–20 records each.
+- **Kyrgyzstan:** data ends 2022, no planning.
+- **Georgia:** registry data ends 2019; not probed further.
+- **Australia, Portland, Brazil SEGES, Kosovo, Albania:** no planning ids.
+- **Zambia 2025 plan cycle:** "Published At" shows one batch timestamp (31/12/2025 12:36) for many entities, so it is unusable as a public date. Only the 2026 cycle was used.
+
+### Files are in /bulk2/runs/prompthack-viran/work/w3-codes-wide/world4
+
+- pairs.csv
+- data/notes.txt
+- data/co_sgr_pairs_raw.csv
+- data/co_sgr_open_predictions.csv
+- data/co_ctei_pairs_all.csv
+- data/co_ctei_open_predictions.csv
+- data/zm_pairs_all.csv
+- data/zm_open_predictions.csv
+- data/zm/zmv_out.json
+- data/br_obras/tenders_serial.jsonl
+- data/br_obras/brv2_out.json
+- data/ocds_scan/scan_out.txt
+- img/zm/tender_search_form_with_captcha.html
+- img/secop_notice_page_recaptcha_example.html
+- scripts/validate.py
+
+Relative paths in this section are under `/bulk2/runs/prompthack-viran/work/w3-codes-wide/world4/`.
+
+
+## Live predictions: codes that are in a register today and have no tender yet
+
+These lists are the product of the trace: each row is a project that has passed the public signal and has not yet been tendered under its code. The last column is the measured hit rate of the same register on a past cohort (from the sections above), so a reader knows how many rows to expect to turn into a tender. All files are under `/bulk2/runs/prompthack-viran/work/w3-codes-wide/`.
+
+| What the list holds | Rows | File | Measured hit rate of this register |
+|---|---|---|---|
+| Greece, EU-fund inclusion decisions posted since 1 June 2026, no national or TED notice yet (91 name a supply, 30 a medical supply) | 1,319 | `west/gr/gr_open_predictions.csv` | 833 of 2,663 within 365 days (31.3%); medical supply 35 of 46 |
+| Greece, new 2026 Public Investment Programme codes first listed since 1 June 2026, no notice yet | 1,466 | `west/gr/gr_pde_open_predictions.csv` | 487 of 1,385 within 365 days (35.2%) |
+| Interreg, 11 programmes: project numbers in a dated selection list, no TED or Romanian national notice yet | 613 | `interreg/data/open_predictions.csv` | 177 of 540 (32.8%) |
+| Bulgaria, public-body operations started since 28 Nov 2025, no TED notice yet | 2,559 | `bg/data/open_predictions.csv` | public bodies 639 of 6,240 (10.2%) |
+| Bulgaria, approved public-building energy projects from the ranking lists, no TED notice yet | 54 | `bg/data/open_predictions_ranking.csv` | approved 97 of 503 (19.3%) |
+| Peru, health-equipment investments of PEN 1 M or more approved since 1 Oct 2025, no procedure yet | 214 | `latam/data/pe_open_predictions_health_equipment.csv` | equipment investments 1,566 of 3,039 (51.5%) |
+| Peru, investments of PEN 5 M or more viable since 1 June 2025 with no procedure yet (the file holds 300 of the 4,742) | 300 | `latam/data/pe_open_predictions.csv` | 3,533 of 10,166 (34.8%) |
+| Chile, new initiatives recommended for execution since 1 May 2026 | 468 | `latam/data/cl_open_predictions.csv` | floor 88 of 2,042 |
+| California, projects in the 2024 SHOPP with no advertisement yet | 425 | `world2/data/ca/open_predictions_ca.csv` | 176 of 231 (76.2%) |
+| Florida, items with first construction funds in FY2027, no letting yet | 299 | `world2/data/fl/open_predictions_fl.csv` | 215 of 458 (46.9%) |
+| North Carolina, highway projects with construction scheduled FY2027 or FY2028 | 376 | `world2/data/nc/open_predictions_nc.csv` | 56 of 102 (54.9%) |
+| Indiana, projects with first construction funds in FY2027 or FY2028, no notice yet | 109 | `world2/data/in/open_predictions_in.csv` | 197 of 262 (75.2%) |
+| Texas, construction-phase projects in the FY2025-2028 STIP with no letting yet | 404 | `world/data/tx/open_predictions_tx.csv` | 117 of 246 (48%) |
+| Poland, projects on a selected-for-funding list with no TED or national notice yet | 245 | `natl2/data/pl/out/pl_open.csv` | 137 of 383 (35.8%) |
+| Czechia, hospital and research projects first listed after 30 June 2025 with no notice yet (of 14,298 codes in all) | 392 | `natl2/data/cz/cz_open.csv` | hospitals 124 of 415 (29.9%), research and universities 154 of 462 (33.3%) |
+| Hungary, public-body projects decided since 1 July 2025 with no notice yet | 744 | `natl2/data/hu/hu_open.csv` | public bodies, regional programmes 2,035 of 4,527 (45.0%) |
+| Guatemala, Development Council projects approved 1 July to 27 November 2026 with no tender yet | 1,192 | `world3/data/gt/open_predictions_gt.csv` | 4,412 of 5,613 (78.6%); 71.0% within 90 days |
+| Colombia, royalties projects approved by a regional board or OCAD Paz since 1 July 2025 with no SECOP II process yet | 246 | `world4/data/co_sgr_open_predictions.csv` | 208 of 523 (39.8%); regional boards 102 of 149 |
+| Colombia, science-board approvals since 1 July 2025 with no laboratory or medical goods purchase yet | 21 | `world4/data/co_ctei_open_predictions.csv` | 2022 approvals 177 of 186 with any process |
+
+Smaller lists are named inside the sections: 19 Thüringen research-equipment projects, EU customs-equipment and anti-fraud grants, 293 Croatian primary-school projects, 180 Romanian Health Programme codes, 128 Latvian health projects signed since 1 June 2025, ten Rwandan plan lines.
+
+## Pictures
+
+- `/bulk2/runs/prompthack-viran/work/w3-codes-wide/img/lead_by_register.png`: median lead of each register, one bar per register.
+- `/bulk2/runs/prompthack-viran/work/w3-codes-wide/img/hit_vs_control.png`: hit rate of the signal against a control group from the same register (Greece before/after, Interreg selected/not selected, Bulgaria approved/reserve and approved/rejected, Colombia approved/not approved, Zambia lines due/not yet due, and others).
+- Register screenshots are named in the sections (`/bulk2/runs/prompthack-viran/work/w3-codes-wide/bg/img/`, `/bulk2/runs/prompthack-viran/work/w3-codes-wide/world2/img/`, `/bulk2/runs/prompthack-viran/work/w3-codes-wide/interreg/img/`, `/bulk2/runs/prompthack-viran/work/w3-codes-wide/img/`).
+
+
+## Independent link re-check
+
+On 28 November, 20:25 to 20:40 UTC, 44 random rows of the CSV (2 from each of the 22 largest register groups) were opened again from a cloud machine in Amsterdam with a plain HTTP client: no browser, no cookies, one try and one retry. The signal link answered HTTP 200 for 28 rows, the tender link for 23, both for 18.
+
+None of the failures was a page that no longer exists for a notice. They were:
+- rate limiting on TED notice pages (HTTP 429, 10 rows);
+- bot protection: Guatecompras tender pages and the Peruvian open-contracting pages (HTTP 403), Brazil's transparency portal (HTTP 405);
+- hosts that refuse or time out for that cloud network: palyazat.gov.hu, web.archive.org, in.gov, the Florida letting site, apps.snip.gt (all opened from our own machines earlier the same day);
+- the Bulgarian UMIS export address, which answered HTTP 404 to the plain client (4 rows). That site started to answer with a firewall challenge at about 18:37 UTC; the Bulgarian rows had been downloaded at 16:42 UTC.
+
+So a reader who clicks the links in a normal browser will get further than this test did, and a reader who scripts them will hit the same walls. The statements in the CSV columns `tender_verified` and `signal_url_status` come from each register's own check on 28 November, which used the route that works for that site (open API, bulk file, browser or home connection). Raw result: `/bulk2/runs/prompthack-viran/work/w3-codes-wide/drun_spot/spot_out.json`.

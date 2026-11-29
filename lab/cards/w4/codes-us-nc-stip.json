@@ -1,0 +1,797 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 3.93,
+   "lift": 3.61,
+   "lo": 3.31
+  },
+  "lift_vs_random_days": {
+   "hi": 1.0,
+   "lift": 1.0,
+   "lo": 1.0
+  },
+  "matched_orgs_same_days": 0.277,
+  "matched_orgs_used": 5,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 1.0,
+  "same_orgs_window_before": null,
+  "signals_compared": 1351
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "1351 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "20%, 95% interval 18% to 22% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "5 of 408 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.00 (95% interval 1.00 to 1.00) over a baseline of 100%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0.2% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 823.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2015-07-03: before 20% (273 of 1351), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 7325,
+  "extra": {
+   "added": 7298,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4ca-us-nc-stip.jsonl",
+   "from": "2012-12-18",
+   "tenders": 7298,
+   "to": "2026-11-19"
+  },
+  "from": "2012-12-18",
+  "notices": 4720359,
+  "to": "2026-11-19"
+ },
+ "coverage": {
+  "caught": 854,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 4656,
+  "period": [
+   "2015-07-03",
+   "2026-11-19"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "USA"
+   ]
+  },
+  "share_caught": 0.155,
+  "tenders_in_scope": 5510
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2015-07-03",
+   "happened": "no matching tender in the corpus by 2017-07-02",
+   "identifier": "NCDOT-STIP-AV-5707",
+   "organisation": "North Carolina Department of Transportation",
+   "url": "https://connect.ncdot.gov/projects/planning/_api/web/lists/getbytitle('TIP')/items(174)",
+   "what": "PIEDMONT TRIAD INTERNATIONAL AIRPORT (GSO), GUILFORD: CONSTRUCT TAXIWAY G."
+  },
+  {
+   "date": "2015-07-03",
+   "happened": "no matching tender in the corpus by 2020-07-02",
+   "identifier": "NCDOT-STIP-I-5818",
+   "organisation": "North Carolina Department of Transportation",
+   "url": "https://connect.ncdot.gov/projects/planning/_api/web/lists/getbytitle('TIP')/items(1356)",
+   "what": "I-795, WILSON: 0.2 MILE NORTH OF US 301 TO I-95. PAVEMENT REHABILITATION."
+  },
+  {
+   "date": "2015-07-03",
+   "happened": "no matching tender in the corpus by 2023-07-03",
+   "identifier": "NCDOT-STIP-B-5875",
+   "organisation": "North Carolina Department of Transportation",
+   "url": "https://connect.ncdot.gov/projects/planning/_api/web/lists/getbytitle('TIP')/items(2342)",
+   "what": "SR 1501 (HANKINS ROAD), MCDOWELL: REPLACE BRIDGE 580077 OVER JOHNS CREEK."
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-19",
+   "notice": "ncdot:7760",
+   "tender": "December  2026 Invite December  2026 Invite.pdf ALL",
+   "url": "https://connect.ncdot.gov/letting/_api/web/lists/getbytitle('Central%20Letting')/items(7760)"
+  },
+  {
+   "date": "2026-11-17",
+   "notice": "ncdot:7755",
+   "tender": "December  2026 Invite December  2026 Invite.pdf ALL",
+   "url": "https://connect.ncdot.gov/letting/_api/web/lists/getbytitle('Central%20Letting')/items(7755)"
+  },
+  {
+   "date": "2026-11-17",
+   "notice": "ncdot:7756",
+   "tender": "Item C 261117 Item C 261117.pdf ALL",
+   "url": "https://connect.ncdot.gov/letting/_api/web/lists/getbytitle('Central%20Letting')/items(7756)"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "North Carolina Department of Transportation",
+    "date": "2017-10-03",
+    "days_after_signal": 823,
+    "in_viran_dataset": false,
+    "notice": "ncdot:3103",
+    "tender": "F-5700, 52016.3.1, C204082 Dare.pdf",
+    "url": "https://connect.ncdot.gov/letting/_api/web/lists/getbytitle('Central%20Letting')/items(3103)"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the NCDOT STIP list programmes construction of a project for fiscal year Y, expect a Central Letting file quoting its STIP number within 548 days either side of 1 January Y. Window closes 2020-07-02.",
+   "saw": {
+    "date": "2015-07-03",
+    "identifier": "NCDOT-STIP-F-5700",
+    "organisation": "North Carolina Department of Transportation",
+    "url": "https://connect.ncdot.gov/projects/planning/_api/web/lists/getbytitle('TIP')/items(1332)",
+    "what": "NC 12, DARE,HYDE: CONSTRUCT RIVER CLASS FERRY."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "North Carolina Department of Transportation",
+    "date": "2016-07-19",
+    "days_after_signal": 382,
+    "in_viran_dataset": false,
+    "notice": "ncdot:2419",
+    "tender": "I-5760, 52038.3.1, C203868 16Aug003.EBS",
+    "url": "https://connect.ncdot.gov/letting/_api/web/lists/getbytitle('Central%20Letting')/items(2419)"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the NCDOT STIP list programmes construction of a project for fiscal year Y, expect a Central Letting file quoting its STIP number within 548 days either side of 1 January Y. Window closes 2018-07-03.",
+   "saw": {
+    "date": "2015-07-03",
+    "identifier": "NCDOT-STIP-I-5760",
+    "organisation": "North Carolina Department of Transportation",
+    "url": "https://connect.ncdot.gov/projects/planning/_api/web/lists/getbytitle('TIP')/items(799)",
+    "what": "I-40, PENDER: I-40 TO US 421. PAVEMENT REHABILITATION."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "North Carolina Department of Transportation",
+    "date": "2019-02-28",
+    "days_after_signal": 1336,
+    "in_viran_dataset": false,
+    "notice": "ncdot:4010",
+    "tender": "B-4979, 39899.3.1, C204180 Yadkin B-4979 C204180 Withdrawal from March 19, 2019 Letting.pdf",
+    "url": "https://connect.ncdot.gov/letting/_api/web/lists/getbytitle('Central%20Letting')/items(4010)"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the NCDOT STIP list programmes construction of a project for fiscal year Y, expect a Central Letting file quoting its STIP number within 548 days either side of 1 January Y. Window closes 2021-07-02.",
+   "saw": {
+    "date": "2015-07-03",
+    "identifier": "NCDOT-STIP-B-4979",
+    "organisation": "North Carolina Department of Transportation",
+    "url": "https://connect.ncdot.gov/projects/planning/_api/web/lists/getbytitle('TIP')/items(1554)",
+    "what": "US 21 BUSINESS, YADKIN: REPLACE BRIDGE 980059 OVER JONESVILLE CREEK."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "North Carolina Department of Transportation",
+    "date": "2016-01-19",
+    "days_after_signal": 200,
+    "in_viran_dataset": false,
+    "notice": "ncdot:2089",
+    "tender": "I-5741, 52022.3.1, C203814 16Feb008.EBS",
+    "url": "https://connect.ncdot.gov/letting/_api/web/lists/getbytitle('Central%20Letting')/items(2089)"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the NCDOT STIP list programmes construction of a project for fiscal year Y, expect a Central Letting file quoting its STIP number within 548 days either side of 1 January Y. Window closes 2017-07-02.",
+   "saw": {
+    "date": "2015-07-03",
+    "identifier": "NCDOT-STIP-I-5741",
+    "organisation": "North Carolina Department of Transportation",
+    "url": "https://connect.ncdot.gov/projects/planning/_api/web/lists/getbytitle('TIP')/items(440)",
+    "what": "I-85, ROWAN: US 601 TO 0.5 MILE SOUTH OF US 52 IN SALISBURY. PAVEMENT REHABILITATION."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "North Carolina Department of Transportation",
+    "date": "2021-10-19",
+    "days_after_signal": 2300,
+    "in_viran_dataset": false,
+    "notice": "ncdot:5010",
+    "tender": "U-5754, 54034.3.2, C204665 16Nov006.ebsx",
+    "url": "https://connect.ncdot.gov/letting/_api/web/lists/getbytitle('Central%20Letting')/items(5010)"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the NCDOT STIP list programmes construction of a project for fiscal year Y, expect a Central Letting file quoting its STIP number within 548 days either side of 1 January Y. Window closes 2022-07-03.",
+   "saw": {
+    "date": "2015-07-03",
+    "identifier": "NCDOT-STIP-U-5754",
+    "organisation": "North Carolina Department of Transportation",
+    "url": "https://connect.ncdot.gov/projects/planning/_api/web/lists/getbytitle('TIP')/items(2160)",
+    "what": "US 29 / US 70 / US 220 (O'HENRY BOULEVARD), GUILFORD: I-40 / BUSINESS 85 TO SOUTH OF FLORIDA STREET IN GREENSBORO. ADD LANE ON I-40 / BUSINESS 85 EASTBOUND RAMP ONTO NORTHBOUND US 29 / US 70 / US 220 "
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 273,
+  "ci95": [
+   0.1815,
+   0.2243
+  ],
+  "of": 1351,
+  "rate": 0.2021
+ },
+ "id": "codes-us-nc-stip",
+ "idea": "North Carolina gives every programmed transport project a STIP number and a construction year; the Central Letting files quote the same number when the job goes to bid.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 2,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 4,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 15,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 45,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 61,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 146,
+    "to": null
+   }
+  ],
+  "median": 823.0,
+  "n": 273,
+  "p10": 200.0,
+  "p25": 382.0,
+  "p75": 1336.0,
+  "p90": 2350.4,
+  "share_30_days_or_more": 0.993,
+  "share_90_days_or_more": 0.978
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "identifier_in_a_call_on_or_before_signal": 5,
+  "identifier_in_a_notice_on_or_before_signal": 5,
+  "identifier_only_in_awards_or_prior_notices": 0,
+  "identifier_seen_in_a_call": 408,
+  "identifier_seen_in_any_notice": 408,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 0,
+   "rate": null,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.002,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 1351,
+  "signals_with_any_linked_tender": 408,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 5,
+  "tender_on_or_before_signal_only": 1
+ },
+ "organisations": {
+  "by_exact_name": 1,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 1,
+  "resolved": 1
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    null,
+    null
+   ],
+   "hit_rate": null,
+   "lift_random_days": null,
+   "median_lead_days": null,
+   "predictions": 0
+  },
+  "before": {
+   "came_true": 273,
+   "hit_ci": [
+    0.1815,
+    0.2243
+   ],
+   "hit_rate": 0.2021,
+   "lift_random_days": {
+    "hi": 1.0,
+    "lift": 1.0,
+    "lo": 1.0
+   },
+   "median_lead_days": 823.0,
+   "predictions": 1351
+  },
+  "cut_date": "2015-07-03",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If the NCDOT STIP list programmes construction of a project for fiscal year Y, expect a Central Letting file quoting its STIP number within 548 days either side of 1 January Y.",
+ "signal_file": "lab/signals/codes-us-nc-stip.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2015-07-03",
+  "in_file": 1351,
+  "last": "2015-07-03",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every STIP number with construction first programmed for fiscal year 2016 or later and not marked under construction; one event per base STIP number (segments A, B, C share the base). Id = base number with the prefix NCDOT-STIP-. All events carry the same public date, so the before/after-cut check cannot run.",
+  "scoreable": 1351,
+  "usable": 1351
+ },
+ "source": {
+  "how_dated": "first Wayback capture of the public STIP page that links the list (2015-07-03); list items were created 2015-05-04",
+  "name": "NCDOT STIP project list (SharePoint list TIP, 2016-2025 STIP)",
+  "url": "https://connect.ncdot.gov/projects/planning/Pages/State-Transportation-Improvement-Program.aspx"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "North Carolina: STIP number in the Central Letting files",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 208,
+    "hit_ci": [
+     0.1357,
+     0.1742
+    ],
+    "hit_rate": 0.154,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 6.32,
+     "lift": 5.63,
+     "lo": 5.02
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 704.0,
+    "org_level": {
+     "matched_org_rate": 0.1772,
+     "n": 1351,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1351,
+    "share_of_tenders_caught": 0.1171,
+    "tenders_caught": 645,
+    "tenders_in_scope": 5510,
+    "value": 182,
+    "window_days": [
+     -548,
+     182
+    ]
+   },
+   {
+    "came_true": 238,
+    "hit_ci": [
+     0.1568,
+     0.1974
+    ],
+    "hit_rate": 0.1762,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 5.04,
+     "lift": 4.56,
+     "lo": 4.12
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 718.0,
+    "org_level": {
+     "matched_org_rate": 0.2192,
+     "n": 1351,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1351,
+    "share_of_tenders_caught": 0.1338,
+    "tenders_caught": 737,
+    "tenders_in_scope": 5510,
+    "value": 365,
+    "window_days": [
+     -548,
+     365
+    ]
+   },
+   {
+    "came_true": 252,
+    "hit_ci": [
+     0.1667,
+     0.2082
+    ],
+    "hit_rate": 0.1865,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 4.61,
+     "lift": 4.19,
+     "lo": 3.81
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 746.0,
+    "org_level": {
+     "matched_org_rate": 0.2385,
+     "n": 1351,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1351,
+    "share_of_tenders_caught": 0.1437,
+    "tenders_caught": 792,
+    "tenders_in_scope": 5510,
+    "value": 456,
+    "window_days": [
+     -548,
+     456
+    ]
+   },
+   {
+    "came_true": 273,
+    "hit_ci": [
+     0.1815,
+     0.2243
+    ],
+    "hit_rate": 0.2021,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 3.93,
+     "lift": 3.61,
+     "lo": 3.31
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 823.0,
+    "org_level": {
+     "matched_org_rate": 0.277,
+     "n": 1351,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1351,
+    "share_of_tenders_caught": 0.155,
+    "tenders_caught": 854,
+    "tenders_in_scope": 5510,
+    "value": 548,
+    "window_days": [
+     -548,
+     548
+    ]
+   },
+   {
+    "came_true": 277,
+    "hit_ci": [
+     0.1844,
+     0.2274
+    ],
+    "hit_rate": 0.205,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.33,
+     "lift": 3.09,
+     "lo": 2.86
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 844.0,
+    "org_level": {
+     "matched_org_rate": 0.3238,
+     "n": 1351,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1351,
+    "share_of_tenders_caught": 0.1579,
+    "tenders_caught": 870,
+    "tenders_in_scope": 5510,
+    "value": 639,
+    "window_days": [
+     -548,
+     639
+    ]
+   },
+   {
+    "came_true": 280,
+    "hit_ci": [
+     0.197,
+     0.2422
+    ],
+    "hit_rate": 0.2188,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.52,
+     "lift": 3.24,
+     "lo": 2.98
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 844.0,
+    "org_level": {
+     "matched_org_rate": 0.3084,
+     "n": 1280,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1280,
+    "share_of_tenders_caught": 0.1642,
+    "tenders_caught": 905,
+    "tenders_in_scope": 5510,
+    "value": 730,
+    "window_days": [
+     -548,
+     730
+    ]
+   },
+   {
+    "came_true": 292,
+    "hit_ci": [
+     0.2258,
+     0.2754
+    ],
+    "hit_rate": 0.2498,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.89,
+     "lift": 2.69,
+     "lo": 2.49
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 872.0,
+    "org_level": {
+     "matched_org_rate": 0.3719,
+     "n": 1070,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1169,
+    "share_of_tenders_caught": 0.1755,
+    "tenders_caught": 967,
+    "tenders_in_scope": 5510,
+    "value": 1095,
+    "window_days": [
+     -548,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 238,
+    "hit_ci": [
+     0.1568,
+     0.1974
+    ],
+    "hit_rate": 0.1762,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 5.04,
+     "lift": 4.56,
+     "lo": 4.12
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 718.0,
+    "org_level": {
+     "matched_org_rate": 0.2192,
+     "n": 1351,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1351,
+    "share_of_tenders_caught": 0.1338,
+    "tenders_caught": 737,
+    "tenders_in_scope": 5510,
+    "value": 365,
+    "window_days": [
+     -548,
+     365
+    ]
+   },
+   {
+    "came_true": 273,
+    "hit_ci": [
+     0.1815,
+     0.2243
+    ],
+    "hit_rate": 0.2021,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 3.93,
+     "lift": 3.61,
+     "lo": 3.31
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 823.0,
+    "org_level": {
+     "matched_org_rate": 0.277,
+     "n": 1351,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1351,
+    "share_of_tenders_caught": 0.155,
+    "tenders_caught": 854,
+    "tenders_in_scope": 5510,
+    "value": 548,
+    "window_days": [
+     -548,
+     548
+    ]
+   },
+   {
+    "came_true": 280,
+    "hit_ci": [
+     0.197,
+     0.2422
+    ],
+    "hit_rate": 0.2188,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.52,
+     "lift": 3.24,
+     "lo": 2.98
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 844.0,
+    "org_level": {
+     "matched_org_rate": 0.3084,
+     "n": 1280,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1280,
+    "share_of_tenders_caught": 0.1642,
+    "tenders_caught": 905,
+    "tenders_in_scope": 5510,
+    "value": 730,
+    "window_days": [
+     -548,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: holds after the cut date (cut 2015-07-03: before 20% (273 of 1351), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  -548,
+  548
+ ]
+}

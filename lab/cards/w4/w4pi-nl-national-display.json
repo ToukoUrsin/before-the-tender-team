@@ -1,0 +1,727 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.3333,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 88.53,
+   "lift": 5.0,
+   "lo": 0.28
+  },
+  "lift_vs_random_days": {
+   "hi": 9.42,
+   "lift": 1.67,
+   "lo": 0.29
+  },
+  "matched_orgs_same_days": 0.0,
+  "matched_orgs_used": 6,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.1667,
+  "same_orgs_window_before": 0.3333,
+  "signals_compared": 6
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "7 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "29%, 95% interval 8.2% to 64% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.67 (95% interval 0.29 to 9.42) over a baseline of 17%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 5.00 (95% interval 0.28 to 88.53) over a baseline of 0%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 339.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-11-07: before 20% (1 of 5), after 50% (1 of 2); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 6507,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 5,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 4
+  },
+  "missed": 457,
+  "period": [
+   "2021-03-02",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "NLD"
+   ]
+  },
+  "share_caught": 0.0108,
+  "tenders_in_scope": 462
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-03-02",
+   "happened": "no matching tender in the corpus by 2023-03-02",
+   "identifier": "STCRT-2021-10055",
+   "organisation": "ProRail",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2021-10055.html",
+   "what": "display: Kennisgeving ontwerptracébesluit Programma Hoogfrequent Spoorvervoer Alkmaar – Amsterdam, Ministerie van Infrastructuur en Waterstaat"
+  },
+  {
+   "date": "2021-05-26",
+   "happened": "no matching tender in the corpus by 2023-05-26",
+   "identifier": "STCRT-2021-26210",
+   "organisation": "ProRail",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2021-26210.html",
+   "what": "display: Kennisgeving ontwerpbesluit tot wijziging tracébesluit Programma Hoogfrequent Spoorvervoer viersporigheid Rijswijk – Delft Zuid (traject Rijswijk – Rotterdam), Ministerie van Infrastructuur en Waterstaat"
+  },
+  {
+   "date": "2022-11-29",
+   "happened": "no matching tender in the corpus by 2024-11-28",
+   "identifier": "STCRT-2022-29823",
+   "organisation": "ProRail",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2022-29823.html",
+   "what": "display: Kennisgeving ontwerptracébesluit Zuidasdok wijziging 2022"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-26",
+   "notice": "ted:821451-2026",
+   "tender": "31208278 – BOC vast onderhoud beweegbare objecten WNZ (VOBO-3)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/821451-2026"
+  },
+  {
+   "date": "2026-11-20",
+   "notice": "ted:808040-2026",
+   "tender": "Renovatie en Verduurzaming van het Huis voor de provincie Utrecht",
+   "url": "https://ted.europa.eu/en/notice/-/detail/808040-2026"
+  },
+  {
+   "date": "2026-11-19",
+   "notice": "ted:806406-2026",
+   "tender": "31216635: Beheersmaatregel zeedijk Walsoorden",
+   "url": "https://ted.europa.eu/en/notice/-/detail/806406-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "ProRail B.V.",
+    "date": "2023-01-23",
+    "days_after_signal": 572,
+    "in_viran_dataset": false,
+    "notice": "ted:44315-2023",
+    "tender": "PHS Nijmegen",
+    "url": "https://ted.europa.eu/en/notice/-/detail/44315-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Dutch infrastructure ministry / Rijkswaterstaat announces that a route decision reaches the step where the draft is put on public display (ontwerp, ter inzage), expect a works call for tenders from the building body naming the same project within 730 days. Window closes 2023-06-30.",
+   "saw": {
+    "date": "2021-06-30",
+    "identifier": "STCRT-2021-32896",
+    "organisation": "ProRail",
+    "url": "https://zoek.officielebekendmakingen.nl/stcrt-2021-32896.html",
+    "what": "display: Kennisgeving ontwerptracébesluit Programma Hoogfrequent Spoorvervoer Nijmegen en westentree, Ministerie van Infrastructuur en Waterstaat"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "ProRail B.V.",
+    "date": "2024-03-27",
+    "days_after_signal": 106,
+    "in_viran_dataset": false,
+    "notice": "ted:184979-2024",
+    "tender": "Amsterdam - PHS - Onderbouw IJ-Viaduct",
+    "url": "https://ted.europa.eu/en/notice/-/detail/184979-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Dutch infrastructure ministry / Rijkswaterstaat announces that a route decision reaches the step where the draft is put on public display (ontwerp, ter inzage), expect a works call for tenders from the building body naming the same project within 730 days. Window closes 2025-12-11.",
+   "saw": {
+    "date": "2023-12-12",
+    "identifier": "STCRT-2023-33797",
+    "organisation": "ProRail",
+    "url": "https://zoek.officielebekendmakingen.nl/stcrt-2023-33797.html",
+    "what": "display: Kennisgeving ontwerptracébesluit Programma Hoogfrequent Spoorvervoer (PHS) Amsterdam Centraal (wijziging 2023)"
+   }
+  }
+ ],
+ "family": "w4-permits-infra",
+ "hit_rate": {
+  "came_true": 2,
+  "ci95": [
+   0.0822,
+   0.6411
+  ],
+  "of": 7,
+  "rate": 0.2857
+ },
+ "id": "w4pi-nl-national-display",
+ "idea": "When a Dutch infrastructure ministry / Rijkswaterstaat announces in the Staatscourant that a route decision (tracébesluit) or project decision (projectbesluit) reaches the step where the draft is put on public display (ontwerp, ter inzage), a works call for tenders from the body that builds it, naming the same project, follows.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 1,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 1,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 339.0,
+  "n": 2,
+  "p10": 152.6,
+  "p25": 222.5,
+  "p75": 455.5,
+  "p90": 525.4,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 3,
+   "rate": 0.3333,
+   "with_matching_tender": 1
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 3,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 2,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 2,
+  "resolved": 2
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 1,
+   "hit_ci": [
+    0.0945,
+    0.9055
+   ],
+   "hit_rate": 0.5,
+   "lift_random_days": {
+    "hi": 4.95,
+    "lift": 1.0,
+    "lo": 0.2
+   },
+   "median_lead_days": 106.0,
+   "predictions": 2
+  },
+  "before": {
+   "came_true": 1,
+   "hit_ci": [
+    0.0362,
+    0.6245
+   ],
+   "hit_rate": 0.2,
+   "lift_random_days": {
+    "hi": 57.37,
+    "lift": 3.0,
+    "lo": 0.16
+   },
+   "median_lead_days": 572.0,
+   "predictions": 5
+  },
+  "cut_date": "2023-11-07",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Dutch infrastructure ministry / Rijkswaterstaat announces that a route decision reaches the step where the draft is put on public display (ontwerp, ter inzage), expect a works call for tenders from the building body naming the same project within 730 days.",
+ "signal_file": "lab/signals/w4pi-nl-national-display.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-03-02",
+  "in_file": 16,
+  "last": "2025-11-25",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every announcement 2021-2025 in the Staatscourant whose title carries the plan word (projectplan, projectbesluit, tracebesluit, inpassingsplan, dijkversterking, dijkverbetering) and the step, by title rule; withdrawals, corrections, follow-up permits and intention notices left out; repeat announcements of the same project and step dropped (first kept). 16 events. The project name is taken from the title by rule (two name words within 80 characters, or the one name word next to the kind of work); 20 names were tightened by hand after reading every automatic works match. Tender side: TED and national notices in the lab corpus from 2021-01-04, works calls only (a CPV code starting 45).",
+  "scoreable": 7,
+  "usable": 16
+ },
+ "source": {
+  "how_dated": "publication date of the announcement in the official gazette (dcterms:date); the announcement is online on zoek.officielebekendmakingen.nl that day",
+  "name": "Officiele bekendmakingen (Staatscourant), search service SRU of the national repository, open, no key",
+  "url": "https://repository.overheid.nl/sru"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "45"
+  ],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "NL: infrastructure ministry / Rijkswaterstaat, route decision, step \"on display\" (Staatscourant)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.035,
+     0.3602
+    ],
+    "hit_rate": 0.125,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 96.59,
+     "lift": 5.0,
+     "lo": 0.26
+    },
+    "lift_random_days": {
+     "hi": 72.86,
+     "lift": 4.41,
+     "lo": 0.27
+    },
+    "median_lead_days": 56.5,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 16,
+     "random_day_rate": 0.0042,
+     "signal_rate": 0.125
+    },
+    "predictions": 16,
+    "share_of_tenders_caught": 0.0087,
+    "tenders_caught": 4,
+    "tenders_in_scope": 462,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.035,
+     0.3602
+    ],
+    "hit_rate": 0.125,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 96.59,
+     "lift": 5.0,
+     "lo": 0.26
+    },
+    "lift_random_days": {
+     "hi": 17.36,
+     "lift": 2.14,
+     "lo": 0.26
+    },
+    "median_lead_days": 56.5,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 16,
+     "random_day_rate": 0.0417,
+     "signal_rate": 0.125
+    },
+    "predictions": 16,
+    "share_of_tenders_caught": 0.0087,
+    "tenders_caught": 4,
+    "tenders_in_scope": 462,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0433,
+     0.4224
+    ],
+    "hit_rate": 0.1538,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 95.02,
+     "lift": 5.0,
+     "lo": 0.26
+    },
+    "lift_random_days": {
+     "hi": 10.96,
+     "lift": 1.67,
+     "lo": 0.25
+    },
+    "median_lead_days": 56.5,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 13,
+     "random_day_rate": 0.0769,
+     "signal_rate": 0.1538
+    },
+    "predictions": 13,
+    "share_of_tenders_caught": 0.0087,
+    "tenders_caught": 4,
+    "tenders_in_scope": 462,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0822,
+     0.6411
+    ],
+    "hit_rate": 0.2857,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 88.53,
+     "lift": 5.0,
+     "lo": 0.28
+    },
+    "lift_random_days": {
+     "hi": 9.42,
+     "lift": 1.67,
+     "lo": 0.29
+    },
+    "median_lead_days": 339.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 6,
+     "random_day_rate": 0.1667,
+     "signal_rate": 0.3333
+    },
+    "predictions": 7,
+    "share_of_tenders_caught": 0.0108,
+    "tenders_caught": 5,
+    "tenders_in_scope": 462,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0968,
+     0.7
+    ],
+    "hit_rate": 0.3333,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 86.43,
+     "lift": 5.0,
+     "lo": 0.29
+    },
+    "lift_random_days": {
+     "hi": 8.93,
+     "lift": 1.67,
+     "lo": 0.31
+    },
+    "median_lead_days": 339.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 5,
+     "random_day_rate": 0.2,
+     "signal_rate": 0.4
+    },
+    "predictions": 6,
+    "share_of_tenders_caught": 0.0108,
+    "tenders_caught": 5,
+    "tenders_in_scope": 462,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0362,
+     0.6245
+    ],
+    "hit_rate": 0.2,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 59.89,
+     "lift": 3.0,
+     "lo": 0.15
+    },
+    "lift_random_days": null,
+    "median_lead_days": 572.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.0108,
+    "tenders_caught": 5,
+    "tenders_in_scope": 462,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0615,
+     0.7923
+    ],
+    "hit_rate": 0.3333,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 53.71,
+     "lift": 3.0,
+     "lo": 0.17
+    },
+    "lift_random_days": null,
+    "median_lead_days": 572.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.0108,
+    "tenders_caught": 5,
+    "tenders_in_scope": 462,
+    "value": 1642,
+    "window_days": [
+     0,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.035,
+     0.3602
+    ],
+    "hit_rate": 0.125,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 96.59,
+     "lift": 5.0,
+     "lo": 0.26
+    },
+    "lift_random_days": {
+     "hi": 17.36,
+     "lift": 2.14,
+     "lo": 0.26
+    },
+    "median_lead_days": 56.5,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 16,
+     "random_day_rate": 0.0417,
+     "signal_rate": 0.125
+    },
+    "predictions": 16,
+    "share_of_tenders_caught": 0.0087,
+    "tenders_caught": 4,
+    "tenders_in_scope": 462,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0822,
+     0.6411
+    ],
+    "hit_rate": 0.2857,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 88.53,
+     "lift": 5.0,
+     "lo": 0.28
+    },
+    "lift_random_days": {
+     "hi": 9.42,
+     "lift": 1.67,
+     "lo": 0.29
+    },
+    "median_lead_days": 339.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 6,
+     "random_day_rate": 0.1667,
+     "signal_rate": 0.3333
+    },
+    "predictions": 7,
+    "share_of_tenders_caught": 0.0108,
+    "tenders_caught": 5,
+    "tenders_in_scope": 462,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0362,
+     0.6245
+    ],
+    "hit_rate": 0.2,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 59.89,
+     "lift": 3.0,
+     "lo": 0.15
+    },
+    "lift_random_days": null,
+    "median_lead_days": 572.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.0108,
+    "tenders_caught": 5,
+    "tenders_in_scope": 462,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the works tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (7 scoreable signals (need 30))",
+  "fails: hit rate (29%, 95% interval 8.2% to 64% (lower end must reach 10%))",
+  "fails: beats the same organisations on random days (lift 1.67 (95% interval 0.29 to 9.42) over a baseline of 17%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 5.00 (95% interval 0.28 to 88.53) over a baseline of 0%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2023-11-07: before 20% (1 of 5), after 50% (1 of 2); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

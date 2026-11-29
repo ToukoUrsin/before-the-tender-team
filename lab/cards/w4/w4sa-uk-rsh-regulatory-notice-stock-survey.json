@@ -1,0 +1,767 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.1,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 4.38,
+   "lift": 1.06,
+   "lo": 0.26
+  },
+  "lift_vs_random_days": {
+   "hi": 14.85,
+   "lift": 2.34,
+   "lo": 0.37
+  },
+  "matched_orgs_same_days": 0.0933,
+  "matched_orgs_used": 9,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.0332,
+  "same_orgs_window_before": 0.0333,
+  "signals_compared": 30
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "30 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "10%, 95% interval 3.5% to 26% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 2.34 (95% interval 0.37 to 14.85) over a baseline of 3.3%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.06 (95% interval 0.26 to 4.38) over a baseline of 9.3%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 303.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-01-30: before 10% (2 of 20), after 10% (1 of 10)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 30,
+  "extra": {
+   "added": 3683,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4sa-uk-rsh-notice-landlord-housing-notices.jsonl",
+   "from": "2016-12-06",
+   "tenders": 3683,
+   "to": "2026-11-26"
+  },
+  "from": "2016-12-06",
+  "notices": 4720359,
+  "to": "2026-11-26"
+ },
+ "coverage": {
+  "caught": 5,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 16,
+  "period": [
+   "2021-02-17",
+   "2026-11-26"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "GBR"
+   ]
+  },
+  "share_caught": 0.2381,
+  "tenders_in_scope": 21
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-02-17",
+   "happened": "no matching tender in the corpus by 2022-02-17",
+   "identifier": "RSHN-32UG-2021-02-17",
+   "organisation": "South Kesteven District Council",
+   "url": "https://www.gov.uk/government/publications/archived-regulatory-judgements-and-notices-table",
+   "what": "Regulator of Social Housing regulatory notice: breach of the consumer standards"
+  },
+  {
+   "date": "2022-05-11",
+   "happened": "no matching tender in the corpus by 2023-05-11",
+   "identifier": "RSHN-00AJ-2022-05-11",
+   "organisation": "London Borough of Ealing",
+   "url": "https://www.gov.uk/government/publications/archived-regulatory-judgements-and-notices-table",
+   "what": "Regulator of Social Housing regulatory notice: breach of the consumer standards"
+  },
+  {
+   "date": "2023-03-06",
+   "happened": "no matching tender in the corpus by 2024-03-05",
+   "identifier": "RSHN-00AP-2023-03-06",
+   "organisation": "London Borough of Haringey",
+   "url": "https://www.gov.uk/government/publications/archived-regulatory-judgements-and-notices-table",
+   "what": "Regulator of Social Housing regulatory notice: breach of the consumer standards"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-05",
+   "notice": "fts:ocds-h6vhtk-07b3e8",
+   "tender": "Housing Consultants (NEC technical support)",
+   "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-07b3e8"
+  },
+  {
+   "date": "2026-11-05",
+   "notice": "fts:ocds-h6vhtk-07b562",
+   "tender": "Housing Consultants (NEC technical support)",
+   "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-07b562"
+  },
+  {
+   "date": "2026-05-20",
+   "notice": "fts:ocds-h6vhtk-069d1e",
+   "tender": "Condition surveys of concrete canopies of ESC Housing Stock",
+   "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-069d1e"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "East Suffolk Council",
+    "date": "2023-03-24",
+    "days_after_signal": 303,
+    "in_viran_dataset": false,
+    "notice": "cf:ocds-b5fd17-94ed383e-80ba-4e70-8038-32d740febeef",
+    "tender": "Stock Condition Surveys",
+    "url": "https://www.contractsfinder.service.gov.uk/Published/OCDS/Record/ocds-b5fd17-94ed383e-80ba-4e70-8038-32d740febeef"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the Regulator of Social Housing publishes a regulatory notice for a consumer standard breach, expect a notice (open call, planning notice or award) from that landlord whose title names stock condition or HHSRS surveys, asset inspections, decent homes, or housing improvement, transformation, compliance or regulatory consultancy within 365 days. Window closes 2023-05-25.",
+   "saw": {
+    "date": "2022-05-25",
+    "identifier": "RSHN-5070-2022-05-25",
+    "organisation": "East Suffolk Council",
+    "url": "https://www.gov.uk/government/publications/archived-regulatory-judgements-and-notices-table",
+    "what": "Regulator of Social Housing regulatory notice: breach of the consumer standards and rent standard"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Rochdale Boroughwide Housing Limited",
+    "date": "2023-03-17",
+    "days_after_signal": 92,
+    "in_viran_dataset": false,
+    "notice": "fts:ocds-h6vhtk-03b409",
+    "tender": "ITT for the Provision of RBH Stock Condition Survey and Cost Validation Report",
+    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-03b409"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the Regulator of Social Housing publishes a regulatory notice for a consumer standard breach, expect a notice (open call, planning notice or award) from that landlord whose title names stock condition or HHSRS surveys, asset inspections, decent homes, or housing improvement, transformation, compliance or regulatory consultancy within 365 days. Window closes 2023-12-15.",
+   "saw": {
+    "date": "2022-12-15",
+    "identifier": "RSHN-4607-2022-12-15",
+    "organisation": "Rochdale Boroughwide Housing Limited",
+    "url": "https://www.gov.uk/government/publications/archived-regulatory-judgements-and-notices-table",
+    "what": "Regulator of Social Housing regulatory notice: breach of the consumer standards"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "London Borough of Lewisham",
+    "date": "2025-02-21",
+    "days_after_signal": 332,
+    "in_viran_dataset": false,
+    "notice": "cf:ocds-b5fd17-2cc223ee-692a-4e9b-92a3-f53504fa369e",
+    "tender": "School Minor Works Programme 2025 - Professional Services and Condition Survey",
+    "url": "https://www.contractsfinder.service.gov.uk/Published/OCDS/Record/ocds-b5fd17-2cc223ee-692a-4e9b-92a3-f53504fa369e"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the Regulator of Social Housing publishes a regulatory notice for a consumer standard breach, expect a notice (open call, planning notice or award) from that landlord whose title names stock condition or HHSRS surveys, asset inspections, decent homes, or housing improvement, transformation, compliance or regulatory consultancy within 365 days. Window closes 2025-03-26.",
+   "saw": {
+    "date": "2024-03-26",
+    "identifier": "RSHN-00AZ-2024-03-26",
+    "organisation": "London Borough of Lewisham",
+    "url": "https://www.gov.uk/government/publications/archived-regulatory-judgements-and-notices-table",
+    "what": "Regulator of Social Housing regulatory notice: breach of the consumer standards"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 3,
+  "ci95": [
+   0.0346,
+   0.2562
+  ],
+  "of": 30,
+  "rate": 0.1
+ },
+ "id": "w4sa-uk-rsh-regulatory-notice-stock-survey",
+ "idea": "Before the 2024 grading regime the housing regulator published a regulatory notice when a council or housing association breached the consumer (home) standard, mostly overdue fire, electrical, gas, asbestos and water safety checks or non-decent homes. Same rule as the failed-grade signal, tested on the older list.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 1,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 2,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 303.0,
+  "n": 3,
+  "p10": 134.2,
+  "p25": 197.5,
+  "p75": 317.5,
+  "p90": 326.2,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 30,
+   "rate": 0.0333,
+   "with_matching_tender": 1
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 6,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 30,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "Industrial Dwellings Society Limited"
+  ],
+  "not_found_in_corpus": 1,
+  "organisations": 31,
+  "resolved": 30
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 1,
+   "hit_ci": [
+    0.0179,
+    0.4042
+   ],
+   "hit_rate": 0.1,
+   "lift_random_days": {
+    "hi": 17.32,
+    "lift": 1.55,
+    "lo": 0.14
+   },
+   "median_lead_days": 332.0,
+   "predictions": 10
+  },
+  "before": {
+   "came_true": 2,
+   "hit_ci": [
+    0.0279,
+    0.301
+   ],
+   "hit_rate": 0.1,
+   "lift_random_days": {
+    "hi": 22.28,
+    "lift": 2.43,
+    "lo": 0.27
+   },
+   "median_lead_days": 197.5,
+   "predictions": 20
+  },
+  "cut_date": "2023-01-30",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If the Regulator of Social Housing publishes a regulatory notice for a consumer standard breach, expect a notice (open call, planning notice or award) from that landlord whose title names stock condition or HHSRS surveys, asset inspections, decent homes, or housing improvement, transformation, compliance or regulatory consultancy within 365 days.",
+ "signal_file": "lab/signals/w4sa-uk-rsh-regulatory-notice-stock-survey.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-02-17",
+  "in_file": 31,
+  "last": "2024-03-26",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "All 31 regulatory notices for a consumer standard breach published 1 Jan 2021 to 26 Mar 2024 in the archived table (159 regulatory notices of all kinds since 2013; 63 since 2021, the other 32 are economic or governance standard notices and are left out). Tender list = every notice 2021 to Nov 2026 published by these landlords; council notices kept only if they mention housing, tenants, residents, dwellings, homes, flats or blocks; buyer names normalised to the landlord name in the table; the filter is applied to the notice TITLE only. Award notices whose stated award date is before the regulatory notice but which were published after it are left out (38).",
+  "scoreable": 30,
+  "usable": 31
+ },
+ "source": {
+  "how_dated": "publication date column of the archived table = day the notice was published on gov.uk; checked against the regulator press release date for 10 notices (all equal)",
+  "name": "Regulator of Social Housing: archived regulatory judgements and notices table (gov.uk, published 27 Jun 2024)",
+  "url": "https://www.gov.uk/government/publications/archived-regulatory-judgements-and-notices-table"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition",
+   "planning",
+   "result"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": "stock condition|condition surveys?\\b|hhsrs|housing health (and|&) safety rating|stock survey|asset inspections?|housing (transformation|improvement|consultan|regulat|compliance)|regulator of social housing|consumer standards?|decent homes"
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "England: regulatory notice from the Regulator of Social Housing for a consumer standard breach (2021 to March 2024) -> stock condition survey or housing improvement consultancy notice",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.1135
+    ],
+    "hit_rate": 0.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 17.0,
+     "lift": 0.56,
+     "lo": 0.02
+    },
+    "lift_random_days": {
+     "hi": 14.91,
+     "lift": 0.51,
+     "lo": 0.02
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.0133,
+     "n": 30,
+     "random_day_rate": 0.0159,
+     "signal_rate": 0.0
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 21,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0059,
+     0.1667
+    ],
+    "hit_rate": 0.0333,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 7.49,
+     "lift": 0.88,
+     "lo": 0.1
+    },
+    "lift_random_days": {
+     "hi": 10.57,
+     "lift": 1.1,
+     "lo": 0.11
+    },
+    "median_lead_days": 92.0,
+    "org_level": {
+     "matched_org_rate": 0.04,
+     "n": 30,
+     "random_day_rate": 0.0288,
+     "signal_rate": 0.0333
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.0952,
+    "tenders_caught": 2,
+    "tenders_in_scope": 21,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0059,
+     0.1667
+    ],
+    "hit_rate": 0.0333,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 5.47,
+     "lift": 0.71,
+     "lo": 0.09
+    },
+    "lift_random_days": {
+     "hi": 7.31,
+     "lift": 0.87,
+     "lo": 0.1
+    },
+    "median_lead_days": 92.0,
+    "org_level": {
+     "matched_org_rate": 0.0533,
+     "n": 30,
+     "random_day_rate": 0.0409,
+     "signal_rate": 0.0333
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.0952,
+    "tenders_caught": 2,
+    "tenders_in_scope": 21,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.0346,
+     0.2562
+    ],
+    "hit_rate": 0.1,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 4.38,
+     "lift": 1.06,
+     "lo": 0.26
+    },
+    "lift_random_days": {
+     "hi": 14.85,
+     "lift": 2.34,
+     "lo": 0.37
+    },
+    "median_lead_days": 303.0,
+    "org_level": {
+     "matched_org_rate": 0.0933,
+     "n": 30,
+     "random_day_rate": 0.0332,
+     "signal_rate": 0.1
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.2381,
+    "tenders_caught": 5,
+    "tenders_in_scope": 21,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.0346,
+     0.2562
+    ],
+    "hit_rate": 0.1,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 4.38,
+     "lift": 1.06,
+     "lo": 0.26
+    },
+    "lift_random_days": {
+     "hi": 19.48,
+     "lift": 2.74,
+     "lo": 0.38
+    },
+    "median_lead_days": 303.0,
+    "org_level": {
+     "matched_org_rate": 0.0933,
+     "n": 30,
+     "random_day_rate": 0.026,
+     "signal_rate": 0.1
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.2857,
+    "tenders_caught": 6,
+    "tenders_in_scope": 21,
+    "value": 452,
+    "window_days": [
+     0,
+     452
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.0531,
+     0.2968
+    ],
+    "hit_rate": 0.1333,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 5.16,
+     "lift": 1.36,
+     "lo": 0.36
+    },
+    "lift_random_days": {
+     "hi": 34.31,
+     "lift": 4.32,
+     "lo": 0.54
+    },
+    "median_lead_days": 317.5,
+    "org_level": {
+     "matched_org_rate": 0.0933,
+     "n": 30,
+     "random_day_rate": 0.0181,
+     "signal_rate": 0.1333
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.381,
+    "tenders_caught": 8,
+    "tenders_in_scope": 21,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.095,
+     0.3731
+    ],
+    "hit_rate": 0.2,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 5.69,
+     "lift": 1.76,
+     "lo": 0.54
+    },
+    "lift_random_days": {
+     "hi": 40.15,
+     "lift": 5.78,
+     "lo": 0.83
+    },
+    "median_lead_days": 428.0,
+    "org_level": {
+     "matched_org_rate": 0.1067,
+     "n": 30,
+     "random_day_rate": 0.0208,
+     "signal_rate": 0.2
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.5238,
+    "tenders_caught": 11,
+    "tenders_in_scope": 21,
+    "value": 810,
+    "window_days": [
+     0,
+     810
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0059,
+     0.1667
+    ],
+    "hit_rate": 0.0333,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 7.49,
+     "lift": 0.88,
+     "lo": 0.1
+    },
+    "lift_random_days": {
+     "hi": 10.57,
+     "lift": 1.1,
+     "lo": 0.11
+    },
+    "median_lead_days": 92.0,
+    "org_level": {
+     "matched_org_rate": 0.04,
+     "n": 30,
+     "random_day_rate": 0.0288,
+     "signal_rate": 0.0333
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.0952,
+    "tenders_caught": 2,
+    "tenders_in_scope": 21,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.0346,
+     0.2562
+    ],
+    "hit_rate": 0.1,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 4.38,
+     "lift": 1.06,
+     "lo": 0.26
+    },
+    "lift_random_days": {
+     "hi": 14.85,
+     "lift": 2.34,
+     "lo": 0.37
+    },
+    "median_lead_days": 303.0,
+    "org_level": {
+     "matched_org_rate": 0.0933,
+     "n": 30,
+     "random_day_rate": 0.0332,
+     "signal_rate": 0.1
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.2381,
+    "tenders_caught": 5,
+    "tenders_in_scope": 21,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.0531,
+     0.2968
+    ],
+    "hit_rate": 0.1333,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 5.16,
+     "lift": 1.36,
+     "lo": 0.36
+    },
+    "lift_random_days": {
+     "hi": 34.31,
+     "lift": 4.32,
+     "lo": 0.54
+    },
+    "median_lead_days": 317.5,
+    "org_level": {
+     "matched_org_rate": 0.0933,
+     "n": 30,
+     "random_day_rate": 0.0181,
+     "signal_rate": 0.1333
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.381,
+    "tenders_caught": 8,
+    "tenders_in_scope": 21,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: hit rate (10%, 95% interval 3.5% to 26% (lower end must reach 10%))",
+  "fails: beats the same organisations on random days (lift 2.34 (95% interval 0.37 to 14.85) over a baseline of 3.3%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.06 (95% interval 0.26 to 4.38) over a baseline of 9.3%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

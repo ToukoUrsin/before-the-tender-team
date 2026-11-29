@@ -1,0 +1,674 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 35.82,
+   "lift": 1.0,
+   "lo": 0.03
+  },
+  "lift_vs_random_days": {
+   "hi": 35.82,
+   "lift": 1.0,
+   "lo": 0.03
+  },
+  "matched_orgs_same_days": 0.0,
+  "matched_orgs_used": 45,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.0,
+  "same_orgs_window_before": 0.5,
+  "signals_compared": 2
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "2 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "0%, 95% interval 0% to 66% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.00 (95% interval 0.03 to 35.82) over a baseline of 0%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.00 (95% interval 0.03 to 35.82) over a baseline of 0%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "n/a of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": false
+  },
+  {
+   "check": "lead time",
+   "detail": "median None days (need 30)",
+   "ok": false
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2026-02-06: before 0% (0 of 1), after 0% (0 of 1); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 79757,
+  "extra": {
+   "added": 346545,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/uk-fts-full.jsonl",
+   "from": "2021-01-01",
+   "tenders": 346545,
+   "to": "2026-11-28"
+  },
+  "from": "2021-01-01",
+  "notices": 4720359,
+  "to": "2026-11-28"
+ },
+ "coverage": {
+  "caught": 0,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 1
+  },
+  "missed": 105,
+  "period": [
+   "2026-02-06",
+   "2026-11-28"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "GBR"
+   ]
+  },
+  "share_caught": 0.0,
+  "tenders_in_scope": 105
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2026-02-06",
+   "happened": "no matching tender in the corpus by 2026-08-05",
+   "identifier": "011087-2026",
+   "organisation": "Transport for London",
+   "url": "https://www.find-tender.service.gov.uk/Notice/011087-2026",
+   "what": "UK10 extension until re-procurement: Detection and Enforcement Infrastructure Agreement"
+  },
+  {
+   "date": "2026-05-28",
+   "happened": "no matching tender in the corpus by 2026-11-24",
+   "identifier": "050365-2026",
+   "organisation": "South Gloucestershire Council",
+   "url": "https://www.find-tender.service.gov.uk/Notice/050365-2026",
+   "what": "UK10 extension until re-procurement: Waste Site Insurance"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "fts:112703-2026",
+   "tender": "The Design & Replacement of the Offices Chiller Plant and Associated Works at Bristol & Bath Science Park – Emersons Green.",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112703-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "fts:112033-2026",
+   "tender": "Crowland and Cowbit Landscape Visioning",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112033-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "fts:112240-2026",
+   "tender": "Knowsley Supported Lodgings and Emergency Bedspaces (Crash Bed) Enhanced Service",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112240-2026"
+  }
+ ],
+ "examples": [],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 0,
+  "ci95": [
+   0.0,
+   0.6576
+  ],
+  "of": 2,
+  "rate": 0.0
+ },
+ "id": "frt-uk-fts-change-extension",
+ "idea": "A buyer that extends a contract \"until the new procurement is finished\" has told the market that a tender is coming.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": null,
+  "n": 0,
+  "p10": null,
+  "p25": null,
+  "p75": null,
+  "p90": null,
+  "share_30_days_or_more": null,
+  "share_90_days_or_more": null
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 2,
+   "rate": 0.5,
+   "with_matching_tender": 1
+  },
+  "share_hits_within_7_days": null,
+  "share_not_ahead": null,
+  "signal_is_a_tender_portal_notice": 11,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 0,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 9,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 9,
+  "resolved": 9
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    0.0,
+    0.7935
+   ],
+   "hit_rate": 0.0,
+   "lift_random_days": {
+    "hi": 29.81,
+    "lift": 1.0,
+    "lo": 0.03
+   },
+   "median_lead_days": null,
+   "predictions": 1
+  },
+  "before": {
+   "came_true": 0,
+   "hit_ci": [
+    0.0,
+    0.7935
+   ],
+   "hit_rate": 0.0,
+   "lift_random_days": {
+    "hi": 29.81,
+    "lift": 1.0,
+    "lo": 0.03
+   },
+   "median_lead_days": null,
+   "predictions": 1
+  },
+  "cut_date": "2026-02-06",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a UK buyer publishes a contract change notice (UK10) that extends a contract until a re-procurement, expect a Find a Tender tender notice from the same buyer naming the same object, under a different procurement identifier, within 180 days.",
+ "signal_file": "lab/signals/frt-uk-fts-change-extension.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2026-02-06",
+  "in_file": 11,
+  "last": "2026-11-23",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Every UK10 contract change notice 2025-03-24..2026-11-27 (566) whose reason text speaks of an extension AND of a re-procurement, new contract, interim period or similar (fixed word list): 11 events. object_regex = the two rarest words of the contract title (buyer-name words and stop words left out), both required in the title or description of the tender notice; titles with no usable word get a pattern that matches nothing and count as misses (0 of 11). procedure_id = OCID, so a notice of the same procurement never counts.",
+  "scoreable": 2,
+  "usable": 11
+ },
+ "source": {
+  "how_dated": "publication day of the notice on Find a Tender",
+  "name": "Find a Tender (Procurement Act 2023 notices), list from the Find a Tender OCDS data; reason, dates and CPV from the OCDS bulk files of the Open Contracting Data Registry (Open Government Licence v3.0)",
+  "url": "https://www.find-tender.service.gov.uk/Search/Results"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "UK: contract change notice (UK10) that extends a contract until a re-procurement is done",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.3543
+    ],
+    "hit_rate": 0.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 44.5,
+     "lift": 1.0,
+     "lo": 0.02
+    },
+    "lift_random_days": {
+     "hi": 35.74,
+     "lift": 0.89,
+     "lo": 0.02
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 7,
+     "random_day_rate": 0.0084,
+     "signal_rate": 0.0
+    },
+    "predictions": 7,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 105,
+    "value": 45,
+    "window_days": [
+     1,
+     45
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.4899
+    ],
+    "hit_rate": 0.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 41.22,
+     "lift": 1.0,
+     "lo": 0.02
+    },
+    "lift_random_days": {
+     "hi": 32.6,
+     "lift": 0.89,
+     "lo": 0.02
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 4,
+     "random_day_rate": 0.0156,
+     "signal_rate": 0.0
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 105,
+    "value": 90,
+    "window_days": [
+     1,
+     90
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.5615
+    ],
+    "hit_rate": 0.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 39.13,
+     "lift": 1.0,
+     "lo": 0.03
+    },
+    "lift_random_days": {
+     "hi": 39.13,
+     "lift": 1.0,
+     "lo": 0.03
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 3,
+     "random_day_rate": 0.0,
+     "signal_rate": 0.0
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 105,
+    "value": 135,
+    "window_days": [
+     1,
+     135
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.6576
+    ],
+    "hit_rate": 0.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 35.82,
+     "lift": 1.0,
+     "lo": 0.03
+    },
+    "lift_random_days": {
+     "hi": 35.82,
+     "lift": 1.0,
+     "lo": 0.03
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 2,
+     "random_day_rate": 0.0,
+     "signal_rate": 0.0
+    },
+    "predictions": 2,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 105,
+    "value": 180,
+    "window_days": [
+     1,
+     180
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.7935
+    ],
+    "hit_rate": 0.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 29.81,
+     "lift": 1.0,
+     "lo": 0.03
+    },
+    "lift_random_days": {
+     "hi": 29.81,
+     "lift": 1.0,
+     "lo": 0.03
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 1,
+     "random_day_rate": 0.0,
+     "signal_rate": 0.0
+    },
+    "predictions": 1,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 105,
+    "value": 272,
+    "window_days": [
+     1,
+     272
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 105,
+    "value": 365,
+    "window_days": [
+     1,
+     365
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 105,
+    "value": 548,
+    "window_days": [
+     1,
+     548
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.4899
+    ],
+    "hit_rate": 0.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 41.22,
+     "lift": 1.0,
+     "lo": 0.02
+    },
+    "lift_random_days": {
+     "hi": 32.6,
+     "lift": 0.89,
+     "lo": 0.02
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 4,
+     "random_day_rate": 0.0156,
+     "signal_rate": 0.0
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 105,
+    "value": 90,
+    "window_days": [
+     1,
+     90
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.6576
+    ],
+    "hit_rate": 0.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 35.82,
+     "lift": 1.0,
+     "lo": 0.03
+    },
+    "lift_random_days": {
+     "hi": 35.82,
+     "lift": 1.0,
+     "lo": 0.03
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 2,
+     "random_day_rate": 0.0,
+     "signal_rate": 0.0
+    },
+    "predictions": 2,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 105,
+    "value": 180,
+    "window_days": [
+     1,
+     180
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 105,
+    "value": 365,
+    "window_days": [
+     1,
+     365
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the new tender notice"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (2 scoreable signals (need 30))",
+  "fails: hit rate (0%, 95% interval 0% to 66% (lower end must reach 10%))",
+  "fails: beats the same organisations on random days (lift 1.00 (95% interval 0.03 to 35.82) over a baseline of 0%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.00 (95% interval 0.03 to 35.82) over a baseline of 0%; need 1.5 with the lower end above 1.2)",
+  "fails: signal really ahead of the tender (n/a of linked signals have their only tender on or before the signal or in the same procedure (limit 10%))",
+  "fails: lead time (median None days (need 30))",
+  "fails: holds after the cut date (cut 2026-02-06: before 0% (0 of 1), after 0% (0 of 1); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  1,
+  180
+ ]
+}

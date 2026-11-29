@@ -1,0 +1,803 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.3182,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 46.31,
+   "lift": 6.82,
+   "lo": 1.0
+  },
+  "lift_vs_random_days": {
+   "hi": 26.17,
+   "lift": 5.0,
+   "lo": 0.96
+  },
+  "matched_orgs_same_days": 0.0273,
+  "matched_orgs_used": 51,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.0455,
+  "same_orgs_window_before": 0.1333,
+  "signals_compared": 22
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "22 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "32%, 95% interval 16% to 53% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 5.00 (95% interval 0.96 to 26.17) over a baseline of 4.5%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 6.82 (95% interval 1.00 to 46.31) over a baseline of 2.7%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 146.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-05-31: before 33% (4 of 12), after 30% (3 of 10)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 14994,
+  "extra": {
+   "added": 13996,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4-exhaust-mkt-sco-pcs-calls.jsonl",
+   "from": "2022-01-05",
+   "tenders": 13996,
+   "to": "2026-11-27"
+  },
+  "from": "2022-01-05",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 11,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 2
+  },
+  "missed": 3134,
+  "period": [
+   "2022-03-01",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "GBR"
+   ]
+  },
+  "share_caught": 0.0035,
+  "tenders_in_scope": 3145
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2022-03-01",
+   "happened": "no matching tender in the corpus by 2023-03-01",
+   "identifier": "MAR442071",
+   "organisation": "East Lothian Council",
+   "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=MAR442071",
+   "what": "Carberry Energy Generation (East Lothian Council)"
+  },
+  {
+   "date": "2022-12-20",
+   "happened": "no matching tender in the corpus by 2023-12-20",
+   "identifier": "DEC467288",
+   "organisation": "Highland Council",
+   "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=DEC467288",
+   "what": "Alternative Delivery Models - EV Charging Infrastructure"
+  },
+  {
+   "date": "2024-05-20",
+   "happened": "no matching tender in the corpus by 2025-05-20",
+   "identifier": "MAY505598",
+   "organisation": "Fife Council",
+   "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=MAY505598",
+   "what": "Supply of Heat Interface Units for use with District Heat Systems"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "pcs:NOV569724",
+   "tender": "Personal Protective Equipment Framework",
+   "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=NOV569724"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "pcs:NOV569612",
+   "tender": "Island Sustainable Travel Masterplans",
+   "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=NOV569612"
+  },
+  {
+   "date": "2026-11-23",
+   "notice": "pcs:NOV569336",
+   "tender": "Consultancy Support for Waste Monitoring Data 2027-2031",
+   "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=NOV569336"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "South Lanarkshire Council",
+    "date": "2022-07-28",
+    "days_after_signal": 27,
+    "in_viran_dataset": false,
+    "notice": "pcs:JUL454935",
+    "tender": "Maintenance of Biomass Boilers & Supply & Delivery of Biomass Pellets",
+    "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=JUL454935"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Scottish buyer publishes a prior information notice or a site-only planned-procurement notice on Public Contracts Scotland, expect its contract notice whose title or description contains the two rarest words of the notice's title, on Public Contracts Scotland or Find a Tender within 365 days. Window closes 2023-07-01.",
+   "saw": {
+    "date": "2022-07-01",
+    "identifier": "JUL452889",
+    "organisation": "South Lanarkshire Council",
+    "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=JUL452889",
+    "what": "Maintenance of Biomass Boilers & Supply & Delivery of Biomass Pellets"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "City of Edinburgh Council",
+    "date": "2023-05-17",
+    "days_after_signal": 119,
+    "in_viran_dataset": false,
+    "notice": "pcs:MAY478621",
+    "tender": "Heat Network Opportunity at Granton Waterfront, Edinburgh",
+    "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=MAY478621"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Scottish buyer publishes a prior information notice or a site-only planned-procurement notice on Public Contracts Scotland, expect its contract notice whose title or description contains the two rarest words of the notice's title, on Public Contracts Scotland or Find a Tender within 365 days. Window closes 2024-01-18.",
+   "saw": {
+    "date": "2023-01-18",
+    "identifier": "JAN468841",
+    "organisation": "City of Edinburgh Council",
+    "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=JAN468841",
+    "what": "Heat Network Opportunity at Granton Waterfront, Edinburgh"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Scottish Government",
+    "date": "2023-10-18",
+    "days_after_signal": 268,
+    "in_viran_dataset": false,
+    "notice": "pcs:OCT490723",
+    "tender": "The Importance of Natural Capital in Scotland",
+    "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=OCT490723"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Scottish buyer publishes a prior information notice or a site-only planned-procurement notice on Public Contracts Scotland, expect its contract notice whose title or description contains the two rarest words of the notice's title, on Public Contracts Scotland or Find a Tender within 365 days. Window closes 2024-01-23.",
+   "saw": {
+    "date": "2023-01-23",
+    "identifier": "JAN469301",
+    "organisation": "Scottish Government",
+    "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=JAN469301",
+    "what": "Scottish Procurement Framework Agreement for the Supply of Natural Gas"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Scottish Government",
+    "date": "2023-09-26",
+    "days_after_signal": 196,
+    "in_viran_dataset": false,
+    "notice": "pcs:SEP489119",
+    "tender": "Water and Waste Water Billing Services",
+    "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=SEP489119"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Scottish buyer publishes a prior information notice or a site-only planned-procurement notice on Public Contracts Scotland, expect its contract notice whose title or description contains the two rarest words of the notice's title, on Public Contracts Scotland or Find a Tender within 365 days. Window closes 2024-03-13.",
+   "saw": {
+    "date": "2023-03-14",
+    "identifier": "MAR473674",
+    "organisation": "Scottish Government",
+    "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=MAR473674",
+    "what": "Scottish Procurement Framework Agreement for Water and Waste Water Billing Services"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Fife Council",
+    "date": "2024-11-04",
+    "days_after_signal": 146,
+    "in_viran_dataset": false,
+    "notice": "pcs:NOV517505",
+    "tender": "Biomass Boiler Operation, Maintenance and Fuel Supply",
+    "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=NOV517505"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Scottish buyer publishes a prior information notice or a site-only planned-procurement notice on Public Contracts Scotland, expect its contract notice whose title or description contains the two rarest words of the notice's title, on Public Contracts Scotland or Find a Tender within 365 days. Window closes 2025-06-11.",
+   "saw": {
+    "date": "2024-06-11",
+    "identifier": "JUN507240",
+    "organisation": "Fife Council",
+    "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=JUN507240",
+    "what": "Biomass Boiler Operation, Maintenance and Fuel Supply"
+   }
+  }
+ ],
+ "family": "market-consultation",
+ "hit_rate": {
+  "came_true": 7,
+  "ci95": [
+   0.1636,
+   0.5268
+  ],
+  "of": 22,
+  "rate": 0.3182
+ },
+ "id": "w4-exhaust-mkt-sco-pcs-pin-energy",
+ "idea": "A Scottish buyer that publishes a prior information notice or a site-only \"future contract opportunity\", often to invite suppliers to market engagement, is preparing the contract notice for the same thing.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 1,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 3,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 3,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 146.0,
+  "n": 7,
+  "p10": 82.2,
+  "p25": 129.0,
+  "p75": 232.0,
+  "p90": 283.2,
+  "share_30_days_or_more": 0.857,
+  "share_90_days_or_more": 0.857
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 15,
+   "rate": 0.1333,
+   "with_matching_tender": 2
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 9,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 21,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 21,
+  "resolved": 21
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 3,
+   "hit_ci": [
+    0.1078,
+    0.6032
+   ],
+   "hit_rate": 0.3,
+   "lift_random_days": {
+    "hi": 120.16,
+    "lift": 7.0,
+    "lo": 0.41
+   },
+   "median_lead_days": 146.0,
+   "predictions": 10
+  },
+  "before": {
+   "came_true": 4,
+   "hit_ci": [
+    0.1381,
+    0.6094
+   ],
+   "hit_rate": 0.3333,
+   "lift_random_days": {
+    "hi": 16.1,
+    "lift": 3.0,
+    "lo": 0.56
+   },
+   "median_lead_days": 157.5,
+   "predictions": 12
+  },
+  "cut_date": "2023-05-31",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Scottish buyer publishes a prior information notice or a site-only planned-procurement notice on Public Contracts Scotland, expect its contract notice whose title or description contains the two rarest words of the notice's title, on Public Contracts Scotland or Find a Tender within 365 days.",
+ "signal_file": "lab/signals/w4-exhaust-mkt-sco-pcs-pin-energy.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2022-03-01",
+  "in_file": 28,
+  "last": "2026-11-11",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "FILTERED VARIANT of the full list: sector energy: 28 of 3574 signals. Sector by CPV division of the first CPV code (medical 33, lab 38, construction 45+71, it 48+72, transport 34+60, energy 09+65, other = the rest or no code). Every notice of type 1 (prior information notice) and type 101 (site-only planned-procurement notice, not sent to Find a Tender) the Public Contracts Scotland API returns for the months 2022-01 to 2026-11: 3574 signals, hits and non-hits. source = notice type and whether the title or description names market engagement, market sounding, a supplier event, an RFI or expressions of interest: prior information notice, engagement words in description 214; prior information notice, engagement words in title 129; prior information notice, no engagement words 1512; site-only planned notice, engagement words in description 153; site-only planned notice, engagement words in title 152; site-only planned notice, no engagement words 1414. 3150 of 3574 titles give two words for the object pattern; the others use one word or the start of the title. cpv = main CPV code.",
+  "scoreable": 22,
+  "usable": 28
+ },
+ "source": {
+  "how_dated": "release date of the notice on Public Contracts Scotland",
+  "name": "Public Contracts Scotland open notice API (OCDS, no login, no key)",
+  "url": "https://api.publiccontractsscotland.gov.uk/v1/Notices"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Scotland: prior information and planned-procurement notices on Public Contracts Scotland, then the contract notice for the same object (energy only)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0206,
+     0.2337
+    ],
+    "hit_rate": 0.0741,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 99.52,
+     "lift": 5.0,
+     "lo": 0.25
+    },
+    "lift_random_days": {
+     "hi": 10.15,
+     "lift": 1.52,
+     "lo": 0.23
+    },
+    "median_lead_days": 38.5,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 27,
+     "random_day_rate": 0.0423,
+     "signal_rate": 0.0741
+    },
+    "predictions": 27,
+    "share_of_tenders_caught": 0.0006,
+    "tenders_caught": 2,
+    "tenders_in_scope": 3145,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.0851,
+     0.3788
+    ],
+    "hit_rate": 0.1923,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 89.19,
+     "lift": 7.86,
+     "lo": 0.69
+    },
+    "lift_random_days": {
+     "hi": 14.08,
+     "lift": 2.93,
+     "lo": 0.61
+    },
+    "median_lead_days": 119.0,
+    "org_level": {
+     "matched_org_rate": 0.0077,
+     "n": 26,
+     "random_day_rate": 0.0529,
+     "signal_rate": 0.1923
+    },
+    "predictions": 26,
+    "share_of_tenders_caught": 0.0016,
+    "tenders_caught": 5,
+    "tenders_in_scope": 3145,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.1428,
+     0.4758
+    ],
+    "hit_rate": 0.28,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 116.75,
+     "lift": 10.71,
+     "lo": 0.98
+    },
+    "lift_random_days": {
+     "hi": 21.15,
+     "lift": 4.4,
+     "lo": 0.91
+    },
+    "median_lead_days": 146.0,
+    "org_level": {
+     "matched_org_rate": 0.008,
+     "n": 25,
+     "random_day_rate": 0.0483,
+     "signal_rate": 0.28
+    },
+    "predictions": 25,
+    "share_of_tenders_caught": 0.0025,
+    "tenders_caught": 8,
+    "tenders_in_scope": 3145,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.1636,
+     0.5268
+    ],
+    "hit_rate": 0.3182,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 46.31,
+     "lift": 6.82,
+     "lo": 1.0
+    },
+    "lift_random_days": {
+     "hi": 26.17,
+     "lift": 5.0,
+     "lo": 0.96
+    },
+    "median_lead_days": 146.0,
+    "org_level": {
+     "matched_org_rate": 0.0273,
+     "n": 22,
+     "random_day_rate": 0.0455,
+     "signal_rate": 0.3182
+    },
+    "predictions": 22,
+    "share_of_tenders_caught": 0.0035,
+    "tenders_caught": 11,
+    "tenders_in_scope": 3145,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.1381,
+     0.4996
+    ],
+    "hit_rate": 0.2857,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 40.81,
+     "lift": 5.91,
+     "lo": 0.86
+    },
+    "lift_random_days": {
+     "hi": 23.12,
+     "lift": 4.33,
+     "lo": 0.81
+    },
+    "median_lead_days": 171.0,
+    "org_level": {
+     "matched_org_rate": 0.0286,
+     "n": 21,
+     "random_day_rate": 0.0476,
+     "signal_rate": 0.2857
+    },
+    "predictions": 21,
+    "share_of_tenders_caught": 0.0035,
+    "tenders_caught": 11,
+    "tenders_in_scope": 3145,
+    "value": 452,
+    "window_days": [
+     0,
+     452
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.1381,
+     0.4996
+    ],
+    "hit_rate": 0.2857,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 40.81,
+     "lift": 5.91,
+     "lo": 0.86
+    },
+    "lift_random_days": {
+     "hi": 23.12,
+     "lift": 4.33,
+     "lo": 0.81
+    },
+    "median_lead_days": 171.0,
+    "org_level": {
+     "matched_org_rate": 0.0286,
+     "n": 21,
+     "random_day_rate": 0.0476,
+     "signal_rate": 0.2857
+    },
+    "predictions": 21,
+    "share_of_tenders_caught": 0.0035,
+    "tenders_caught": 11,
+    "tenders_in_scope": 3145,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.1731,
+     0.587
+    ],
+    "hit_rate": 0.3529,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 39.99,
+     "lift": 5.91,
+     "lo": 0.87
+    },
+    "lift_random_days": {
+     "hi": 39.13,
+     "lift": 1.0,
+     "lo": 0.03
+    },
+    "median_lead_days": 171.0,
+    "org_level": {
+     "matched_org_rate": 0.0353,
+     "n": 3,
+     "random_day_rate": 0.0,
+     "signal_rate": 0.0
+    },
+    "predictions": 17,
+    "share_of_tenders_caught": 0.0038,
+    "tenders_caught": 12,
+    "tenders_in_scope": 3145,
+    "value": 810,
+    "window_days": [
+     0,
+     810
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.0851,
+     0.3788
+    ],
+    "hit_rate": 0.1923,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 89.19,
+     "lift": 7.86,
+     "lo": 0.69
+    },
+    "lift_random_days": {
+     "hi": 14.08,
+     "lift": 2.93,
+     "lo": 0.61
+    },
+    "median_lead_days": 119.0,
+    "org_level": {
+     "matched_org_rate": 0.0077,
+     "n": 26,
+     "random_day_rate": 0.0529,
+     "signal_rate": 0.1923
+    },
+    "predictions": 26,
+    "share_of_tenders_caught": 0.0016,
+    "tenders_caught": 5,
+    "tenders_in_scope": 3145,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.1636,
+     0.5268
+    ],
+    "hit_rate": 0.3182,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 46.31,
+     "lift": 6.82,
+     "lo": 1.0
+    },
+    "lift_random_days": {
+     "hi": 26.17,
+     "lift": 5.0,
+     "lo": 0.96
+    },
+    "median_lead_days": 146.0,
+    "org_level": {
+     "matched_org_rate": 0.0273,
+     "n": 22,
+     "random_day_rate": 0.0455,
+     "signal_rate": 0.3182
+    },
+    "predictions": 22,
+    "share_of_tenders_caught": 0.0035,
+    "tenders_caught": 11,
+    "tenders_in_scope": 3145,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.1381,
+     0.4996
+    ],
+    "hit_rate": 0.2857,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 40.81,
+     "lift": 5.91,
+     "lo": 0.86
+    },
+    "lift_random_days": {
+     "hi": 23.12,
+     "lift": 4.33,
+     "lo": 0.81
+    },
+    "median_lead_days": 171.0,
+    "org_level": {
+     "matched_org_rate": 0.0286,
+     "n": 21,
+     "random_day_rate": 0.0476,
+     "signal_rate": 0.2857
+    },
+    "predictions": 21,
+    "share_of_tenders_caught": 0.0035,
+    "tenders_caught": 11,
+    "tenders_in_scope": 3145,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the contract notice"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (22 scoreable signals (need 30))",
+  "fails: beats the same organisations on random days (lift 5.00 (95% interval 0.96 to 26.17) over a baseline of 4.5%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 6.82 (95% interval 1.00 to 46.31) over a baseline of 2.7%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

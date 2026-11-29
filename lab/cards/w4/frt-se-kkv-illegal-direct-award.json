@@ -1,0 +1,817 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.1045,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 4.81,
+   "lift": 1.6,
+   "lo": 0.53
+  },
+  "lift_vs_random_days": {
+   "hi": 2.18,
+   "lift": 0.87,
+   "lo": 0.35
+  },
+  "matched_orgs_same_days": 0.0627,
+  "matched_orgs_used": 207,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.1213,
+  "same_orgs_window_before": 0.1404,
+  "signals_compared": 67
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "67 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "10%, 95% interval 5.1% to 20% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 0.87 (95% interval 0.35 to 2.18) over a baseline of 12%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.60 (95% interval 0.53 to 4.81) over a baseline of 6.3%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 208.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-06-14: before 11% (5 of 47), after 10% (2 of 20)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 69509,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 14,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 338
+  },
+  "missed": 14906,
+  "period": [
+   "2021-01-29",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "SWE"
+   ]
+  },
+  "share_caught": 0.0009,
+  "tenders_in_scope": 14920
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-10-17",
+   "happened": "no matching tender in the corpus by 2025-10-17",
+   "identifier": "KKV DNR 810/2024",
+   "organisation": "Västerås stad",
+   "url": "https://www.konkurrensverket.se/upphandling/tillsyn-arenden-och-beslut/arenden-och-beslut/vasteras-kommun2/",
+   "what": "fine for an illegal direct award (own-initiative case): presentkort"
+  },
+  {
+   "date": "2024-05-16",
+   "happened": "no matching tender in the corpus by 2025-05-16",
+   "identifier": "KKV DNR 370/2024",
+   "organisation": "Söderköpings kommun",
+   "url": "https://www.konkurrensverket.se/upphandling/tillsyn-arenden-och-beslut/arenden-och-beslut/soderkopings-kommun/",
+   "what": "fine for an illegal direct award (own-initiative case): fyrfackskärl för avfallsinsamling"
+  },
+  {
+   "date": "2022-11-29",
+   "happened": "no matching tender in the corpus by 2023-11-29",
+   "identifier": "KKV DNR 773/2022",
+   "organisation": "Region Stockholm",
+   "url": "https://www.konkurrensverket.se/upphandling/tillsyn-arenden-och-beslut/arenden-och-beslut/region-stockholm/",
+   "what": "fine for an illegal direct award (own-initiative case): bemanningstjänster inom hälso- och sjukvård"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824955-2026",
+   "tender": "Nyköpings Resecentrum Markentreprenad",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824955-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825286-2026",
+   "tender": "Korsbandsfixation",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825286-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825726-2026",
+   "tender": "Urologiskt förbrukningsmaterial",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825726-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Polismyndigheten",
+    "date": "2021-10-01",
+    "days_after_signal": 113,
+    "in_viran_dataset": false,
+    "notice": "ted:496524-2021",
+    "tender": "Upphandling av Bärgningstjänster och destruktion till Region Öst",
+    "url": "https://ted.europa.eu/en/notice/-/detail/496524-2021"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If Konkurrensverket decides or applies for a procurement fine (upphandlingsskadeavgift) against a Swedish buyer, expect that buyer to publish a call for the same object (its distinctive words) 14 to 365 days later. Window closes 2022-06-10.",
+   "saw": {
+    "date": "2021-06-10",
+    "identifier": "KKV DNR 342/2020",
+    "organisation": "Polismyndigheten",
+    "url": "https://www.konkurrensverket.se/upphandling/tillsyn-arenden-och-beslut/arenden-och-beslut/polismyndigheten4/",
+    "what": "fine for an illegal direct award (own-initiative case): bärgningstjänst"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Stockholms läns sjukvårdsområde",
+    "date": "2023-04-26",
+    "days_after_signal": 20,
+    "in_viran_dataset": false,
+    "notice": "ted:249521-2023",
+    "tender": "Kliniska psykologtester",
+    "url": "https://ted.europa.eu/en/notice/-/detail/249521-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If Konkurrensverket decides or applies for a procurement fine (upphandlingsskadeavgift) against a Swedish buyer, expect that buyer to publish a call for the same object (its distinctive words) 14 to 365 days later. Window closes 2024-04-05.",
+   "saw": {
+    "date": "2023-04-06",
+    "identifier": "KKV DNR 262/2023",
+    "organisation": "Stockholms läns sjukvårdsområde",
+    "url": "https://www.konkurrensverket.se/upphandling/tillsyn-arenden-och-beslut/arenden-och-beslut/stockholms-lans-sjukvardsomrade/",
+    "what": "fine for an illegal direct award (own-initiative case): kliniska psykologtester och bedömningsverktyg"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Polismyndigheten",
+    "date": "2024-03-18",
+    "days_after_signal": 258,
+    "in_viran_dataset": false,
+    "notice": "ted:160073-2024",
+    "tender": "Upphandling av medicinska tjänster arresten i Malmö",
+    "url": "https://ted.europa.eu/en/notice/-/detail/160073-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If Konkurrensverket decides or applies for a procurement fine (upphandlingsskadeavgift) against a Swedish buyer, expect that buyer to publish a call for the same object (its distinctive words) 14 to 365 days later. Window closes 2024-07-03.",
+   "saw": {
+    "date": "2023-07-04",
+    "identifier": "KKV DNR 615/2022",
+    "organisation": "Polismyndigheten",
+    "url": "https://www.konkurrensverket.se/upphandling/tillsyn-arenden-och-beslut/arenden-och-beslut/polismyndigheten6/",
+    "what": "fine for an illegal direct award (own-initiative case): medicinska tjänster"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Kristianstads kommun",
+    "date": "2025-01-24",
+    "days_after_signal": 256,
+    "in_viran_dataset": false,
+    "notice": "ted:51123-2025",
+    "tender": "Skolskjuts  för elever inom anpassad skola 2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/51123-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If Konkurrensverket decides or applies for a procurement fine (upphandlingsskadeavgift) against a Swedish buyer, expect that buyer to publish a call for the same object (its distinctive words) 14 to 365 days later. Window closes 2025-05-13.",
+   "saw": {
+    "date": "2024-05-13",
+    "identifier": "KKV DNR 362/2024",
+    "organisation": "Kristianstads kommun",
+    "url": "https://www.konkurrensverket.se/upphandling/tillsyn-arenden-och-beslut/arenden-och-beslut/kristianstads-kommun2/",
+    "what": "fine for an illegal direct award (own-initiative case): ombyggnad och hyra av lokaler för anpassad skola"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Robertsfors kommun",
+    "date": "2025-12-15",
+    "days_after_signal": 208,
+    "in_viran_dataset": false,
+    "notice": "ted:829013-2025",
+    "tender": "Skolskjutsar Robertsfors Kommun",
+    "url": "https://ted.europa.eu/en/notice/-/detail/829013-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If Konkurrensverket decides or applies for a procurement fine (upphandlingsskadeavgift) against a Swedish buyer, expect that buyer to publish a call for the same object (its distinctive words) 14 to 365 days later. Window closes 2026-05-21.",
+   "saw": {
+    "date": "2025-05-21",
+    "identifier": "KKV DNR 765/2024",
+    "organisation": "Robertsfors kommun",
+    "url": "https://www.konkurrensverket.se/upphandling/tillsyn-arenden-och-beslut/arenden-och-beslut/robertsfors-kommun/",
+    "what": "fine for an illegal direct award (own-initiative case): skolskjuts"
+   }
+  }
+ ],
+ "family": "market-court",
+ "hit_rate": {
+  "came_true": 7,
+  "ci95": [
+   0.0515,
+   0.2003
+  ],
+  "of": 67,
+  "rate": 0.1045
+ },
+ "id": "frt-se-kkv-illegal-direct-award",
+ "idea": "A buyer bought without a call and the authority fines it: the need is real and must now be put out to tender.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 1,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 1,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 5,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 208.0,
+  "n": 7,
+  "p10": 75.8,
+  "p25": 147.0,
+  "p75": 257.0,
+  "p90": 278.0,
+  "share_30_days_or_more": 0.857,
+  "share_90_days_or_more": 0.857
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 57,
+   "rate": 0.1404,
+   "with_matching_tender": 8
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 13,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 19,
+  "by_key_words": 2,
+  "by_name_inside_name": 0,
+  "by_national_id": 45,
+  "key_word_examples": [
+   {
+    "matched": [
+     "Göteborgsregionens Kommunalförbund"
+    ],
+    "org": "Göteborgs kommun"
+   },
+   {
+    "matched": [
+     "Mölndals Parkerings Aktiebolag",
+     "Mölndals stad",
+     "Mölndalsbostäder Aktiebolag"
+    ],
+    "org": "Mölndals kommun"
+   }
+  ],
+  "not_found_examples": [
+   "Arvika Näringslivscentrum ekonomisk förening",
+   "SUSSA",
+   "Centralsjukhuset i Kristianstad",
+   "Örebro Läns Flygplats AB",
+   "Sundbybergs stads kommun"
+  ],
+  "not_found_in_corpus": 5,
+  "organisations": 71,
+  "resolved": 66
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 2,
+   "hit_ci": [
+    0.0279,
+    0.301
+   ],
+   "hit_rate": 0.1,
+   "lift_random_days": {
+    "hi": 3.83,
+    "lift": 0.81,
+    "lo": 0.17
+   },
+   "median_lead_days": 194.5,
+   "predictions": 20
+  },
+  "before": {
+   "came_true": 5,
+   "hit_ci": [
+    0.0463,
+    0.2259
+   ],
+   "hit_rate": 0.1064,
+   "lift_random_days": {
+    "hi": 2.69,
+    "lift": 0.91,
+    "lo": 0.31
+   },
+   "median_lead_days": 256.0,
+   "predictions": 47
+  },
+  "cut_date": "2024-06-14",
+  "holds": false,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If Konkurrensverket decides or applies for a procurement fine (upphandlingsskadeavgift) against a Swedish buyer, expect that buyer to publish a call for the same object (its distinctive words) 14 to 365 days later.",
+ "signal_file": "lab/signals/frt-se-kkv-illegal-direct-award.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-01-29",
+  "in_file": 88,
+  "last": "2026-06-16",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "All 88 published rulings of this class, 2021-01-29 to 2026-06-16; 30 more have no readable object and are left out. object_regex = the most distinctive word stem of the object (or of the original notice title) if rare in the country's TED calls, else any two of its three most distinctive stems. Case list: all 488 cases on the authority's own list of selected procurement cases (2011-2026), those dated 2021 or later kept. Scored on TED calls only: Swedish calls below the EU thresholds have no single open national portal, so real follow-up calls below the threshold are missed.",
+  "scoreable": 67,
+  "usable": 88
+ },
+ "source": {
+  "how_dated": "the first date on the case page: the day the authority decided the fine or applied to the court for it (the case page is published with the decision)",
+  "name": "Konkurrensverket (Swedish Competition Authority): procurement supervision cases and decisions",
+  "url": "https://www.konkurrensverket.se/upphandling/tillsyn-arenden-och-beslut/arenden-och-beslut/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Sweden: Konkurrensverket fines a buyer for an illegal direct award",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0022,
+     0.0667
+    ],
+    "hit_rate": 0.0123,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 6.57,
+     "lift": 0.79,
+     "lo": 0.09
+    },
+    "lift_random_days": {
+     "hi": 4.62,
+     "lift": 0.62,
+     "lo": 0.08
+    },
+    "median_lead_days": 20.0,
+    "org_level": {
+     "matched_org_rate": 0.0173,
+     "n": 81,
+     "random_day_rate": 0.0238,
+     "signal_rate": 0.0123
+    },
+    "predictions": 81,
+    "share_of_tenders_caught": 0.0001,
+    "tenders_caught": 1,
+    "tenders_in_scope": 14920,
+    "value": 90,
+    "window_days": [
+     14,
+     90
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0072,
+     0.0898
+    ],
+    "hit_rate": 0.026,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 3.8,
+     "lift": 0.76,
+     "lo": 0.15
+    },
+    "lift_random_days": {
+     "hi": 2.47,
+     "lift": 0.55,
+     "lo": 0.12
+    },
+    "median_lead_days": 66.5,
+    "org_level": {
+     "matched_org_rate": 0.0364,
+     "n": 77,
+     "random_day_rate": 0.053,
+     "signal_rate": 0.026
+    },
+    "predictions": 77,
+    "share_of_tenders_caught": 0.0001,
+    "tenders_caught": 2,
+    "tenders_in_scope": 14920,
+    "value": 180,
+    "window_days": [
+     14,
+     180
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.0479,
+     0.1874
+    ],
+    "hit_rate": 0.0972,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 5.83,
+     "lift": 1.83,
+     "lo": 0.57
+    },
+    "lift_random_days": {
+     "hi": 2.82,
+     "lift": 1.06,
+     "lo": 0.4
+    },
+    "median_lead_days": 208.0,
+    "org_level": {
+     "matched_org_rate": 0.05,
+     "n": 72,
+     "random_day_rate": 0.091,
+     "signal_rate": 0.0972
+    },
+    "predictions": 72,
+    "share_of_tenders_caught": 0.0009,
+    "tenders_caught": 13,
+    "tenders_in_scope": 14920,
+    "value": 272,
+    "window_days": [
+     14,
+     272
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.0515,
+     0.2003
+    ],
+    "hit_rate": 0.1045,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 4.81,
+     "lift": 1.6,
+     "lo": 0.53
+    },
+    "lift_random_days": {
+     "hi": 2.18,
+     "lift": 0.87,
+     "lo": 0.35
+    },
+    "median_lead_days": 208.0,
+    "org_level": {
+     "matched_org_rate": 0.0627,
+     "n": 67,
+     "random_day_rate": 0.1213,
+     "signal_rate": 0.1045
+    },
+    "predictions": 67,
+    "share_of_tenders_caught": 0.0009,
+    "tenders_caught": 14,
+    "tenders_in_scope": 14920,
+    "value": 365,
+    "window_days": [
+     14,
+     365
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.0658,
+     0.2311
+    ],
+    "hit_rate": 0.127,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 6.4,
+     "lift": 2.07,
+     "lo": 0.67
+    },
+    "lift_random_days": {
+     "hi": 2.2,
+     "lift": 0.92,
+     "lo": 0.39
+    },
+    "median_lead_days": 232.0,
+    "org_level": {
+     "matched_org_rate": 0.0571,
+     "n": 63,
+     "random_day_rate": 0.1381,
+     "signal_rate": 0.127
+    },
+    "predictions": 63,
+    "share_of_tenders_caught": 0.0013,
+    "tenders_caught": 19,
+    "tenders_in_scope": 14920,
+    "value": 452,
+    "window_days": [
+     14,
+     452
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.0796,
+     0.2572
+    ],
+    "hit_rate": 0.1475,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 6.53,
+     "lift": 2.21,
+     "lo": 0.75
+    },
+    "lift_random_days": {
+     "hi": 2.03,
+     "lift": 0.91,
+     "lo": 0.41
+    },
+    "median_lead_days": 256.0,
+    "org_level": {
+     "matched_org_rate": 0.0623,
+     "n": 61,
+     "random_day_rate": 0.1635,
+     "signal_rate": 0.1475
+    },
+    "predictions": 61,
+    "share_of_tenders_caught": 0.0017,
+    "tenders_caught": 26,
+    "tenders_in_scope": 14920,
+    "value": 540,
+    "window_days": [
+     14,
+     540
+    ]
+   },
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.1173,
+     0.3426
+    ],
+    "hit_rate": 0.2083,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 5.21,
+     "lift": 1.98,
+     "lo": 0.75
+    },
+    "lift_random_days": {
+     "hi": 1.66,
+     "lift": 0.58,
+     "lo": 0.2
+    },
+    "median_lead_days": 370.0,
+    "org_level": {
+     "matched_org_rate": 0.1,
+     "n": 29,
+     "random_day_rate": 0.2494,
+     "signal_rate": 0.1379
+    },
+    "predictions": 48,
+    "share_of_tenders_caught": 0.0023,
+    "tenders_caught": 35,
+    "tenders_in_scope": 14920,
+    "value": 810,
+    "window_days": [
+     14,
+     810
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0072,
+     0.0898
+    ],
+    "hit_rate": 0.026,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 3.8,
+     "lift": 0.76,
+     "lo": 0.15
+    },
+    "lift_random_days": {
+     "hi": 2.47,
+     "lift": 0.55,
+     "lo": 0.12
+    },
+    "median_lead_days": 66.5,
+    "org_level": {
+     "matched_org_rate": 0.0364,
+     "n": 77,
+     "random_day_rate": 0.053,
+     "signal_rate": 0.026
+    },
+    "predictions": 77,
+    "share_of_tenders_caught": 0.0001,
+    "tenders_caught": 2,
+    "tenders_in_scope": 14920,
+    "value": 180,
+    "window_days": [
+     14,
+     180
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.0515,
+     0.2003
+    ],
+    "hit_rate": 0.1045,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 4.81,
+     "lift": 1.6,
+     "lo": 0.53
+    },
+    "lift_random_days": {
+     "hi": 2.18,
+     "lift": 0.87,
+     "lo": 0.35
+    },
+    "median_lead_days": 208.0,
+    "org_level": {
+     "matched_org_rate": 0.0627,
+     "n": 67,
+     "random_day_rate": 0.1213,
+     "signal_rate": 0.1045
+    },
+    "predictions": 67,
+    "share_of_tenders_caught": 0.0009,
+    "tenders_caught": 14,
+    "tenders_in_scope": 14920,
+    "value": 365,
+    "window_days": [
+     14,
+     365
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.0796,
+     0.2572
+    ],
+    "hit_rate": 0.1475,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 6.53,
+     "lift": 2.21,
+     "lo": 0.75
+    },
+    "lift_random_days": {
+     "hi": 2.03,
+     "lift": 0.91,
+     "lo": 0.41
+    },
+    "median_lead_days": 256.0,
+    "org_level": {
+     "matched_org_rate": 0.0623,
+     "n": 61,
+     "random_day_rate": 0.1635,
+     "signal_rate": 0.1475
+    },
+    "predictions": 61,
+    "share_of_tenders_caught": 0.0017,
+    "tenders_caught": 26,
+    "tenders_in_scope": 14920,
+    "value": 540,
+    "window_days": [
+     14,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the new call"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: hit rate (10%, 95% interval 5.1% to 20% (lower end must reach 10%))",
+  "fails: beats the same organisations on random days (lift 0.87 (95% interval 0.35 to 2.18) over a baseline of 12%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.60 (95% interval 0.53 to 4.81) over a baseline of 6.3%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2024-06-14: before 11% (5 of 47), after 10% (2 of 20))"
+ ],
+ "window_days": [
+  14,
+  365
+ ]
+}

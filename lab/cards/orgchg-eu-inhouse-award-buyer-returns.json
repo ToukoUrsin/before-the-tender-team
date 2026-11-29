@@ -1,0 +1,795 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.2722,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.14,
+   "lift": 0.95,
+   "lo": 0.78
+  },
+  "lift_vs_random_days": {
+   "hi": 1.19,
+   "lift": 0.98,
+   "lo": 0.81
+  },
+  "matched_orgs_same_days": 0.2874,
+  "matched_orgs_used": 748,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.2766,
+  "same_orgs_window_before": 0.2966,
+  "signals_compared": 562
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "563 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "27%, 95% interval 24% to 31% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 0.98 (95% interval 0.81 to 1.19) over a baseline of 28%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 0.95 (95% interval 0.78 to 1.14) over a baseline of 29%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 243.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-10-28: before 24% (95 of 395), after 35% (58 of 168)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 1306140,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 696,
+  "in_viran_dataset": {
+   "caught": 3,
+   "tenders_in_scope": 181
+  },
+  "missed": 24706,
+  "period": [
+   "2023-01-02",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "AUT",
+    "DEU",
+    "ESP",
+    "FIN",
+    "FRA",
+    "NLD",
+    "POL"
+   ]
+  },
+  "share_caught": 0.0274,
+  "tenders_in_scope": 25402
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2023-01-09",
+   "happened": "no matching tender in the corpus by 2024-07-02",
+   "identifier": null,
+   "organisation": "Kopalnia Soli \"Wieliczka\" Spółka Akcyjna",
+   "url": "https://ted.europa.eu/en/notice/-/detail/12615-2023",
+   "what": "In-house award to Kopalnia Soli „Wieliczka” Wsparcie Sp. z o. o.: \"Usługi gospodarcze prowadzone na rzecz Kopalni Soli \"Wieliczka\" S.A. na terenach należących do Kopalni Soli \"Wieliczka\"”"
+  },
+  {
+   "date": "2023-08-14",
+   "happened": "no matching tender in the corpus by 2025-02-04",
+   "identifier": null,
+   "organisation": "Miasto Bielsko-Biała Urząd Miejski w Bielsku-Białej",
+   "url": "https://ted.europa.eu/en/notice/-/detail/496002-2023",
+   "what": "In-house award to Miejski Zakład Komunikacji w Bielsku-Białej  Spółka z ograniczoną odpowiedzialnością: Zapewnienie transportu dzieci i uczniów niepełnosprawnych do szkół i placówek na terenie Miasta Bielska-Białej"
+  },
+  {
+   "date": "2024-07-08",
+   "happened": "no matching tender in the corpus by 2025-12-30",
+   "identifier": null,
+   "organisation": "SURF B.V.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/403958-2024",
+   "what": "In-house award to Oracle Nederland B.V.: Subscripties Oracle Java"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824644-2026",
+   "tender": "„Kompleksowa dostawa energii elektrycznej w 2027 roku”",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824644-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824647-2026",
+   "tender": "Modernizacja z nadbudową budynków położonych przy ul. Jana Sobieskiego 430A, 432, 434, 436, 438, 442 w Bielsku-Białej wraz z podłączeniem do miejskiej sieci ciepłowniczej",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824647-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824677-2026",
+   "tender": "Avannetarvikkeet",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824677-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Gmina Chełmek, Urząd Miejski w Chełmku",
+    "date": "2023-09-13",
+    "days_after_signal": 243,
+    "in_viran_dataset": false,
+    "notice": "ted:551943-2023",
+    "tender": "Zagospodarowanie odpadów komunalnych pochodzących z nieruchomości zamieszkałych z terenu Gminy Chełmek w instalacji komunalnej w roku 2024",
+    "url": "https://ted.europa.eu/en/notice/-/detail/551943-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer publishes an in-house direct award on TED, expect a call for tenders from the same buyer in the same CPV class (first 4 digits) within 730 days. Window closes 2024-07-06.",
+   "saw": {
+    "date": "2023-01-13",
+    "identifier": null,
+    "organisation": "Gmina Chełmek",
+    "url": "https://ted.europa.eu/en/notice/-/detail/20312-2023",
+    "what": "In-house award to Miejski Zakład Gospodarki Komunalnej W Chełmek Spółka z o.o.: Odbiór, transport i zagospodarowanie odpadów komunalnych pochodzących z nieruchomości zamieszkałych Gminy Chełmek wraz z organizacją i prowadzeniem punktu selek"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Pohjois-Pohjanmaan hyvinvointialue",
+    "date": "2023-07-24",
+    "days_after_signal": 33,
+    "in_viran_dataset": false,
+    "notice": "ted:448586-2023",
+    "tender": "Diagnostiset näytöt ja mittarit",
+    "url": "https://ted.europa.eu/en/notice/-/detail/448586-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer publishes an in-house direct award on TED, expect a call for tenders from the same buyer in the same CPV class (first 4 digits) within 730 days. Window closes 2024-12-12.",
+   "saw": {
+    "date": "2023-06-21",
+    "identifier": null,
+    "organisation": "Pohjois-Pohjanmaan hyvinvointialue",
+    "url": "https://ted.europa.eu/en/notice/-/detail/369234-2023",
+    "what": "In-house award to 2M-IT Oy: Etähoivajärjestelmä Pohjois-Pohjnmaan hyvinvointialueen eri etähoivatarpeisiin."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Województwo Wielkopolskie z siedzibą Urzędu Marszałkowskiego Województwa Wielkopolskiego w Poznaniu",
+    "date": "2024-09-24",
+    "days_after_signal": 441,
+    "in_viran_dataset": false,
+    "notice": "ted:573227-2024",
+    "tender": "Zapewnienie aktualizacji, wsparcia i serwisu koniecznego dla prawidłowego działania oprogramowania urządzeń bezpieczeństwa stanowiących część Systemu EDM.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/573227-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer publishes an in-house direct award on TED, expect a call for tenders from the same buyer in the same CPV class (first 4 digits) within 730 days. Window closes 2025-01-01.",
+   "saw": {
+    "date": "2023-07-11",
+    "identifier": null,
+    "organisation": "Województwo Wielkopolskie z siedzibą Urzędu Marszałkowskiego Województwa Wielkopolskiego w Poznaniu",
+    "url": "https://ted.europa.eu/en/notice/-/detail/417632-2023",
+    "what": "In-house award to \"Szpitale Wielkopolski\" Sp. z o.o.: Powierzenie Spółce Szpitale Wielkopolski Sp. z o.o., realizacji zadania publicznego na rzecz Województwa Wielkopolskiego obejmującego wykonanie usługi Operatora"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Gmina Ustrzyki Dolne",
+    "date": "2025-10-22",
+    "days_after_signal": 307,
+    "in_viran_dataset": false,
+    "notice": "ted:697497-2025",
+    "tender": "Zagospodarowanie niesegregowanych (zmieszanych) odpadów komunalnych z terenu Gminy Ustrzyki Dolne",
+    "url": "https://ted.europa.eu/en/notice/-/detail/697497-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer publishes an in-house direct award on TED, expect a call for tenders from the same buyer in the same CPV class (first 4 digits) within 730 days. Window closes 2026-06-12.",
+   "saw": {
+    "date": "2024-12-19",
+    "identifier": null,
+    "organisation": "Gmina Ustrzyki Dolne",
+    "url": "https://ted.europa.eu/en/notice/-/detail/778325-2024",
+    "what": "In-house award to Gospodarka Odpadami Ustrzyki Dolne SP. z o. o.: Odbiór odpadów komunalnych od właścicieli nieruchomości, na których zamieszkują mieszkańcy położonych na obszarze Gminy Ustrzyki Dolne"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Gmina Koronowo",
+    "date": "2025-09-04",
+    "days_after_signal": 92,
+    "in_viran_dataset": false,
+    "notice": "ted:576292-2025",
+    "tender": "Przetransportowanie i zagospodarowanie odpadów zebranych selektywnie w 2026 roku – 9 części.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/576292-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer publishes an in-house direct award on TED, expect a call for tenders from the same buyer in the same CPV class (first 4 digits) within 730 days. Window closes 2026-11-26.",
+   "saw": {
+    "date": "2025-06-04",
+    "identifier": null,
+    "organisation": "Gmina Koronowo",
+    "url": "https://ted.europa.eu/en/notice/-/detail/361626-2025",
+    "what": "In-house award to Zakład Gospodarki Komunalnej i Mieszkaniowej w Koronowie Sp. z o.o.: Odbiór zmieszanych i selektywnie zbieranych odpadów od właścicieli nieruchomości na których zamieszkują mieszkańcy z terenu Gminy Koronowo w okresie od 1.07.202"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 153,
+  "ci95": [
+   0.2366,
+   0.31
+  ],
+  "of": 563,
+  "rate": 0.2718
+ },
+ "id": "orgchg-eu-inhouse-award-buyer-returns",
+ "idea": "An in-house award takes a service off the market for a while; in-house deals are short, so the same buyer comes back with a real tender in the same service class one to two years later.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 5,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 10,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 23,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 23,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 65,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 27,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 243.0,
+  "n": 153,
+  "p10": 33.2,
+  "p25": 92.0,
+  "p75": 307.0,
+  "p90": 446.6,
+  "share_30_days_or_more": 0.902,
+  "share_90_days_or_more": 0.752
+ },
+ "leakage": {
+  "hits_within_7_days": 4,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 563,
+   "rate": 0.2966,
+   "with_matching_tender": 167
+  },
+  "share_hits_within_7_days": 0.026,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 867,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 269,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 188,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 184,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 372,
+  "resolved": 372
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 58,
+   "hit_ci": [
+    0.2775,
+    0.4199
+   ],
+   "hit_rate": 0.3452,
+   "lift_random_days": {
+    "hi": 1.71,
+    "lift": 1.24,
+    "lo": 0.9
+   },
+   "median_lead_days": 251.5,
+   "predictions": 168
+  },
+  "before": {
+   "came_true": 95,
+   "hit_ci": [
+    0.201,
+    0.285
+   ],
+   "hit_rate": 0.2405,
+   "lift_random_days": {
+    "hi": 1.11,
+    "lift": 0.87,
+    "lo": 0.69
+   },
+   "median_lead_days": 242.0,
+   "predictions": 395
+  },
+  "cut_date": "2024-10-28",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a buyer publishes an in-house direct award on TED, expect a call for tenders from the same buyer in the same CPV class (first 4 digits) within 730 days.",
+ "signal_file": "lab/signals/w4/orgchg-eu-inhouse-award-buyer-returns.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2023-01-02",
+  "in_file": 867,
+  "last": "2026-11-27",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "All 867 TED in-house direct-award pre-notices and award notices 2023-01..2026-11 that name the in-house company and carry a CPV code (Poland 756 of 867).",
+  "scoreable": 563,
+  "usable": 867
+ },
+ "source": {
+  "how_dated": "publication date on TED",
+  "name": "TED direct-award notices whose justification is an in-house award (Art. 12 Directive 2014/24; Poland: art. 214 ust. 1 pkt 11-14 Pzp)",
+  "url": "https://ted.europa.eu/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": 4,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "A service is handed in-house: when does the buyer come back to market for it?",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 107,
+    "hit_ci": [
+     0.1113,
+     0.1583
+    ],
+    "hit_rate": 0.1331,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.36,
+     "lift": 1.05,
+     "lo": 0.82
+    },
+    "lift_random_days": {
+     "hi": 1.22,
+     "lift": 0.95,
+     "lo": 0.74
+    },
+    "median_lead_days": 55.0,
+    "org_level": {
+     "matched_org_rate": 0.1264,
+     "n": 804,
+     "random_day_rate": 0.1398,
+     "signal_rate": 0.1331
+    },
+    "predictions": 804,
+    "share_of_tenders_caught": 0.0123,
+    "tenders_caught": 313,
+    "tenders_in_scope": 25402,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 144,
+    "hit_ci": [
+     0.1997,
+     0.2658
+    ],
+    "hit_rate": 0.2311,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.13,
+     "lift": 0.93,
+     "lo": 0.76
+    },
+    "lift_random_days": {
+     "hi": 1.24,
+     "lift": 1.01,
+     "lo": 0.83
+    },
+    "median_lead_days": 152.5,
+    "org_level": {
+     "matched_org_rate": 0.2485,
+     "n": 623,
+     "random_day_rate": 0.2278,
+     "signal_rate": 0.2311
+    },
+    "predictions": 623,
+    "share_of_tenders_caught": 0.0231,
+    "tenders_caught": 587,
+    "tenders_in_scope": 25402,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 151,
+    "hit_ci": [
+     0.219,
+     0.2884
+    ],
+    "hit_rate": 0.2521,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.15,
+     "lift": 0.95,
+     "lo": 0.78
+    },
+    "lift_random_days": {
+     "hi": 1.19,
+     "lift": 0.98,
+     "lo": 0.81
+    },
+    "median_lead_days": 202.0,
+    "org_level": {
+     "matched_org_rate": 0.2661,
+     "n": 599,
+     "random_day_rate": 0.258,
+     "signal_rate": 0.2521
+    },
+    "predictions": 599,
+    "share_of_tenders_caught": 0.026,
+    "tenders_caught": 660,
+    "tenders_in_scope": 25402,
+    "value": 452,
+    "window_days": [
+     0,
+     452
+    ]
+   },
+   {
+    "came_true": 153,
+    "hit_ci": [
+     0.2366,
+     0.31
+    ],
+    "hit_rate": 0.2718,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.14,
+     "lift": 0.95,
+     "lo": 0.78
+    },
+    "lift_random_days": {
+     "hi": 1.19,
+     "lift": 0.98,
+     "lo": 0.81
+    },
+    "median_lead_days": 243.0,
+    "org_level": {
+     "matched_org_rate": 0.2874,
+     "n": 562,
+     "random_day_rate": 0.2766,
+     "signal_rate": 0.2722
+    },
+    "predictions": 563,
+    "share_of_tenders_caught": 0.0274,
+    "tenders_caught": 696,
+    "tenders_in_scope": 25402,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 158,
+    "hit_ci": [
+     0.2597,
+     0.3372
+    ],
+    "hit_rate": 0.297,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.15,
+     "lift": 0.96,
+     "lo": 0.8
+    },
+    "lift_random_days": {
+     "hi": 1.18,
+     "lift": 0.98,
+     "lo": 0.82
+    },
+    "median_lead_days": 272.0,
+    "org_level": {
+     "matched_org_rate": 0.3094,
+     "n": 516,
+     "random_day_rate": 0.3063,
+     "signal_rate": 0.3004
+    },
+    "predictions": 532,
+    "share_of_tenders_caught": 0.0299,
+    "tenders_caught": 759,
+    "tenders_in_scope": 25402,
+    "value": 635,
+    "window_days": [
+     0,
+     635
+    ]
+   },
+   {
+    "came_true": 124,
+    "hit_ci": [
+     0.258,
+     0.3461
+    ],
+    "hit_rate": 0.3002,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.15,
+     "lift": 0.94,
+     "lo": 0.76
+    },
+    "lift_random_days": {
+     "hi": 1.29,
+     "lift": 1.01,
+     "lo": 0.8
+    },
+    "median_lead_days": 280.0,
+    "org_level": {
+     "matched_org_rate": 0.3206,
+     "n": 295,
+     "random_day_rate": 0.3078,
+     "signal_rate": 0.3119
+    },
+    "predictions": 413,
+    "share_of_tenders_caught": 0.0319,
+    "tenders_caught": 810,
+    "tenders_in_scope": 25402,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 75,
+    "hit_ci": [
+     0.2561,
+     0.3722
+    ],
+    "hit_rate": 0.3112,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.1,
+     "lift": 0.86,
+     "lo": 0.67
+    },
+    "lift_random_days": null,
+    "median_lead_days": 290.0,
+    "org_level": {
+     "matched_org_rate": 0.3635,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 241,
+    "share_of_tenders_caught": 0.037,
+    "tenders_caught": 939,
+    "tenders_in_scope": 25402,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 144,
+    "hit_ci": [
+     0.1997,
+     0.2658
+    ],
+    "hit_rate": 0.2311,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.13,
+     "lift": 0.93,
+     "lo": 0.76
+    },
+    "lift_random_days": {
+     "hi": 1.24,
+     "lift": 1.01,
+     "lo": 0.83
+    },
+    "median_lead_days": 152.5,
+    "org_level": {
+     "matched_org_rate": 0.2485,
+     "n": 623,
+     "random_day_rate": 0.2278,
+     "signal_rate": 0.2311
+    },
+    "predictions": 623,
+    "share_of_tenders_caught": 0.0231,
+    "tenders_caught": 587,
+    "tenders_in_scope": 25402,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 153,
+    "hit_ci": [
+     0.2366,
+     0.31
+    ],
+    "hit_rate": 0.2718,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.14,
+     "lift": 0.95,
+     "lo": 0.78
+    },
+    "lift_random_days": {
+     "hi": 1.19,
+     "lift": 0.98,
+     "lo": 0.81
+    },
+    "median_lead_days": 243.0,
+    "org_level": {
+     "matched_org_rate": 0.2874,
+     "n": 562,
+     "random_day_rate": 0.2766,
+     "signal_rate": 0.2722
+    },
+    "predictions": 563,
+    "share_of_tenders_caught": 0.0274,
+    "tenders_caught": 696,
+    "tenders_in_scope": 25402,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 124,
+    "hit_ci": [
+     0.258,
+     0.3461
+    ],
+    "hit_rate": 0.3002,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.15,
+     "lift": 0.94,
+     "lo": 0.76
+    },
+    "lift_random_days": {
+     "hi": 1.29,
+     "lift": 1.01,
+     "lo": 0.8
+    },
+    "median_lead_days": 280.0,
+    "org_level": {
+     "matched_org_rate": 0.3206,
+     "n": 295,
+     "random_day_rate": 0.3078,
+     "signal_rate": 0.3119
+    },
+    "predictions": 413,
+    "share_of_tenders_caught": 0.0319,
+    "tenders_caught": 810,
+    "tenders_in_scope": 25402,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the buyer's own call"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 0.98, interval 0.81 to 1.19, a lift of 1.5 is ruled out"
+ ],
+ "window_days": [
+  0,
+  540
+ ]
+}

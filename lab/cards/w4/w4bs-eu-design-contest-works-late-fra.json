@@ -1,0 +1,639 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": null,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 249.54,
+   "lift": 55.0,
+   "lo": 12.12
+  },
+  "lift_vs_random_days": null,
+  "matched_orgs_same_days": 0.0022,
+  "matched_orgs_used": 533,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": null,
+  "same_orgs_window_before": null,
+  "signals_compared": 0
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "553 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "17%, 95% interval 14% to 20% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "no baseline could be computed (organisations not found in the corpus, no complete tender list, or a window so long that no random day lies outside the signal's own window)",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 55.00 (95% interval 12.12 to 249.54) over a baseline of 0.2%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 941.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2022-05-16: before 16% (62 of 389), after 19% (31 of 164)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 51599,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 354,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 43
+  },
+  "missed": 13700,
+  "period": [
+   "2021-01-05",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FRA"
+   ]
+  },
+  "share_caught": 0.0252,
+  "tenders_in_scope": 14054
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-01-05",
+   "happened": "no matching tender in the corpus by 2025-01-04",
+   "identifier": null,
+   "organisation": "CHU de Nantes",
+   "url": "https://ted.europa.eu/en/notice/-/detail/3214-2021",
+   "what": "Concours de maîtrise d'œuvre relatif à la construction d'un centre médico-psychologique et hôpital de jour en pédospychiatrie à Rezé"
+  },
+  {
+   "date": "2021-08-27",
+   "happened": "no matching tender in the corpus by 2025-08-26",
+   "identifier": null,
+   "organisation": "département de Meurthe-Et-Moselle",
+   "url": "https://ted.europa.eu/en/notice/-/detail/435736-2021",
+   "what": "restructuration partielle du collège Eugene François de Gerbeviller - concours d'architecture en maîtrise d'oeuvre"
+  },
+  {
+   "date": "2022-04-29",
+   "happened": "no matching tender in the corpus by 2026-04-28",
+   "identifier": null,
+   "organisation": "ville de Mamoudzou (976)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/227262-2022",
+   "what": "concours restreint pour le choix D'Un MAITRISE D'Oeuvre dans le cadre du projet esquise pour la construction D'Un equipement multi-activites a mamoudzou"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825558-2026",
+   "tender": "Travaux de création et de grosses réparations des espaces verts dans les 6/8e , 9/10e – 2 lots",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825558-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826061-2026",
+   "tender": "Restructuration extension du pôle de continuité éducative – Pôle Vauban à Brest",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826061-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826494-2026",
+   "tender": "Marché public global de performance pour la rénovation énergétique des groupes scolaires Albert Camus et Jean Jaurès à Villeurbanne",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826494-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Centre Hospitalier Moulins-Yzeure",
+    "date": "2024-06-13",
+    "days_after_signal": 941,
+    "in_viran_dataset": false,
+    "notice": "ted:350180-2024",
+    "tender": "PROJET RESURGENCE - LOT 1",
+    "url": "https://ted.europa.eu/en/notice/-/detail/350180-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer in France publishes a design contest naming a building, expect a works call from the same buyer naming the same building between 365 and 1460 days later. Window closes 2025-11-14.",
+   "saw": {
+    "date": "2021-11-15",
+    "identifier": null,
+    "organisation": "centre Hospitalier Moulins-Yzeure",
+    "url": "https://ted.europa.eu/en/notice/-/detail/583419-2021",
+    "what": "projet resurgence : Concours restreint sur APS en vue d'un marché public de maîtrise d'oeuvre pour l'extension et la restructuration du Centre Hospitalier de Moulins-Yzeure"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Ville du Havre",
+    "date": "2025-09-25",
+    "days_after_signal": 1301,
+    "in_viran_dataset": false,
+    "notice": "ted:626937-2025",
+    "tender": "Lots n°1 et 16 - Déconstruction de l'ancien gymnase Edouard Vaillant et aménagement d'un demi terrain de football synthétique et des espaces extérieurs sur le site du stade Ladoumègue au Havre",
+    "url": "https://ted.europa.eu/en/notice/-/detail/626937-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer in France publishes a design contest naming a building, expect a works call from the same buyer naming the same building between 365 and 1460 days later. Window closes 2026-03-03.",
+   "saw": {
+    "date": "2022-03-04",
+    "identifier": null,
+    "organisation": "ville du Havre",
+    "url": "https://ted.europa.eu/en/notice/-/detail/117244-2022",
+    "what": "construction du nouveau gymnase Edouard Vaillant, déconstruction du gymnase actuel et reconstitution d'un demi- terrain de football synthétique sur le site du stade Ladoumègue au havre"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Communauté de communes des Coëvrons (53)",
+    "date": "2024-02-20",
+    "days_after_signal": 701,
+    "in_viran_dataset": false,
+    "notice": "ted:103915-2024",
+    "tender": "Opération de fouille archéologique préventive - Zone d'activités à EVRON sur la commune déléguée de CHATRES-LA-FORET (53)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/103915-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer in France publishes a design contest naming a building, expect a works call from the same buyer naming the same building between 365 and 1460 days later. Window closes 2026-03-20.",
+   "saw": {
+    "date": "2022-03-21",
+    "identifier": null,
+    "organisation": "communaute de communes des coevrons",
+    "url": "https://ted.europa.eu/en/notice/-/detail/147530-2022",
+    "what": "marché de maîtrise d'oeuvre pour la construction d'une maison commune à Evron (53)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Ville de Mamoudzou (976)",
+    "date": "2025-08-04",
+    "days_after_signal": 1098,
+    "in_viran_dataset": false,
+    "notice": "ted:508324-2025",
+    "tender": "Travaux préliminaires relatifs à la construction d’un groupe scolaire de Passamainty – T32",
+    "url": "https://ted.europa.eu/en/notice/-/detail/508324-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer in France publishes a design contest naming a building, expect a works call from the same buyer naming the same building between 365 and 1460 days later. Window closes 2026-08-01.",
+   "saw": {
+    "date": "2022-08-02",
+    "identifier": null,
+    "organisation": "ville de Mamoudzou (976)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/421689-2022",
+    "what": "concours restreint de maitrise D'Oeuvre pour la construction du groupe scolaire T32 de passamainty stade"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Ville de Lorient",
+    "date": "2024-12-19",
+    "days_after_signal": 797,
+    "in_viran_dataset": false,
+    "notice": "ted:778460-2024",
+    "tender": "Travaux de modernisation du parc sportif urbain du Moustoir (Phase 0 de l'opération) à Lorient.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/778460-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer in France publishes a design contest naming a building, expect a works call from the same buyer naming the same building between 365 and 1460 days later. Window closes 2026-10-13.",
+   "saw": {
+    "date": "2022-10-14",
+    "identifier": null,
+    "organisation": "ville de Lorient",
+    "url": "https://ted.europa.eu/en/notice/-/detail/566242-2022",
+    "what": "concours restreint d'architecture et d'ingénierie en vue de l'attribution du marché de maîtrise d'oeuvre pour la modernisation du stade Yves Allainmat et du parc sportif urbain du Moustoir"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 93,
+  "ci95": [
+   0.1393,
+   0.2016
+  ],
+  "of": 553,
+  "rate": 0.1682
+ },
+ "id": "w4bs-eu-design-contest-works-late-fra",
+ "idea": "Same rule, France only.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 17,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 76,
+    "to": null
+   }
+  ],
+  "median": 941.0,
+  "n": 93,
+  "p10": 701.2,
+  "p25": 797.0,
+  "p75": 1098.0,
+  "p90": 1332.2,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 0,
+   "rate": null,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 1544,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 264,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 1194,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 1194,
+  "resolved": 1194
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 31,
+   "hit_ci": [
+    0.1365,
+    0.2558
+   ],
+   "hit_rate": 0.189,
+   "lift_random_days": null,
+   "median_lead_days": 858.0,
+   "predictions": 164
+  },
+  "before": {
+   "came_true": 62,
+   "hit_ci": [
+    0.1264,
+    0.1991
+   ],
+   "hit_rate": 0.1594,
+   "lift_random_days": null,
+   "median_lead_days": 957.5,
+   "predictions": 389
+  },
+  "cut_date": "2022-05-16",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a buyer in France publishes a design contest naming a building, expect a works call from the same buyer naming the same building between 365 and 1460 days later.",
+ "signal_file": "lab/signals/w4bs-eu-design-contest-works-late-fra.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-01-05",
+  "in_file": 1544,
+  "last": "2026-11-26",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every design contest notice on TED Jan 2021 to Nov 2026 whose title carries at least one distinctive name word (a word used by at most 5 buyers in the country and 12 in all countries, and not part of the buyer's own name): 4435 of 8,875 contests; the other contests name nothing that can be joined and are left out; one event per procedure; France only",
+  "scoreable": 553,
+  "usable": 1544
+ },
+ "source": {
+  "how_dated": "publication date of the TED notice",
+  "name": "TED notices (design contest notices; architectural service notices, CPV 712)",
+  "url": "https://ted.europa.eu/en/advanced-search"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "45"
+  ],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "France: design contest for a named building, then the works call one to four years later",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 97,
+    "hit_ci": [
+     0.093,
+     0.1352
+    ],
+    "hit_rate": 0.1124,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 215.0,
+     "lift": 51.32,
+     "lo": 12.25
+    },
+    "lift_random_days": {
+     "hi": 2.77,
+     "lift": 1.99,
+     "lo": 1.43
+    },
+    "median_lead_days": 918.0,
+    "org_level": {
+     "matched_org_rate": 0.0016,
+     "n": 863,
+     "random_day_rate": 0.0562,
+     "signal_rate": 0.1124
+    },
+    "predictions": 863,
+    "share_of_tenders_caught": 0.013,
+    "tenders_caught": 182,
+    "tenders_in_scope": 14054,
+    "value": [
+     730,
+     1095
+    ],
+    "window_days": [
+     730,
+     1095
+    ]
+   },
+   {
+    "came_true": 93,
+    "hit_ci": [
+     0.1393,
+     0.2016
+    ],
+    "hit_rate": 0.1682,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 249.54,
+     "lift": 55.0,
+     "lo": 12.12
+    },
+    "lift_random_days": null,
+    "median_lead_days": 941.0,
+    "org_level": {
+     "matched_org_rate": 0.0022,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 553,
+    "share_of_tenders_caught": 0.0252,
+    "tenders_caught": 354,
+    "tenders_in_scope": 14054,
+    "value": 1460,
+    "window_days": [
+     365,
+     1460
+    ]
+   },
+   {
+    "came_true": 93,
+    "hit_ci": [
+     0.1393,
+     0.2016
+    ],
+    "hit_rate": 0.1682,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 205.94,
+     "lift": 49.21,
+     "lo": 11.76
+    },
+    "lift_random_days": null,
+    "median_lead_days": 941.0,
+    "org_level": {
+     "matched_org_rate": 0.0025,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 553,
+    "share_of_tenders_caught": 0.027,
+    "tenders_caught": 379,
+    "tenders_in_scope": 14054,
+    "value": [
+     0,
+     1460
+    ],
+    "window_days": [
+     0,
+     1460
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 97,
+    "hit_ci": [
+     0.093,
+     0.1352
+    ],
+    "hit_rate": 0.1124,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 215.0,
+     "lift": 51.32,
+     "lo": 12.25
+    },
+    "lift_random_days": {
+     "hi": 2.77,
+     "lift": 1.99,
+     "lo": 1.43
+    },
+    "median_lead_days": 918.0,
+    "org_level": {
+     "matched_org_rate": 0.0016,
+     "n": 863,
+     "random_day_rate": 0.0562,
+     "signal_rate": 0.1124
+    },
+    "predictions": 863,
+    "share_of_tenders_caught": 0.013,
+    "tenders_caught": 182,
+    "tenders_in_scope": 14054,
+    "value": [
+     730,
+     1095
+    ],
+    "window_days": [
+     730,
+     1095
+    ]
+   },
+   {
+    "came_true": 93,
+    "hit_ci": [
+     0.1393,
+     0.2016
+    ],
+    "hit_rate": 0.1682,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 249.54,
+     "lift": 55.0,
+     "lo": 12.12
+    },
+    "lift_random_days": null,
+    "median_lead_days": 941.0,
+    "org_level": {
+     "matched_org_rate": 0.0022,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 553,
+    "share_of_tenders_caught": 0.0252,
+    "tenders_caught": 354,
+    "tenders_in_scope": 14054,
+    "value": 1460,
+    "window_days": [
+     365,
+     1460
+    ]
+   },
+   {
+    "came_true": 93,
+    "hit_ci": [
+     0.1393,
+     0.2016
+    ],
+    "hit_rate": 0.1682,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 205.94,
+     "lift": 49.21,
+     "lo": 11.76
+    },
+    "lift_random_days": null,
+    "median_lead_days": 941.0,
+    "org_level": {
+     "matched_org_rate": 0.0025,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 553,
+    "share_of_tenders_caught": 0.027,
+    "tenders_caught": 379,
+    "tenders_in_scope": 14054,
+    "value": [
+     0,
+     1460
+    ],
+    "window_days": [
+     0,
+     1460
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "which years after the contest we watch"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: beats the same organisations on random days (no baseline could be computed (organisations not found in the corpus, no complete tender list, or a window so long that no random day lies outside the signal's own window))"
+ ],
+ "window_days": [
+  365,
+  1460
+ ]
+}

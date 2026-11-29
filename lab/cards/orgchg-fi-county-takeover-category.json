@@ -1,0 +1,778 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 0.7651,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.92,
+   "lift": 1.68,
+   "lo": 1.47
+  },
+  "lift_vs_random_days": {
+   "hi": 1.06,
+   "lift": 0.98,
+   "lo": 0.9
+  },
+  "matched_orgs_same_days": 0.4552,
+  "matched_orgs_used": 6,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.7828,
+  "same_orgs_window_before": null,
+  "signals_compared": 315
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "315 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "77%, 95% interval 72% to 81% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 0.98 (95% interval 0.90 to 1.06) over a baseline of 78%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.68 (95% interval 1.47 to 1.92) over a baseline of 46%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 506.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2021-06-30: before 77% (241 of 315), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 39286,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 1258,
+  "in_viran_dataset": {
+   "caught": 11,
+   "tenders_in_scope": 280
+  },
+  "missed": 5330,
+  "period": [
+   "2021-06-30",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FIN"
+   ]
+  },
+  "share_caught": 0.191,
+  "tenders_in_scope": 6588
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-06-30",
+   "happened": "no matching tender in the corpus by 2024-01-01",
+   "identifier": null,
+   "organisation": "Varsinais-Suomen hyvinvointialue",
+   "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616",
+   "what": "Takes over health, social and rescue services from municipalities and joint authorities on 1 Jan 2023: expect a call in CPV division 60 (transport services)"
+  },
+  {
+   "date": "2021-06-30",
+   "happened": "no matching tender in the corpus by 2024-01-01",
+   "identifier": null,
+   "organisation": "Kymenlaakson hyvinvointialue",
+   "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616",
+   "what": "Takes over health, social and rescue services from municipalities and joint authorities on 1 Jan 2023: expect a call in CPV division 66 (insurance and banking)"
+  },
+  {
+   "date": "2021-06-30",
+   "happened": "no matching tender in the corpus by 2024-01-01",
+   "identifier": null,
+   "organisation": "Keski-Pohjanmaan hyvinvointialue",
+   "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616",
+   "what": "Takes over health, social and rescue services from municipalities and joint authorities on 1 Jan 2023: expect a call in CPV division 48 (software)"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824677-2026",
+   "tender": "Avannetarvikkeet",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824677-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824930-2026",
+   "tender": "Pääkaupunkiseudun kansalaisopistojen toiminnanohjauksen kokonaisratkaisu",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824930-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825213-2026",
+   "tender": "Pelastuslaitosten virkavaatteet",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825213-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Pohjois-Pohjanmaan hyvinvointialue",
+    "date": "2022-11-18",
+    "days_after_signal": 506,
+    "in_viran_dataset": false,
+    "notice": "ted:640108-2022",
+    "tender": "Lakiasiainpalvelut ajalle 1.1.2023 - 31.12.2024, optiot 1.1. - 31.12.2025 ja 1.1. - 31.12.2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/640108-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law moves services to a new body on a fixed date (1 Jan 2023), expect that body's call in the given CPV division between 6 months before and 12 months after the takeover date. Window closes 2024-01-01.",
+   "saw": {
+    "date": "2021-06-30",
+    "identifier": null,
+    "organisation": "Pohjois-Pohjanmaan hyvinvointialue",
+    "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616",
+    "what": "Takes over health, social and rescue services from municipalities and joint authorities on 1 Jan 2023: expect a call in CPV division 79 (business services (audit, consulting, staffing))"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Itä-Uudenmaan hyvinvointialue",
+    "date": "2022-09-19",
+    "days_after_signal": 446,
+    "in_viran_dataset": false,
+    "notice": "ted:509610-2022",
+    "tender": "Vakuutusten hankinta - Itä-Uudenmaan hyvinvointialue",
+    "url": "https://ted.europa.eu/en/notice/-/detail/509610-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law moves services to a new body on a fixed date (1 Jan 2023), expect that body's call in the given CPV division between 6 months before and 12 months after the takeover date. Window closes 2024-01-01.",
+   "saw": {
+    "date": "2021-06-30",
+    "identifier": null,
+    "organisation": "Itä-Uudenmaan hyvinvointialue",
+    "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616",
+    "what": "Takes over health, social and rescue services from municipalities and joint authorities on 1 Jan 2023: expect a call in CPV division 66 (insurance and banking)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Varsinais-Suomen hyvinvointialue",
+    "date": "2023-05-02",
+    "days_after_signal": 671,
+    "in_viran_dataset": false,
+    "notice": "ted:260975-2023",
+    "tender": "TP508/23EU Tietosuojajätteen keräily, kuljetus ja käsittely",
+    "url": "https://ted.europa.eu/en/notice/-/detail/260975-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law moves services to a new body on a fixed date (1 Jan 2023), expect that body's call in the given CPV division between 6 months before and 12 months after the takeover date. Window closes 2024-01-01.",
+   "saw": {
+    "date": "2021-06-30",
+    "identifier": null,
+    "organisation": "Satakunnan hyvinvointialue",
+    "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616",
+    "what": "Takes over health, social and rescue services from municipalities and joint authorities on 1 Jan 2023: expect a call in CPV division 90 (cleaning and waste)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Varsinais-Suomen sairaanhoitopiirin kuntayhtymä (1.1.2023 alkaen Varsinais-Suomen hyvinvointialue Y:3221065-1)",
+    "date": "2022-08-01",
+    "days_after_signal": 397,
+    "in_viran_dataset": false,
+    "notice": "ted:417030-2022",
+    "tender": "Sekvensaattori",
+    "url": "https://ted.europa.eu/en/notice/-/detail/417030-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law moves services to a new body on a fixed date (1 Jan 2023), expect that body's call in the given CPV division between 6 months before and 12 months after the takeover date. Window closes 2024-01-01.",
+   "saw": {
+    "date": "2021-06-30",
+    "identifier": null,
+    "organisation": "Varsinais-Suomen hyvinvointialue",
+    "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616",
+    "what": "Takes over health, social and rescue services from municipalities and joint authorities on 1 Jan 2023: expect a call in CPV division 38 (laboratory and measuring instruments)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Pohjois-Karjalan hyvinvointialue",
+    "date": "2023-09-05",
+    "days_after_signal": 797,
+    "in_viran_dataset": false,
+    "notice": "ted:533730-2023",
+    "tender": "Urakoiden puitesopimusjärjestely v. 2024 – 2026, Rakennustekniset työt",
+    "url": "https://ted.europa.eu/en/notice/-/detail/533730-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law moves services to a new body on a fixed date (1 Jan 2023), expect that body's call in the given CPV division between 6 months before and 12 months after the takeover date. Window closes 2024-01-01.",
+   "saw": {
+    "date": "2021-06-30",
+    "identifier": null,
+    "organisation": "Pohjois-Karjalan hyvinvointialue",
+    "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616",
+    "what": "Takes over health, social and rescue services from municipalities and joint authorities on 1 Jan 2023: expect a call in CPV division 45 (construction works)"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 241,
+  "ci95": [
+   0.7152,
+   0.8085
+  ],
+  "of": 315,
+  "rate": 0.7651
+ },
+ "id": "orgchg-fi-county-takeover-category",
+ "idea": "The law fixed 1 Jan 2023 as the day 21 new counties take over every health, social and rescue contract of some 200 municipalities and joint authorities; around that day each county re-tenders category by category.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 197,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 44,
+    "to": null
+   }
+  ],
+  "median": 506.0,
+  "n": 241,
+  "p10": 397.0,
+  "p25": 446.0,
+  "p75": 671.0,
+  "p90": 797.0,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 0,
+   "rate": null,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 275,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 11,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 10,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 21,
+  "resolved": 21
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    null,
+    null
+   ],
+   "hit_rate": null,
+   "lift_random_days": null,
+   "median_lead_days": null,
+   "predictions": 0
+  },
+  "before": {
+   "came_true": 241,
+   "hit_ci": [
+    0.7152,
+    0.8085
+   ],
+   "hit_rate": 0.7651,
+   "lift_random_days": {
+    "hi": 1.06,
+    "lift": 0.98,
+    "lo": 0.9
+   },
+   "median_lead_days": 506.0,
+   "predictions": 315
+  },
+  "cut_date": "2021-06-30",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a law moves services to a new body on a fixed date (1 Jan 2023), expect that body's call in the given CPV division between 6 months before and 12 months after the takeover date.",
+ "signal_file": "lab/signals/w4/orgchg-fi-county-takeover-category.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-06-30",
+  "in_file": 315,
+  "last": "2021-06-30",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "21 counties x 15 CPV divisions = 315 county-category predictions, every one kept",
+  "scoreable": 315,
+  "usable": 315
+ },
+ "source": {
+  "how_dated": "datePublished of the statute in Finlex open data (30 June 2021); the act was issued 29 June 2021 and founded the counties on 1 July 2021",
+  "name": "Finlex statute book: act 616/2021 (implementation act of the health, social and rescue reform), sections 5 and 7",
+  "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": 2,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Finland: wellbeing county takes over services on a date fixed by law -> its call per CPV division",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 167,
+    "hit_ci": [
+     0.475,
+     0.5846
+    ],
+    "hit_rate": 0.5302,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.72,
+     "lift": 1.44,
+     "lo": 1.21
+    },
+    "lift_random_days": {
+     "hi": 1.08,
+     "lift": 0.94,
+     "lo": 0.81
+    },
+    "median_lead_days": 467.0,
+    "org_level": {
+     "matched_org_rate": 0.367,
+     "n": 315,
+     "random_day_rate": 0.566,
+     "signal_rate": 0.5302
+    },
+    "predictions": 315,
+    "share_of_tenders_caught": 0.0709,
+    "tenders_caught": 467,
+    "tenders_in_scope": 6588,
+    "value": 90,
+    "window_days": [
+     -184,
+     90
+    ]
+   },
+   {
+    "came_true": 197,
+    "hit_ci": [
+     0.5707,
+     0.677
+    ],
+    "hit_rate": 0.6254,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.69,
+     "lift": 1.45,
+     "lo": 1.25
+    },
+    "lift_random_days": {
+     "hi": 1.13,
+     "lift": 1.0,
+     "lo": 0.89
+    },
+    "median_lead_days": 490.0,
+    "org_level": {
+     "matched_org_rate": 0.4298,
+     "n": 315,
+     "random_day_rate": 0.625,
+     "signal_rate": 0.6254
+    },
+    "predictions": 315,
+    "share_of_tenders_caught": 0.1031,
+    "tenders_caught": 679,
+    "tenders_in_scope": 6588,
+    "value": 180,
+    "window_days": [
+     -184,
+     180
+    ]
+   },
+   {
+    "came_true": 225,
+    "hit_ci": [
+     0.662,
+     0.7614
+    ],
+    "hit_rate": 0.7143,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.92,
+     "lift": 1.66,
+     "lo": 1.44
+    },
+    "lift_random_days": {
+     "hi": 1.14,
+     "lift": 1.03,
+     "lo": 0.93
+    },
+    "median_lead_days": 499.0,
+    "org_level": {
+     "matched_org_rate": 0.4298,
+     "n": 315,
+     "random_day_rate": 0.694,
+     "signal_rate": 0.7143
+    },
+    "predictions": 315,
+    "share_of_tenders_caught": 0.1339,
+    "tenders_caught": 882,
+    "tenders_in_scope": 6588,
+    "value": 272,
+    "window_days": [
+     -184,
+     272
+    ]
+   },
+   {
+    "came_true": 241,
+    "hit_ci": [
+     0.7152,
+     0.8085
+    ],
+    "hit_rate": 0.7651,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.92,
+     "lift": 1.68,
+     "lo": 1.47
+    },
+    "lift_random_days": {
+     "hi": 1.06,
+     "lift": 0.98,
+     "lo": 0.9
+    },
+    "median_lead_days": 506.0,
+    "org_level": {
+     "matched_org_rate": 0.4552,
+     "n": 315,
+     "random_day_rate": 0.7828,
+     "signal_rate": 0.7651
+    },
+    "predictions": 315,
+    "share_of_tenders_caught": 0.191,
+    "tenders_caught": 1258,
+    "tenders_in_scope": 6588,
+    "value": 365,
+    "window_days": [
+     -184,
+     365
+    ]
+   },
+   {
+    "came_true": 257,
+    "hit_ci": [
+     0.7694,
+     0.8548
+    ],
+    "hit_rate": 0.8159,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.93,
+     "lift": 1.7,
+     "lo": 1.5
+    },
+    "lift_random_days": {
+     "hi": 1.04,
+     "lift": 0.96,
+     "lo": 0.88
+    },
+    "median_lead_days": 545.0,
+    "org_level": {
+     "matched_org_rate": 0.4794,
+     "n": 263,
+     "random_day_rate": 0.8365,
+     "signal_rate": 0.8023
+    },
+    "predictions": 315,
+    "share_of_tenders_caught": 0.3012,
+    "tenders_caught": 1984,
+    "tenders_in_scope": 6588,
+    "value": 548,
+    "window_days": [
+     -184,
+     548
+    ]
+   },
+   {
+    "came_true": 265,
+    "hit_ci": [
+     0.7968,
+     0.8775
+    ],
+    "hit_rate": 0.8413,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.98,
+     "lift": 1.75,
+     "lo": 1.55
+    },
+    "lift_random_days": null,
+    "median_lead_days": 562.0,
+    "org_level": {
+     "matched_org_rate": 0.4794,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 315,
+    "share_of_tenders_caught": 0.3948,
+    "tenders_caught": 2601,
+    "tenders_in_scope": 6588,
+    "value": 730,
+    "window_days": [
+     -184,
+     730
+    ]
+   },
+   {
+    "came_true": 275,
+    "hit_ci": [
+     0.8317,
+     0.9053
+    ],
+    "hit_rate": 0.873,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.06,
+     "lift": 1.82,
+     "lo": 1.61
+    },
+    "lift_random_days": null,
+    "median_lead_days": 583.0,
+    "org_level": {
+     "matched_org_rate": 0.4794,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 315,
+    "share_of_tenders_caught": 0.6003,
+    "tenders_caught": 3955,
+    "tenders_in_scope": 6588,
+    "value": 1095,
+    "window_days": [
+     -184,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 197,
+    "hit_ci": [
+     0.5707,
+     0.677
+    ],
+    "hit_rate": 0.6254,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.69,
+     "lift": 1.45,
+     "lo": 1.25
+    },
+    "lift_random_days": {
+     "hi": 1.13,
+     "lift": 1.0,
+     "lo": 0.89
+    },
+    "median_lead_days": 490.0,
+    "org_level": {
+     "matched_org_rate": 0.4298,
+     "n": 315,
+     "random_day_rate": 0.625,
+     "signal_rate": 0.6254
+    },
+    "predictions": 315,
+    "share_of_tenders_caught": 0.1031,
+    "tenders_caught": 679,
+    "tenders_in_scope": 6588,
+    "value": 180,
+    "window_days": [
+     -184,
+     180
+    ]
+   },
+   {
+    "came_true": 241,
+    "hit_ci": [
+     0.7152,
+     0.8085
+    ],
+    "hit_rate": 0.7651,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.92,
+     "lift": 1.68,
+     "lo": 1.47
+    },
+    "lift_random_days": {
+     "hi": 1.06,
+     "lift": 0.98,
+     "lo": 0.9
+    },
+    "median_lead_days": 506.0,
+    "org_level": {
+     "matched_org_rate": 0.4552,
+     "n": 315,
+     "random_day_rate": 0.7828,
+     "signal_rate": 0.7651
+    },
+    "predictions": 315,
+    "share_of_tenders_caught": 0.191,
+    "tenders_caught": 1258,
+    "tenders_in_scope": 6588,
+    "value": 365,
+    "window_days": [
+     -184,
+     365
+    ]
+   },
+   {
+    "came_true": 265,
+    "hit_ci": [
+     0.7968,
+     0.8775
+    ],
+    "hit_rate": 0.8413,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.98,
+     "lift": 1.75,
+     "lo": 1.55
+    },
+    "lift_random_days": null,
+    "median_lead_days": 562.0,
+    "org_level": {
+     "matched_org_rate": 0.4794,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 315,
+    "share_of_tenders_caught": 0.3948,
+    "tenders_caught": 2601,
+    "tenders_in_scope": 6588,
+    "value": 730,
+    "window_days": [
+     -184,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long after the takeover date we wait"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 0.98, interval 0.90 to 1.06, a lift of 1.5 is ruled out",
+  "these organisations publish such a tender anyway: 78% of random days are followed by one inside the window, so the best possible lift is 1.28 and the measured one is 0.98"
+ ],
+ "window_days": [
+  -184,
+  365
+ ]
+}

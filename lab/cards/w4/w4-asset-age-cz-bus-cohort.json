@@ -1,0 +1,825 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.7,
+   "lift": 1.16,
+   "lo": 0.79
+  },
+  "lift_vs_random_days": {
+   "hi": 3.29,
+   "lift": 2.0,
+   "lo": 1.22
+  },
+  "matched_orgs_same_days": 0.5931,
+  "matched_orgs_used": 17,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.4844,
+  "same_orgs_window_before": 0.6207,
+  "signals_compared": 16
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "29 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "69%, 95% interval 51% to 83% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 2.00 (95% interval 1.22 to 3.29) over a baseline of 48%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.16 (95% interval 0.79 to 1.70) over a baseline of 59%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 348.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-02-05: before 47% (8 of 17), after 100% (12 of 12)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 210,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 95,
+  "in_viran_dataset": {
+   "caught": 1,
+   "tenders_in_scope": 2
+  },
+  "missed": 24,
+  "period": [
+   "2024-02-05",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "CZE"
+   ]
+  },
+  "share_caught": 0.7983,
+  "tenders_in_scope": 119
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-02-05",
+   "happened": "no matching tender in the corpus by 2024-10-29",
+   "identifier": "CZ-BUS-00005886-2009",
+   "organisation": "Dopravní podnik hl. m. Prahy, akciová společnost",
+   "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+   "what": "64 buses first registered 2009 (SOR) operated by Dopravní podnik hl. m. Prahy, akciová společnost; they reach age 15 in 2024"
+  },
+  {
+   "date": "2024-02-05",
+   "happened": "no matching tender in the corpus by 2024-10-29",
+   "identifier": "CZ-BUS-25045504-2009",
+   "organisation": "ČSAD Liberec, a.s.",
+   "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+   "what": "7 buses first registered 2009 (IRISBUS) operated by ČSAD Liberec, a.s.; they reach age 15 in 2024"
+  },
+  {
+   "date": "2024-02-05",
+   "happened": "no matching tender in the corpus by 2025-10-29",
+   "identifier": "CZ-BUS-25332473-2010",
+   "organisation": "AKV bus a.s.",
+   "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+   "what": "6 buses first registered 2010 (MERCEDES-BENZ INTOURO) operated by AKV bus a.s.; they reach age 15 in 2025"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2024-07-03",
+   "notice": "ted:394669-2024",
+   "tender": "Dodávka elektrobusů v letech 2025 a 2026 a nabíjecího systému elektrobusů",
+   "url": "https://ted.europa.eu/en/notice/-/detail/394669-2024"
+  },
+  {
+   "date": "2024-06-06",
+   "notice": "ted:336284-2024",
+   "tender": "Dodávka elektrobusů v letech 2025 a 2026 a nabíjecího systému elektrobusů",
+   "url": "https://ted.europa.eu/en/notice/-/detail/336284-2024"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Dopravní podnik města Děčína, a.s.",
+    "date": "2024-03-21",
+    "days_after_signal": 45,
+    "in_viran_dataset": false,
+    "notice": "ted:169143-2024",
+    "tender": "Dodávka elektrobusů pro MHD Děčín",
+    "url": "https://ted.europa.eu/en/notice/-/detail/169143-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If buses operated by a Czech public buyer reach age 15 (first registration + 15 years), expect that buyer's bus purchase tender (CPV 34121*) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Window closes 2024-10-29.",
+   "saw": {
+    "date": "2024-02-05",
+    "identifier": "CZ-BUS-62240935-2009",
+    "organisation": "Dopravní podnik města Děčína, a.s.",
+    "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+    "what": "7 buses first registered 2009 (MERCEDES-BENZ CITARO) operated by Dopravní podnik města Děčína, a.s.; they reach age 15 in 2024"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Dopravní podnik města Pardubic a.s.",
+    "date": "2025-06-04",
+    "days_after_signal": 327,
+    "in_viran_dataset": false,
+    "notice": "ted:359036-2025",
+    "tender": "Dodávka tří městských autobusů",
+    "url": "https://ted.europa.eu/en/notice/-/detail/359036-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If buses operated by a Czech public buyer reach age 15 (first registration + 15 years), expect that buyer's bus purchase tender (CPV 34121*) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Window closes 2026-10-29.",
+   "saw": {
+    "date": "2024-07-12",
+    "identifier": "CZ-BUS-63217066-2011",
+    "organisation": "Dopravní podnik města Pardubic a.s.",
+    "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+    "what": "7 buses first registered 2011 (IRISBUS CITELIS) operated by Dopravní podnik města Pardubic a.s.; they reach age 15 in 2026"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "ČSAD Liberec, a.s.",
+    "date": "2025-11-27",
+    "days_after_signal": 503,
+    "in_viran_dataset": false,
+    "notice": "ted:788157-2025",
+    "tender": "Nákup až 9 ks autobusů 15 m",
+    "url": "https://ted.europa.eu/en/notice/-/detail/788157-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If buses operated by a Czech public buyer reach age 15 (first registration + 15 years), expect that buyer's bus purchase tender (CPV 34121*) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Window closes 2026-10-29.",
+   "saw": {
+    "date": "2024-07-12",
+    "identifier": "CZ-BUS-25045504-2011",
+    "organisation": "ČSAD Liberec, a.s.",
+    "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+    "what": "13 buses first registered 2011 (SOR) operated by ČSAD Liberec, a.s.; they reach age 15 in 2026"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Dopravní podnik města Děčína, a.s.",
+    "date": "2024-07-18",
+    "days_after_signal": 6,
+    "in_viran_dataset": false,
+    "notice": "ted:432663-2024",
+    "tender": "Dodávka elektrobusů kategorie 12 m a 18 m pro MHD Děčín",
+    "url": "https://ted.europa.eu/en/notice/-/detail/432663-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If buses operated by a Czech public buyer reach age 15 (first registration + 15 years), expect that buyer's bus purchase tender (CPV 34121*) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Window closes 2026-10-29.",
+   "saw": {
+    "date": "2024-07-12",
+    "identifier": "CZ-BUS-62240935-2011",
+    "organisation": "Dopravní podnik města Děčína, a.s.",
+    "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+    "what": "5 buses first registered 2011 (IRISBUS CITELIS) operated by Dopravní podnik města Děčína, a.s.; they reach age 15 in 2026"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Dopravní podnik města Olomouce, a.s.",
+    "date": "2026-03-02",
+    "days_after_signal": 598,
+    "in_viran_dataset": false,
+    "notice": "ted:143158-2026",
+    "tender": "Modernizace vozidel MHD v Olomouci – pořízení elektrobusů a dieselových autobusů",
+    "url": "https://ted.europa.eu/en/notice/-/detail/143158-2026"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If buses operated by a Czech public buyer reach age 15 (first registration + 15 years), expect that buyer's bus purchase tender (CPV 34121*) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Window closes 2026-10-29.",
+   "saw": {
+    "date": "2024-07-12",
+    "identifier": "CZ-BUS-47676639-2011",
+    "organisation": "Dopravní podnik města Olomouce, a.s.",
+    "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+    "what": "6 buses first registered 2011 (SOLARIS) operated by Dopravní podnik města Olomouce, a.s.; they reach age 15 in 2026"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 20,
+  "ci95": [
+   0.5077,
+   0.8272
+  ],
+  "of": 29,
+  "rate": 0.6897
+ },
+ "id": "w4-asset-age-cz-bus-cohort",
+ "idea": "The Czech vehicle register lists every vehicle with its first-registration date and, for organisations, the owner's registration number; when a group of buses registered in the same year reaches the age at which such vehicles usually leave a public fleet (15 years, measured), that buyer should publish a replacement tender.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 2,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 2,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 2,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 1,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 3,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 9,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 1,
+    "to": null
+   }
+  ],
+  "median": 348.0,
+  "n": 20,
+  "p10": 20.4,
+  "p25": 71.2,
+  "p75": 508.5,
+  "p90": 603.1,
+  "share_30_days_or_more": 0.8,
+  "share_90_days_or_more": 0.7
+ },
+ "leakage": {
+  "hits_within_7_days": 2,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 29,
+   "rate": 0.6207,
+   "with_matching_tender": 18
+  },
+  "share_hits_within_7_days": 0.1,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 111,
+  "signals_with_any_linked_tender": 64,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 20,
+  "tender_on_or_before_signal_only": 11
+ },
+ "organisations": {
+  "by_exact_name": 3,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 48,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 51,
+  "resolved": 51
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 12,
+   "hit_ci": [
+    0.7575,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 3.56,
+    "lift": 2.0,
+    "lo": 1.13
+   },
+   "median_lead_days": 431.5,
+   "predictions": 12
+  },
+  "before": {
+   "came_true": 8,
+   "hit_ci": [
+    0.2616,
+    0.6904
+   ],
+   "hit_rate": 0.4706,
+   "lift_random_days": {
+    "hi": 4.53,
+    "lift": 1.8,
+    "lo": 0.71
+   },
+   "median_lead_days": 156.5,
+   "predictions": 17
+  },
+  "cut_date": "2024-02-05",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If buses operated by a Czech public buyer reach age 15 (first registration + 15 years), expect that buyer's bus purchase tender (CPV 34121*) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04.",
+ "signal_file": "lab/signals/w4-asset-age-cz-bus-cohort.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2024-02-05",
+  "in_file": 111,
+  "last": "2025-07-12",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Every registration-year cohort of buses that was in the fleet of a Czech TED buyer (any buyer id seen on TED 2021-01-04..2024-02-04, 2830 ids) on 2024-02-05 and reaches age 15 in 2024-2027. 111 cohorts. Replacement age 15 = median exit age of 2294 vehicles that left such fleets 2015-2024 (quartiles 12.0-17.3).",
+  "scoreable": 29,
+  "usable": 111
+ },
+ "source": {
+  "how_dated": "An event is dated the day its cohort comes within 24 months of the expected exit date, but never before 2024-02-05 = first Wayback capture of the open-data section (dataovozidlech.cz/otevrenaData). We parsed the monthly file of 2026-11-01; its ownership history (Datum od / Datum do) rebuilds each buyer's fleet as it stood on the signal day, and first-registration dates never change. We could not open the Feb 2024 file itself. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Proof of 2024-11-04: a printout of the ministry page www.dataovozidlech.cz/otevrenaData/vypisy made on that day lists 'Vlastník a provozovatel vozidla (01.10.2024)' among the files to download (https://www.burzaspravcu.cz/wp-content/uploads/2024/11/technicky-prukaz-elektronicky.pdf). Event dates before that day show what the register would have shown, not what was proven public; the 2024-02-05 floor is not an archive copy (the audit found none readable).",
+  "name": "Registr silničních vozidel, otevřená data (Ministry of Transport CZ): Vozidla - technické údaje + Vlastník a provozovatel vozidla",
+  "url": "https://download.dataovozidlech.cz/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "34121"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Czechia: buses reaching replacement age in a public buyer's fleet (national vehicle register, open data)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.4093,
+     0.9285
+    ],
+    "hit_rate": 0.75,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.57,
+     "lift": 1.27,
+     "lo": 0.63
+    },
+    "lift_random_days": {
+     "hi": 4.01,
+     "lift": 1.86,
+     "lo": 0.86
+    },
+    "median_lead_days": 410.5,
+    "org_level": {
+     "matched_org_rate": 0.575,
+     "n": 6,
+     "random_day_rate": 0.5,
+     "signal_rate": 1.0
+    },
+    "predictions": 8,
+    "share_of_tenders_caught": 0.3025,
+    "tenders_caught": 36,
+    "tenders_in_scope": 119,
+    "value": 0.6,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.4902,
+     0.9433
+    ],
+    "hit_rate": 0.8,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.25,
+     "lift": 1.27,
+     "lo": 0.72
+    },
+    "lift_random_days": {
+     "hi": 5.59,
+     "lift": 2.43,
+     "lo": 1.05
+    },
+    "median_lead_days": 410.5,
+    "org_level": {
+     "matched_org_rate": 0.62,
+     "n": 8,
+     "random_day_rate": 0.375,
+     "signal_rate": 1.0
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.395,
+    "tenders_caught": 47,
+    "tenders_in_scope": 119,
+    "value": 0.5,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 14,
+    "hit_ci": [
+     0.4537,
+     0.8281
+    ],
+    "hit_rate": 0.6667,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.82,
+     "lift": 1.14,
+     "lo": 0.72
+    },
+    "lift_random_days": {
+     "hi": 2.96,
+     "lift": 1.8,
+     "lo": 1.09
+    },
+    "median_lead_days": 468.5,
+    "org_level": {
+     "matched_org_rate": 0.581,
+     "n": 13,
+     "random_day_rate": 0.5385,
+     "signal_rate": 1.0
+    },
+    "predictions": 21,
+    "share_of_tenders_caught": 0.5714,
+    "tenders_caught": 68,
+    "tenders_in_scope": 119,
+    "value": 0.3,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 20,
+    "hit_ci": [
+     0.5077,
+     0.8272
+    ],
+    "hit_rate": 0.6897,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.7,
+     "lift": 1.16,
+     "lo": 0.79
+    },
+    "lift_random_days": {
+     "hi": 3.29,
+     "lift": 2.0,
+     "lo": 1.22
+    },
+    "median_lead_days": 348.0,
+    "org_level": {
+     "matched_org_rate": 0.5931,
+     "n": 16,
+     "random_day_rate": 0.4844,
+     "signal_rate": 1.0
+    },
+    "predictions": 29,
+    "share_of_tenders_caught": 0.7983,
+    "tenders_caught": 95,
+    "tenders_in_scope": 119,
+    "value": 0.25,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 20,
+    "hit_ci": [
+     0.3958,
+     0.7046
+    ],
+    "hit_rate": 0.5556,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.54,
+     "lift": 1.02,
+     "lo": 0.67
+    },
+    "lift_random_days": {
+     "hi": 2.32,
+     "lift": 1.47,
+     "lo": 0.93
+    },
+    "median_lead_days": 348.0,
+    "org_level": {
+     "matched_org_rate": 0.5444,
+     "n": 20,
+     "random_day_rate": 0.5375,
+     "signal_rate": 0.8
+    },
+    "predictions": 36,
+    "share_of_tenders_caught": 0.8067,
+    "tenders_caught": 96,
+    "tenders_in_scope": 119,
+    "value": 0.2,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 31,
+    "hit_ci": [
+     0.4509,
+     0.7074
+    ],
+    "hit_rate": 0.5849,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.49,
+     "lift": 1.07,
+     "lo": 0.77
+    },
+    "lift_random_days": {
+     "hi": 1.93,
+     "lift": 1.37,
+     "lo": 0.98
+    },
+    "median_lead_days": 268.0,
+    "org_level": {
+     "matched_org_rate": 0.5472,
+     "n": 29,
+     "random_day_rate": 0.5983,
+     "signal_rate": 0.8276
+    },
+    "predictions": 53,
+    "share_of_tenders_caught": 0.9748,
+    "tenders_caught": 116,
+    "tenders_in_scope": 119,
+    "value": 0.1,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 37,
+    "hit_ci": [
+     0.3481,
+     0.5587
+    ],
+    "hit_rate": 0.4512,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.51,
+     "lift": 1.07,
+     "lo": 0.76
+    },
+    "lift_random_days": {
+     "hi": 1.94,
+     "lift": 1.32,
+     "lo": 0.9
+    },
+    "median_lead_days": 268.0,
+    "org_level": {
+     "matched_org_rate": 0.422,
+     "n": 43,
+     "random_day_rate": 0.4733,
+     "signal_rate": 0.6279
+    },
+    "predictions": 82,
+    "share_of_tenders_caught": 0.9832,
+    "tenders_caught": 117,
+    "tenders_in_scope": 119,
+    "value": 0.05,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 37,
+    "hit_ci": [
+     0.3481,
+     0.5587
+    ],
+    "hit_rate": 0.4512,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.51,
+     "lift": 1.07,
+     "lo": 0.76
+    },
+    "lift_random_days": {
+     "hi": 1.94,
+     "lift": 1.32,
+     "lo": 0.9
+    },
+    "median_lead_days": 268.0,
+    "org_level": {
+     "matched_org_rate": 0.422,
+     "n": 43,
+     "random_day_rate": 0.4733,
+     "signal_rate": 0.6279
+    },
+    "predictions": 82,
+    "share_of_tenders_caught": 0.9832,
+    "tenders_caught": 117,
+    "tenders_in_scope": 119,
+    "value": 0.0,
+    "window_days": [
+     -730,
+     120
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.4902,
+     0.9433
+    ],
+    "hit_rate": 0.8,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.25,
+     "lift": 1.27,
+     "lo": 0.72
+    },
+    "lift_random_days": {
+     "hi": 5.59,
+     "lift": 2.43,
+     "lo": 1.05
+    },
+    "median_lead_days": 410.5,
+    "org_level": {
+     "matched_org_rate": 0.62,
+     "n": 8,
+     "random_day_rate": 0.375,
+     "signal_rate": 1.0
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.395,
+    "tenders_caught": 47,
+    "tenders_in_scope": 119,
+    "value": 0.5,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 20,
+    "hit_ci": [
+     0.5077,
+     0.8272
+    ],
+    "hit_rate": 0.6897,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.7,
+     "lift": 1.16,
+     "lo": 0.79
+    },
+    "lift_random_days": {
+     "hi": 3.29,
+     "lift": 2.0,
+     "lo": 1.22
+    },
+    "median_lead_days": 348.0,
+    "org_level": {
+     "matched_org_rate": 0.5931,
+     "n": 16,
+     "random_day_rate": 0.4844,
+     "signal_rate": 1.0
+    },
+    "predictions": 29,
+    "share_of_tenders_caught": 0.7983,
+    "tenders_caught": 95,
+    "tenders_in_scope": 119,
+    "value": 0.25,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 37,
+    "hit_ci": [
+     0.3481,
+     0.5587
+    ],
+    "hit_rate": 0.4512,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.51,
+     "lift": 1.07,
+     "lo": 0.76
+    },
+    "lift_random_days": {
+     "hi": 1.94,
+     "lift": 1.32,
+     "lo": 0.9
+    },
+    "median_lead_days": 268.0,
+    "org_level": {
+     "matched_org_rate": 0.422,
+     "n": 43,
+     "random_day_rate": 0.4733,
+     "signal_rate": 0.6279
+    },
+    "predictions": 82,
+    "share_of_tenders_caught": 0.9832,
+    "tenders_caught": 117,
+    "tenders_in_scope": 119,
+    "value": 0.0,
+    "window_days": [
+     -730,
+     120
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "raise the confidence threshold: keep only the signals the source or the extraction is sure about",
+   "fewer_misses": "lower the confidence threshold",
+   "knob": "confidence",
+   "label": "minimum cohort size (confidence = vehicles in the cohort / 20, capped at 1)"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (29 scoreable signals (need 30))",
+  "fails: beats matched organisations without the signal (lift 1.16 (95% interval 0.79 to 1.70) over a baseline of 59%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  -730,
+  120
+ ]
+}

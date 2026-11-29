@@ -1,0 +1,737 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.3333,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 86.43,
+   "lift": 5.0,
+   "lo": 0.29
+  },
+  "lift_vs_random_days": {
+   "hi": 5.49,
+   "lift": 1.21,
+   "lo": 0.27
+  },
+  "matched_orgs_same_days": 0.0,
+  "matched_orgs_used": 5,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.2619,
+  "same_orgs_window_before": 0.3333,
+  "signals_compared": 6
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "6 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "33%, 95% interval 9.7% to 70% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.21 (95% interval 0.27 to 5.49) over a baseline of 26%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 5.00 (95% interval 0.29 to 86.43) over a baseline of 0%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 36.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-01-01: before 40% (2 of 5), after 0% (0 of 1); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 3485,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 3,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 33
+  },
+  "missed": 253,
+  "period": [
+   "2022-06-14",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "DNK"
+   ]
+  },
+  "share_caught": 0.0117,
+  "tenders_in_scope": 256
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2022-06-14",
+   "happened": "no matching tender in the corpus by 2023-06-14",
+   "identifier": null,
+   "organisation": "Region Hovedstaden",
+   "url": "https://edagsorden.regionh.dk/cms/HtmlPublication-7523/HtmlPublication-7523.html",
+   "what": "Nordsjællands Hospital: operationsudstyr (operating-room equipment, not specified), in the leasing frame of DKK 42 million for equipment"
+  },
+  {
+   "date": "2022-06-14",
+   "happened": "no matching tender in the corpus by 2023-06-14",
+   "identifier": null,
+   "organisation": "Region Hovedstaden",
+   "url": "https://edagsorden.regionh.dk/cms/HtmlPublication-7523/HtmlPublication-7523.html",
+   "what": "Nordsjællands Hospital: operationslejer (operating tables), in the leasing frame of DKK 42 million for equipment"
+  },
+  {
+   "date": "2022-12-06",
+   "happened": "no matching tender in the corpus by 2023-12-06",
+   "identifier": null,
+   "organisation": "Region Hovedstaden",
+   "url": "https://edagsorden.regionh.dk/cms/HtmlPublication-7867/HtmlPublication-7867.html",
+   "what": "Herlev og Gentofte Hospital: udskiftning af udstyr til tre interventionsrum til hjerte- og karsygdomme (equipment for three intervention rooms, heart and vascular disease), investment over DKK 10 million"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825567-2026",
+   "tender": "Utensilier til fleksibel endoskopi, delaftale 17",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825567-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "ted:823483-2026",
+   "tender": "Udbud af Utensilier til fleksibel endoskopi",
+   "url": "https://ted.europa.eu/en/notice/-/detail/823483-2026"
+  },
+  {
+   "date": "2026-11-20",
+   "notice": "ted:808583-2026",
+   "tender": "Genudbud - Fællesregional rammeaftale på kompakte C-buer",
+   "url": "https://ted.europa.eu/en/notice/-/detail/808583-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Region Hovedstaden",
+    "date": "2022-07-20",
+    "days_after_signal": 36,
+    "in_viran_dataset": false,
+    "notice": "ted:393940-2022",
+    "tender": "Levering, installation og idriftsættelse af 1 stk. CT skanner til primært til kardiologisk anvendelse til Nordsjællands Hospital Hillerød",
+    "url": "https://ted.europa.eu/en/notice/-/detail/393940-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Region Hovedstaden council item names a device to be bought, expect a call for tenders on TED from the region naming that device within 365 days. Window closes 2023-06-14.",
+   "saw": {
+    "date": "2022-06-14",
+    "identifier": null,
+    "organisation": "Region Hovedstaden",
+    "url": "https://edagsorden.regionh.dk/cms/HtmlPublication-7523/HtmlPublication-7523.html",
+    "what": "Nordsjællands Hospital: hjerte-CT-skanner (heart CT scanner), in the leasing frame of DKK 42 million for equipment"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Region Hovedstaden",
+    "date": "2022-07-20",
+    "days_after_signal": 36,
+    "in_viran_dataset": false,
+    "notice": "ted:393940-2022",
+    "tender": "Levering, installation og idriftsættelse af 1 stk. CT skanner til primært til kardiologisk anvendelse til Nordsjællands Hospital Hillerød",
+    "url": "https://ted.europa.eu/en/notice/-/detail/393940-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Region Hovedstaden council item names a device to be bought, expect a call for tenders on TED from the region naming that device within 365 days. Window closes 2023-06-14.",
+   "saw": {
+    "date": "2022-06-14",
+    "identifier": null,
+    "organisation": "Region Hovedstaden",
+    "url": "https://edagsorden.regionh.dk/cms/HtmlPublication-7523/HtmlPublication-7523.html",
+    "what": "Nordsjællands Hospital: alm. CT-skanner (general CT scanner), in the leasing frame of DKK 42 million for equipment"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 2,
+  "ci95": [
+   0.0968,
+   0.7
+  ],
+  "of": 6,
+  "rate": 0.3333
+ },
+ "id": "w4-device-lists-dk-regionh-council-device-items",
+ "idea": "Region Hovedstaden has no yearly device list, but now and then its executive committee and regional council decide on one named device (a leasing frame, a donation, an investment over DKK 10 million). The item names the device and the hospital before the call for tenders, or so the idea goes.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 2,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 36.0,
+  "n": 2,
+  "p10": 36.0,
+  "p25": 36.0,
+  "p75": 36.0,
+  "p90": 36.0,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 0.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 6,
+   "rate": 0.3333,
+   "with_matching_tender": 2
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 4,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 1,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 1,
+  "resolved": 1
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    0.0,
+    0.7935
+   ],
+   "hit_rate": 0.0,
+   "lift_random_days": {
+    "hi": 29.81,
+    "lift": 1.0,
+    "lo": 0.03
+   },
+   "median_lead_days": null,
+   "predictions": 1
+  },
+  "before": {
+   "came_true": 2,
+   "hit_ci": [
+    0.1176,
+    0.7693
+   ],
+   "hit_rate": 0.4,
+   "lift_random_days": {
+    "hi": 5.16,
+    "lift": 1.21,
+    "lo": 0.28
+   },
+   "median_lead_days": 36.0,
+   "predictions": 5
+  },
+  "cut_date": "2023-01-01",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Region Hovedstaden council item names a device to be bought, expect a call for tenders on TED from the region naming that device within 365 days.",
+ "signal_file": "lab/signals/w4-device-lists-dk-regionh-council-device-items.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2022-06-14",
+  "in_file": 8,
+  "last": "2026-08-25",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every device named in an item of Region Hovedstaden's executive committee or regional council, 2020 to Nov 2026, whose TITLE is about buying, leasing, replacing or receiving a donation for medical equipment: 6 items, 8 device lines. Found by a title scan of all 649 agendas in the open directory edagsorden.regionh.dk/cms/ (6,948 item titles), then read. Each item is counted once, at the executive committee date (the regional council sees the same item a week later). Left out: items that buy no device (an analysis of apparatus needs in May 2021, a talk about the medico board in May 2025, a report on scanners in psychiatry in 2024); one confidential donation item with no device in the open text (Oct 2025); the joint imaging IT system for Region Østdanmark (software, 2026); ambulances and trains. Devices that are named only inside the body of budget or building items are NOT in the list: the scan was on titles. The two 2026 lines (cyclotron, photon-counting CT) are in the file but cannot be scored at 365 days because their window is still open. The object test is a word match on the notice text; the report says which hits are the same purchase.",
+  "scoreable": 6,
+  "usable": 8
+ },
+ "source": {
+  "how_dated": "day of the executive committee meeting that first had the item (the agenda is published before the meeting); the HTTP Last-Modified of each page is given in the report as a check",
+  "name": "Region Hovedstaden, executive committee (forretningsudvalget) and regional council agendas with decisions",
+  "url": "https://edagsorden.regionh.dk/cms/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "33",
+   "38",
+   "42"
+  ],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Denmark, Region Hovedstaden: one-off council item that names a device to be bought -> the region's own call for tenders for that device",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0715,
+     0.5907
+    ],
+    "hit_rate": 0.25,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 90.19,
+     "lift": 5.0,
+     "lo": 0.28
+    },
+    "lift_random_days": {
+     "hi": 10.58,
+     "lift": 1.71,
+     "lo": 0.28
+    },
+    "median_lead_days": 36.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 8,
+     "random_day_rate": 0.1199,
+     "signal_rate": 0.25
+    },
+    "predictions": 8,
+    "share_of_tenders_caught": 0.0039,
+    "tenders_caught": 1,
+    "tenders_in_scope": 256,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0822,
+     0.6411
+    ],
+    "hit_rate": 0.2857,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 88.53,
+     "lift": 5.0,
+     "lo": 0.28
+    },
+    "lift_random_days": {
+     "hi": 7.51,
+     "lift": 1.42,
+     "lo": 0.27
+    },
+    "median_lead_days": 36.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 7,
+     "random_day_rate": 0.1794,
+     "signal_rate": 0.2857
+    },
+    "predictions": 7,
+    "share_of_tenders_caught": 0.0117,
+    "tenders_caught": 3,
+    "tenders_in_scope": 256,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0968,
+     0.7
+    ],
+    "hit_rate": 0.3333,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 86.43,
+     "lift": 5.0,
+     "lo": 0.29
+    },
+    "lift_random_days": {
+     "hi": 6.26,
+     "lift": 1.31,
+     "lo": 0.27
+    },
+    "median_lead_days": 36.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 6,
+     "random_day_rate": 0.2349,
+     "signal_rate": 0.3333
+    },
+    "predictions": 6,
+    "share_of_tenders_caught": 0.0117,
+    "tenders_caught": 3,
+    "tenders_in_scope": 256,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0968,
+     0.7
+    ],
+    "hit_rate": 0.3333,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 86.43,
+     "lift": 5.0,
+     "lo": 0.29
+    },
+    "lift_random_days": {
+     "hi": 5.49,
+     "lift": 1.21,
+     "lo": 0.27
+    },
+    "median_lead_days": 36.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 6,
+     "random_day_rate": 0.2619,
+     "signal_rate": 0.3333
+    },
+    "predictions": 6,
+    "share_of_tenders_caught": 0.0117,
+    "tenders_caught": 3,
+    "tenders_in_scope": 256,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.1876,
+     0.8124
+    ],
+    "hit_rate": 0.5,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 15.02,
+     "lift": 2.69,
+     "lo": 0.48
+    },
+    "lift_random_days": {
+     "hi": 4.27,
+     "lift": 1.3,
+     "lo": 0.39
+    },
+    "median_lead_days": 36.0,
+    "org_level": {
+     "matched_org_rate": 0.1333,
+     "n": 6,
+     "random_day_rate": 0.3667,
+     "signal_rate": 0.5
+    },
+    "predictions": 6,
+    "share_of_tenders_caught": 0.0156,
+    "tenders_caught": 4,
+    "tenders_in_scope": 256,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.2307,
+     0.8824
+    ],
+    "hit_rate": 0.6,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 14.23,
+     "lift": 2.69,
+     "lo": 0.51
+    },
+    "lift_random_days": {
+     "hi": 4.95,
+     "lift": 1.0,
+     "lo": 0.2
+    },
+    "median_lead_days": 36.0,
+    "org_level": {
+     "matched_org_rate": 0.16,
+     "n": 2,
+     "random_day_rate": 0.5,
+     "signal_rate": 0.5
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.0156,
+    "tenders_caught": 4,
+    "tenders_in_scope": 256,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.2307,
+     0.8824
+    ],
+    "hit_rate": 0.6,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 8.7,
+     "lift": 2.06,
+     "lo": 0.49
+    },
+    "lift_random_days": null,
+    "median_lead_days": 36.0,
+    "org_level": {
+     "matched_org_rate": 0.24,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.0273,
+    "tenders_caught": 7,
+    "tenders_in_scope": 256,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0822,
+     0.6411
+    ],
+    "hit_rate": 0.2857,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 88.53,
+     "lift": 5.0,
+     "lo": 0.28
+    },
+    "lift_random_days": {
+     "hi": 7.51,
+     "lift": 1.42,
+     "lo": 0.27
+    },
+    "median_lead_days": 36.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 7,
+     "random_day_rate": 0.1794,
+     "signal_rate": 0.2857
+    },
+    "predictions": 7,
+    "share_of_tenders_caught": 0.0117,
+    "tenders_caught": 3,
+    "tenders_in_scope": 256,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0968,
+     0.7
+    ],
+    "hit_rate": 0.3333,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 86.43,
+     "lift": 5.0,
+     "lo": 0.29
+    },
+    "lift_random_days": {
+     "hi": 5.49,
+     "lift": 1.21,
+     "lo": 0.27
+    },
+    "median_lead_days": 36.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 6,
+     "random_day_rate": 0.2619,
+     "signal_rate": 0.3333
+    },
+    "predictions": 6,
+    "share_of_tenders_caught": 0.0117,
+    "tenders_caught": 3,
+    "tenders_in_scope": 256,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.2307,
+     0.8824
+    ],
+    "hit_rate": 0.6,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 14.23,
+     "lift": 2.69,
+     "lo": 0.51
+    },
+    "lift_random_days": {
+     "hi": 4.95,
+     "lift": 1.0,
+     "lo": 0.2
+    },
+    "median_lead_days": 36.0,
+    "org_level": {
+     "matched_org_rate": 0.16,
+     "n": 2,
+     "random_day_rate": 0.5,
+     "signal_rate": 0.5
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.0156,
+    "tenders_caught": 4,
+    "tenders_in_scope": 256,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "days we wait for the call"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (6 scoreable signals (need 30))",
+  "fails: hit rate (33%, 95% interval 9.7% to 70% (lower end must reach 10%))",
+  "fails: beats the same organisations on random days (lift 1.21 (95% interval 0.27 to 5.49) over a baseline of 26%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 5.00 (95% interval 0.29 to 86.43) over a baseline of 0%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2023-01-01: before 40% (2 of 5), after 0% (0 of 1); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

@@ -1,0 +1,781 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.3433,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.0,
+   "lift": 0.85,
+   "lo": 0.71
+  },
+  "lift_vs_random_days": {
+   "hi": 1.19,
+   "lift": 0.99,
+   "lo": 0.82
+  },
+  "matched_orgs_same_days": 0.4065,
+  "matched_orgs_used": 88,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.3478,
+  "same_orgs_window_before": 0.2949,
+  "signals_compared": 434
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "434 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "34%, 95% interval 30% to 39% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 0.99 (95% interval 0.82 to 1.19) over a baseline of 35%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 0.85 (95% interval 0.71 to 1.00) over a baseline of 41%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 123.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-09-14: before 34% (149 of 434), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 38775,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 818,
+  "in_viran_dataset": {
+   "caught": 3,
+   "tenders_in_scope": 70
+  },
+  "missed": 2648,
+  "period": [
+   "2023-09-14",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "PRT"
+   ]
+  },
+  "share_caught": 0.236,
+  "tenders_in_scope": 3466
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2023-09-14",
+   "happened": "no matching tender in the corpus by 2024-12-31",
+   "identifier": "506361462-38",
+   "organisation": "Unidade Local de Saúde da Lezíria, EPE",
+   "url": "https://portugal.gov.pt/gc23/governo/comunicados-do-conselho-de-ministros/575",
+   "what": "Council of Ministers approves the decree-law merging hospitals, hospital centres and health-centre groups into local health units (ULS) from 1 January 2024; category: laboratory and measuring instruments"
+  },
+  {
+   "date": "2023-09-14",
+   "happened": "no matching tender in the corpus by 2024-12-31",
+   "identifier": "506361608-09",
+   "organisation": "Unidade Local de Saúde do Médio Tejo, EPE",
+   "url": "https://portugal.gov.pt/gc23/governo/comunicados-do-conselho-de-ministros/575",
+   "what": "Council of Ministers approves the decree-law merging hospitals, hospital centres and health-centre groups into local health units (ULS) from 1 January 2024; category: energy and fuels"
+  },
+  {
+   "date": "2023-09-14",
+   "happened": "no matching tender in the corpus by 2024-12-31",
+   "identifier": "509822940-85",
+   "organisation": "Unidade Local de Saúde de Viseu Dão-Lafões, EPE",
+   "url": "https://portugal.gov.pt/gc23/governo/comunicados-do-conselho-de-ministros/575",
+   "what": "Council of Ministers approves the decree-law merging hospitals, hospital centres and health-centre groups into local health units (ULS) from 1 January 2024; category: health services"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826582-2026",
+   "tender": "271A000009 - Reag. p/realização de cultura, isolamento, identificação e antibiograma de Micobactérias e Pesquisa de Micobactérias por Técnica de Amplificação de Ácidos Nucleicos",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826582-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:827180-2026",
+   "tender": "271A000008 - Testes Laboratoriais, com colocação de equipamentos na Unidade Funcional da Microbiologia (Sector de Biologia Molecular) do Serviço de Patologia Clínica - Ano 2027",
+   "url": "https://ted.europa.eu/en/notice/-/detail/827180-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:827326-2026",
+   "tender": "271A000006 - Reagentes para a realização de análises clínicas de autoimunidade, com colocação de equipamento na Unidade Funcional de Hematologia do Serviço de Patologia Clínica - Ano 2027",
+   "url": "https://ted.europa.eu/en/notice/-/detail/827326-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Unidade Local de Saúde do Baixo Mondego, EPE",
+    "date": "2024-01-15",
+    "days_after_signal": 123,
+    "in_viran_dataset": false,
+    "notice": "ted:24263-2024",
+    "tender": "Serviços de Higiene e Limpeza",
+    "url": "https://ted.europa.eu/en/notice/-/detail/24263-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the government approves merging a hospital into a new local health unit, expect a call for tenders from that body in each purchasing category within 12 months of the merger day. Window closes 2024-12-31.",
+   "saw": {
+    "date": "2023-09-14",
+    "identifier": "506361527-90",
+    "organisation": "Unidade Local de Saúde do Baixo Mondego, EPE",
+    "url": "https://portugal.gov.pt/gc23/governo/comunicados-do-conselho-de-ministros/575",
+    "what": "Council of Ministers approves the decree-law merging hospitals, hospital centres and health-centre groups into local health units (ULS) from 1 January 2024; category: cleaning and waste"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Unidade Local de Saúde do Algarve, EPE",
+    "date": "2023-11-02",
+    "days_after_signal": 49,
+    "in_viran_dataset": true,
+    "notice": "v:base_pt:PT:417019423",
+    "tender": "Aquisição de Contentores",
+    "url": "https://dre.pt/application/file/223702057"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the government approves merging a hospital into a new local health unit, expect a call for tenders from that body in each purchasing category within 12 months of the merger day. Window closes 2024-12-31.",
+   "saw": {
+    "date": "2023-09-14",
+    "identifier": "510745997-33",
+    "organisation": "Unidade Local de Saúde do Algarve, EPE",
+    "url": "https://portugal.gov.pt/gc23/governo/comunicados-do-conselho-de-ministros/575",
+    "what": "Council of Ministers approves the decree-law merging hospitals, hospital centres and health-centre groups into local health units (ULS) from 1 January 2024; category: medical equipment and supplies"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "SPMS - Serviços Partilhados do Ministério da Saúde, E. P. E.",
+    "date": "2024-04-05",
+    "days_after_signal": 204,
+    "in_viran_dataset": false,
+    "notice": "ted:201316-2024",
+    "tender": "LOT-0001",
+    "url": "https://ted.europa.eu/en/notice/-/detail/201316-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the government approves merging a hospital into a new local health unit, expect a call for tenders from that body in each purchasing category within 12 months of the merger day. Window closes 2024-12-31.",
+   "saw": {
+    "date": "2023-09-14",
+    "identifier": "510103448-48",
+    "organisation": "Unidade Local de Saúde de Coimbra, EPE",
+    "url": "https://portugal.gov.pt/gc23/governo/comunicados-do-conselho-de-ministros/575",
+    "what": "Council of Ministers approves the decree-law merging hospitals, hospital centres and health-centre groups into local health units (ULS) from 1 January 2024; category: software"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Centro Hospitalar do Médio Ave, E. P. E.",
+    "date": "2023-10-04",
+    "days_after_signal": 20,
+    "in_viran_dataset": false,
+    "notice": "ted:598672-2023",
+    "tender": "Prestação de serviços médicos de imagiologia",
+    "url": "https://ted.europa.eu/en/notice/-/detail/598672-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the government approves merging a hospital into a new local health unit, expect a call for tenders from that body in each purchasing category within 12 months of the merger day. Window closes 2024-12-31.",
+   "saw": {
+    "date": "2023-09-14",
+    "identifier": "508093937-85",
+    "organisation": "Unidade Local de Saúde do Médio Ave, EPE",
+    "url": "https://portugal.gov.pt/gc23/governo/comunicados-do-conselho-de-ministros/575",
+    "what": "Council of Ministers approves the decree-law merging hospitals, hospital centres and health-centre groups into local health units (ULS) from 1 January 2024; category: health services"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Unidade Local de Saúde do Algarve, E. P. E.",
+    "date": "2024-08-06",
+    "days_after_signal": 327,
+    "in_viran_dataset": false,
+    "notice": "ted:473693-2024",
+    "tender": "CONCURSO PÚBLICO INTERNACIONAL N.º 18/2622/2024 - PRESTAÇÃO DE SERVIÇOS DE TRANSPORTE DE DOENTES EM AMBULÂNCIA (AVENÇA)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/473693-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the government approves merging a hospital into a new local health unit, expect a call for tenders from that body in each purchasing category within 12 months of the merger day. Window closes 2024-12-31.",
+   "saw": {
+    "date": "2023-09-14",
+    "identifier": "510745997-34",
+    "organisation": "Unidade Local de Saúde do Algarve, EPE",
+    "url": "https://portugal.gov.pt/gc23/governo/comunicados-do-conselho-de-ministros/575",
+    "what": "Council of Ministers approves the decree-law merging hospitals, hospital centres and health-centre groups into local health units (ULS) from 1 January 2024; category: vehicles"
+   }
+  }
+ ],
+ "family": "org-change",
+ "hit_rate": {
+  "came_true": 149,
+  "ci95": [
+   0.3002,
+   0.3892
+  ],
+  "of": 434,
+  "rate": 0.3433
+ },
+ "id": "orgchg-prt-uls-merger-2024",
+ "idea": "When hospitals and primary care are merged into one body, the new body re-tenders the merged contracts in a wave.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 3,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 16,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 38,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 33,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 46,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 13,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 123.0,
+  "n": 149,
+  "p10": 21.6,
+  "p25": 49.0,
+  "p75": 204.0,
+  "p90": 330.0,
+  "share_30_days_or_more": 0.872,
+  "share_90_days_or_more": 0.617
+ },
+ "leakage": {
+  "hits_within_7_days": 3,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 434,
+   "rate": 0.2949,
+   "with_matching_tender": 128
+  },
+  "share_hits_within_7_days": 0.02,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 259,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 6,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 25,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 31,
+  "resolved": 31
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    null,
+    null
+   ],
+   "hit_rate": null,
+   "lift_random_days": null,
+   "median_lead_days": null,
+   "predictions": 0
+  },
+  "before": {
+   "came_true": 149,
+   "hit_ci": [
+    0.3002,
+    0.3892
+   ],
+   "hit_rate": 0.3433,
+   "lift_random_days": {
+    "hi": 1.19,
+    "lift": 0.99,
+    "lo": 0.82
+   },
+   "median_lead_days": 123.0,
+   "predictions": 434
+  },
+  "cut_date": "2023-09-14",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If the government approves merging a hospital into a new local health unit, expect a call for tenders from that body in each purchasing category within 12 months of the merger day.",
+ "signal_file": "lab/signals/orgchg-prt-uls-merger-2024.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2023-09-14",
+  "in_file": 434,
+  "last": "2023-09-14",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Every hospital body that became a new local health unit on 1 January 2024 and has at least 5 calls in the corpus (same tax number before and after), once per purchasing category (14 CPV divisions). The 8 local health units that already existed and the 3 cancer institutes are the comparison group in the lane report.",
+  "scoreable": 434,
+  "usable": 434
+ },
+ "source": {
+  "how_dated": "date printed on the communique",
+  "name": "Portuguese Government, communique of the Council of Ministers of 14 September 2023 (decree-law later published as Decreto-Lei 102/2023)",
+  "url": "https://portugal.gov.pt/gc23/governo/comunicados-do-conselho-de-ministros/575"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": 2,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Portugal: hospitals and health centres merged into 39 local health units on 1 January 2024",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 82,
+    "hit_ci": [
+     0.1549,
+     0.2284
+    ],
+    "hit_rate": 0.1889,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.09,
+     "lift": 0.84,
+     "lo": 0.65
+    },
+    "lift_random_days": {
+     "hi": 1.4,
+     "lift": 1.06,
+     "lo": 0.8
+    },
+    "median_lead_days": 57.0,
+    "org_level": {
+     "matched_org_rate": 0.2244,
+     "n": 434,
+     "random_day_rate": 0.1786,
+     "signal_rate": 0.1889
+    },
+    "predictions": 434,
+    "share_of_tenders_caught": 0.0814,
+    "tenders_caught": 282,
+    "tenders_in_scope": 3466,
+    "value": 145,
+    "window_days": [
+     0,
+     145
+    ]
+   },
+   {
+    "came_true": 132,
+    "hit_ci": [
+     0.2627,
+     0.349
+    ],
+    "hit_rate": 0.3041,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.1,
+     "lift": 0.9,
+     "lo": 0.74
+    },
+    "lift_random_days": {
+     "hi": 1.36,
+     "lift": 1.1,
+     "lo": 0.9
+    },
+    "median_lead_days": 117.0,
+    "org_level": {
+     "matched_org_rate": 0.3369,
+     "n": 434,
+     "random_day_rate": 0.2757,
+     "signal_rate": 0.3041
+    },
+    "predictions": 434,
+    "share_of_tenders_caught": 0.1526,
+    "tenders_caught": 529,
+    "tenders_in_scope": 3466,
+    "value": 290,
+    "window_days": [
+     0,
+     290
+    ]
+   },
+   {
+    "came_true": 137,
+    "hit_ci": [
+     0.2737,
+     0.3609
+    ],
+    "hit_rate": 0.3157,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 0.98,
+     "lift": 0.82,
+     "lo": 0.68
+    },
+    "lift_random_days": {
+     "hi": 1.18,
+     "lift": 0.97,
+     "lo": 0.8
+    },
+    "median_lead_days": 117.0,
+    "org_level": {
+     "matched_org_rate": 0.3862,
+     "n": 434,
+     "random_day_rate": 0.3249,
+     "signal_rate": 0.3157
+    },
+    "predictions": 434,
+    "share_of_tenders_caught": 0.1803,
+    "tenders_caught": 625,
+    "tenders_in_scope": 3466,
+    "value": 382,
+    "window_days": [
+     0,
+     382
+    ]
+   },
+   {
+    "came_true": 149,
+    "hit_ci": [
+     0.3002,
+     0.3892
+    ],
+    "hit_rate": 0.3433,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.0,
+     "lift": 0.85,
+     "lo": 0.71
+    },
+    "lift_random_days": {
+     "hi": 1.19,
+     "lift": 0.99,
+     "lo": 0.82
+    },
+    "median_lead_days": 123.0,
+    "org_level": {
+     "matched_org_rate": 0.4065,
+     "n": 434,
+     "random_day_rate": 0.3478,
+     "signal_rate": 0.3433
+    },
+    "predictions": 434,
+    "share_of_tenders_caught": 0.236,
+    "tenders_caught": 818,
+    "tenders_in_scope": 3466,
+    "value": 474,
+    "window_days": [
+     0,
+     474
+    ]
+   },
+   {
+    "came_true": 176,
+    "hit_ci": [
+     0.3604,
+     0.4524
+    ],
+    "hit_rate": 0.4055,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.01,
+     "lift": 0.87,
+     "lo": 0.75
+    },
+    "lift_random_days": {
+     "hi": 1.43,
+     "lift": 1.2,
+     "lo": 1.01
+    },
+    "median_lead_days": 174.0,
+    "org_level": {
+     "matched_org_rate": 0.4673,
+     "n": 417,
+     "random_day_rate": 0.3414,
+     "signal_rate": 0.4101
+    },
+    "predictions": 434,
+    "share_of_tenders_caught": 0.3566,
+    "tenders_caught": 1236,
+    "tenders_in_scope": 3466,
+    "value": 657,
+    "window_days": [
+     0,
+     657
+    ]
+   },
+   {
+    "came_true": 203,
+    "hit_ci": [
+     0.4213,
+     0.5148
+    ],
+    "hit_rate": 0.4677,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 0.99,
+     "lift": 0.87,
+     "lo": 0.76
+    },
+    "lift_random_days": {
+     "hi": 1.53,
+     "lift": 1.27,
+     "lo": 1.05
+    },
+    "median_lead_days": 204.0,
+    "org_level": {
+     "matched_org_rate": 0.5378,
+     "n": 330,
+     "random_day_rate": 0.3606,
+     "signal_rate": 0.4576
+    },
+    "predictions": 434,
+    "share_of_tenders_caught": 0.5216,
+    "tenders_caught": 1808,
+    "tenders_in_scope": 3466,
+    "value": 840,
+    "window_days": [
+     0,
+     840
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.9273,
+    "tenders_caught": 3214,
+    "tenders_in_scope": 3466,
+    "value": 1260,
+    "window_days": [
+     0,
+     1260
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 132,
+    "hit_ci": [
+     0.2627,
+     0.349
+    ],
+    "hit_rate": 0.3041,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.1,
+     "lift": 0.9,
+     "lo": 0.74
+    },
+    "lift_random_days": {
+     "hi": 1.36,
+     "lift": 1.1,
+     "lo": 0.9
+    },
+    "median_lead_days": 117.0,
+    "org_level": {
+     "matched_org_rate": 0.3369,
+     "n": 434,
+     "random_day_rate": 0.2757,
+     "signal_rate": 0.3041
+    },
+    "predictions": 434,
+    "share_of_tenders_caught": 0.1526,
+    "tenders_caught": 529,
+    "tenders_in_scope": 3466,
+    "value": 290,
+    "window_days": [
+     0,
+     290
+    ]
+   },
+   {
+    "came_true": 149,
+    "hit_ci": [
+     0.3002,
+     0.3892
+    ],
+    "hit_rate": 0.3433,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.0,
+     "lift": 0.85,
+     "lo": 0.71
+    },
+    "lift_random_days": {
+     "hi": 1.19,
+     "lift": 0.99,
+     "lo": 0.82
+    },
+    "median_lead_days": 123.0,
+    "org_level": {
+     "matched_org_rate": 0.4065,
+     "n": 434,
+     "random_day_rate": 0.3478,
+     "signal_rate": 0.3433
+    },
+    "predictions": 434,
+    "share_of_tenders_caught": 0.236,
+    "tenders_caught": 818,
+    "tenders_in_scope": 3466,
+    "value": 474,
+    "window_days": [
+     0,
+     474
+    ]
+   },
+   {
+    "came_true": 203,
+    "hit_ci": [
+     0.4213,
+     0.5148
+    ],
+    "hit_rate": 0.4677,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 0.99,
+     "lift": 0.87,
+     "lo": 0.76
+    },
+    "lift_random_days": {
+     "hi": 1.53,
+     "lift": 1.27,
+     "lo": 1.05
+    },
+    "median_lead_days": 204.0,
+    "org_level": {
+     "matched_org_rate": 0.5378,
+     "n": 330,
+     "random_day_rate": 0.3606,
+     "signal_rate": 0.4576
+    },
+    "predictions": 434,
+    "share_of_tenders_caught": 0.5216,
+    "tenders_caught": 1808,
+    "tenders_in_scope": 3466,
+    "value": 840,
+    "window_days": [
+     0,
+     840
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait after the government decision (merger day is day 109)"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 0.99, interval 0.82 to 1.19, a lift of 1.5 is ruled out"
+ ],
+ "window_days": [
+  0,
+  474
+ ]
+}

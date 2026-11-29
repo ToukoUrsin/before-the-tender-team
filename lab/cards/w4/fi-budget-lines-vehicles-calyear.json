@@ -1,0 +1,769 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 0.4545,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 6.3,
+   "lift": 3.69,
+   "lo": 2.16
+  },
+  "lift_vs_random_days": {
+   "hi": 2.27,
+   "lift": 1.59,
+   "lo": 1.11
+  },
+  "matched_orgs_same_days": 0.12,
+  "matched_orgs_used": 37,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.2842,
+  "same_orgs_window_before": 0.2877,
+  "signals_compared": 110
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "110 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "45%, 95% interval 36% to 55% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.59 (95% interval 1.11 to 2.27) over a baseline of 28%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 3.69 (95% interval 2.16 to 6.30) over a baseline of 12%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "13 of 144 dates are estimates; scored 45 days later, the latest day they can have become public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 475.5 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-12-21: before 43% (36 of 83), after 52% (14 of 27)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 2161,
+  "extra": {
+   "added": 66687,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4-budget-lines-fi-hilma-vehicles.jsonl",
+   "from": "2021-06-01",
+   "tenders": 66687,
+   "to": "2026-11-28"
+  },
+  "from": "2021-06-01",
+  "notices": 4720359,
+  "to": "2026-11-28"
+ },
+ "coverage": {
+  "caught": 55,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 131,
+  "period": [
+   "2022-08-29",
+   "2026-11-28"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FIN"
+   ]
+  },
+  "share_caught": 0.2957,
+  "tenders_in_scope": 186
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2022-08-29",
+   "happened": "no matching tender in the corpus by 2024-07-01",
+   "identifier": null,
+   "organisation": "Helsingin kaupungin pelastuslaitos",
+   "url": "https://ahjojulkaisu.hel.fi/59927191-FAC3-C359-9A82-82B115600000.pdf",
+   "what": "2023: PALOAUTOT                                                                                                       1 885         1 230         1 310"
+  },
+  {
+   "date": "2022-12-13",
+   "happened": "no matching tender in the corpus by 2025-07-02",
+   "identifier": null,
+   "organisation": "Vantaan ja Keravan hyvinvointialue",
+   "url": "https://vakehyva.cloudnc.fi/download/noname/%7B62ca3db8-9330-41e7-8ffc-ee4cb969518c%7D/38755",
+   "what": "2024: 2024 hankitaan leasingilla kaksi sammutusautoa ja yksi nostolava-auto"
+  },
+  {
+   "date": "2023-12-19",
+   "happened": "no matching tender in the corpus by 2025-07-02",
+   "identifier": null,
+   "organisation": "Keski-Suomen hyvinvointialue",
+   "url": "https://www.hyvaks.fi/sites/default/files/2023-12/Hankintasuunnitelma%20vuosi%202024_HYVAKS%20verkko.pdf",
+   "what": "2024: (tarkastusautot ym.)"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-26",
+   "notice": "hilma:2026-063120",
+   "tender": "Paloveneet",
+   "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/40845/enotice/63120/"
+  },
+  {
+   "date": "2026-11-25",
+   "notice": "hilma:2026-063136",
+   "tender": "Kevytkuorma-auto 3,88 - 4,0 ton, uuden tai vähän käytetyn hankinta vuonna 2026",
+   "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/40856/enotice/63136/"
+  },
+  {
+   "date": "2026-11-20",
+   "notice": "hilma:2026-062585",
+   "tender": "Miehittämättömän pinta-aluksen (USV) ja siihen liittyvien palvelujen hankinta",
+   "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/40531/enotice/62585/"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Helsingin kaupungin pelastuslaitos",
+    "date": "2024-12-06",
+    "days_after_signal": 830,
+    "in_viran_dataset": false,
+    "notice": "hilma:2024-017713",
+    "tender": "Ambulanssien hankinta",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/12364/enotice/17713/"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an adopted budget or investment plan of a wellbeing county names an item for year Y, expect a Hilma purchase notice (call for tenders or direct-award notice, not upkeep) from that county, or a central buyer naming it, whose title, lot titles or description (first 700 characters) name the same item, after the document and inside the budget year Y (1 January to 31 December). Window closes 2025-07-02.",
+   "saw": {
+    "date": "2022-08-29",
+    "identifier": null,
+    "organisation": "Helsingin kaupungin pelastuslaitos",
+    "url": "https://ahjojulkaisu.hel.fi/B9093109-1772-C18B-AD37-82B115600008.pdf",
+    "what": "2024: Ambulanssi HE 1381 (2024), (korvaushankinta)                          1   kpl           190                          190 / Ambulanssit 2024                                                      1   kpl          2800                        2 800 / Ambulanssi määrän lisäys (Ko"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Vantaan ja Keravan hyvinvointialue",
+    "date": "2023-02-15",
+    "days_after_signal": 141,
+    "in_viran_dataset": false,
+    "notice": "hilma:2023-120060",
+    "tender": "Ajoneuvojen hankinta Keski-Uudenmaan Pelastuslaitokselle | Miehistöautot | Pikkubussi | Tarkastajan autot ja sähköautot",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procurement/82605/notice/120060/overview"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an adopted budget or investment plan of a wellbeing county names an item for year Y, expect a Hilma purchase notice (call for tenders or direct-award notice, not upkeep) from that county, or a central buyer naming it, whose title, lot titles or description (first 700 characters) name the same item, after the document and inside the budget year Y (1 January to 31 December). Window closes 2024-07-01.",
+   "saw": {
+    "date": "2022-09-27",
+    "identifier": null,
+    "organisation": "Vantaan ja Keravan hyvinvointialue",
+    "url": "https://vakehyva.cloudnc.fi/download/noname/%7Bcf8087ee-6330-41d3-9099-b8e16c9ed5f4%7D/37833",
+    "what": "2023: Pelastuslaitoksen miehistö-, tarkastus- ja huoltoautojen uusiminen"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Itä-Uudenmaan hyvinvointialue",
+    "date": "2024-09-22",
+    "days_after_signal": 599,
+    "in_viran_dataset": false,
+    "notice": "hilma:2024-014339",
+    "tender": "Nostolavayksikkö 2024",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/10176/enotice/14339/"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an adopted budget or investment plan of a wellbeing county names an item for year Y, expect a Hilma purchase notice (call for tenders or direct-award notice, not upkeep) from that county, or a central buyer naming it, whose title, lot titles or description (first 700 characters) name the same item, after the document and inside the budget year Y (1 January to 31 December). Window closes 2025-07-02.",
+   "saw": {
+    "date": "2023-02-01",
+    "identifier": null,
+    "organisation": "Itä-Uudenmaan hyvinvointialue",
+    "url": "https://web.archive.org/web/20230201021648/https://itauusimaa.fi/wp-content/uploads/2022/12/Investointisuunnitelma-2024-2027-Investeringsplan.pdf",
+    "what": "2024: Nostolava"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Varsinais-Suomen hyvinvointialue",
+    "date": "2024-05-17",
+    "days_after_signal": 462,
+    "in_viran_dataset": false,
+    "notice": "hilma:2024-009801",
+    "tender": "TP16/24EU Ambulanssit",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/7452/enotice/9801/"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an adopted budget or investment plan of a wellbeing county names an item for year Y, expect a Hilma purchase notice (call for tenders or direct-award notice, not upkeep) from that county, or a central buyer naming it, whose title, lot titles or description (first 700 characters) name the same item, after the document and inside the budget year Y (1 January to 31 December). Window closes 2024-07-01.",
+   "saw": {
+    "date": "2023-02-10",
+    "identifier": null,
+    "organisation": "Varsinais-Suomen hyvinvointialue",
+    "url": "https://www.varha.fi/sites/default/files/2024-01/talousarvio_2023_ja_taloussuunnitelma_2023-2025.pdf",
+    "what": "2023: Ambulanssit"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Vantaan ja Keravan hyvinvointialue",
+    "date": "2024-06-21",
+    "days_after_signal": 50,
+    "in_viran_dataset": false,
+    "notice": "hilma:2024-011376",
+    "tender": "Kärkiyksiköiden hankinta Keski-Uudenmaan pelastuslaitokselle",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/8449/enotice/11376/"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an adopted budget or investment plan of a wellbeing county names an item for year Y, expect a Hilma purchase notice (call for tenders or direct-award notice, not upkeep) from that county, or a central buyer naming it, whose title, lot titles or description (first 700 characters) name the same item, after the document and inside the budget year Y (1 January to 31 December). Window closes 2025-07-02.",
+   "saw": {
+    "date": "2024-05-02",
+    "identifier": null,
+    "organisation": "Vantaan ja Keravan hyvinvointialue",
+    "url": "https://vakehyva.cloudnc.fi/download/noname/%7Bc0c4f3c7-75fa-4725-9d3b-0bc0885d94e8%7D/46884",
+    "what": "2024: 2 kärkiyksikköä ja 2 johtoyksikköä"
+   }
+  }
+ ],
+ "family": "w4-budget-lines",
+ "hit_rate": {
+  "came_true": 50,
+  "ci95": [
+   0.3646,
+   0.5476
+  ],
+  "of": 110,
+  "rate": 0.4545
+ },
+ "id": "fi-budget-lines-vehicles-calyear",
+ "idea": "A county budget or investment plan that names a fire engine, tanker, ambulance, command car or boat for a year tells a supplier, a year ahead, which county will tender it. SENSITIVITY VARIANT of fi-budget-lines-vehicles, added after its first score was seen: same events, the window is the budget year only. Not an independent signal.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 1,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 9,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 4,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 8,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 22,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 6,
+    "to": null
+   }
+  ],
+  "median": 475.5,
+  "n": 50,
+  "p10": 62.6,
+  "p25": 145.8,
+  "p75": 624.5,
+  "p90": 835.3,
+  "share_30_days_or_more": 0.98,
+  "share_90_days_or_more": 0.8
+ },
+ "leakage": {
+  "hits_within_7_days": 1,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 73,
+   "rate": 0.2877,
+   "with_matching_tender": 21
+  },
+  "share_hits_within_7_days": 0.02,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 13,
+  "signals_with_any_linked_tender": 60,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 2,
+  "tender_on_or_before_signal_only": 1
+ },
+ "organisations": {
+  "by_exact_name": 12,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 12,
+  "resolved": 12
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 14,
+   "hit_ci": [
+    0.3399,
+    0.6926
+   ],
+   "hit_rate": 0.5185,
+   "lift_random_days": {
+    "hi": 3.23,
+    "lift": 1.67,
+    "lo": 0.87
+   },
+   "median_lead_days": 79.0,
+   "predictions": 27
+  },
+  "before": {
+   "came_true": 36,
+   "hit_ci": [
+    0.3324,
+    0.5409
+   ],
+   "hit_rate": 0.4337,
+   "lift_random_days": {
+    "hi": 2.36,
+    "lift": 1.55,
+    "lo": 1.02
+   },
+   "median_lead_days": 529.5,
+   "predictions": 83
+  },
+  "cut_date": "2023-12-21",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If an adopted budget or investment plan of a wellbeing county names an item for year Y, expect a Hilma purchase notice (call for tenders or direct-award notice, not upkeep) from that county, or a central buyer naming it, whose title, lot titles or description (first 700 characters) name the same item, after the document and inside the budget year Y (1 January to 31 December).",
+ "signal_file": "lab/signals/fi-budget-lines-vehicles-calyear.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 13,
+  "estimated_dates_scored_days_later": 45,
+  "first": "2022-08-29",
+  "in_file": 144,
+  "last": "2025-12-29",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every named line of the item classes of this sector in 42 documents of 15 bodies (first two plan years), one event per body, item class and budget year (earliest document); misses and open windows included; class dictionary and documents in /bulk2/runs/prompthack-viran/work/w4-budget-lines/fi/scripts",
+  "scoreable": 110,
+  "usable": 144
+ },
+ "source": {
+  "date_late_by_days": 45,
+  "how_dated": "council or board meeting date, or the later HTTP Last-Modified / upload time of the file; PDF creation date where nothing else exists (marked estimated)",
+  "name": "Adopted budgets and investment plans of Finnish wellbeing counties (council meeting systems and county sites)",
+  "url": "https://www.finlex.fi/fi/laki/ajantasa/2021/20210611#L2P16"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "34"
+  ],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "hilma_purchase"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Finland: vehicles named in county plans, calendar-year window (sensitivity variant)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 36,
+    "hit_ci": [
+     0.2467,
+     0.4195
+    ],
+    "hit_rate": 0.3273,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 6.72,
+     "lift": 3.54,
+     "lo": 1.87
+    },
+    "lift_random_days": {
+     "hi": 2.27,
+     "lift": 1.47,
+     "lo": 0.95
+    },
+    "median_lead_days": 281.0,
+    "org_level": {
+     "matched_org_rate": 0.0891,
+     "n": 110,
+     "random_day_rate": 0.2216,
+     "signal_rate": 0.3273
+    },
+    "predictions": 110,
+    "share_of_tenders_caught": 0.2527,
+    "tenders_caught": 47,
+    "tenders_in_scope": 186,
+    "value": 0,
+    "window_days": [
+     -365,
+     0
+    ]
+   },
+   {
+    "came_true": 41,
+    "hit_ci": [
+     0.2881,
+     0.4659
+    ],
+    "hit_rate": 0.3727,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 6.56,
+     "lift": 3.61,
+     "lo": 1.98
+    },
+    "lift_random_days": {
+     "hi": 2.17,
+     "lift": 1.46,
+     "lo": 0.98
+    },
+    "median_lead_days": 309.0,
+    "org_level": {
+     "matched_org_rate": 0.1,
+     "n": 110,
+     "random_day_rate": 0.2541,
+     "signal_rate": 0.3727
+    },
+    "predictions": 110,
+    "share_of_tenders_caught": 0.2688,
+    "tenders_caught": 50,
+    "tenders_in_scope": 186,
+    "value": 92,
+    "window_days": [
+     -365,
+     92
+    ]
+   },
+   {
+    "came_true": 50,
+    "hit_ci": [
+     0.3646,
+     0.5476
+    ],
+    "hit_rate": 0.4545,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 6.3,
+     "lift": 3.69,
+     "lo": 2.16
+    },
+    "lift_random_days": {
+     "hi": 2.27,
+     "lift": 1.59,
+     "lo": 1.11
+    },
+    "median_lead_days": 475.5,
+    "org_level": {
+     "matched_org_rate": 0.12,
+     "n": 110,
+     "random_day_rate": 0.2842,
+     "signal_rate": 0.4545
+    },
+    "predictions": 110,
+    "share_of_tenders_caught": 0.2957,
+    "tenders_caught": 55,
+    "tenders_in_scope": 186,
+    "value": 183,
+    "window_days": [
+     -365,
+     183
+    ]
+   },
+   {
+    "came_true": 52,
+    "hit_ci": [
+     0.3819,
+     0.5654
+    ],
+    "hit_rate": 0.4727,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 5.42,
+     "lift": 3.3,
+     "lo": 2.01
+    },
+    "lift_random_days": {
+     "hi": 1.99,
+     "lift": 1.41,
+     "lo": 1.0
+    },
+    "median_lead_days": 495.0,
+    "org_level": {
+     "matched_org_rate": 0.14,
+     "n": 104,
+     "random_day_rate": 0.3253,
+     "signal_rate": 0.4615
+    },
+    "predictions": 110,
+    "share_of_tenders_caught": 0.3011,
+    "tenders_caught": 56,
+    "tenders_in_scope": 186,
+    "value": 274,
+    "window_days": [
+     -365,
+     274
+    ]
+   },
+   {
+    "came_true": 38,
+    "hit_ci": [
+     0.4018,
+     0.6239
+    ],
+    "hit_rate": 0.5135,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 7.43,
+     "lift": 3.97,
+     "lo": 2.12
+    },
+    "lift_random_days": {
+     "hi": 2.37,
+     "lift": 1.43,
+     "lo": 0.87
+    },
+    "median_lead_days": 504.0,
+    "org_level": {
+     "matched_org_rate": 0.1243,
+     "n": 41,
+     "random_day_rate": 0.3537,
+     "signal_rate": 0.5122
+    },
+    "predictions": 74,
+    "share_of_tenders_caught": 0.3011,
+    "tenders_caught": 56,
+    "tenders_in_scope": 186,
+    "value": 365,
+    "window_days": [
+     -365,
+     365
+    ]
+   },
+   {
+    "came_true": 39,
+    "hit_ci": [
+     0.4148,
+     0.6366
+    ],
+    "hit_rate": 0.527,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 7.03,
+     "lift": 3.83,
+     "lo": 2.09
+    },
+    "lift_random_days": {
+     "hi": 5.88,
+     "lift": 2.14,
+     "lo": 0.78
+    },
+    "median_lead_days": 507.0,
+    "org_level": {
+     "matched_org_rate": 0.1324,
+     "n": 12,
+     "random_day_rate": 0.25,
+     "signal_rate": 0.5833
+    },
+    "predictions": 74,
+    "share_of_tenders_caught": 0.328,
+    "tenders_caught": 61,
+    "tenders_in_scope": 186,
+    "value": 548,
+    "window_days": [
+     -365,
+     548
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 36,
+    "hit_ci": [
+     0.2467,
+     0.4195
+    ],
+    "hit_rate": 0.3273,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 6.72,
+     "lift": 3.54,
+     "lo": 1.87
+    },
+    "lift_random_days": {
+     "hi": 2.27,
+     "lift": 1.47,
+     "lo": 0.95
+    },
+    "median_lead_days": 281.0,
+    "org_level": {
+     "matched_org_rate": 0.0891,
+     "n": 110,
+     "random_day_rate": 0.2216,
+     "signal_rate": 0.3273
+    },
+    "predictions": 110,
+    "share_of_tenders_caught": 0.2527,
+    "tenders_caught": 47,
+    "tenders_in_scope": 186,
+    "value": 0,
+    "window_days": [
+     -365,
+     0
+    ]
+   },
+   {
+    "came_true": 50,
+    "hit_ci": [
+     0.3646,
+     0.5476
+    ],
+    "hit_rate": 0.4545,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 6.3,
+     "lift": 3.69,
+     "lo": 2.16
+    },
+    "lift_random_days": {
+     "hi": 2.27,
+     "lift": 1.59,
+     "lo": 1.11
+    },
+    "median_lead_days": 475.5,
+    "org_level": {
+     "matched_org_rate": 0.12,
+     "n": 110,
+     "random_day_rate": 0.2842,
+     "signal_rate": 0.4545
+    },
+    "predictions": 110,
+    "share_of_tenders_caught": 0.2957,
+    "tenders_caught": 55,
+    "tenders_in_scope": 186,
+    "value": 183,
+    "window_days": [
+     -365,
+     183
+    ]
+   },
+   {
+    "came_true": 38,
+    "hit_ci": [
+     0.4018,
+     0.6239
+    ],
+    "hit_rate": 0.5135,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 7.43,
+     "lift": 3.97,
+     "lo": 2.12
+    },
+    "lift_random_days": {
+     "hi": 2.37,
+     "lift": 1.43,
+     "lo": 0.87
+    },
+    "median_lead_days": 504.0,
+    "org_level": {
+     "matched_org_rate": 0.1243,
+     "n": 41,
+     "random_day_rate": 0.3537,
+     "signal_rate": 0.5122
+    },
+    "predictions": 74,
+    "share_of_tenders_caught": 0.3011,
+    "tenders_caught": 56,
+    "tenders_in_scope": 186,
+    "value": 365,
+    "window_days": [
+     -365,
+     365
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long after the end of the budget year we still wait (days)"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: beats the same organisations on random days (lift 1.59 (95% interval 1.11 to 2.27) over a baseline of 28%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  -365,
+  183
+ ]
+}

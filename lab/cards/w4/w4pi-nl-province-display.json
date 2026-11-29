@@ -1,0 +1,786 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.1404,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 288.91,
+   "lift": 17.0,
+   "lo": 1.0
+  },
+  "lift_vs_random_days": {
+   "hi": 13.28,
+   "lift": 3.4,
+   "lo": 0.87
+  },
+  "matched_orgs_same_days": 0.0,
+  "matched_orgs_used": 55,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.0351,
+  "same_orgs_window_before": 0.0741,
+  "signals_compared": 57
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "69 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "12%, 95% interval 6.0% to 21% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 3.40 (95% interval 0.87 to 13.28) over a baseline of 3.5%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 17.00 (95% interval 1.00 to 288.91) over a baseline of 0%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 175.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-06-09: before 15% (7 of 48), after 4.8% (1 of 21)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 6507,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 16,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 10
+  },
+  "missed": 787,
+  "period": [
+   "2021-01-20",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "NLD"
+   ]
+  },
+  "share_caught": 0.0199,
+  "tenders_in_scope": 803
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-01-20",
+   "happened": "no matching tender in the corpus by 2023-01-20",
+   "identifier": "PRB-2021-298",
+   "organisation": "Provincie Zeeland",
+   "url": "https://zoek.officielebekendmakingen.nl/prb-2021-298.html",
+   "what": "display: Provincie Zeeland - Kennisgeving publicatie ontwerpprojectplan Waterwet en ontwerpbestemmingsplan project Herinrichting Kruispolder en uitbreiding gemaal Paal, inclusief MER-beoordeling"
+  },
+  {
+   "date": "2022-04-21",
+   "happened": "no matching tender in the corpus by 2024-04-20",
+   "identifier": "PRB-2022-4555",
+   "organisation": "Provincie Gelderland",
+   "url": "https://zoek.officielebekendmakingen.nl/prb-2022-4555.html",
+   "what": "display: Kennisgeving Ontwerp herziening en reparatie inpassingsplan Tuinbouw Bommelerwaard"
+  },
+  {
+   "date": "2023-06-09",
+   "happened": "no matching tender in the corpus by 2025-06-08",
+   "identifier": "PRB-2023-6519",
+   "organisation": "Provincie Gelderland",
+   "url": "https://zoek.officielebekendmakingen.nl/prb-2023-6519.html",
+   "what": "display: Terinzagelegging ontwerp projectplan Dijkversterking Grutbroek"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826117-2026",
+   "tender": "RAW-Raamovereenkomst Incidenten, Watergangen, keringen en KWC",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826117-2026"
+  },
+  {
+   "date": "2026-11-24",
+   "notice": "ted:816041-2026",
+   "tender": "betonrenovatie – onderhoud, renovatie en herstel van betonconstructies",
+   "url": "https://ted.europa.eu/en/notice/-/detail/816041-2026"
+  },
+  {
+   "date": "2026-11-23",
+   "notice": "ted:812817-2026",
+   "tender": "Groot onderhoud Kunstwerken Civiel",
+   "url": "https://ted.europa.eu/en/notice/-/detail/812817-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Waterschap Limburg",
+    "date": "2022-02-11",
+    "days_after_signal": 338,
+    "in_viran_dataset": false,
+    "notice": "ted:73363-2022",
+    "tender": "Dijkversterking Nieuw Bergen",
+    "url": "https://ted.europa.eu/en/notice/-/detail/73363-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Dutch province announces that a provincial integration plan reaches the step where the draft is put on public display (ontwerp, ter inzage), expect a works call for tenders from the building body naming the same project within 730 days. Window closes 2023-03-10.",
+   "saw": {
+    "date": "2021-03-10",
+    "identifier": "PRB-2021-1816",
+    "organisation": "Provincie Limburg",
+    "url": "https://zoek.officielebekendmakingen.nl/prb-2021-1816.html",
+    "what": "display: Kennisgeving inspraak ontwerp-projectplan, ontwerp-vergunningen, ontwerp-ontheffing, ontwerp-leggerwijziging en m.e.r.-beoordelingsbesluit dijkverbetering Nieuw Bergen"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Waterschap Rijn en IJssel",
+    "date": "2022-05-16",
+    "days_after_signal": 404,
+    "in_viran_dataset": false,
+    "notice": "ted:258330-2022",
+    "tender": "Dijkversterking Rijnkade Arnhem (HWBP 21A)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/258330-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Dutch province announces that a provincial integration plan reaches the step where the draft is put on public display (ontwerp, ter inzage), expect a works call for tenders from the building body naming the same project within 730 days. Window closes 2023-04-07.",
+   "saw": {
+    "date": "2021-04-07",
+    "identifier": "PRB-2021-2550",
+    "organisation": "Provincie Gelderland",
+    "url": "https://zoek.officielebekendmakingen.nl/prb-2021-2550.html",
+    "what": "display: Publicatie ontwerp projectplan Waterwet en ontwerpbesluiten Dijkverbetering Rijnkade"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Waterschap Brabantse Delta",
+    "date": "2021-11-19",
+    "days_after_signal": 50,
+    "in_viran_dataset": false,
+    "notice": "ted:588732-2021",
+    "tender": "Verbeteringen regionale keringen Mark-Dintel-Vliet, deelgebied 1, 2 en 3",
+    "url": "https://ted.europa.eu/en/notice/-/detail/588732-2021"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Dutch province announces that a provincial integration plan reaches the step where the draft is put on public display (ontwerp, ter inzage), expect a works call for tenders from the building body naming the same project within 730 days. Window closes 2023-09-30.",
+   "saw": {
+    "date": "2021-09-30",
+    "identifier": "PRB-2021-8631",
+    "organisation": "Provincie Noord-Brabant",
+    "url": "https://zoek.officielebekendmakingen.nl/prb-2021-8631.html",
+    "what": "display: Kennisgeving ontwerp-projectplan Waterwet, inclusief m.e.r.-beoordeling, en ontwerp-besluiten omgevingsvergunning en ontheffing Wet natuurbescherming ten behoeve van het project Verbetering Regionale Keringen Mark, Dintel en Vliet,"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Provincie Zuid-Holland",
+    "date": "2022-09-07",
+    "days_after_signal": 6,
+    "in_viran_dataset": false,
+    "notice": "ted:486102-2022",
+    "tender": "Oeververvanging T6 Noord",
+    "url": "https://ted.europa.eu/en/notice/-/detail/486102-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Dutch province announces that a provincial integration plan reaches the step where the draft is put on public display (ontwerp, ter inzage), expect a works call for tenders from the building body naming the same project within 730 days. Window closes 2024-08-31.",
+   "saw": {
+    "date": "2022-09-01",
+    "identifier": "PRB-2022-10451",
+    "organisation": "Provincie Zuid-Holland",
+    "url": "https://zoek.officielebekendmakingen.nl/prb-2022-10451.html",
+    "what": "display: Kennisgeving ontwerp projectplan oeververvanging T6 Noord – Oude Wetering, Woudwetering en Heimanswetering"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Waterschap Vallei en Veluwe",
+    "date": "2025-01-03",
+    "days_after_signal": 99,
+    "in_viran_dataset": false,
+    "notice": "ted:3527-2025",
+    "tender": "Gebiedsontwikkeling Grebbedijk",
+    "url": "https://ted.europa.eu/en/notice/-/detail/3527-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Dutch province announces that a provincial integration plan reaches the step where the draft is put on public display (ontwerp, ter inzage), expect a works call for tenders from the building body naming the same project within 730 days. Window closes 2026-09-26.",
+   "saw": {
+    "date": "2024-09-26",
+    "identifier": "PRB-2024-14542",
+    "organisation": "Provincie Gelderland",
+    "url": "https://zoek.officielebekendmakingen.nl/prb-2024-14542.html",
+    "what": "display: Gedeputeerde Staten van Gelderland maken bekend dat zij de ontwerpbesluiten voor de dijkversterking Grebbedijk ter inzage leggen."
+   }
+  }
+ ],
+ "family": "w4-permits-infra",
+ "hit_rate": {
+  "came_true": 8,
+  "ci95": [
+   0.0599,
+   0.2125
+  ],
+  "of": 69,
+  "rate": 0.1159
+ },
+ "id": "w4pi-nl-province-display",
+ "idea": "When a Dutch province announces in the Provinciaal blad that a provincial integration plan (inpassingsplan), project decision, or co-ordinated water-board project plan reaches the step where the draft is put on public display (ontwerp, ter inzage), a works call for tenders from the body that builds it, naming the same project, follows.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 1,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 2,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 1,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 2,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 2,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 175.0,
+  "n": 8,
+  "p10": 36.8,
+  "p25": 54.5,
+  "p75": 354.5,
+  "p90": 408.8,
+  "share_30_days_or_more": 0.875,
+  "share_90_days_or_more": 0.625
+ },
+ "leakage": {
+  "hits_within_7_days": 1,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 27,
+   "rate": 0.0741,
+   "with_matching_tender": 2
+  },
+  "share_hits_within_7_days": 0.125,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 11,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 22,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 22,
+  "resolved": 22
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 1,
+   "hit_ci": [
+    0.0085,
+    0.2267
+   ],
+   "hit_rate": 0.0476,
+   "lift_random_days": {
+    "hi": 4.16,
+    "lift": 0.6,
+    "lo": 0.09
+   },
+   "median_lead_days": 99.0,
+   "predictions": 21
+  },
+  "before": {
+   "came_true": 7,
+   "hit_ci": [
+    0.0725,
+    0.2717
+   ],
+   "hit_rate": 0.1458,
+   "lift_random_days": {
+    "hi": 253.23,
+    "lift": 15.0,
+    "lo": 0.89
+   },
+   "median_lead_days": 251.0,
+   "predictions": 48
+  },
+  "cut_date": "2023-06-09",
+  "holds": false,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Dutch province announces that a provincial integration plan reaches the step where the draft is put on public display (ontwerp, ter inzage), expect a works call for tenders from the building body naming the same project within 730 days.",
+ "signal_file": "lab/signals/w4pi-nl-province-display.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-01-20",
+  "in_file": 79,
+  "last": "2025-12-01",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every announcement 2021-2025 in the Provinciaal blad whose title carries the plan word (projectplan, projectbesluit, tracebesluit, inpassingsplan, dijkversterking, dijkverbetering) and the step, by title rule; withdrawals, corrections, follow-up permits and intention notices left out; repeat announcements of the same project and step dropped (first kept). 79 events. The project name is taken from the title by rule (two name words within 80 characters, or the one name word next to the kind of work); 20 names were tightened by hand after reading every automatic works match. Tender side: TED and national notices in the lab corpus from 2021-01-04, works calls only (a CPV code starting 45).",
+  "scoreable": 69,
+  "usable": 79
+ },
+ "source": {
+  "how_dated": "publication date of the announcement in the official gazette (dcterms:date); the announcement is online on zoek.officielebekendmakingen.nl that day",
+  "name": "Officiele bekendmakingen (Provinciaal blad), search service SRU of the national repository, open, no key",
+  "url": "https://repository.overheid.nl/sru"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "45"
+  ],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "NL: province, provincial integration plan, step \"on display\" (Provinciaal blad)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.0199,
+     0.1231
+    ],
+    "hit_rate": 0.0506,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 164.44,
+     "lift": 9.0,
+     "lo": 0.49
+    },
+    "lift_random_days": {
+     "hi": 12.35,
+     "lift": 2.35,
+     "lo": 0.45
+    },
+    "median_lead_days": 53.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 79,
+     "random_day_rate": 0.018,
+     "signal_rate": 0.0506
+    },
+    "predictions": 79,
+    "share_of_tenders_caught": 0.005,
+    "tenders_caught": 4,
+    "tenders_in_scope": 803,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.0529,
+     0.1895
+    ],
+    "hit_rate": 0.1026,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 289.55,
+     "lift": 17.0,
+     "lo": 1.0
+    },
+    "lift_random_days": {
+     "hi": 13.88,
+     "lift": 3.47,
+     "lo": 0.87
+    },
+    "median_lead_days": 160.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 78,
+     "random_day_rate": 0.025,
+     "signal_rate": 0.1026
+    },
+    "predictions": 78,
+    "share_of_tenders_caught": 0.0149,
+    "tenders_caught": 12,
+    "tenders_in_scope": 803,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.0662,
+     0.218
+    ],
+    "hit_rate": 0.1233,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 320.54,
+     "lift": 19.0,
+     "lo": 1.13
+    },
+    "lift_random_days": {
+     "hi": 13.01,
+     "lift": 3.51,
+     "lo": 0.95
+    },
+    "median_lead_days": 251.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 73,
+     "random_day_rate": 0.0303,
+     "signal_rate": 0.1233
+    },
+    "predictions": 73,
+    "share_of_tenders_caught": 0.0199,
+    "tenders_caught": 16,
+    "tenders_in_scope": 803,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.0599,
+     0.2125
+    ],
+    "hit_rate": 0.1159,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 288.91,
+     "lift": 17.0,
+     "lo": 1.0
+    },
+    "lift_random_days": {
+     "hi": 13.28,
+     "lift": 3.4,
+     "lo": 0.87
+    },
+    "median_lead_days": 175.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 57,
+     "random_day_rate": 0.0351,
+     "signal_rate": 0.1404
+    },
+    "predictions": 69,
+    "share_of_tenders_caught": 0.0199,
+    "tenders_caught": 16,
+    "tenders_in_scope": 803,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.0567,
+     0.2184
+    ],
+    "hit_rate": 0.1148,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 257.0,
+     "lift": 15.0,
+     "lo": 0.88
+    },
+    "lift_random_days": {
+     "hi": 13.88,
+     "lift": 2.33,
+     "lo": 0.39
+    },
+    "median_lead_days": 251.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 15,
+     "random_day_rate": 0.0667,
+     "signal_rate": 0.2
+    },
+    "predictions": 61,
+    "share_of_tenders_caught": 0.0199,
+    "tenders_caught": 16,
+    "tenders_in_scope": 803,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.0655,
+     0.2484
+    ],
+    "hit_rate": 0.1321,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 256.17,
+     "lift": 15.0,
+     "lo": 0.88
+    },
+    "lift_random_days": null,
+    "median_lead_days": 251.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 53,
+    "share_of_tenders_caught": 0.0199,
+    "tenders_caught": 16,
+    "tenders_in_scope": 803,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.0851,
+     0.3788
+    ],
+    "hit_rate": 0.1923,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 189.32,
+     "lift": 11.0,
+     "lo": 0.64
+    },
+    "lift_random_days": null,
+    "median_lead_days": 338.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 26,
+    "share_of_tenders_caught": 0.0199,
+    "tenders_caught": 16,
+    "tenders_in_scope": 803,
+    "value": 1642,
+    "window_days": [
+     0,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.0529,
+     0.1895
+    ],
+    "hit_rate": 0.1026,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 289.55,
+     "lift": 17.0,
+     "lo": 1.0
+    },
+    "lift_random_days": {
+     "hi": 13.88,
+     "lift": 3.47,
+     "lo": 0.87
+    },
+    "median_lead_days": 160.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 78,
+     "random_day_rate": 0.025,
+     "signal_rate": 0.1026
+    },
+    "predictions": 78,
+    "share_of_tenders_caught": 0.0149,
+    "tenders_caught": 12,
+    "tenders_in_scope": 803,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.0599,
+     0.2125
+    ],
+    "hit_rate": 0.1159,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 288.91,
+     "lift": 17.0,
+     "lo": 1.0
+    },
+    "lift_random_days": {
+     "hi": 13.28,
+     "lift": 3.4,
+     "lo": 0.87
+    },
+    "median_lead_days": 175.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 57,
+     "random_day_rate": 0.0351,
+     "signal_rate": 0.1404
+    },
+    "predictions": 69,
+    "share_of_tenders_caught": 0.0199,
+    "tenders_caught": 16,
+    "tenders_in_scope": 803,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.0655,
+     0.2484
+    ],
+    "hit_rate": 0.1321,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 256.17,
+     "lift": 15.0,
+     "lo": 0.88
+    },
+    "lift_random_days": null,
+    "median_lead_days": 251.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 53,
+    "share_of_tenders_caught": 0.0199,
+    "tenders_caught": 16,
+    "tenders_in_scope": 803,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the works tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: hit rate (12%, 95% interval 6.0% to 21% (lower end must reach 10%))",
+  "fails: beats the same organisations on random days (lift 3.40 (95% interval 0.87 to 13.28) over a baseline of 3.5%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 17.00 (95% interval 1.00 to 288.91) over a baseline of 0%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2023-06-09: before 15% (7 of 48), after 4.8% (1 of 21))"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

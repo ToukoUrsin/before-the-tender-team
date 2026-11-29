@@ -1,0 +1,784 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 0.6591,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.46,
+   "lift": 1.06,
+   "lo": 0.78
+  },
+  "lift_vs_random_days": {
+   "hi": 7.68,
+   "lift": 3.88,
+   "lo": 1.96
+  },
+  "matched_orgs_same_days": 0.6182,
+  "matched_orgs_used": 23,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.1613,
+  "same_orgs_window_before": 0.1591,
+  "signals_compared": 44
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "44 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "66%, 95% interval 51% to 78% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 3.88 (95% interval 1.96 to 7.68) over a baseline of 16%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.06 (95% interval 0.78 to 1.46) over a baseline of 62%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 246.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-03-12: before 66% (29 of 44), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 608,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 79,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 52,
+  "period": [
+   "2024-03-12",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FIN"
+   ]
+  },
+  "share_caught": 0.6031,
+  "tenders_in_scope": 131
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-03-12",
+   "happened": "no matching tender in the corpus by 2026-01-01",
+   "identifier": null,
+   "organisation": "Kotkan kaupunki",
+   "url": "https://web.archive.org/web/20240312123451/https://tem.fi/en/employment-areas",
+   "what": "Host of employment area Etelä-Kymenlaakso (5 municipalities): employment services move from the state to this area on 1 Jan 2025"
+  },
+  {
+   "date": "2024-03-12",
+   "happened": "no matching tender in the corpus by 2026-01-01",
+   "identifier": null,
+   "organisation": "Kokkolan kaupunki",
+   "url": "https://web.archive.org/web/20240312123451/https://tem.fi/en/employment-areas",
+   "what": "Host of employment area Keski-Pohjanmaa (8 municipalities): employment services move from the state to this area on 1 Jan 2025"
+  },
+  {
+   "date": "2024-03-12",
+   "happened": "no matching tender in the corpus by 2026-01-01",
+   "identifier": null,
+   "organisation": "Sodankylän kunta",
+   "url": "https://web.archive.org/web/20240312123451/https://tem.fi/en/employment-areas",
+   "what": "Host of employment area Pohjois- ja Itä-Lappi (8 municipalities): employment services move from the state to this area on 1 Jan 2025"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-13",
+   "notice": "ted:791206-2026",
+   "tender": "Innovaatiokyvykkyyden, työllistymisen ja yrittäjyyden valmennus asiantuntijoille",
+   "url": "https://ted.europa.eu/en/notice/-/detail/791206-2026"
+  },
+  {
+   "date": "2026-11-10",
+   "notice": "ted:780919-2026",
+   "tender": "Valmennuspalvelukokonaisuus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/780919-2026"
+  },
+  {
+   "date": "2026-11-02",
+   "notice": "ted:757648-2026",
+   "tender": "Työmarkkinoiden muuttuviin osaamistarpeisiin vastaavien työvoimakoulutusten dynaaminen toimittajarekisteri (DPS)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/757648-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Seinäjoen kaupunki",
+    "date": "2024-11-13",
+    "days_after_signal": 246,
+    "in_viran_dataset": false,
+    "notice": "ted:691649-2024",
+    "tender": "Aikuisten maahanmuuttajien kotoutumiskoulutus TyöLakeuden työllisyysalueella vuosina 2025-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/691649-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law moves a service from the state to municipal service areas on a fixed date (employment services, 1 Jan 2025), expect the host municipality's call for those services between 6 months before and 12 months after that date. Window closes 2026-01-01.",
+   "saw": {
+    "date": "2024-03-12",
+    "identifier": null,
+    "organisation": "Seinäjoen kaupunki",
+    "url": "https://web.archive.org/web/20240312123451/https://tem.fi/en/employment-areas",
+    "what": "Host of employment area TyöLakeus (3 municipalities): employment services move from the state to this area on 1 Jan 2025"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Vantaan kaupunki",
+    "date": "2024-08-14",
+    "days_after_signal": 155,
+    "in_viran_dataset": false,
+    "notice": "ted:489206-2024",
+    "tender": "Tikkurilan osaamiskampus, kilpailutus 2",
+    "url": "https://ted.europa.eu/en/notice/-/detail/489206-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law moves a service from the state to municipal service areas on a fixed date (employment services, 1 Jan 2025), expect the host municipality's call for those services between 6 months before and 12 months after that date. Window closes 2026-01-01.",
+   "saw": {
+    "date": "2024-03-12",
+    "identifier": null,
+    "organisation": "Vantaan kaupunki",
+    "url": "https://web.archive.org/web/20240312123451/https://tem.fi/en/employment-areas",
+    "what": "Host of employment area Vantaa (1 municipalities): employment services move from the state to this area on 1 Jan 2025"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Rovaniemen kaupunki",
+    "date": "2025-01-22",
+    "days_after_signal": 316,
+    "in_viran_dataset": false,
+    "notice": "ted:46207-2025",
+    "tender": "Kotoutumiskoulutus Rovaniemi ja Ranua, alkumoduulit 1 ja 2",
+    "url": "https://ted.europa.eu/en/notice/-/detail/46207-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law moves a service from the state to municipal service areas on a fixed date (employment services, 1 Jan 2025), expect the host municipality's call for those services between 6 months before and 12 months after that date. Window closes 2026-01-01.",
+   "saw": {
+    "date": "2024-03-12",
+    "identifier": null,
+    "organisation": "Rovaniemen kaupunki",
+    "url": "https://web.archive.org/web/20240312123451/https://tem.fi/en/employment-areas",
+    "what": "Host of employment area Rovaseutu (2 municipalities): employment services move from the state to this area on 1 Jan 2025"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Kirkkonummen kunta",
+    "date": "2024-07-05",
+    "days_after_signal": 115,
+    "in_viran_dataset": false,
+    "notice": "ted:401666-2024",
+    "tender": "Kotoutumiskoulutuksen hankinta/ Kirkkonummen kunnan, Lohjan kaupungin sekä Raaseporin kaupungin hallinnoimat työllisyysalueet",
+    "url": "https://ted.europa.eu/en/notice/-/detail/401666-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law moves a service from the state to municipal service areas on a fixed date (employment services, 1 Jan 2025), expect the host municipality's call for those services between 6 months before and 12 months after that date. Window closes 2026-01-01.",
+   "saw": {
+    "date": "2024-03-12",
+    "identifier": null,
+    "organisation": "Kirkkonummen kunta",
+    "url": "https://web.archive.org/web/20240312123451/https://tem.fi/en/employment-areas",
+    "what": "Host of employment area Kirkkonummi-Vihti-Siuntio (3 municipalities): employment services move from the state to this area on 1 Jan 2025"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Kouvolan kaupunki",
+    "date": "2025-06-05",
+    "days_after_signal": 450,
+    "in_viran_dataset": false,
+    "notice": "ted:362434-2025",
+    "tender": "Maahanmuuttajien kotoutumiskoulutus Kouvola 2025 - 2027",
+    "url": "https://ted.europa.eu/en/notice/-/detail/362434-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law moves a service from the state to municipal service areas on a fixed date (employment services, 1 Jan 2025), expect the host municipality's call for those services between 6 months before and 12 months after that date. Window closes 2026-01-01.",
+   "saw": {
+    "date": "2024-03-12",
+    "identifier": null,
+    "organisation": "Kouvolan kaupunki",
+    "url": "https://web.archive.org/web/20240312123451/https://tem.fi/en/employment-areas",
+    "what": "Host of employment area Kouvola (1 municipalities): employment services move from the state to this area on 1 Jan 2025"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 29,
+  "ci95": [
+   0.5114,
+   0.7812
+  ],
+  "of": 44,
+  "rate": 0.6591
+ },
+ "id": "orgchg-fi-employment-area-host",
+ "idea": "When a law hands a state service to municipalities on a fixed day, the state stops tendering it and the new owners start: watch the host municipality of each new service area.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 10,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 14,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 5,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 246.0,
+  "n": 29,
+  "p10": 115.0,
+  "p25": 155.0,
+  "p75": 316.0,
+  "p90": 453.0,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 44,
+   "rate": 0.1591,
+   "with_matching_tender": 7
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 45,
+  "signals_with_any_linked_tender": 31,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 44,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "Suupohjan työllisyysalueen kuntayhtymä"
+  ],
+  "not_found_in_corpus": 1,
+  "organisations": 45,
+  "resolved": 44
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    null,
+    null
+   ],
+   "hit_rate": null,
+   "lift_random_days": null,
+   "median_lead_days": null,
+   "predictions": 0
+  },
+  "before": {
+   "came_true": 29,
+   "hit_ci": [
+    0.5114,
+    0.7812
+   ],
+   "hit_rate": 0.6591,
+   "lift_random_days": {
+    "hi": 7.68,
+    "lift": 3.88,
+    "lo": 1.96
+   },
+   "median_lead_days": 246.0,
+   "predictions": 44
+  },
+  "cut_date": "2024-03-12",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a law moves a service from the state to municipal service areas on a fixed date (employment services, 1 Jan 2025), expect the host municipality's call for those services between 6 months before and 12 months after that date.",
+ "signal_file": "lab/signals/orgchg-fi-employment-area-host.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2024-03-12",
+  "in_file": 45,
+  "last": "2024-03-12",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 45 mainland employment areas (Statistics Finland classification tyollisyysalue_1_20250101); host = first-named municipality, or the joint authority for Kymppi and Suupohja",
+  "scoreable": 44,
+  "usable": 45
+ },
+ "source": {
+  "how_dated": "first Internet Archive capture of the ministry's area list, 12 March 2024 (a lower bound: the act was published 27 March 2023 and the last area decisions were made 22 Feb 2024)",
+  "name": "Ministry of Economic Affairs and Employment, list of employment areas (act 380/2023 published 27 March 2023; areas decided by 22 Feb 2024)",
+  "url": "https://tem.fi/en/employment-areas"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": "työllisyy|työvoimakoulu|työvoimapalvel|työhönvalmen|työnhak|uravalmen|työllist|kotoutumiskoulu|työkyvyn arvio|sysselsättning|arbetskraftsutbild|integrationsutbild"
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Finland: employment services move from the state to 45 municipal employment areas -> the host municipality's call",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 24,
+    "hit_ci": [
+     0.4007,
+     0.6829
+    ],
+    "hit_rate": 0.5455,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.52,
+     "lift": 1.03,
+     "lo": 0.7
+    },
+    "lift_random_days": {
+     "hi": 5.74,
+     "lift": 2.94,
+     "lo": 1.51
+    },
+    "median_lead_days": 212.5,
+    "org_level": {
+     "matched_org_rate": 0.5273,
+     "n": 44,
+     "random_day_rate": 0.1779,
+     "signal_rate": 0.5455
+    },
+    "predictions": 44,
+    "share_of_tenders_caught": 0.3206,
+    "tenders_caught": 42,
+    "tenders_in_scope": 131,
+    "value": 90,
+    "window_days": [
+     -184,
+     90
+    ]
+   },
+   {
+    "came_true": 27,
+    "hit_ci": [
+     0.4662,
+     0.7428
+    ],
+    "hit_rate": 0.6136,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.67,
+     "lift": 1.16,
+     "lo": 0.81
+    },
+    "lift_random_days": {
+     "hi": 5.94,
+     "lift": 3.14,
+     "lo": 1.66
+    },
+    "median_lead_days": 224.0,
+    "org_level": {
+     "matched_org_rate": 0.5273,
+     "n": 44,
+     "random_day_rate": 0.1878,
+     "signal_rate": 0.6136
+    },
+    "predictions": 44,
+    "share_of_tenders_caught": 0.4275,
+    "tenders_caught": 56,
+    "tenders_in_scope": 131,
+    "value": 180,
+    "window_days": [
+     -184,
+     180
+    ]
+   },
+   {
+    "came_true": 28,
+    "hit_ci": [
+     0.4887,
+     0.7622
+    ],
+    "hit_rate": 0.6364,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.43,
+     "lift": 1.04,
+     "lo": 0.75
+    },
+    "lift_random_days": {
+     "hi": 8.97,
+     "lift": 4.29,
+     "lo": 2.06
+    },
+    "median_lead_days": 235.0,
+    "org_level": {
+     "matched_org_rate": 0.6136,
+     "n": 44,
+     "random_day_rate": 0.1395,
+     "signal_rate": 0.6364
+    },
+    "predictions": 44,
+    "share_of_tenders_caught": 0.4885,
+    "tenders_caught": 64,
+    "tenders_in_scope": 131,
+    "value": 272,
+    "window_days": [
+     -184,
+     272
+    ]
+   },
+   {
+    "came_true": 29,
+    "hit_ci": [
+     0.5114,
+     0.7812
+    ],
+    "hit_rate": 0.6591,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.46,
+     "lift": 1.06,
+     "lo": 0.78
+    },
+    "lift_random_days": {
+     "hi": 7.68,
+     "lift": 3.88,
+     "lo": 1.96
+    },
+    "median_lead_days": 246.0,
+    "org_level": {
+     "matched_org_rate": 0.6182,
+     "n": 44,
+     "random_day_rate": 0.1613,
+     "signal_rate": 0.6591
+    },
+    "predictions": 44,
+    "share_of_tenders_caught": 0.6031,
+    "tenders_caught": 79,
+    "tenders_in_scope": 131,
+    "value": 365,
+    "window_days": [
+     -184,
+     365
+    ]
+   },
+   {
+    "came_true": 30,
+    "hit_ci": [
+     0.5344,
+     0.8
+    ],
+    "hit_rate": 0.6818,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.29,
+     "lift": 0.97,
+     "lo": 0.74
+    },
+    "lift_random_days": {
+     "hi": 7.03,
+     "lift": 3.68,
+     "lo": 1.93
+    },
+    "median_lead_days": 256.0,
+    "org_level": {
+     "matched_org_rate": 0.7,
+     "n": 44,
+     "random_day_rate": 0.177,
+     "signal_rate": 0.6818
+    },
+    "predictions": 44,
+    "share_of_tenders_caught": 0.7634,
+    "tenders_caught": 100,
+    "tenders_in_scope": 131,
+    "value": 530,
+    "window_days": [
+     -184,
+     530
+    ]
+   },
+   {
+    "came_true": 31,
+    "hit_ci": [
+     0.5578,
+     0.8184
+    ],
+    "hit_rate": 0.7045,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.32,
+     "lift": 1.01,
+     "lo": 0.77
+    },
+    "lift_random_days": {
+     "hi": 6.55,
+     "lift": 3.53,
+     "lo": 1.9
+    },
+    "median_lead_days": 266.0,
+    "org_level": {
+     "matched_org_rate": 0.7,
+     "n": 44,
+     "random_day_rate": 0.1913,
+     "signal_rate": 0.7045
+    },
+    "predictions": 44,
+    "share_of_tenders_caught": 0.9847,
+    "tenders_caught": 129,
+    "tenders_in_scope": 131,
+    "value": 695,
+    "window_days": [
+     -184,
+     695
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.9847,
+    "tenders_caught": 129,
+    "tenders_in_scope": 131,
+    "value": 1042,
+    "window_days": [
+     -184,
+     1042
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 27,
+    "hit_ci": [
+     0.4662,
+     0.7428
+    ],
+    "hit_rate": 0.6136,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.67,
+     "lift": 1.16,
+     "lo": 0.81
+    },
+    "lift_random_days": {
+     "hi": 5.94,
+     "lift": 3.14,
+     "lo": 1.66
+    },
+    "median_lead_days": 224.0,
+    "org_level": {
+     "matched_org_rate": 0.5273,
+     "n": 44,
+     "random_day_rate": 0.1878,
+     "signal_rate": 0.6136
+    },
+    "predictions": 44,
+    "share_of_tenders_caught": 0.4275,
+    "tenders_caught": 56,
+    "tenders_in_scope": 131,
+    "value": 180,
+    "window_days": [
+     -184,
+     180
+    ]
+   },
+   {
+    "came_true": 29,
+    "hit_ci": [
+     0.5114,
+     0.7812
+    ],
+    "hit_rate": 0.6591,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.46,
+     "lift": 1.06,
+     "lo": 0.78
+    },
+    "lift_random_days": {
+     "hi": 7.68,
+     "lift": 3.88,
+     "lo": 1.96
+    },
+    "median_lead_days": 246.0,
+    "org_level": {
+     "matched_org_rate": 0.6182,
+     "n": 44,
+     "random_day_rate": 0.1613,
+     "signal_rate": 0.6591
+    },
+    "predictions": 44,
+    "share_of_tenders_caught": 0.6031,
+    "tenders_caught": 79,
+    "tenders_in_scope": 131,
+    "value": 365,
+    "window_days": [
+     -184,
+     365
+    ]
+   },
+   {
+    "came_true": 31,
+    "hit_ci": [
+     0.5578,
+     0.8184
+    ],
+    "hit_rate": 0.7045,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.32,
+     "lift": 1.01,
+     "lo": 0.77
+    },
+    "lift_random_days": {
+     "hi": 6.55,
+     "lift": 3.53,
+     "lo": 1.9
+    },
+    "median_lead_days": 266.0,
+    "org_level": {
+     "matched_org_rate": 0.7,
+     "n": 44,
+     "random_day_rate": 0.1913,
+     "signal_rate": 0.7045
+    },
+    "predictions": 44,
+    "share_of_tenders_caught": 0.9847,
+    "tenders_caught": 129,
+    "tenders_in_scope": 131,
+    "value": 695,
+    "window_days": [
+     -184,
+     695
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long after the takeover date we wait"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: beats matched organisations without the signal (lift 1.06 (95% interval 0.78 to 1.46) over a baseline of 62%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2024-03-12: before 66% (29 of 44), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  -184,
+  365
+ ]
+}

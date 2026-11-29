@@ -1,0 +1,793 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.4835,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 5.15,
+   "lift": 3.07,
+   "lo": 1.83
+  },
+  "lift_vs_random_days": {
+   "hi": 1.61,
+   "lift": 1.16,
+   "lo": 0.84
+  },
+  "matched_orgs_same_days": 0.1538,
+  "matched_orgs_used": 57,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.4143,
+  "same_orgs_window_before": 0.3864,
+  "signals_compared": 91
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "91 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "48%, 95% interval 38% to 58% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.16 (95% interval 0.84 to 1.61) over a baseline of 41%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 3.07 (95% interval 1.83 to 5.15) over a baseline of 15%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 52.5 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-09-12: before 44% (28 of 63), after 57% (16 of 28)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 39472,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 179,
+  "in_viran_dataset": {
+   "caught": 14,
+   "tenders_in_scope": 108
+  },
+  "missed": 2600,
+  "period": [
+   "2021-09-29",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "NOR"
+   ]
+  },
+  "share_caught": 0.0644,
+  "tenders_in_scope": 2779
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-10-19",
+   "happened": "no matching tender in the corpus by 2022-10-19",
+   "identifier": null,
+   "organisation": "Oslo kommune",
+   "url": "https://api.einnsyn.no/moetesak/ms_01j76xwy88fywv9n0fy0f28508?expand=moetemappe",
+   "what": "Bydelens friområder og parker - Status anskaffelser"
+  },
+  {
+   "date": "2023-06-01",
+   "happened": "no matching tender in the corpus by 2024-05-31",
+   "identifier": null,
+   "organisation": "Åmli kommune",
+   "url": "https://api.einnsyn.no/moetesak/ms_01j76y29wae74bk9ad9xqqz7tt?expand=moetemappe",
+   "what": "Kjøp av ny maskin til drift av kirkegårdene"
+  },
+  {
+   "date": "2024-05-09",
+   "happened": "no matching tender in the corpus by 2025-05-09",
+   "identifier": null,
+   "organisation": "Tvedestrand kommune",
+   "url": "https://api.einnsyn.no/moetesak/ms_01j76y3zz4f6jtdcw3n3efg6wq?expand=moetemappe",
+   "what": "Tilbud om kjøp av parkeringsplasser ved Tjennaveien"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:828084-2026",
+   "tender": "Receipt and guidance LIS1",
+   "url": "https://ted.europa.eu/en/notice/-/detail/828084-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "ted:821397-2026",
+   "tender": "Service concession for the delivery of user controlled personal assistance (BPA) for Tvedestrand municipality.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/821397-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "ted:822526-2026",
+   "tender": "Transport to day centres",
+   "url": "https://ted.europa.eu/en/notice/-/detail/822526-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Oslo kommune v/ Sykehjemsetaten",
+    "date": "2024-10-28",
+    "days_after_signal": 7,
+    "in_viran_dataset": true,
+    "notice": "v:doffin:NO:2024-115408",
+    "tender": "Anskaffelse av rammeavtale på prøvetakings- og analysetjenester",
+    "url": "https://doffin.no/en/Notice/Details/2024-115408"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Norwegian municipality or county publishes a meeting item in eInnsyn whose title starts a purchase of X (anskaffelse, innkjøp, anbud, konkurranseutsetting, konkurransegrunnlag, utlysing av kontrakt ...), expect a competition notice from that body naming X within 365 days. Window closes 2025-10-21.",
+   "saw": {
+    "date": "2024-10-21",
+    "identifier": null,
+    "organisation": "Oslo kommune",
+    "url": "https://api.einnsyn.no/moetesak/ms_01jaq81d7ge41r5a4s7ettgpmg?expand=moetemappe",
+    "what": "Uttalelse om konkurranseutsetting av Kantarellenhjemmet"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Nordland fylkeskommune",
+    "date": "2025-03-25",
+    "days_after_signal": 130,
+    "in_viran_dataset": false,
+    "notice": "ted:192491-2025",
+    "tender": "Detailed engineering design services and verification of concept for The Future's Express Boat.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/192491-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Norwegian municipality or county publishes a meeting item in eInnsyn whose title starts a purchase of X (anskaffelse, innkjøp, anbud, konkurranseutsetting, konkurransegrunnlag, utlysing av kontrakt ...), expect a competition notice from that body naming X within 365 days. Window closes 2025-11-15.",
+   "saw": {
+    "date": "2024-11-15",
+    "identifier": null,
+    "organisation": "Vestland fylkeskommune",
+    "url": "https://api.einnsyn.no/moetesak/ms_01jcqze6pdeeer884gw03yaby3?expand=moetemappe",
+    "what": "Ny kontrakt for båtrutene mellom Bergen, Nordfjord og Sogn/Flåm - vegen vidare"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Nordland fylkeskommune",
+    "date": "2025-03-25",
+    "days_after_signal": 50,
+    "in_viran_dataset": false,
+    "notice": "ted:192491-2025",
+    "tender": "Detailed engineering design services and verification of concept for The Future's Express Boat.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/192491-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Norwegian municipality or county publishes a meeting item in eInnsyn whose title starts a purchase of X (anskaffelse, innkjøp, anbud, konkurranseutsetting, konkurransegrunnlag, utlysing av kontrakt ...), expect a competition notice from that body naming X within 365 days. Window closes 2026-02-03.",
+   "saw": {
+    "date": "2025-02-03",
+    "identifier": null,
+    "organisation": "Vestland fylkeskommune",
+    "url": "https://api.einnsyn.no/moetesak/ms_01jk5rb57eftr9749prh0a8ex9?expand=moetemappe",
+    "what": "Båt Hordaland 2026-2028 Espevær-Eidesvik, Reksteren-Våge-Os, Austevoll og Hellesøy-Hernar - mandat for konkurranseutsetting"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Vestland fylkeskommune",
+    "date": "2025-09-26",
+    "days_after_signal": 21,
+    "in_viran_dataset": false,
+    "notice": "ted:629561-2025",
+    "tender": "Plumping services",
+    "url": "https://ted.europa.eu/en/notice/-/detail/629561-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Norwegian municipality or county publishes a meeting item in eInnsyn whose title starts a purchase of X (anskaffelse, innkjøp, anbud, konkurranseutsetting, konkurransegrunnlag, utlysing av kontrakt ...), expect a competition notice from that body naming X within 365 days. Window closes 2026-09-05.",
+   "saw": {
+    "date": "2025-09-05",
+    "identifier": null,
+    "organisation": "Vestland fylkeskommune",
+    "url": "https://api.einnsyn.no/moetesak/ms_01k4ct1babea2995dbgyb8jgqf?expand=moetemappe",
+    "what": "Mandat for konkurranseutsetjing - Bussanbod 2027 Nordhordland"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Bodø Kommune",
+    "date": "2026-04-09",
+    "days_after_signal": 163,
+    "in_viran_dataset": false,
+    "notice": "ted:240742-2026",
+    "tender": "2026/15175 - Procurement of operation of street lights",
+    "url": "https://ted.europa.eu/en/notice/-/detail/240742-2026"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Norwegian municipality or county publishes a meeting item in eInnsyn whose title starts a purchase of X (anskaffelse, innkjøp, anbud, konkurranseutsetting, konkurransegrunnlag, utlysing av kontrakt ...), expect a competition notice from that body naming X within 365 days. Window closes 2026-10-28.",
+   "saw": {
+    "date": "2025-10-28",
+    "identifier": null,
+    "organisation": "Bodø kommune",
+    "url": "https://api.einnsyn.no/moetesak/ms_01k8mwcbzbev3rgdhpy5rmz4m9?expand=moetemappe",
+    "what": "AD-sak: Vurdering av anskaffelser knyttet til drift av gatelys"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 44,
+  "ci95": [
+   0.3836,
+   0.5848
+  ],
+  "of": 91,
+  "rate": 0.4835
+ },
+ "id": "w4dt-nordic-no-einnsyn-start",
+ "idea": "When a Norwegian municipality or county puts a meeting item named 'Anskaffelse av X' or 'Mandat for konkurranseutsetting X' in the national eInnsyn register, the tender for X from that body follows.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 5,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 7,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 15,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 13,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 4,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 52.5,
+  "n": 44,
+  "p10": 7.3,
+  "p25": 23.2,
+  "p75": 133.2,
+  "p90": 170.0,
+  "share_30_days_or_more": 0.727,
+  "share_90_days_or_more": 0.386
+ },
+ "leakage": {
+  "hits_within_7_days": 4,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 88,
+   "rate": 0.3864,
+   "with_matching_tender": 34
+  },
+  "share_hits_within_7_days": 0.091,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 52,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 16,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 16,
+  "resolved": 16
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 16,
+   "hit_ci": [
+    0.3907,
+    0.7349
+   ],
+   "hit_rate": 0.5714,
+   "lift_random_days": {
+    "hi": 1.77,
+    "lift": 1.1,
+    "lo": 0.69
+   },
+   "median_lead_days": 41.0,
+   "predictions": 28
+  },
+  "before": {
+   "came_true": 28,
+   "hit_ci": [
+    0.3285,
+    0.5668
+   ],
+   "hit_rate": 0.4444,
+   "lift_random_days": {
+    "hi": 1.83,
+    "lift": 1.2,
+    "lo": 0.79
+   },
+   "median_lead_days": 64.0,
+   "predictions": 63
+  },
+  "cut_date": "2024-09-12",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Norwegian municipality or county publishes a meeting item in eInnsyn whose title starts a purchase of X (anskaffelse, innkjøp, anbud, konkurranseutsetting, konkurransegrunnlag, utlysing av kontrakt ...), expect a competition notice from that body naming X within 365 days.",
+ "signal_file": "lab/signals/w4dt-nordic-no-einnsyn-start.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-09-29",
+  "in_file": 119,
+  "last": "2026-11-19",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every meeting item (Moetesak) in eInnsyn published from 2021-06-01 to 2026-11-27 that a full-text search for 34 procurement words returns (4,046 items), whose title matches the rule's word list, minus grants, property deals, audits, policies and political questions (second word list), and minus 532 items imported into the register more than 45 days away from their meeting day (archive imports, not live signals); first reading of each title only. 119 events of 16 bodies: Vestland fylkeskommune 40, Oslo kommune 25, Stavanger kommune 14, Bodø kommune 7, Agder fylkeskommune 6, Åmli kommune 5, Tvedestrand kommune 4, Gjerstad kommune 3, Fredrikstad kommune 3, Malvik kommune 3, Arendal kommune 2, Østfold fylkeskommune 2, Buskerud fylkeskommune 2, Froland kommune 1, Grimstad kommune 1, Rødøy kommune 1. The object regex of each event was written by a reader from the title alone, before any outcome was looked at; 22 events name no object and can never hit.",
+  "scoreable": 91,
+  "usable": 119
+ },
+ "source": {
+  "how_dated": "publisertDato: the time eInnsyn made the item public (median 7 days before the meeting day)",
+  "name": "eInnsyn, the Norwegian national public register of case and meeting documents (open API, entity Moetesak)",
+  "url": "https://api.einnsyn.no/search?entity=Moetesak&query=anskaffelse"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Norway: meeting item in the national eInnsyn register that starts a purchase (anskaffelse, konkurranseutsetting, anbud ...)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 29,
+    "hit_ci": [
+     0.1958,
+     0.3621
+    ],
+    "hit_rate": 0.271,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 10.61,
+     "lift": 4.68,
+     "lo": 2.07
+    },
+    "lift_random_days": {
+     "hi": 2.07,
+     "lift": 1.29,
+     "lo": 0.8
+    },
+    "median_lead_days": 39.0,
+    "org_level": {
+     "matched_org_rate": 0.0542,
+     "n": 107,
+     "random_day_rate": 0.2099,
+     "signal_rate": 0.271
+    },
+    "predictions": 107,
+    "share_of_tenders_caught": 0.0288,
+    "tenders_caught": 80,
+    "tenders_in_scope": 2779,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 43,
+    "hit_ci": [
+     0.3338,
+     0.5232
+    ],
+    "hit_rate": 0.4257,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 7.67,
+     "lift": 4.14,
+     "lo": 2.24
+    },
+    "lift_random_days": {
+     "hi": 1.95,
+     "lift": 1.36,
+     "lo": 0.94
+    },
+    "median_lead_days": 50.0,
+    "org_level": {
+     "matched_org_rate": 0.099,
+     "n": 101,
+     "random_day_rate": 0.3123,
+     "signal_rate": 0.4257
+    },
+    "predictions": 101,
+    "share_of_tenders_caught": 0.0471,
+    "tenders_caught": 131,
+    "tenders_in_scope": 2779,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 44,
+    "hit_ci": [
+     0.3582,
+     0.5526
+    ],
+    "hit_rate": 0.4536,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 6.0,
+     "lift": 3.45,
+     "lo": 1.98
+    },
+    "lift_random_days": {
+     "hi": 1.73,
+     "lift": 1.23,
+     "lo": 0.88
+    },
+    "median_lead_days": 52.5,
+    "org_level": {
+     "matched_org_rate": 0.1278,
+     "n": 97,
+     "random_day_rate": 0.3665,
+     "signal_rate": 0.4536
+    },
+    "predictions": 97,
+    "share_of_tenders_caught": 0.0543,
+    "tenders_caught": 151,
+    "tenders_in_scope": 2779,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 44,
+    "hit_ci": [
+     0.3836,
+     0.5848
+    ],
+    "hit_rate": 0.4835,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 5.15,
+     "lift": 3.07,
+     "lo": 1.83
+    },
+    "lift_random_days": {
+     "hi": 1.61,
+     "lift": 1.16,
+     "lo": 0.84
+    },
+    "median_lead_days": 52.5,
+    "org_level": {
+     "matched_org_rate": 0.1538,
+     "n": 91,
+     "random_day_rate": 0.4143,
+     "signal_rate": 0.4835
+    },
+    "predictions": 91,
+    "share_of_tenders_caught": 0.0644,
+    "tenders_caught": 179,
+    "tenders_in_scope": 2779,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 41,
+    "hit_ci": [
+     0.3792,
+     0.587
+    ],
+    "hit_rate": 0.4824,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 5.46,
+     "lift": 3.17,
+     "lo": 1.84
+    },
+    "lift_random_days": {
+     "hi": 1.56,
+     "lift": 1.12,
+     "lo": 0.81
+    },
+    "median_lead_days": 64.0,
+    "org_level": {
+     "matched_org_rate": 0.1482,
+     "n": 85,
+     "random_day_rate": 0.4293,
+     "signal_rate": 0.4824
+    },
+    "predictions": 85,
+    "share_of_tenders_caught": 0.0702,
+    "tenders_caught": 195,
+    "tenders_in_scope": 2779,
+    "value": 452,
+    "window_days": [
+     0,
+     452
+    ]
+   },
+   {
+    "came_true": 41,
+    "hit_ci": [
+     0.3841,
+     0.5932
+    ],
+    "hit_rate": 0.4881,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 4.88,
+     "lift": 2.9,
+     "lo": 1.72
+    },
+    "lift_random_days": {
+     "hi": 1.51,
+     "lift": 1.1,
+     "lo": 0.79
+    },
+    "median_lead_days": 64.0,
+    "org_level": {
+     "matched_org_rate": 0.1643,
+     "n": 84,
+     "random_day_rate": 0.4446,
+     "signal_rate": 0.4881
+    },
+    "predictions": 84,
+    "share_of_tenders_caught": 0.0763,
+    "tenders_caught": 212,
+    "tenders_in_scope": 2779,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 30,
+    "hit_ci": [
+     0.3641,
+     0.6055
+    ],
+    "hit_rate": 0.4839,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 4.26,
+     "lift": 2.44,
+     "lo": 1.4
+    },
+    "lift_random_days": {
+     "hi": 1.61,
+     "lift": 1.05,
+     "lo": 0.68
+    },
+    "median_lead_days": 81.5,
+    "org_level": {
+     "matched_org_rate": 0.1935,
+     "n": 41,
+     "random_day_rate": 0.4878,
+     "signal_rate": 0.5122
+    },
+    "predictions": 62,
+    "share_of_tenders_caught": 0.0842,
+    "tenders_caught": 234,
+    "tenders_in_scope": 2779,
+    "value": 810,
+    "window_days": [
+     0,
+     810
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 43,
+    "hit_ci": [
+     0.3338,
+     0.5232
+    ],
+    "hit_rate": 0.4257,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 7.67,
+     "lift": 4.14,
+     "lo": 2.24
+    },
+    "lift_random_days": {
+     "hi": 1.95,
+     "lift": 1.36,
+     "lo": 0.94
+    },
+    "median_lead_days": 50.0,
+    "org_level": {
+     "matched_org_rate": 0.099,
+     "n": 101,
+     "random_day_rate": 0.3123,
+     "signal_rate": 0.4257
+    },
+    "predictions": 101,
+    "share_of_tenders_caught": 0.0471,
+    "tenders_caught": 131,
+    "tenders_in_scope": 2779,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 44,
+    "hit_ci": [
+     0.3836,
+     0.5848
+    ],
+    "hit_rate": 0.4835,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 5.15,
+     "lift": 3.07,
+     "lo": 1.83
+    },
+    "lift_random_days": {
+     "hi": 1.61,
+     "lift": 1.16,
+     "lo": 0.84
+    },
+    "median_lead_days": 52.5,
+    "org_level": {
+     "matched_org_rate": 0.1538,
+     "n": 91,
+     "random_day_rate": 0.4143,
+     "signal_rate": 0.4835
+    },
+    "predictions": 91,
+    "share_of_tenders_caught": 0.0644,
+    "tenders_caught": 179,
+    "tenders_in_scope": 2779,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 41,
+    "hit_ci": [
+     0.3841,
+     0.5932
+    ],
+    "hit_rate": 0.4881,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 4.88,
+     "lift": 2.9,
+     "lo": 1.72
+    },
+    "lift_random_days": {
+     "hi": 1.51,
+     "lift": 1.1,
+     "lo": 0.79
+    },
+    "median_lead_days": 64.0,
+    "org_level": {
+     "matched_org_rate": 0.1643,
+     "n": 84,
+     "random_day_rate": 0.4446,
+     "signal_rate": 0.4881
+    },
+    "predictions": 84,
+    "share_of_tenders_caught": 0.0763,
+    "tenders_caught": 212,
+    "tenders_in_scope": 2779,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: beats the same organisations on random days (lift 1.16 (95% interval 0.84 to 1.61) over a baseline of 41%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

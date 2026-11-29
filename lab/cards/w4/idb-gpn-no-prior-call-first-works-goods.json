@@ -1,0 +1,786 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.422,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 3.69,
+   "lift": 3.06,
+   "lo": 2.54
+  },
+  "lift_vs_random_days": {
+   "hi": 2.12,
+   "lift": 1.83,
+   "lo": 1.58
+  },
+  "matched_orgs_same_days": 0.1388,
+  "matched_orgs_used": 203,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.2305,
+  "same_orgs_window_before": 0.1927,
+  "signals_compared": 846
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "847 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "32%, 95% interval 29% to 35% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "0 of 495 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.83 (95% interval 1.58 to 2.12) over a baseline of 23%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 133.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2020-11-16: before 31% (182 of 593), after 35% (88 of 254)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 5678,
+  "extra": {
+   "added": 29624,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4df-idb-notices.jsonl",
+   "from": "2010-02-26",
+   "tenders": 29624,
+   "to": "2026-11-26"
+  },
+  "from": "2010-02-26",
+  "notices": 4720359,
+  "to": "2026-11-26"
+ },
+ "coverage": {
+  "caught": 0,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 0,
+  "period": [
+   "2012-01-04",
+   "2026-11-26"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": []
+  },
+  "share_caught": null,
+  "tenders_in_scope": 0
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2016-02-02",
+   "happened": "no matching tender in the corpus by 2017-02-01",
+   "identifier": "BR-L1422",
+   "organisation": "PREFEITURA MUNICIPAL DE CAMPO GRANDE",
+   "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%226682%22%7D",
+   "what": "General procurement notice, no works or goods call yet: Program for Integrated Urban Development of the Municipality of Campo Grande"
+  },
+  {
+   "date": "2013-05-23",
+   "happened": "no matching tender in the corpus by 2014-05-23",
+   "identifier": "NI-L1059",
+   "organisation": "MINISTERIO DE LA FAMILIA",
+   "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2217043%22%7D",
+   "what": "General procurement notice, no works or goods call yet: Program to accompany the implementation of the National Policy for children in P"
+  },
+  {
+   "date": "2013-11-15",
+   "happened": "no matching tender in the corpus by 2014-11-15",
+   "identifier": "RG-X1044",
+   "organisation": "IDB project RG-X1044 (Regional)",
+   "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2225421%22%7D",
+   "what": "General procurement notice, no works or goods call yet: COMPETE CARIBBEAN:Private Sector Development and Competitiveness"
+  }
+ ],
+ "example_tenders_without_signal": [],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "WATER AND SEWERAGE AUTHORITY OF TRINIDAD AND TOBAGO",
+    "date": "2013-02-13",
+    "days_after_signal": 58,
+    "in_viran_dataset": false,
+    "notice": "idb:25490",
+    "tender": "Construction of Wastewater Treatment Plants, Collection System and Sewer Service Connections for Malabar and San Fernando Wastewater Catchments (Phase 1)",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2225490%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If an IDB-financed project publishes its first general procurement notice and no works or goods notice quoting the project number exists yet, expect a specific procurement notice for works or goods quoting the project number within 365 days. Window closes 2013-12-17.",
+   "saw": {
+    "date": "2012-12-17",
+    "identifier": "TT-L1026",
+    "organisation": "WATER AND SEWERAGE AUTHORITY OF TRINIDAD AND TOBAGO",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2225489%22%7D",
+    "what": "General procurement notice, no works or goods call yet: Multi-Phase Wastewater Rehabilitation Program- Phase I"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "MINISTERE DE TRAVAUX PUBLICS TRANSPORTS ET COMMUNICATIONS",
+    "date": "2013-04-29",
+    "days_after_signal": 24,
+    "in_viran_dataset": false,
+    "notice": "idb:24329",
+    "tender": "Travaux De Rehabilitation De La Route Gonaives - Ennery",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2224329%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If an IDB-financed project publishes its first general procurement notice and no works or goods notice quoting the project number exists yet, expect a specific procurement notice for works or goods quoting the project number within 365 days. Window closes 2014-04-05.",
+   "saw": {
+    "date": "2013-04-05",
+    "identifier": "HA-L1058",
+    "organisation": "MINISTERE DE TRAVAUX PUBLICS TRANSPORTS ET COMMUNICATIONS",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2224328%22%7D",
+    "what": "General procurement notice, no works or goods call yet: Support for Transport Sector in Haiti II"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "MINISTRY OF SOCIAL AFFAIRS AND PUBLIC HOUSING",
+    "date": "2023-04-21",
+    "days_after_signal": 133,
+    "in_viran_dataset": false,
+    "notice": "idb:30496",
+    "tender": "PROCUREMENT OF 2 VEHICLES FOR THE MOSAPH PIU AND MOSAPH IT DEPARTMENT ",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2230496%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If an IDB-financed project publishes its first general procurement notice and no works or goods notice quoting the project number exists yet, expect a specific procurement notice for works or goods quoting the project number within 365 days. Window closes 2023-12-09.",
+   "saw": {
+    "date": "2022-12-09",
+    "identifier": "SU-L1063",
+    "organisation": "MINISTRY OF SOCIAL AFFAIRS AND PUBLIC HOUSING",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2229883%22%7D",
+    "what": "General procurement notice, no works or goods call yet: Support to Safety Nets for Vulnerable Populations in Suriname"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "MINISTERIO DE PRODUCCIÓN SOSTENIBLE, MEDIO AMBIENTE Y AGUA",
+    "date": "2025-05-21",
+    "days_after_signal": 303,
+    "in_viran_dataset": false,
+    "notice": "idb:35381",
+    "tender": "CONSTRUCCION SISTEMA DE RIEGO REPRESA CHULLPA KASA (TAPACARÍ)",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2235381%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If an IDB-financed project publishes its first general procurement notice and no works or goods notice quoting the project number exists yet, expect a specific procurement notice for works or goods quoting the project number within 365 days. Window closes 2025-07-22.",
+   "saw": {
+    "date": "2024-07-22",
+    "identifier": "BO-L1226",
+    "organisation": "MINISTERIO DE PRODUCCIÓN SOSTENIBLE, MEDIO AMBIENTE Y AGUA",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2233456%22%7D",
+    "what": "General procurement notice, no works or goods call yet: National Pressurized Irrigation Program with Watershed Approach I"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "UNIVERSIDAD INDUSTRIAL DE SANTANDER",
+    "date": "2026-04-23",
+    "days_after_signal": 240,
+    "in_viran_dataset": false,
+    "notice": "idb:37533",
+    "tender": "Suministro, instalación y capacitación para el uso de equipos y recursos tecnológicos de prototipado, para dotar el piso 5 del GECT II del Parque Tecnológico de Guatiguará",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2237533%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If an IDB-financed project publishes its first general procurement notice and no works or goods notice quoting the project number exists yet, expect a specific procurement notice for works or goods quoting the project number within 365 days. Window closes 2026-08-26.",
+   "saw": {
+    "date": "2025-08-26",
+    "identifier": "CO-T1754",
+    "organisation": "UNIVERSIDAD INDUSTRIAL DE SANTANDER",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2235930%22%7D",
+    "what": "General procurement notice, no works or goods call yet: Strengthening Guatiguará Techno-Park (GTP) for enhancing the IT sector in Colombia"
+   }
+  }
+ ],
+ "family": "devbank-plans",
+ "hit_rate": {
+  "came_true": 270,
+  "ci95": [
+   0.2883,
+   0.3509
+  ],
+  "of": 847,
+  "rate": 0.3188
+ },
+ "id": "idb-gpn-no-prior-call-first-works-goods",
+ "idea": "A project publishes its general procurement notice before any works or goods tender; the first such tender quoting the project number follows within a year.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 16,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 19,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 58,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 77,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 100,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 133.0,
+  "n": 270,
+  "p10": 24.0,
+  "p25": 58.5,
+  "p75": 240.8,
+  "p90": 303.2,
+  "share_30_days_or_more": 0.87,
+  "share_90_days_or_more": 0.659
+ },
+ "leakage": {
+  "hits_within_7_days": 13,
+  "identifier_in_a_call_on_or_before_signal": 0,
+  "identifier_in_a_notice_on_or_before_signal": 195,
+  "identifier_only_in_awards_or_prior_notices": 289,
+  "identifier_seen_in_a_call": 495,
+  "identifier_seen_in_any_notice": 784,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 846,
+   "rate": 0.1927,
+   "with_matching_tender": 163
+  },
+  "share_hits_within_7_days": 0.048,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 495,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 600,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "IDB project BR0157 (BR0157)"
+  ],
+  "not_found_in_corpus": 1,
+  "organisations": 601,
+  "resolved": 600
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 88,
+   "hit_ci": [
+    0.2906,
+    0.4069
+   ],
+   "hit_rate": 0.3465,
+   "lift_random_days": {
+    "hi": 2.86,
+    "lift": 2.16,
+    "lo": 1.62
+   },
+   "median_lead_days": 163.5,
+   "predictions": 254
+  },
+  "before": {
+   "came_true": 182,
+   "hit_ci": [
+    0.2711,
+    0.3452
+   ],
+   "hit_rate": 0.3069,
+   "lift_random_days": {
+    "hi": 2.03,
+    "lift": 1.71,
+    "lo": 1.44
+   },
+   "median_lead_days": 122.0,
+   "predictions": 593
+  },
+  "cut_date": "2020-11-16",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If an IDB-financed project publishes its first general procurement notice and no works or goods notice quoting the project number exists yet, expect a specific procurement notice for works or goods quoting the project number within 365 days.",
+ "signal_file": "lab/signals/idb-gpn-no-prior-call-first-works-goods.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2012-01-04",
+  "in_file": 883,
+  "last": "2026-11-18",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "the first general procurement notice (from 2012-01-01) of every IDB operation that had no specific or award notice for works or goods on or before that day; 883 events",
+  "scoreable": 847,
+  "usable": 883
+ },
+ "source": {
+  "how_dated": "publicationdate of the general procurement notice",
+  "name": "IDB procurement notices dataset (IDB open data, CC BY 4.0), notices of type GENERAL",
+  "url": "https://data.iadb.org/dataset/project-procurement-bidding-notices-and-notification-of-contract-awards"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "45",
+   "GO"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "works_call",
+   "goods_call"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "IDB: general procurement notice while no works or goods tender exists yet, then the first works or goods tender of the project",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 96,
+    "hit_ci": [
+     0.0909,
+     0.1325
+    ],
+    "hit_rate": 0.11,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 5.18,
+     "lift": 3.72,
+     "lo": 2.67
+    },
+    "lift_random_days": {
+     "hi": 2.17,
+     "lift": 1.71,
+     "lo": 1.34
+    },
+    "median_lead_days": 38.0,
+    "org_level": {
+     "matched_org_rate": 0.0477,
+     "n": 872,
+     "random_day_rate": 0.1038,
+     "signal_rate": 0.1778
+    },
+    "predictions": 873,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 173,
+    "hit_ci": [
+     0.1751,
+     0.2285
+    ],
+    "hit_rate": 0.2005,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 4.5,
+     "lift": 3.54,
+     "lo": 2.78
+    },
+    "lift_random_days": {
+     "hi": 2.2,
+     "lift": 1.83,
+     "lo": 1.53
+    },
+    "median_lead_days": 79.0,
+    "org_level": {
+     "matched_org_rate": 0.086,
+     "n": 862,
+     "random_day_rate": 0.1649,
+     "signal_rate": 0.3028
+    },
+    "predictions": 863,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 226,
+    "hit_ci": [
+     0.2353,
+     0.2942
+    ],
+    "hit_rate": 0.2637,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 4.2,
+     "lift": 3.41,
+     "lo": 2.76
+    },
+    "lift_random_days": {
+     "hi": 2.12,
+     "lift": 1.81,
+     "lo": 1.55
+    },
+    "median_lead_days": 108.0,
+    "org_level": {
+     "matched_org_rate": 0.1103,
+     "n": 856,
+     "random_day_rate": 0.2053,
+     "signal_rate": 0.3727
+    },
+    "predictions": 857,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 270,
+    "hit_ci": [
+     0.2883,
+     0.3509
+    ],
+    "hit_rate": 0.3188,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 3.69,
+     "lift": 3.06,
+     "lo": 2.54
+    },
+    "lift_random_days": {
+     "hi": 2.12,
+     "lift": 1.83,
+     "lo": 1.58
+    },
+    "median_lead_days": 133.0,
+    "org_level": {
+     "matched_org_rate": 0.1388,
+     "n": 846,
+     "random_day_rate": 0.2305,
+     "signal_rate": 0.422
+    },
+    "predictions": 847,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 324,
+    "hit_ci": [
+     0.3659,
+     0.4331
+    ],
+    "hit_rate": 0.399,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.42,
+     "lift": 2.9,
+     "lo": 2.45
+    },
+    "lift_random_days": {
+     "hi": 2.06,
+     "lift": 1.81,
+     "lo": 1.58
+    },
+    "median_lead_days": 175.5,
+    "org_level": {
+     "matched_org_rate": 0.1724,
+     "n": 811,
+     "random_day_rate": 0.2739,
+     "signal_rate": 0.4957
+    },
+    "predictions": 812,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 352,
+    "hit_ci": [
+     0.4161,
+     0.4858
+    ],
+    "hit_rate": 0.4507,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.11,
+     "lift": 2.67,
+     "lo": 2.29
+    },
+    "lift_random_days": {
+     "hi": 2.01,
+     "lift": 1.78,
+     "lo": 1.57
+    },
+    "median_lead_days": 225.0,
+    "org_level": {
+     "matched_org_rate": 0.2055,
+     "n": 780,
+     "random_day_rate": 0.3055,
+     "signal_rate": 0.5436
+    },
+    "predictions": 781,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 375,
+    "hit_ci": [
+     0.4775,
+     0.5498
+    ],
+    "hit_rate": 0.5137,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.64,
+     "lift": 2.3,
+     "lo": 2.01
+    },
+    "lift_random_days": {
+     "hi": 2.01,
+     "lift": 1.78,
+     "lo": 1.58
+    },
+    "median_lead_days": 263.0,
+    "org_level": {
+     "matched_org_rate": 0.261,
+     "n": 729,
+     "random_day_rate": 0.3325,
+     "signal_rate": 0.594
+    },
+    "predictions": 730,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 173,
+    "hit_ci": [
+     0.1751,
+     0.2285
+    ],
+    "hit_rate": 0.2005,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 4.5,
+     "lift": 3.54,
+     "lo": 2.78
+    },
+    "lift_random_days": {
+     "hi": 2.2,
+     "lift": 1.83,
+     "lo": 1.53
+    },
+    "median_lead_days": 79.0,
+    "org_level": {
+     "matched_org_rate": 0.086,
+     "n": 862,
+     "random_day_rate": 0.1649,
+     "signal_rate": 0.3028
+    },
+    "predictions": 863,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 270,
+    "hit_ci": [
+     0.2883,
+     0.3509
+    ],
+    "hit_rate": 0.3188,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 3.69,
+     "lift": 3.06,
+     "lo": 2.54
+    },
+    "lift_random_days": {
+     "hi": 2.12,
+     "lift": 1.83,
+     "lo": 1.58
+    },
+    "median_lead_days": 133.0,
+    "org_level": {
+     "matched_org_rate": 0.1388,
+     "n": 846,
+     "random_day_rate": 0.2305,
+     "signal_rate": 0.422
+    },
+    "predictions": 847,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 352,
+    "hit_ci": [
+     0.4161,
+     0.4858
+    ],
+    "hit_rate": 0.4507,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.11,
+     "lift": 2.67,
+     "lo": 2.29
+    },
+    "lift_random_days": {
+     "hi": 2.01,
+     "lift": 1.78,
+     "lo": 1.57
+    },
+    "median_lead_days": 225.0,
+    "org_level": {
+     "matched_org_rate": 0.2055,
+     "n": 780,
+     "random_day_rate": 0.3055,
+     "signal_rate": 0.5436
+    },
+    "predictions": 781,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the first works or goods tender"
+  }
+ },
+ "verdict": "PROVEN",
+ "warnings": [],
+ "why": [
+  "passes every fixed threshold"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

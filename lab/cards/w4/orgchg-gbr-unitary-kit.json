@@ -1,0 +1,806 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 0.0769,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 3.19,
+   "lift": 1.27,
+   "lo": 0.5
+  },
+  "lift_vs_random_days": {
+   "hi": 12.39,
+   "lift": 3.36,
+   "lo": 0.91
+  },
+  "matched_orgs_same_days": 0.0598,
+  "matched_orgs_used": 40,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.0199,
+  "same_orgs_window_before": 0.0085,
+  "signals_compared": 117
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "117 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "7.7%, 95% interval 4.1% to 14% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 3.36 (95% interval 0.91 to 12.39) over a baseline of 2.0%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.27 (95% interval 0.50 to 3.19) over a baseline of 6.0%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 628.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2020-02-13: before 9.2% (6 of 65), after 5.8% (3 of 52)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 223662,
+  "extra": {
+   "added": 222664,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4oc-uk-calls-titles.jsonl",
+   "from": "2014-12-17",
+   "tenders": 222664,
+   "to": "2026-11-26"
+  },
+  "from": "2014-12-17",
+  "notices": 4720359,
+  "to": "2026-11-26"
+ },
+ "coverage": {
+  "caught": 12,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 2
+  },
+  "missed": 2337,
+  "period": [
+   "2018-05-25",
+   "2026-11-26"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "GBR"
+   ]
+  },
+  "share_caught": 0.0051,
+  "tenders_in_scope": 2349
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2018-05-25",
+   "happened": "no matching tender in the corpus by 2021-03-31",
+   "identifier": null,
+   "organisation": "Dorset Council",
+   "url": "https://www.legislation.gov.uk/uksi/2018/648/made",
+   "what": "New unitary council founded by The Bournemouth, Dorset and Poole (Structural Changes) Order 2018; vesting day 2019-04-01. Predicted: first insurance or insurance broker call."
+  },
+  {
+   "date": "2020-02-13",
+   "happened": "no matching tender in the corpus by 2023-04-01",
+   "identifier": null,
+   "organisation": "North Northamptonshire Council",
+   "url": "https://www.legislation.gov.uk/uksi/2020/156/made",
+   "what": "New unitary council founded by The Northamptonshire (Structural Changes) Order 2020; vesting day 2021-04-01. Predicted: first banking services call."
+  },
+  {
+   "date": "2022-03-17",
+   "happened": "no matching tender in the corpus by 2025-03-31",
+   "identifier": null,
+   "organisation": "Westmorland and Furness Council",
+   "url": "https://www.legislation.gov.uk/uksi/2022/331/made",
+   "what": "New unitary council founded by The Cumbria (Structural Changes) Order 2022; vesting day 2023-04-01. Predicted: first banking services call."
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-26",
+   "notice": "FTS-112244-2026",
+   "tender": "Provision of Advocacy Services for Adults and Children",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112244-2026"
+  },
+  {
+   "date": "2026-11-25",
+   "notice": "FTS-111438-2026",
+   "tender": "Highway Surface Treatment 2027 - 2031",
+   "url": "https://www.find-tender.service.gov.uk/Notice/111438-2026"
+  },
+  {
+   "date": "2026-11-25",
+   "notice": "FTS-111821-2026",
+   "tender": "Key Destination Secure Cycle Parking",
+   "url": "https://www.find-tender.service.gov.uk/Notice/111821-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Dorset Council",
+    "date": "2019-10-17",
+    "days_after_signal": 510,
+    "in_viran_dataset": false,
+    "notice": "CF-196e50fc-b92d-43a0-9be5-2cff83af638a",
+    "tender": "Provision of Banking Services",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/196e50fc-b92d-43a0-9be5-2cff83af638a"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Structural Changes Order founds a new unitary council, expect one call for competition in the new council's own name for each 'bought once per body' contract (banking, insurance, audit, payroll, finance system, revenues and benefits, waste collection, leisure operator, care records system, telephony, occupational health, cash collection, treasury advice) within 24 months of its vesting day. Window closes 2021-03-31.",
+   "saw": {
+    "date": "2018-05-25",
+    "identifier": null,
+    "organisation": "Dorset Council",
+    "url": "https://www.legislation.gov.uk/uksi/2018/648/made",
+    "what": "New unitary council founded by The Bournemouth, Dorset and Poole (Structural Changes) Order 2018; vesting day 2019-04-01. Predicted: first banking services call."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "North Northamptonshire Council",
+    "date": "2022-02-03",
+    "days_after_signal": 721,
+    "in_viran_dataset": false,
+    "notice": "CF-b6ce8d26-1fdb-4198-8775-c2cc1f4a8131",
+    "tender": "NNC - Treasury Management Consultancy Service",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/b6ce8d26-1fdb-4198-8775-c2cc1f4a8131"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Structural Changes Order founds a new unitary council, expect one call for competition in the new council's own name for each 'bought once per body' contract (banking, insurance, audit, payroll, finance system, revenues and benefits, waste collection, leisure operator, care records system, telephony, occupational health, cash collection, treasury advice) within 24 months of its vesting day. Window closes 2023-04-01.",
+   "saw": {
+    "date": "2020-02-13",
+    "identifier": null,
+    "organisation": "North Northamptonshire Council",
+    "url": "https://www.legislation.gov.uk/uksi/2020/156/made",
+    "what": "New unitary council founded by The Northamptonshire (Structural Changes) Order 2020; vesting day 2021-04-01. Predicted: first treasury advice call."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "North Northamptonshire Council",
+    "date": "2022-03-25",
+    "days_after_signal": 771,
+    "in_viran_dataset": false,
+    "notice": "CF-0d2471ff-e441-4aa6-b72b-3e2ee377179b",
+    "tender": "NNC- Leisure Management Service",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/0d2471ff-e441-4aa6-b72b-3e2ee377179b"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Structural Changes Order founds a new unitary council, expect one call for competition in the new council's own name for each 'bought once per body' contract (banking, insurance, audit, payroll, finance system, revenues and benefits, waste collection, leisure operator, care records system, telephony, occupational health, cash collection, treasury advice) within 24 months of its vesting day. Window closes 2023-04-01.",
+   "saw": {
+    "date": "2020-02-13",
+    "identifier": null,
+    "organisation": "North Northamptonshire Council",
+    "url": "https://www.legislation.gov.uk/uksi/2020/156/made",
+    "what": "New unitary council founded by The Northamptonshire (Structural Changes) Order 2020; vesting day 2021-04-01. Predicted: first leisure management or operator call."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Bath and North East Somerset Council",
+    "date": "2023-12-05",
+    "days_after_signal": 628,
+    "in_viran_dataset": false,
+    "notice": "CF-10330289-9c90-4a23-94cb-ec54051b93d9",
+    "tender": "Occupational Health Service and Employee Assistance Scheme",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/10330289-9c90-4a23-94cb-ec54051b93d9"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Structural Changes Order founds a new unitary council, expect one call for competition in the new council's own name for each 'bought once per body' contract (banking, insurance, audit, payroll, finance system, revenues and benefits, waste collection, leisure operator, care records system, telephony, occupational health, cash collection, treasury advice) within 24 months of its vesting day. Window closes 2025-03-31.",
+   "saw": {
+    "date": "2022-03-17",
+    "identifier": null,
+    "organisation": "Somerset Council",
+    "url": "https://www.legislation.gov.uk/uksi/2022/329/made",
+    "what": "New unitary council founded by The Somerset (Structural Changes) Order 2022; vesting day 2023-04-01. Predicted: first occupational health call."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "The North Yorkshire Council",
+    "date": "2023-05-24",
+    "days_after_signal": 433,
+    "in_viran_dataset": false,
+    "notice": "CF-6de83197-adbe-4beb-87ca-7d6efa635574",
+    "tender": "Digital Care Records and e-Scheduling Systems",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/6de83197-adbe-4beb-87ca-7d6efa635574"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Structural Changes Order founds a new unitary council, expect one call for competition in the new council's own name for each 'bought once per body' contract (banking, insurance, audit, payroll, finance system, revenues and benefits, waste collection, leisure operator, care records system, telephony, occupational health, cash collection, treasury advice) within 24 months of its vesting day. Window closes 2025-03-31.",
+   "saw": {
+    "date": "2022-03-17",
+    "identifier": null,
+    "organisation": "North Yorkshire Council",
+    "url": "https://www.legislation.gov.uk/uksi/2022/328/made",
+    "what": "New unitary council founded by The North Yorkshire (Structural Changes) Order 2022; vesting day 2023-04-01. Predicted: first care records or case management system call."
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 9,
+  "ci95": [
+   0.041,
+   0.1398
+  ],
+  "of": 117,
+  "rate": 0.0769
+ },
+ "id": "orgchg-gbr-unitary-kit",
+ "idea": "A new council needs one bank, one insurer, one payroll, one waste collector and so on, where the old councils had one each; these should be tendered once in the new name soon after vesting day.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 7,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 2,
+    "to": null
+   }
+  ],
+  "median": 628.0,
+  "n": 9,
+  "p10": 472.2,
+  "p25": 510.0,
+  "p75": 721.0,
+  "p90": 784.8,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 117,
+   "rate": 0.0085,
+   "with_matching_tender": 1
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 19,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 9,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "East Surrey Council",
+   "West Surrey Council"
+  ],
+  "not_found_in_corpus": 2,
+  "organisations": 11,
+  "resolved": 9
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 3,
+   "hit_ci": [
+    0.0198,
+    0.1564
+   ],
+   "hit_rate": 0.0577,
+   "lift_random_days": {
+    "hi": 10.73,
+    "lift": 1.89,
+    "lo": 0.33
+   },
+   "median_lead_days": 585.0,
+   "predictions": 52
+  },
+  "before": {
+   "came_true": 6,
+   "hit_ci": [
+    0.043,
+    0.1871
+   ],
+   "hit_rate": 0.0923,
+   "lift_random_days": {
+    "hi": 25.68,
+    "lift": 4.43,
+    "lo": 0.76
+   },
+   "median_lead_days": 692.5,
+   "predictions": 65
+  },
+  "cut_date": "2020-02-13",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Structural Changes Order founds a new unitary council, expect one call for competition in the new council's own name for each 'bought once per body' contract (banking, insurance, audit, payroll, finance system, revenues and benefits, waste collection, leisure operator, care records system, telephony, occupational health, cash collection, treasury advice) within 24 months of its vesting day.",
+ "signal_file": "lab/signals/orgchg-gbr-unitary-kit.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2018-05-25",
+  "in_file": 143,
+  "last": "2026-03-09",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "7 Orders, 11 new councils (9 live, East and West Surrey from 1 April 2027) x 13 kit items = 143 events; every Order in the feed 2018 to 2026.",
+  "scoreable": 117,
+  "usable": 143
+ },
+ "source": {
+  "how_dated": "the \"Made\" date printed at the head of each Order; the vesting day (1 April) is read from the Order text",
+  "name": "legislation.gov.uk: Structural Changes Orders (statutory instruments), title search feed",
+  "url": "https://www.legislation.gov.uk/uksi?title=structural%20changes"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "England: a Structural Changes Order founds a new unitary council -> its one-per-body contracts (kit)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0047,
+     0.0602
+    ],
+    "hit_rate": 0.0171,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 5.07,
+     "lift": 0.93,
+     "lo": 0.17
+    },
+    "lift_random_days": {
+     "hi": 11.92,
+     "lift": 1.63,
+     "lo": 0.22
+    },
+    "median_lead_days": 457.5,
+    "org_level": {
+     "matched_org_rate": 0.0188,
+     "n": 117,
+     "random_day_rate": 0.0089,
+     "signal_rate": 0.0171
+    },
+    "predictions": 117,
+    "share_of_tenders_caught": 0.0009,
+    "tenders_caught": 2,
+    "tenders_in_scope": 2349,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.0351,
+     0.1291
+    ],
+    "hit_rate": 0.0684,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 5.42,
+     "lift": 1.81,
+     "lo": 0.6
+    },
+    "lift_random_days": {
+     "hi": 16.01,
+     "lift": 3.77,
+     "lo": 0.89
+    },
+    "median_lead_days": 606.5,
+    "org_level": {
+     "matched_org_rate": 0.0359,
+     "n": 117,
+     "random_day_rate": 0.015,
+     "signal_rate": 0.0684
+    },
+    "predictions": 117,
+    "share_of_tenders_caught": 0.0043,
+    "tenders_caught": 10,
+    "tenders_in_scope": 2349,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.041,
+     0.1398
+    ],
+    "hit_rate": 0.0769,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 4.17,
+     "lift": 1.56,
+     "lo": 0.58
+    },
+    "lift_random_days": {
+     "hi": 12.9,
+     "lift": 3.45,
+     "lo": 0.92
+    },
+    "median_lead_days": 628.0,
+    "org_level": {
+     "matched_org_rate": 0.0479,
+     "n": 117,
+     "random_day_rate": 0.0192,
+     "signal_rate": 0.0769
+    },
+    "predictions": 117,
+    "share_of_tenders_caught": 0.0047,
+    "tenders_caught": 11,
+    "tenders_in_scope": 2349,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.041,
+     0.1398
+    ],
+    "hit_rate": 0.0769,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 3.19,
+     "lift": 1.27,
+     "lo": 0.5
+    },
+    "lift_random_days": {
+     "hi": 12.39,
+     "lift": 3.36,
+     "lo": 0.91
+    },
+    "median_lead_days": 628.0,
+    "org_level": {
+     "matched_org_rate": 0.0598,
+     "n": 117,
+     "random_day_rate": 0.0199,
+     "signal_rate": 0.0769
+    },
+    "predictions": 117,
+    "share_of_tenders_caught": 0.0051,
+    "tenders_caught": 12,
+    "tenders_in_scope": 2349,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 12,
+    "hit_ci": [
+     0.0596,
+     0.1707
+    ],
+    "hit_rate": 0.1026,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.28,
+     "lift": 1.44,
+     "lo": 0.63
+    },
+    "lift_random_days": {
+     "hi": 12.87,
+     "lift": 3.88,
+     "lo": 1.17
+    },
+    "median_lead_days": 692.5,
+    "org_level": {
+     "matched_org_rate": 0.0701,
+     "n": 117,
+     "random_day_rate": 0.0232,
+     "signal_rate": 0.1026
+    },
+    "predictions": 117,
+    "share_of_tenders_caught": 0.0064,
+    "tenders_caught": 15,
+    "tenders_in_scope": 2349,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 13,
+    "hit_ci": [
+     0.0661,
+     0.1809
+    ],
+    "hit_rate": 0.1111,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.05,
+     "lift": 1.39,
+     "lo": 0.64
+    },
+    "lift_random_days": {
+     "hi": 9.77,
+     "lift": 3.32,
+     "lo": 1.13
+    },
+    "median_lead_days": 721.0,
+    "org_level": {
+     "matched_org_rate": 0.0786,
+     "n": 117,
+     "random_day_rate": 0.0305,
+     "signal_rate": 0.1111
+    },
+    "predictions": 117,
+    "share_of_tenders_caught": 0.0068,
+    "tenders_caught": 16,
+    "tenders_in_scope": 2349,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.0858,
+     0.2606
+    ],
+    "hit_rate": 0.1538,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.62,
+     "lift": 1.15,
+     "lo": 0.51
+    },
+    "lift_random_days": {
+     "hi": 161.14,
+     "lift": 9.0,
+     "lo": 0.5
+    },
+    "median_lead_days": 805.5,
+    "org_level": {
+     "matched_org_rate": 0.1323,
+     "n": 35,
+     "random_day_rate": 0.0,
+     "signal_rate": 0.1143
+    },
+    "predictions": 65,
+    "share_of_tenders_caught": 0.0098,
+    "tenders_caught": 23,
+    "tenders_in_scope": 2349,
+    "value": 1642,
+    "window_days": [
+     0,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.0351,
+     0.1291
+    ],
+    "hit_rate": 0.0684,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 5.42,
+     "lift": 1.81,
+     "lo": 0.6
+    },
+    "lift_random_days": {
+     "hi": 16.01,
+     "lift": 3.77,
+     "lo": 0.89
+    },
+    "median_lead_days": 606.5,
+    "org_level": {
+     "matched_org_rate": 0.0359,
+     "n": 117,
+     "random_day_rate": 0.015,
+     "signal_rate": 0.0684
+    },
+    "predictions": 117,
+    "share_of_tenders_caught": 0.0043,
+    "tenders_caught": 10,
+    "tenders_in_scope": 2349,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.041,
+     0.1398
+    ],
+    "hit_rate": 0.0769,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 3.19,
+     "lift": 1.27,
+     "lo": 0.5
+    },
+    "lift_random_days": {
+     "hi": 12.39,
+     "lift": 3.36,
+     "lo": 0.91
+    },
+    "median_lead_days": 628.0,
+    "org_level": {
+     "matched_org_rate": 0.0598,
+     "n": 117,
+     "random_day_rate": 0.0199,
+     "signal_rate": 0.0769
+    },
+    "predictions": 117,
+    "share_of_tenders_caught": 0.0051,
+    "tenders_caught": 12,
+    "tenders_in_scope": 2349,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 13,
+    "hit_ci": [
+     0.0661,
+     0.1809
+    ],
+    "hit_rate": 0.1111,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.05,
+     "lift": 1.39,
+     "lo": 0.64
+    },
+    "lift_random_days": {
+     "hi": 9.77,
+     "lift": 3.32,
+     "lo": 1.13
+    },
+    "median_lead_days": 721.0,
+    "org_level": {
+     "matched_org_rate": 0.0786,
+     "n": 117,
+     "random_day_rate": 0.0305,
+     "signal_rate": 0.1111
+    },
+    "predictions": 117,
+    "share_of_tenders_caught": 0.0068,
+    "tenders_caught": 16,
+    "tenders_in_scope": 2349,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long after vesting day we wait for the kit call"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: hit rate (7.7%, 95% interval 4.1% to 14% (lower end must reach 10%))",
+  "fails: beats the same organisations on random days (lift 3.36 (95% interval 0.91 to 12.39) over a baseline of 2.0%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.27 (95% interval 0.50 to 3.19) over a baseline of 6.0%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

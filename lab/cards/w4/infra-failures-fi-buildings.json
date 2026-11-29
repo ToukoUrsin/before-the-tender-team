@@ -1,0 +1,803 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.2697,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.71,
+   "lift": 1.05,
+   "lo": 0.65
+  },
+  "lift_vs_random_days": {
+   "hi": 2.44,
+   "lift": 1.42,
+   "lo": 0.83
+  },
+  "matched_orgs_same_days": 0.2562,
+  "matched_orgs_used": 20,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.1884,
+  "same_orgs_window_before": 0.1806,
+  "signals_compared": 89
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "89 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "27%, 95% interval 19% to 37% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.42 (95% interval 0.83 to 2.44) over a baseline of 19%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.05 (95% interval 0.65 to 1.71) over a baseline of 26%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 138.5 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-04-29: before 29% (18 of 62), after 22% (6 of 27)",
+   "ok": true
+  }
+ ],
+ "claimed": {
+  "baseline": null,
+  "hit_rate": null,
+  "median_lead_days": 189,
+  "n_signals": null,
+  "text": "9 hard pairs, lead 36-578 days, median 189; backward: 10 of 12 failure-caused TED temporary-premises procedures had a prior public signal; forward rate not measured",
+  "verdict": "PARTIAL",
+  "where": "signals_summary.csv row infra-failures; infra-failures.md"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 210,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 39,
+  "in_viran_dataset": {
+   "caught": 2,
+   "tenders_in_scope": 2
+  },
+  "missed": 31,
+  "period": [
+   "2021-01-05",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FIN"
+   ]
+  },
+  "share_caught": 0.5571,
+  "tenders_in_scope": 70
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-01-13",
+   "happened": "no matching tender in the corpus by 2022-01-13",
+   "identifier": "3-11732995",
+   "organisation": "Kokkolan kaupunki",
+   "url": "https://yle.fi/uutiset/3-11732995",
+   "what": "Kaustarin koululla sisäilmaongelmia Kokkolassa – esikoululaiset väistötiloissa [kaustarin koulu]"
+  },
+  {
+   "date": "2022-12-05",
+   "happened": "no matching tender in the corpus by 2023-12-05",
+   "identifier": "74-20007060",
+   "organisation": "Porin kaupunki",
+   "url": "https://yle.fi/a/74-20007060",
+   "what": "Taidemuseo jalkautuu remontin ajaksi ympäri Poria [museo]"
+  },
+  {
+   "date": "2024-04-17",
+   "happened": "no matching tender in the corpus by 2025-04-17",
+   "identifier": "74-20084205",
+   "organisation": "Salon kaupunki",
+   "url": "https://yle.fi/a/74-20084205",
+   "what": "Päiväkoti vaurioitui pahoin tulipalossa Salossa – jälkisammutus jatkuu yöhön asti [päiväkoti]"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-06-10",
+   "notice": "ted:397274-2026",
+   "tender": "Koulukuljetukset Lamminpään koululta väistötiloihin Lamminpään koulun perusparannuksen valmistumisen ajaksi suorahankintana",
+   "url": "https://ted.europa.eu/en/notice/-/detail/397274-2026"
+  },
+  {
+   "date": "2026-06-09",
+   "notice": "ted:392694-2026",
+   "tender": "Siirtokelpoisten tilaelementtirakennusten hankinta 2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/392694-2026"
+  },
+  {
+   "date": "2026-05-08",
+   "notice": "ted:318032-2026",
+   "tender": "Siirtokelpoisten tilaelementtirakennusten hankinta 2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/318032-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Lahden kaupunki",
+    "date": "2021-12-27",
+    "days_after_signal": 138,
+    "in_viran_dataset": false,
+    "notice": "ted:665580-2021",
+    "tender": "Mukkulan koulun väistötilat, Lahti",
+    "url": "https://ted.europa.eu/en/notice/-/detail/665580-2021"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish public body reports that a building must be vacated, expect a competition or direct-award notice from the same body for temporary or modular premises within 365 days. Window closes 2022-08-11.",
+   "saw": {
+    "date": "2021-08-11",
+    "identifier": "3-12054331",
+    "organisation": "Lahden kaupunki",
+    "url": "https://yle.fi/uutiset/3-12054331",
+    "what": "400 lapsen kouluvuosi alkoi uudessa Rakokiven monitoimitalossa Lahdessa [rakokiven monitoimitalo]"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Oulun kaupunki",
+    "date": "2021-10-20",
+    "days_after_signal": 61,
+    "in_viran_dataset": false,
+    "notice": "ted:533239-2021",
+    "tender": "Hiukkavaaran tilaelementtipäiväkodin vuokraus 2022",
+    "url": "https://ted.europa.eu/en/notice/-/detail/533239-2021"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish public body reports that a building must be vacated, expect a competition or direct-award notice from the same body for temporary or modular premises within 365 days. Window closes 2022-08-20.",
+   "saw": {
+    "date": "2021-08-20",
+    "identifier": "3-12065892",
+    "organisation": "Oulun kaupunki",
+    "url": "https://yle.fi/uutiset/3-12065892",
+    "what": "Oulun teatterin syksyn esityskausi käynnistyy väistötilassa kaupunginvarikolla  [oulun teatteri]"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Liedon Kaupunki",
+    "date": "2023-04-24",
+    "days_after_signal": 245,
+    "in_viran_dataset": false,
+    "notice": "ted:242605-2023",
+    "tender": "Liedon Keskikankareen moduulipäiväkoti leasingrahoituksella",
+    "url": "https://ted.europa.eu/en/notice/-/detail/242605-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish public body reports that a building must be vacated, expect a competition or direct-award notice from the same body for temporary or modular premises within 365 days. Window closes 2023-08-22.",
+   "saw": {
+    "date": "2022-08-22",
+    "identifier": "3-12588139",
+    "organisation": "Kaarinan kaupunki",
+    "url": "https://yle.fi/uutiset/3-12588139",
+    "what": "Kaarinassa lukiolaisten paluu lähiopetukseen viivästyy viikolla – väistötilat eivät valmistu ajoissa [kaarinan lukio]"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Tuusulan kunta",
+    "date": "2024-01-25",
+    "days_after_signal": 209,
+    "in_viran_dataset": false,
+    "notice": "ted:50069-2024",
+    "tender": "Hyökkälän koulun väistötilojen ja Hyrylän yläasteen puhtauspalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/50069-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish public body reports that a building must be vacated, expect a competition or direct-award notice from the same body for temporary or modular premises within 365 days. Window closes 2024-06-29.",
+   "saw": {
+    "date": "2023-06-30",
+    "identifier": "74-20039179",
+    "organisation": "Tuusulan kunta",
+    "url": "https://yle.fi/a/74-20039179",
+    "what": "Tuusulan Riihikallion koulu alkaa poikkeusjärjestelyin elokuussa muun muassa Rykmentinpuistossa ja koulukeskuksessa [riihikallion koulu]"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Sastamalan kaupunki",
+    "date": "2025-04-17",
+    "days_after_signal": 36,
+    "in_viran_dataset": false,
+    "notice": "ted:254194-2025",
+    "tender": "Muistolan koulun väistötilat",
+    "url": "https://ted.europa.eu/en/notice/-/detail/254194-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish public body reports that a building must be vacated, expect a competition or direct-award notice from the same body for temporary or modular premises within 365 days. Window closes 2026-03-12.",
+   "saw": {
+    "date": "2025-03-12",
+    "identifier": "74-20149227",
+    "organisation": "Sastamalan kaupunki",
+    "url": "https://yle.fi/a/74-20149227",
+    "what": "Muistolan koulussa opettajat ja oppilaat kärsivät sisäilmaongelmista – väistötiloja etsitään pikaisesti [muistolan koulu]"
+   }
+  }
+ ],
+ "family": "infra-failures",
+ "hit_rate": {
+  "came_true": 24,
+  "ci95": [
+   0.1884,
+   0.37
+  ],
+  "of": 89,
+  "rate": 0.2697
+ },
+ "id": "infra-failures-fi-buildings",
+ "idea": "When a Finnish public building is declared unusable, its owner tenders temporary modular premises and then the repair or replacement.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 2,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 7,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 4,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 11,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 138.5,
+  "n": 24,
+  "p10": 36.3,
+  "p25": 64.8,
+  "p75": 210.2,
+  "p90": 254.8,
+  "share_30_days_or_more": 0.917,
+  "share_90_days_or_more": 0.625
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 72,
+   "rate": 0.1806,
+   "with_matching_tender": 13
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 33,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 34,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 22,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 56,
+  "resolved": 56
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 6,
+   "hit_ci": [
+    0.1061,
+    0.4076
+   ],
+   "hit_rate": 0.2222,
+   "lift_random_days": {
+    "hi": 3.61,
+    "lift": 1.28,
+    "lo": 0.45
+   },
+   "median_lead_days": 182.5,
+   "predictions": 27
+  },
+  "before": {
+   "came_true": 18,
+   "hit_ci": [
+    0.1922,
+    0.4129
+   ],
+   "hit_rate": 0.2903,
+   "lift_random_days": {
+    "hi": 2.72,
+    "lift": 1.46,
+    "lo": 0.78
+   },
+   "median_lead_days": 138.5,
+   "predictions": 62
+  },
+  "cut_date": "2024-04-29",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Finnish public body reports that a building must be vacated, expect a competition or direct-award notice from the same body for temporary or modular premises within 365 days.",
+ "signal_file": "lab/signals/w4/infra-failures-fi-buildings.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-01-05",
+  "in_file": 89,
+  "last": "2025-11-11",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "COMPLETE for one defined query. Query: Yle search API (yle-fi-search.api.yle.fi/v1/search, the engine behind haku.yle.fi), query='väistötila', type=article, 2021-01-01..2025-12-31: all 973 articles returned on 2026-11-28. An article is an event if its headline or lead (a) has a failure word (indoor air, mould, moisture or water damage, ban on use, fire, collapse, symptoms: regex in scripts/build_infra.py, fixed before scoring) (b) names one of the 293 Finnish municipalities that buy on Hilma and (c) names a public building type (school, daycare, library, health centre, fire station, town hall and the like). One event per (municipality, building named in the headline or lead), dated at the first article; later articles on the same pair are repeats. Counts: {'no municipality': 38, 'event': 89, 'no failure word': 790, 'no public building type named': 36, 'repeat of same body+building': 20}. Hits and misses alike; nothing was matched to a tender before the list was fixed. The old file's 14 hand-picked events (found by starting from the tender) are NOT in this file: they came from mixed sources with no complete list, and mixing them in would put picked hits into a complete list. They stay in lab/signals/existing/. Limits: the municipality is taken as the owner of the building (wellbeing counties, the state and parishes are not matched); the building name is a regex guess.",
+  "scoreable": 89,
+  "usable": 89
+ },
+ "source": {
+  "how_dated": "article publication time (datePublished) from the Yle search API",
+  "name": "Yle news search, one fixed query: 'väistötila' (temporary premises), articles 2021-01-01 to 2025-12-31",
+  "url": "https://haku.yle.fi/?query=v%C3%A4ist%C3%B6tila&type=article"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition",
+   "direct_award_prenotice"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": "väistötil|tilaelement|siirtokelpoi|siirrettäv\\w* (tila|rakennu)|moduulirak|paviljon|tillfälliga lokaler|modulbyggnad"
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Finland: a public building has to be vacated (indoor air, structure, fire)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.0541,
+     0.1811
+    ],
+    "hit_rate": 0.1011,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.95,
+     "lift": 1.2,
+     "lo": 0.49
+    },
+    "lift_random_days": {
+     "hi": 2.91,
+     "lift": 1.19,
+     "lo": 0.49
+    },
+    "median_lead_days": 59.0,
+    "org_level": {
+     "matched_org_rate": 0.0831,
+     "n": 89,
+     "random_day_rate": 0.0842,
+     "signal_rate": 0.1011
+    },
+    "predictions": 89,
+    "share_of_tenders_caught": 0.2571,
+    "tenders_caught": 18,
+    "tenders_in_scope": 70,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 13,
+    "hit_ci": [
+     0.0874,
+     0.234
+    ],
+    "hit_rate": 0.1461,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.08,
+     "lift": 1.03,
+     "lo": 0.51
+    },
+    "lift_random_days": {
+     "hi": 2.54,
+     "lift": 1.22,
+     "lo": 0.58
+    },
+    "median_lead_days": 66.0,
+    "org_level": {
+     "matched_org_rate": 0.1416,
+     "n": 89,
+     "random_day_rate": 0.1192,
+     "signal_rate": 0.1461
+    },
+    "predictions": 89,
+    "share_of_tenders_caught": 0.4,
+    "tenders_caught": 28,
+    "tenders_in_scope": 70,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 22,
+    "hit_ci": [
+     0.1693,
+     0.346
+    ],
+    "hit_rate": 0.2472,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.01,
+     "lift": 1.18,
+     "lo": 0.69
+    },
+    "lift_random_days": {
+     "hi": 2.9,
+     "lift": 1.59,
+     "lo": 0.88
+    },
+    "median_lead_days": 130.5,
+    "org_level": {
+     "matched_org_rate": 0.209,
+     "n": 89,
+     "random_day_rate": 0.1529,
+     "signal_rate": 0.2472
+    },
+    "predictions": 89,
+    "share_of_tenders_caught": 0.5,
+    "tenders_caught": 35,
+    "tenders_in_scope": 70,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 24,
+    "hit_ci": [
+     0.1884,
+     0.37
+    ],
+    "hit_rate": 0.2697,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.71,
+     "lift": 1.05,
+     "lo": 0.65
+    },
+    "lift_random_days": {
+     "hi": 2.44,
+     "lift": 1.42,
+     "lo": 0.83
+    },
+    "median_lead_days": 138.5,
+    "org_level": {
+     "matched_org_rate": 0.2562,
+     "n": 89,
+     "random_day_rate": 0.1884,
+     "signal_rate": 0.2697
+    },
+    "predictions": 89,
+    "share_of_tenders_caught": 0.5571,
+    "tenders_caught": 39,
+    "tenders_in_scope": 70,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 25,
+    "hit_ci": [
+     0.2158,
+     0.4114
+    ],
+    "hit_rate": 0.3049,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.46,
+     "lift": 0.93,
+     "lo": 0.6
+    },
+    "lift_random_days": {
+     "hi": 2.14,
+     "lift": 1.3,
+     "lo": 0.78
+    },
+    "median_lead_days": 187.0,
+    "org_level": {
+     "matched_org_rate": 0.3268,
+     "n": 82,
+     "random_day_rate": 0.2339,
+     "signal_rate": 0.3049
+    },
+    "predictions": 82,
+    "share_of_tenders_caught": 0.6571,
+    "tenders_caught": 46,
+    "tenders_in_scope": 70,
+    "value": 482,
+    "window_days": [
+     0,
+     482
+    ]
+   },
+   {
+    "came_true": 27,
+    "hit_ci": [
+     0.2501,
+     0.4567
+    ],
+    "hit_rate": 0.3462,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.4,
+     "lift": 0.93,
+     "lo": 0.61
+    },
+    "lift_random_days": {
+     "hi": 2.11,
+     "lift": 1.31,
+     "lo": 0.82
+    },
+    "median_lead_days": 192.0,
+    "org_level": {
+     "matched_org_rate": 0.3744,
+     "n": 78,
+     "random_day_rate": 0.262,
+     "signal_rate": 0.3462
+    },
+    "predictions": 78,
+    "share_of_tenders_caught": 0.7286,
+    "tenders_caught": 51,
+    "tenders_in_scope": 70,
+    "value": 600,
+    "window_days": [
+     0,
+     600
+    ]
+   },
+   {
+    "came_true": 26,
+    "hit_ci": [
+     0.2805,
+     0.5078
+    ],
+    "hit_rate": 0.3881,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.35,
+     "lift": 0.9,
+     "lo": 0.6
+    },
+    "lift_random_days": {
+     "hi": 2.38,
+     "lift": 1.17,
+     "lo": 0.57
+    },
+    "median_lead_days": 195.0,
+    "org_level": {
+     "matched_org_rate": 0.4299,
+     "n": 26,
+     "random_day_rate": 0.3269,
+     "signal_rate": 0.3846
+    },
+    "predictions": 67,
+    "share_of_tenders_caught": 0.7571,
+    "tenders_caught": 53,
+    "tenders_in_scope": 70,
+    "value": 900,
+    "window_days": [
+     0,
+     900
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 13,
+    "hit_ci": [
+     0.0874,
+     0.234
+    ],
+    "hit_rate": 0.1461,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.08,
+     "lift": 1.03,
+     "lo": 0.51
+    },
+    "lift_random_days": {
+     "hi": 2.54,
+     "lift": 1.22,
+     "lo": 0.58
+    },
+    "median_lead_days": 66.0,
+    "org_level": {
+     "matched_org_rate": 0.1416,
+     "n": 89,
+     "random_day_rate": 0.1192,
+     "signal_rate": 0.1461
+    },
+    "predictions": 89,
+    "share_of_tenders_caught": 0.4,
+    "tenders_caught": 28,
+    "tenders_in_scope": 70,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 24,
+    "hit_ci": [
+     0.1884,
+     0.37
+    ],
+    "hit_rate": 0.2697,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.71,
+     "lift": 1.05,
+     "lo": 0.65
+    },
+    "lift_random_days": {
+     "hi": 2.44,
+     "lift": 1.42,
+     "lo": 0.83
+    },
+    "median_lead_days": 138.5,
+    "org_level": {
+     "matched_org_rate": 0.2562,
+     "n": 89,
+     "random_day_rate": 0.1884,
+     "signal_rate": 0.2697
+    },
+    "predictions": 89,
+    "share_of_tenders_caught": 0.5571,
+    "tenders_caught": 39,
+    "tenders_in_scope": 70,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 27,
+    "hit_ci": [
+     0.2501,
+     0.4567
+    ],
+    "hit_rate": 0.3462,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.4,
+     "lift": 0.93,
+     "lo": 0.61
+    },
+    "lift_random_days": {
+     "hi": 2.11,
+     "lift": 1.31,
+     "lo": 0.82
+    },
+    "median_lead_days": 192.0,
+    "org_level": {
+     "matched_org_rate": 0.3744,
+     "n": 78,
+     "random_day_rate": 0.262,
+     "signal_rate": 0.3462
+    },
+    "predictions": 78,
+    "share_of_tenders_caught": 0.7286,
+    "tenders_caught": 51,
+    "tenders_in_scope": 70,
+    "value": 600,
+    "window_days": [
+     0,
+     600
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the premises tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: beats the same organisations on random days (lift 1.42 (95% interval 0.83 to 2.44) over a baseline of 19%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.05 (95% interval 0.65 to 1.71) over a baseline of 26%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

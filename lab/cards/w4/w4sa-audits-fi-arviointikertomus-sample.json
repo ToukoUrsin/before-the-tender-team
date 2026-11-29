@@ -1,0 +1,739 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.3,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 121.4,
+   "lift": 7.0,
+   "lo": 0.4
+  },
+  "lift_vs_random_days": {
+   "hi": 6.27,
+   "lift": 1.5,
+   "lo": 0.36
+  },
+  "matched_orgs_same_days": 0.0,
+  "matched_orgs_used": 36,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.1833,
+  "same_orgs_window_before": 0.375,
+  "signals_compared": 10
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "11 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "27%, 95% interval 9.8% to 57% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.50 (95% interval 0.36 to 6.27) over a baseline of 18%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 7.00 (95% interval 0.40 to 121.40) over a baseline of 0%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 230.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-05-31: before 38% (3 of 8), after 0% (0 of 3); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 44907,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 16,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 254
+  },
+  "missed": 5044,
+  "period": [
+   "2022-06-30",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FIN"
+   ]
+  },
+  "share_caught": 0.0032,
+  "tenders_in_scope": 5060
+ },
+ "demand": "replacement",
+ "example_signals_without_tender": [
+  {
+   "date": "2023-09-30",
+   "happened": "no matching tender in the corpus by 2025-09-29",
+   "identifier": "FI-ARV-ESP-SYS",
+   "organisation": "Espoon kaupunki",
+   "url": "https://espoo.oncloudos.com/kokous/2023968-5-208524.PDF",
+   "what": "Premises department legacy systems: maintenance management, property information system, electronic maintenance log | kunnossapidon toiminnanohjausjärjestelmä ja kiinteistötietojärjestelmä, joiden kilpailutus"
+  },
+  {
+   "date": "2022-06-30",
+   "happened": "no matching tender in the corpus by 2024-06-29",
+   "identifier": "FI-ARV-JAN",
+   "organisation": "Janakkalan kunta",
+   "url": "https://www.janakkala.fi/wp-content/uploads/2023/09/arviointikertomus_2021_ilman_allekirjoituksia__60102.pdf",
+   "what": "Outdated property information system | Vanhentunut kiinteistötietojärjestelmä ei pal-"
+  },
+  {
+   "date": "2022-12-31",
+   "happened": "no matching tender in the corpus by 2024-12-30",
+   "identifier": "FI-ARV-HEL",
+   "organisation": "Helsingin kaupunki",
+   "url": "https://ahjojulkaisu.hel.fi/0D16A653-5D9D-CD64-9F20-846023F00000.pdf",
+   "what": "Digital learning assessment tools for school year 2023-2024 | parhaillaan digitaalisten arviointimenetelmien hankintaa"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824677-2026",
+   "tender": "Avannetarvikkeet",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824677-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824930-2026",
+   "tender": "Pääkaupunkiseudun kansalaisopistojen toiminnanohjauksen kokonaisratkaisu",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824930-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825213-2026",
+   "tender": "Pelastuslaitosten virkavaatteet",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825213-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "KOY Seinäjoen palvelutalot",
+    "date": "2023-02-15",
+    "days_after_signal": 230,
+    "in_viran_dataset": false,
+    "notice": "ted:96916-2023",
+    "tender": "Kärjen uuden koulun rakentaminen, rakennusurakka",
+    "url": "https://ted.europa.eu/en/notice/-/detail/96916-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the audit board (tarkastuslautakunta) of a Finnish city or wellbeing county writes in its yearly assessment report that a named system or building must be tendered, replaced or renewed, that body publishes a tender naming the same object within 730 days. Window closes 2024-06-29.",
+   "saw": {
+    "date": "2022-06-30",
+    "identifier": "FI-ARV-SEI",
+    "organisation": "Seinäjoen kaupunki",
+    "url": "https://www.seinajoki.fi/wp-content/uploads/2022/06/Seinajoki_arviointikertomus_2022_low.pdf",
+    "what": "Kärki school to be replaced by a new building | korjattu ja mikäli Kärjen koulu korvataan uudisra­"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Tuomi Logistiikka Oy",
+    "date": "2024-10-03",
+    "days_after_signal": 461,
+    "in_viran_dataset": false,
+    "notice": "ted:594335-2024",
+    "tender": "Kutsu Markkinavuoropuheluun: Hankintojen toiminnanohjausjärjestelmän hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/594335-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the audit board (tarkastuslautakunta) of a Finnish city or wellbeing county writes in its yearly assessment report that a named system or building must be tendered, replaced or renewed, that body publishes a tender naming the same object within 730 days. Window closes 2025-06-29.",
+   "saw": {
+    "date": "2023-06-30",
+    "identifier": "FI-ARV-PIRHA-2022",
+    "organisation": "Pirkanmaan hyvinvointialue",
+    "url": "https://pirha.cloudnc.fi/download/noname/{0554c9c2-d663-4538-8de5-5ce2b9c58f85}/41698",
+    "what": "No system for planning purchases, preparing tenders and managing contracts over their life; needs assessment starting, purchase should not be delayed | Hankinta- ja sopimusprosessin koko elinkaaren hallintaan soveltuvan tietojärjestelmän tarveselvitystä ollaankin käynnistämässä."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Espoon kaupunki",
+    "date": "2024-08-01",
+    "days_after_signal": 62,
+    "in_viran_dataset": false,
+    "notice": "ted:463524-2024",
+    "tender": "Tapiolan uimahallin peruskorjaus ja laajennus, vedenkäsittelyurakka",
+    "url": "https://ted.europa.eu/en/notice/-/detail/463524-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the audit board (tarkastuslautakunta) of a Finnish city or wellbeing county writes in its yearly assessment report that a named system or building must be tendered, replaced or renewed, that body publishes a tender naming the same object within 730 days. Window closes 2026-05-31.",
+   "saw": {
+    "date": "2024-05-31",
+    "identifier": "FI-ARV-ESP-TAP",
+    "organisation": "Espoon kaupunki",
+    "url": "https://espoo.oncloudos.com/kokous/20241188-5-241262.PDF",
+    "what": "Tapiola swimming hall renovation and extension (tender to be restarted) | Vuodesta 2016 alkaen suljettuna olleen Tapiolan uimahallin peruskorjauksen ja laajennuksen ai-"
+   }
+  }
+ ],
+ "family": "audit-office",
+ "hit_rate": {
+  "came_true": 3,
+  "ci95": [
+   0.0975,
+   0.5657
+  ],
+  "of": 11,
+  "rate": 0.2727
+ },
+ "id": "w4sa-audits-fi-arviointikertomus-sample",
+ "idea": "Each Finnish city and wellbeing county has an audit board that publishes a yearly assessment report in spring. When it says a named system or building has to be tendered, replaced or renewed, the body should tender it.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 1,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 1,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 1,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 230.0,
+  "n": 3,
+  "p10": 95.6,
+  "p25": 146.0,
+  "p75": 345.5,
+  "p90": 414.8,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 0.667
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 8,
+   "rate": 0.375,
+   "with_matching_tender": 3
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 7,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 14,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 14,
+  "resolved": 14
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    0.0,
+    0.5615
+   ],
+   "hit_rate": 0.0,
+   "lift_random_days": {
+    "hi": 7.09,
+    "lift": 0.37,
+    "lo": 0.02
+   },
+   "median_lead_days": null,
+   "predictions": 3
+  },
+  "before": {
+   "came_true": 3,
+   "hit_ci": [
+    0.1368,
+    0.6943
+   ],
+   "hit_rate": 0.375,
+   "lift_random_days": {
+    "hi": 12.06,
+    "lift": 2.33,
+    "lo": 0.45
+   },
+   "median_lead_days": 230.0,
+   "predictions": 8
+  },
+  "cut_date": "2024-05-31",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If the audit board (tarkastuslautakunta) of a Finnish city or wellbeing county writes in its yearly assessment report that a named system or building must be tendered, replaced or renewed, that body publishes a tender naming the same object within 730 days.",
+ "signal_file": "lab/signals/w4sa-audits-fi-arviointikertomus-sample.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2022-06-30",
+  "in_file": 20,
+  "last": "2026-06-30",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Complete for the sample, not for Finland: every sentence in the 249 files read that names a specific system, building or structure as still to be tendered, replaced or rebuilt is an event here, hit or not (20 events from 18 files). The sample itself is not complete: Finland has no central register of evaluation reports; the files were found by 213 web searches for the 20 largest cities and the 21 wellbeing counties plus HUS, and 10 county reports were fetched from the counties' own meeting portals. Of the 42 county reports for fiscal years 2023 and 2024, 26 were read (12 of 21 for 2023, 14 of 21 for 2024): 98 of the 201 links tried in the last search pass returned 404, because the counties' meeting systems drop old attachments. Nearly all of the sentences that pair a renewal or tender word with a system, building or equipment word describe work already done. Signal date is the end of the month in which the file was put on the body's website or handled by the council; for five county events added last (Pirkanmaa 2022, 2023 and 2024, Lappi 2023 and 2024) it is 30 June of the year the audit board signed the report, the legal deadline for the council to handle it; for Länsi-Uusimaa 2023 it is the day of the council meeting to which the file is attached.",
+  "scoreable": 11,
+  "usable": 20
+ },
+ "source": {
+  "how_dated": "Month the report file was put on the body's website (end of that month); the report itself is signed about a month earlier",
+  "name": "249 evaluation-report files (arviointikertomus of the audit board, and council papers that reproduce or answer one) of about 94 Finnish cities, municipalities and wellbeing counties, report years 2021-2025: a sample found by web search, not all Finnish bodies",
+  "url": "https://www.hyvaks.fi/sites/default/files/2025-05/Arviointikertomus%202024.pdf"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition",
+   "planning",
+   "consultation"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Finland: municipal and wellbeing-county audit board assessment report (arviointikertomus) says a named system must be tendered",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0111,
+     0.2833
+    ],
+    "hit_rate": 0.0625,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 33.73,
+     "lift": 2.14,
+     "lo": 0.14
+    },
+    "lift_random_days": {
+     "hi": 6.05,
+     "lift": 0.79,
+     "lo": 0.1
+    },
+    "median_lead_days": 62.0,
+    "org_level": {
+     "matched_org_rate": 0.0125,
+     "n": 16,
+     "random_day_rate": 0.0871,
+     "signal_rate": 0.0625
+    },
+    "predictions": 16,
+    "share_of_tenders_caught": 0.0004,
+    "tenders_caught": 2,
+    "tenders_in_scope": 5060,
+    "value": 182,
+    "window_days": [
+     1,
+     182
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.0659,
+     0.4301
+    ],
+    "hit_rate": 0.1875,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 59.5,
+     "lift": 5.0,
+     "lo": 0.42
+    },
+    "lift_random_days": {
+     "hi": 5.3,
+     "lift": 1.27,
+     "lo": 0.3
+    },
+    "median_lead_days": 230.0,
+    "org_level": {
+     "matched_org_rate": 0.0125,
+     "n": 16,
+     "random_day_rate": 0.141,
+     "signal_rate": 0.1875
+    },
+    "predictions": 16,
+    "share_of_tenders_caught": 0.0018,
+    "tenders_caught": 9,
+    "tenders_in_scope": 5060,
+    "value": 365,
+    "window_days": [
+     1,
+     365
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.0975,
+     0.5657
+    ],
+    "hit_rate": 0.2727,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 121.4,
+     "lift": 7.0,
+     "lo": 0.4
+    },
+    "lift_random_days": {
+     "hi": 7.76,
+     "lift": 1.69,
+     "lo": 0.37
+    },
+    "median_lead_days": 230.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 11,
+     "random_day_rate": 0.1424,
+     "signal_rate": 0.2727
+    },
+    "predictions": 11,
+    "share_of_tenders_caught": 0.003,
+    "tenders_caught": 15,
+    "tenders_in_scope": 5060,
+    "value": 548,
+    "window_days": [
+     1,
+     548
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.0975,
+     0.5657
+    ],
+    "hit_rate": 0.2727,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 121.4,
+     "lift": 7.0,
+     "lo": 0.4
+    },
+    "lift_random_days": {
+     "hi": 6.27,
+     "lift": 1.5,
+     "lo": 0.36
+    },
+    "median_lead_days": 230.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 10,
+     "random_day_rate": 0.1833,
+     "signal_rate": 0.3
+    },
+    "predictions": 11,
+    "share_of_tenders_caught": 0.0032,
+    "tenders_caught": 16,
+    "tenders_in_scope": 5060,
+    "value": 730,
+    "window_days": [
+     1,
+     730
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.1176,
+     0.7693
+    ],
+    "hit_rate": 0.4,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 39.24,
+     "lift": 3.57,
+     "lo": 0.33
+    },
+    "lift_random_days": null,
+    "median_lead_days": 345.5,
+    "org_level": {
+     "matched_org_rate": 0.04,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.0034,
+    "tenders_caught": 17,
+    "tenders_in_scope": 5060,
+    "value": 912,
+    "window_days": [
+     1,
+     912
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.1176,
+     0.7693
+    ],
+    "hit_rate": 0.4,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 39.24,
+     "lift": 3.57,
+     "lo": 0.33
+    },
+    "lift_random_days": null,
+    "median_lead_days": 345.5,
+    "org_level": {
+     "matched_org_rate": 0.04,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.0034,
+    "tenders_caught": 17,
+    "tenders_in_scope": 5060,
+    "value": 1095,
+    "window_days": [
+     1,
+     1095
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.0038,
+    "tenders_caught": 19,
+    "tenders_in_scope": 5060,
+    "value": 1642,
+    "window_days": [
+     1,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.0659,
+     0.4301
+    ],
+    "hit_rate": 0.1875,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 59.5,
+     "lift": 5.0,
+     "lo": 0.42
+    },
+    "lift_random_days": {
+     "hi": 5.3,
+     "lift": 1.27,
+     "lo": 0.3
+    },
+    "median_lead_days": 230.0,
+    "org_level": {
+     "matched_org_rate": 0.0125,
+     "n": 16,
+     "random_day_rate": 0.141,
+     "signal_rate": 0.1875
+    },
+    "predictions": 16,
+    "share_of_tenders_caught": 0.0018,
+    "tenders_caught": 9,
+    "tenders_in_scope": 5060,
+    "value": 365,
+    "window_days": [
+     1,
+     365
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.0975,
+     0.5657
+    ],
+    "hit_rate": 0.2727,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 121.4,
+     "lift": 7.0,
+     "lo": 0.4
+    },
+    "lift_random_days": {
+     "hi": 6.27,
+     "lift": 1.5,
+     "lo": 0.36
+    },
+    "median_lead_days": 230.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 10,
+     "random_day_rate": 0.1833,
+     "signal_rate": 0.3
+    },
+    "predictions": 11,
+    "share_of_tenders_caught": 0.0032,
+    "tenders_caught": 16,
+    "tenders_in_scope": 5060,
+    "value": 730,
+    "window_days": [
+     1,
+     730
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.1176,
+     0.7693
+    ],
+    "hit_rate": 0.4,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 39.24,
+     "lift": 3.57,
+     "lo": 0.33
+    },
+    "lift_random_days": null,
+    "median_lead_days": 345.5,
+    "org_level": {
+     "matched_org_rate": 0.04,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.0034,
+    "tenders_caught": 17,
+    "tenders_in_scope": 5060,
+    "value": 1095,
+    "window_days": [
+     1,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (11 scoreable signals (need 30))",
+  "fails: hit rate (27%, 95% interval 9.8% to 57% (lower end must reach 10%))",
+  "fails: beats the same organisations on random days (lift 1.50 (95% interval 0.36 to 6.27) over a baseline of 18%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 7.00 (95% interval 0.40 to 121.40) over a baseline of 0%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2024-05-31: before 38% (3 of 8), after 0% (0 of 3); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  1,
+  730
+ ]
+}

@@ -1,0 +1,803 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.8862,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.16,
+   "lift": 1.09,
+   "lo": 1.02
+  },
+  "lift_vs_random_days": {
+   "hi": 1.01,
+   "lift": 0.96,
+   "lo": 0.91
+  },
+  "matched_orgs_same_days": 0.8135,
+  "matched_orgs_used": 125,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.9253,
+  "same_orgs_window_before": 0.8955,
+  "signals_compared": 325
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "325 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "22%, 95% interval 18% to 27% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "103 of 178 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 0.96 (95% interval 0.91 to 1.01) over a baseline of 93%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "366 of 366 dates are estimates; scored 7 days later, the latest day they can have become public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "47% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": false
+  },
+  {
+   "check": "lead time",
+   "detail": "median 43.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-05-12: before 25% (57 of 227), after 15% (15 of 98)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 100908,
+  "extra": {
+   "added": 41406,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4dt-it-anac-sample.jsonl",
+   "from": "2023-01-01",
+   "tenders": 41406,
+   "to": "2026-10-30"
+  },
+  "from": "2023-01-01",
+  "notices": 4720359,
+  "to": "2026-10-30"
+ },
+ "coverage": {
+  "caught": 64,
+  "in_viran_dataset": {
+   "caught": 2,
+   "tenders_in_scope": 2
+  },
+  "missed": 2733,
+  "period": [
+   "2023-02-10",
+   "2026-10-30"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "ITA"
+   ]
+  },
+  "share_caught": 0.0229,
+  "tenders_in_scope": 2797
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2023-12-07",
+   "happened": "no matching tender in the corpus by 2024-06-04",
+   "identifier": "G65E22000030006",
+   "organisation": "COMUNE DI VALMADRERA",
+   "url": "https://www.opendata.maggioli.cloud/dataset/ee2388b6-9acc-4d54-beb8-0eb4871bfbdc/resource/8d60ec02-f59d-48d2-a71a-cf13fb3cbe6b/download/comune-di-valmadrera-provvedimenti-dirigenti-amministrativi.csv",
+   "what": "INTERVENTO DI REALIZZAZIONE DI UN NUOVO ASILO NIDO IN VIA BOVARA. CUP: G65E22000030006. CIG: 9677840636. (PIANO NAZIONALE DI RIPRESA E RESILIENZA MISSIONE 4: ISTRUZIONE E RICERCA COMPONENTE 1 – POTENZIAMENTO DELL’OFFERTA DEI SERVIZI DI ISTRUZIONE: DAGLI ASILI NIDO ALLE UNIVERSITÀ INVESTIMENTO 1.1: P"
+  },
+  {
+   "date": "2024-09-03",
+   "happened": "no matching tender in the corpus by 2025-03-02",
+   "identifier": "F81B22001400003",
+   "organisation": "PROVINCIA DI FOGGIA",
+   "url": "https://www.opendata.maggioli.cloud/dataset/197e56ac-ed8f-4e34-9e27-cc29555ec2d4/resource/a3f2645f-0ad0-4900-a513-9d30921e6057/download/provincia-di-foggia-provvedimenti-dei-dirigenti.csv",
+   "what": "“SVINCOLO STRADALE SULLA S.S.V. DEL GARGANO IN LOCALITÀ “COPPA DI FELLONICA” NEL COMUNE DI SAN NICANDRO GARGANICO”. CUP: F81B22001400003 APPROVAZIONE PROGETTO DEFINITIVO"
+  },
+  {
+   "date": "2023-07-19",
+   "happened": "no matching tender in the corpus by 2024-01-15",
+   "identifier": "H17H21001530001",
+   "organisation": "COMUNE DI ORISTANO",
+   "url": "https://www.opendata.maggioli.cloud/dataset/b13ba623-d401-4e9e-8ba7-eedc8645101b/resource/bbf32677-ef07-4f72-922a-0f9b1264ca13/download/comune-di-oristano-provvedimenti-dei-dirigenti.csv",
+   "what": "PNRR (MISSIONE 5 COMPONENTE 2 INVESTIMENTO 2.1) – “RIGENERAZIONE URBANA - RIQUALIFICAZIONE URBANISTICA DI PIAZZA MARIANO” – RIAPPROVAZIONE PROGETTO DEFINITIVO-ESECUTIVO - CUP H17H21001530001"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-10-30",
+   "notice": "anac:BD95676121",
+   "tender": "PROCEDURA APERTA AI SENSI DELL'ART. 71 DEL D. LGS. N. 36/2023 CON IL CRITERIO DEL MINOR PREZZO PER L'AFFIDAMENTO DEI LAVORI REALTIVI ALL'INTERVENTO DI ACCORDO QUADRO AI SENSI DELL'ART. 59 DEL D. LGS. 36/2023 AVENTE AD OGGETTO L'AFFIDAMENTO DEI LAVORI DI MANUTENZIONE DELLE STRADE COMUNALI INTERNE AL CAPOLUOGO E ALLE FRAZIONI – IMPORTO DEL PROGETTO DI € 1.540.000,00 | ACCORDO QUADRO AI SENSI DELL'ART. 59 DEL D. LGS. 36/2023 AVENTE AD OGGETTO L'AFFIDAMENTO DEI LAVORI DI MANUTENZIONE DELLE STRADE COMUNALI INTERNE AL CAPOLUOGO E ALLE FRAZIONI – CUP D57H26000170004",
+   "url": "https://dettaglio-cig.anticorruzione.it/cig/BD95676121"
+  },
+  {
+   "date": "2026-10-29",
+   "notice": "ted:750443-2026",
+   "tender": "S.U.A - COMUNE DI SAN MARCO IN LAMIS - PROCEDURA APERTA AI SENSI DELL'ART.71, COMMA 3 DEL D.LGS.36/2023, MEDIANTE IL CRITERIO DELLOFFERTA ECONOMICAMENTE PIU' VANTAGGIOSA (OEPV), AI SENSI DELL'ART. 108 SULLA BASE DEL MIGLIOR RAPPORTO QUALITA'/PREZZO AVENTE AD OGGETTO L'AFFIDAMENTO DI FORNITURE DI ARREDI DIDATTICI INNOVATIVI NELL'AMBITO DEL PROGRAMMA NAZIONALE SCUOLA E COMPETENZE 2021-2027",
+   "url": "https://ted.europa.eu/en/notice/-/detail/750443-2026"
+  },
+  {
+   "date": "2026-10-29",
+   "notice": "ted:750795-2026",
+   "tender": "GARA N. 3173/2026 - S.U.A.  COMUNE DI TORREMAGGIORE - PROCEDURA APERTA AI SENSI DELL'ART.71 COMMA 3 DEL D.LGS.36/2023 AVENTE AD OGGETTO L' AFFIDAMENTO DELL' APPALTO RELATIVO AI  SERVIZI COMPLEMENTARI DI ACCOMPAGNAMENTO, VIGILANZA E ASSISTENZA SUI MEZZI COMUNALI PER GLI UTENTI DEL SERVIZIO DI TRASPORTO SCOLASTICO (SCUOLABUS)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/750795-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "PROVINCIA DI FOGGIA",
+    "date": "2023-03-29",
+    "days_after_signal": 43,
+    "in_viran_dataset": false,
+    "notice": "anac:9745997B24",
+    "tender": "GARA G01298/2022 PROVINCIA DI FOGGIA AFFIDAMENTO DEI LAVORI DI MANUTENZIONE STRAORDINARIA E EFFICIENTEMENTE ENERGETICO DELL'ISTITUTO FERMI - ROTUNDI DI MANFREDONIA (FG) - PNRR M4-C1-3.3 - INTERVENTO FINANZIATO DALL'UNIONE EUROPEA NEXT GENERATION EU ",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/9745997B24"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If an officer's decision approves a definitive or executive design and quotes a CUP, expect a competitive procedure quoting that CUP in the national contract register (ANAC) within 180 days. Window closes 2023-08-13.",
+   "saw": {
+    "date": "2023-02-14",
+    "identifier": "F37H21005340001",
+    "organisation": "PROVINCIA DI FOGGIA",
+    "url": "https://www.opendata.maggioli.cloud/dataset/197e56ac-ed8f-4e34-9e27-cc29555ec2d4/resource/a3f2645f-0ad0-4900-a513-9d30921e6057/download/provincia-di-foggia-provvedimenti-dei-dirigenti.csv",
+    "what": "PNRR - “FINANZIATO DALL’UNIONE EUROPEA – NEXT GENERATION EU” MISSIONE 4. - COMPONENTE 1 - INTERVENTO 3.3 - LAVORI DI MANUTENZIONE STRAORDINARIA E EFFICIENTEMENTE ENERGETICO DELL’ISTITUTO “FERMI – ROTUNDI” DI MANFREDONIA. CUP: F37H21005340001. APPROVAZIONE PROGETTO DEFINITIVO"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "COMUNE DI ORISTANO",
+    "date": "2023-07-04",
+    "days_after_signal": 4,
+    "in_viran_dataset": false,
+    "notice": "anac:9926405889",
+    "tender": "PNRR - PROGRAMMA DI RIGENERAZIONE URBANA ORISTANO - AFFIDAMENTO LAVORI DI REALIZZAZIONE PISTA CICLABILE E SERVIZI ANNESSI NELLA BORGATA DI TORREGRANDE",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/9926405889"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If an officer's decision approves a definitive or executive design and quotes a CUP, expect a competitive procedure quoting that CUP in the national contract register (ANAC) within 180 days. Window closes 2023-12-27.",
+   "saw": {
+    "date": "2023-06-30",
+    "identifier": "H11B21002690001",
+    "organisation": "COMUNE DI ORISTANO",
+    "url": "https://www.opendata.maggioli.cloud/dataset/b13ba623-d401-4e9e-8ba7-eedc8645101b/resource/bbf32677-ef07-4f72-922a-0f9b1264ca13/download/comune-di-oristano-provvedimenti-dei-dirigenti.csv",
+    "what": "PROGRAMMA DI RIGENERAZIONE URBANA ORISTANO – LAVORI DI REALIZZAZIONE PISTA CICLABILE E SERVIZI ANNESSI NELLA BORGATA DI TORREGRANDE. APPROVAZIONE PROGETTO ESECUTIVO REDATO DAL RTP ING. [name removed] - ING. [name removed] - ARCH. [name removed] - GEOL. [name removed] - AGR. [name removed] . CUP: H11"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "GARE E CONTRATTI - C.U.C. COMUNI ALGHERO E STINTINO",
+    "date": "2024-08-06",
+    "days_after_signal": 91,
+    "in_viran_dataset": false,
+    "notice": "anac:B2B8809AEA",
+    "tender": "REALIZZAZIONE DI UNA PALESTRA CON STRUTTURA GEODETICA PRESSO LA SCUOLA SECONDARIA GIOVANNI PAOLO II IN VIA XX SETTEMBRE NEL COMUNE DI ALGHERO",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/B2B8809AEA"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If an officer's decision approves a definitive or executive design and quotes a CUP, expect a competitive procedure quoting that CUP in the national contract register (ANAC) within 180 days. Window closes 2024-11-03.",
+   "saw": {
+    "date": "2024-05-07",
+    "identifier": "G11B21008370004",
+    "organisation": "COMUNE DI ALGHERO",
+    "url": "https://www.opendata.maggioli.cloud/dataset/e7c2981b-4aa2-4035-af8f-1da8806ccbaa/resource/427df2e1-9585-4271-91ed-162534542484/download/comune-di-alghero-provvedimenti-dirigenti-amministrativi.csv",
+    "what": "DETERMINAZIONE MOTIVATA DI CONCLUSIONE POSITIVA DELLA CONFERENZA DI SERVIZI DECISORIA. APPROVAZIONE DEL PROGETTO ESECUTIVO RELATIVO AL PROGETTO DI REALIZZAZIONE DI UNA PALESTRA CON STRUTTURA GEODETICA PRESSO LA SCUOLA SECONDARIA “GIOVANNI PAOLO II” IN VIA XX SETTEMBRE NEL COMUNE DI ALGHERO. CUP: G11"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "PROVINCIA DI FOGGIA",
+    "date": "2026-01-08",
+    "days_after_signal": 10,
+    "in_viran_dataset": false,
+    "notice": "anac:B9E16C5ABD",
+    "tender": "GARA N. 2603/2026 - PROVINCIA DI FOGGIA- PROCEDURA APERTA, AI SENSI DELLART.71 DEL D. LGS N. 36/2023, PER L'AFFIDAMENTO DELL' APPALTO AVENTE AD OGGETTO L'ESECUZIONE DEI LAVORI RIGUARDANTI IL RIPRISTINO STRUTTURALE DEL PONTE CERVARO E LA REALIZZAZIONE DI UNA NUOVA INTERSEZIONE PER L'EMISSIONE IN SICUREZZA SULLA VIABILITA' TRA LA SP105 E LA SP106",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/B9E16C5ABD"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If an officer's decision approves a definitive or executive design and quotes a CUP, expect a competitive procedure quoting that CUP in the national contract register (ANAC) within 180 days. Window closes 2026-06-27.",
+   "saw": {
+    "date": "2025-12-29",
+    "identifier": "F77H24004040007",
+    "organisation": "PROVINCIA DI FOGGIA",
+    "url": "https://www.opendata.maggioli.cloud/dataset/197e56ac-ed8f-4e34-9e27-cc29555ec2d4/resource/a3f2645f-0ad0-4900-a513-9d30921e6057/download/provincia-di-foggia-provvedimenti-dei-dirigenti.csv",
+    "what": "CONVENZIONE TRA RETE FERROVIARIA ITALIANA S.P.A. E PROVINCIA DI FOGGIA PER REGOLARE I RAPPORTI DERIVANTI DALLA REALIZZAZIONE DELLE OPERE STRADALI, CAVALCAFERROVIA ALLA PROGRESSIVA KM 14+313 (IV04) E VIABILITÀ CONNESSA (NV05), NECESSARIE PER LA RISOLUZIONE DELLE INTERFERENZE TRA I LAVORI DI POTENZIAM"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "COMUNE DI ALGHERO",
+    "date": "2026-05-29",
+    "days_after_signal": 123,
+    "in_viran_dataset": false,
+    "notice": "anac:BBDA681653",
+    "tender": "COMPLETAMENTO DELLE OPERE DI URBANIZZAZIONE DEL COMPARTO N°1 DEL P.I.P. LOC. UNGIAS GALANTÈ",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/BBDA681653"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If an officer's decision approves a definitive or executive design and quotes a CUP, expect a competitive procedure quoting that CUP in the national contract register (ANAC) within 180 days. Window closes 2026-07-25.",
+   "saw": {
+    "date": "2026-01-26",
+    "identifier": "G11B20000200006",
+    "organisation": "COMUNE DI ALGHERO",
+    "url": "https://www.opendata.maggioli.cloud/dataset/e7c2981b-4aa2-4035-af8f-1da8806ccbaa/resource/427df2e1-9585-4271-91ed-162534542484/download/comune-di-alghero-provvedimenti-dirigenti-amministrativi.csv",
+    "what": "APPROVAZIONE DEL PROGETTO ESECUTIVO RELATIVO AI LAVORI DI LAVORI DI COMPLETAMENTO DELLE OPERE DI URBANIZZAZIONE DEL COMPARTO N°1 DEL P.I.P. LOC. UNGIAS GALANTÈ. CUP: G11B20000200006"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 72,
+  "ci95": [
+   0.1798,
+   0.2698
+  ],
+  "of": 325,
+  "rate": 0.2215
+ },
+ "id": "w4dt-it-project-approval-cup",
+ "idea": "The officer approves the executive design of a work and quotes its CUP: the works tender with that CUP is next.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 13,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 16,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 24,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 19,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 43.0,
+  "n": 72,
+  "p10": 4.1,
+  "p25": 11.5,
+  "p75": 91.2,
+  "p90": 127.5,
+  "share_30_days_or_more": 0.597,
+  "share_90_days_or_more": 0.264
+ },
+ "leakage": {
+  "hits_within_7_days": 13,
+  "identifier_in_a_call_on_or_before_signal": 103,
+  "identifier_in_a_notice_on_or_before_signal": 248,
+  "identifier_only_in_awards_or_prior_notices": 141,
+  "identifier_seen_in_a_call": 178,
+  "identifier_seen_in_any_notice": 319,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 287,
+   "rate": 0.8955,
+   "with_matching_tender": 257
+  },
+  "share_hits_within_7_days": 0.181,
+  "share_not_ahead": 0.472,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 366,
+  "signals_with_any_linked_tender": 178,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 103,
+  "tender_on_or_before_signal_only": 84
+ },
+ "organisations": {
+  "by_exact_name": 20,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 28,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 48,
+  "resolved": 48
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 15,
+   "hit_ci": [
+    0.095,
+    0.2373
+   ],
+   "hit_rate": 0.1531,
+   "lift_random_days": {
+    "hi": 1.13,
+    "lift": 1.04,
+    "lo": 0.96
+   },
+   "median_lead_days": 43.0,
+   "predictions": 98
+  },
+  "before": {
+   "came_true": 57,
+   "hit_ci": [
+    0.1991,
+    0.3113
+   ],
+   "hit_rate": 0.2511,
+   "lift_random_days": {
+    "hi": 0.98,
+    "lift": 0.92,
+    "lo": 0.87
+   },
+   "median_lead_days": 43.0,
+   "predictions": 227
+  },
+  "cut_date": "2025-05-12",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If an officer's decision approves a definitive or executive design and quotes a CUP, expect a competitive procedure quoting that CUP in the national contract register (ANAC) within 180 days.",
+ "signal_file": "lab/signals/w4dt-it-project-approval-cup.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 366,
+  "estimated_dates_scored_days_later": 7,
+  "first": "2023-02-10",
+  "in_file": 366,
+  "last": "2026-10-28",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every CUP quoted in a design approval decision, Jan 2023 to Oct 2026, 103 bodies",
+  "scoreable": 325,
+  "usable": 366
+ },
+ "source": {
+  "date_late_by_days": 7,
+  "how_dated": "date of adoption in the register (Data_Approvazione); two bodies also give the day the act went on the notice board: median 3 days later, 75% within 7 (n=415)",
+  "name": "Maggioli open-data portal: registers of officers' decisions (Provvedimenti dei dirigenti) of 103 Italian municipalities and provinces",
+  "url": "https://www.opendata.maggioli.cloud/dataset"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Italy: officer approves the final or executive design (CUP quoted), then the works tender",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 40,
+    "hit_ci": [
+     0.0831,
+     0.1486
+    ],
+    "hit_rate": 0.1117,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.28,
+     "lift": 1.14,
+     "lo": 1.02
+    },
+    "lift_random_days": {
+     "hi": 1.09,
+     "lift": 0.98,
+     "lo": 0.89
+    },
+    "median_lead_days": 14.0,
+    "org_level": {
+     "matched_org_rate": 0.5866,
+     "n": 358,
+     "random_day_rate": 0.6836,
+     "signal_rate": 0.6704
+    },
+    "predictions": 358,
+    "share_of_tenders_caught": 0.0114,
+    "tenders_caught": 32,
+    "tenders_in_scope": 2797,
+    "value": 45,
+    "window_days": [
+     0,
+     45
+    ]
+   },
+   {
+    "came_true": 55,
+    "hit_ci": [
+     0.1224,
+     0.1984
+    ],
+    "hit_rate": 0.1567,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.24,
+     "lift": 1.13,
+     "lo": 1.04
+    },
+    "lift_random_days": {
+     "hi": 1.02,
+     "lift": 0.95,
+     "lo": 0.89
+    },
+    "median_lead_days": 28.0,
+    "org_level": {
+     "matched_org_rate": 0.7003,
+     "n": 351,
+     "random_day_rate": 0.8331,
+     "signal_rate": 0.7949
+    },
+    "predictions": 351,
+    "share_of_tenders_caught": 0.0161,
+    "tenders_caught": 45,
+    "tenders_in_scope": 2797,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 66,
+    "hit_ci": [
+     0.1556,
+     0.2395
+    ],
+    "hit_rate": 0.1941,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.17,
+     "lift": 1.09,
+     "lo": 1.01
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 0.94,
+     "lo": 0.89
+    },
+    "median_lead_days": 39.5,
+    "org_level": {
+     "matched_org_rate": 0.78,
+     "n": 340,
+     "random_day_rate": 0.898,
+     "signal_rate": 0.8471
+    },
+    "predictions": 340,
+    "share_of_tenders_caught": 0.0197,
+    "tenders_caught": 55,
+    "tenders_in_scope": 2797,
+    "value": 135,
+    "window_days": [
+     0,
+     135
+    ]
+   },
+   {
+    "came_true": 72,
+    "hit_ci": [
+     0.1798,
+     0.2698
+    ],
+    "hit_rate": 0.2215,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.16,
+     "lift": 1.09,
+     "lo": 1.02
+    },
+    "lift_random_days": {
+     "hi": 1.01,
+     "lift": 0.96,
+     "lo": 0.91
+    },
+    "median_lead_days": 43.0,
+    "org_level": {
+     "matched_org_rate": 0.8135,
+     "n": 325,
+     "random_day_rate": 0.9253,
+     "signal_rate": 0.8862
+    },
+    "predictions": 325,
+    "share_of_tenders_caught": 0.0229,
+    "tenders_caught": 64,
+    "tenders_in_scope": 2797,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 76,
+    "hit_ci": [
+     0.2006,
+     0.296
+    ],
+    "hit_rate": 0.2452,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.16,
+     "lift": 1.1,
+     "lo": 1.05
+    },
+    "lift_random_days": {
+     "hi": 1.02,
+     "lift": 0.98,
+     "lo": 0.95
+    },
+    "median_lead_days": 49.5,
+    "org_level": {
+     "matched_org_rate": 0.8535,
+     "n": 310,
+     "random_day_rate": 0.9564,
+     "signal_rate": 0.9419
+    },
+    "predictions": 310,
+    "share_of_tenders_caught": 0.025,
+    "tenders_caught": 70,
+    "tenders_in_scope": 2797,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 73,
+    "hit_ci": [
+     0.2184,
+     0.3229
+    ],
+    "hit_rate": 0.2674,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.16,
+     "lift": 1.11,
+     "lo": 1.05
+    },
+    "lift_random_days": {
+     "hi": 1.04,
+     "lift": 1.01,
+     "lo": 0.98
+    },
+    "median_lead_days": 50.0,
+    "org_level": {
+     "matched_org_rate": 0.8799,
+     "n": 273,
+     "random_day_rate": 0.9656,
+     "signal_rate": 0.9744
+    },
+    "predictions": 273,
+    "share_of_tenders_caught": 0.0257,
+    "tenders_caught": 72,
+    "tenders_in_scope": 2797,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 67,
+    "hit_ci": [
+     0.2407,
+     0.359
+    ],
+    "hit_rate": 0.2965,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.15,
+     "lift": 1.1,
+     "lo": 1.05
+    },
+    "lift_random_days": {
+     "hi": 1.02,
+     "lift": 1.0,
+     "lo": 0.97
+    },
+    "median_lead_days": 60.0,
+    "org_level": {
+     "matched_org_rate": 0.9053,
+     "n": 127,
+     "random_day_rate": 0.9961,
+     "signal_rate": 0.9921
+    },
+    "predictions": 226,
+    "share_of_tenders_caught": 0.0268,
+    "tenders_caught": 75,
+    "tenders_in_scope": 2797,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 55,
+    "hit_ci": [
+     0.1224,
+     0.1984
+    ],
+    "hit_rate": 0.1567,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.24,
+     "lift": 1.13,
+     "lo": 1.04
+    },
+    "lift_random_days": {
+     "hi": 1.02,
+     "lift": 0.95,
+     "lo": 0.89
+    },
+    "median_lead_days": 28.0,
+    "org_level": {
+     "matched_org_rate": 0.7003,
+     "n": 351,
+     "random_day_rate": 0.8331,
+     "signal_rate": 0.7949
+    },
+    "predictions": 351,
+    "share_of_tenders_caught": 0.0161,
+    "tenders_caught": 45,
+    "tenders_in_scope": 2797,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 72,
+    "hit_ci": [
+     0.1798,
+     0.2698
+    ],
+    "hit_rate": 0.2215,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.16,
+     "lift": 1.09,
+     "lo": 1.02
+    },
+    "lift_random_days": {
+     "hi": 1.01,
+     "lift": 0.96,
+     "lo": 0.91
+    },
+    "median_lead_days": 43.0,
+    "org_level": {
+     "matched_org_rate": 0.8135,
+     "n": 325,
+     "random_day_rate": 0.9253,
+     "signal_rate": 0.8862
+    },
+    "predictions": 325,
+    "share_of_tenders_caught": 0.0229,
+    "tenders_caught": 64,
+    "tenders_in_scope": 2797,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 73,
+    "hit_ci": [
+     0.2184,
+     0.3229
+    ],
+    "hit_rate": 0.2674,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.16,
+     "lift": 1.11,
+     "lo": 1.05
+    },
+    "lift_random_days": {
+     "hi": 1.04,
+     "lift": 1.01,
+     "lo": 0.98
+    },
+    "median_lead_days": 50.0,
+    "org_level": {
+     "matched_org_rate": 0.8799,
+     "n": 273,
+     "random_day_rate": 0.9656,
+     "signal_rate": 0.9744
+    },
+    "predictions": 273,
+    "share_of_tenders_caught": 0.0257,
+    "tenders_caught": 72,
+    "tenders_in_scope": 2797,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: the code is not in tenders before the signal (103 of 178 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 0.96 (95% interval 0.91 to 1.01) over a baseline of 93%; need 1.5 with the lower end above 1.2)",
+  "fails: signal really ahead of the tender (47% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%))"
+ ],
+ "window_days": [
+  0,
+  180
+ ]
+}

@@ -1,0 +1,780 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": null,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": null,
+  "lift_vs_random_days": null,
+  "matched_orgs_same_days": null,
+  "matched_orgs_used": 0,
+  "random_draws_per_signal": 0,
+  "same_orgs_random_days": null,
+  "same_orgs_window_before": null,
+  "signals_compared": 0
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "only matched tenders exist for this source: no baseline",
+   "ok": false
+  },
+  {
+   "check": "enough signals",
+   "detail": "36844 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "1.6%, 95% interval 1.5% to 1.8% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "5 of 868 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: no baseline could be computed (organisations not found in the corpus, no complete tender list, or a window so long that no random day lies outside the signal's own window)",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "44346 of 44346 dates are estimates; scored 1 days later, the latest day they can have become public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0.5% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 64.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-02-15: before 2.0% (527 of 25897), after 0.7% (78 of 10947)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 339038,
+  "extra": {
+   "added": 12969,
+   "already_in_corpus": 0,
+   "complete": false,
+   "file": "lab/corpus_extra/w4pe-fr-boamp-place.jsonl",
+   "from": "2022-01-02",
+   "tenders": 12969,
+   "to": "2026-11-28"
+  },
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-28"
+ },
+ "coverage": {
+  "caught": 86,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 61
+  },
+  "missed": 17477,
+  "period": [
+   "2022-02-22",
+   "2026-11-28"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FRA"
+   ]
+  },
+  "share_caught": 0.0049,
+  "tenders_in_scope": 17563
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2022-02-22",
+   "happened": "no matching tender in the corpus by 2023-02-22",
+   "identifier": "APPROCH19702",
+   "organisation": "Ministère des Armées",
+   "url": "https://projets-achats.marches-publics.gouv.fr/project/19702",
+   "what": "BRETIGNY(91) - Construction du mess J Roy"
+  },
+  {
+   "date": "2023-02-22",
+   "happened": "no matching tender in the corpus by 2024-02-22",
+   "identifier": "APPROCH32098",
+   "organisation": "VILLE DE PARIS",
+   "url": "https://projets-achats.marches-publics.gouv.fr/project/32098",
+   "what": "Equipements de protection individuelle (têtes, yeux, oreilles, corps) "
+  },
+  {
+   "date": "2025-02-12",
+   "happened": "no matching tender in the corpus by 2026-02-12",
+   "identifier": "APPROCH47599",
+   "organisation": "Ministère des Armées",
+   "url": "https://projets-achats.marches-publics.gouv.fr/project/47599",
+   "what": "Nettoyage du service de la restauration et prestations annexes au profit des établissements du Service de Santé des Armées (SSA)"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824757-2026",
+   "tender": "Déconstruction et construction d'un bâtiment pour le regroupement fonctionnel des entités CSUT - ISA et DCAS sur le campus de l'ISAE-SUPAERO",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824757-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825816-2026",
+   "tender": "CONTRAT D'ENTRETIEN ET DE MAINTENANCE DES INSTALLATIONS DE CHAUFFAGE INDIVIDUEL, D'EAU CHAUDE SANITAIRE INDIVIDUELLE, DE CONDUITS DE FUMEES ET DE VENTILATION DU PATRIMOINE DE LA DIRECTION AUVERGNE RHONE ALPES DE CDC HABITAT",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825816-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826032-2026",
+   "tender": "25N0600 - Mission de conseil et d'assistance juridique pour les procédures d'urbanisme de la Métropole Nice Côte d'Azur",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826032-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Ministères santé, travail et sport",
+    "date": "2022-05-05",
+    "days_after_signal": 64,
+    "in_viran_dataset": false,
+    "notice": "boamp:22-63211",
+    "tender": "MISE A DISPOSITION DE SALLES EQUIPEES POUR L'ORGANISATION DES ÉPREUVES ORALES DES CONCOURS INTERNES, EXTERNES ET TROISIEME CONCOURS DU CORPS DES INSPECTEURS DU TRAVAIL - SESSION 2022",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:22-63211"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a planned purchase appears on APProch, expect a BOAMP call for tenders quoting the PLACE consultation number that the APProch record links to, within 365 days. Window closes 2023-03-02.",
+   "saw": {
+    "date": "2022-03-02",
+    "identifier": "PLACE2007895",
+    "organisation": "Ministères sociaux (santé, travail, jeunesse et sports) / Ministère des Affaires sociales",
+    "url": "https://projets-achats.marches-publics.gouv.fr/project/24632",
+    "what": "Mise à disposition de salles équipées pour l’organisation des épreuves orales des concours d’accès aux corps des inspecteurs du travail par le ministère du travail, de l’emploi et"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "SGAMI Sud-Ouest",
+    "date": "2022-12-19",
+    "days_after_signal": 25,
+    "in_viran_dataset": false,
+    "notice": "boamp:22-167477",
+    "tender": "2022-71-TX Marché de travaux d'extension du commissariat de police de Cenon par la construction de bâtiments modulaires 2D ou 3D",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:22-167477"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a planned purchase appears on APProch, expect a BOAMP call for tenders quoting the PLACE consultation number that the APProch record links to, within 365 days. Window closes 2023-11-24.",
+   "saw": {
+    "date": "2022-11-24",
+    "identifier": "PLACE2137892",
+    "organisation": "Ministère de l'Intérieur",
+    "url": "https://projets-achats.marches-publics.gouv.fr/project/30091",
+    "what": "Extension du Commissariat de police de Cenon par la construction de modulaires 2D et 3D"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "DIR INTERREGIONALE SCES PENITENTIAIRES",
+    "date": "2023-09-20",
+    "days_after_signal": 238,
+    "in_viran_dataset": false,
+    "notice": "boamp:23-129770",
+    "tender": "Accord-cadre pour la fourniture et livraison des repas à la Maison d'Arrêt de SAINT-BRIEUC",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:23-129770"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a planned purchase appears on APProch, expect a BOAMP call for tenders quoting the PLACE consultation number that the APProch record links to, within 365 days. Window closes 2024-01-25.",
+   "saw": {
+    "date": "2023-01-25",
+    "identifier": "PLACE2377232",
+    "organisation": "Ministère de la Justice",
+    "url": "https://projets-achats.marches-publics.gouv.fr/project/31048",
+    "what": "SAINT-BRIEUC MA - Fourniture et livraison des repas en détention"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "DREAL de Corse",
+    "date": "2023-06-23",
+    "days_after_signal": 138,
+    "in_viran_dataset": false,
+    "notice": "boamp:23-86372",
+    "tender": "Mission d'animation des Plans Nationaux d'Actions (PNA) ou de leur déclinaison régionale",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:23-86372"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a planned purchase appears on APProch, expect a BOAMP call for tenders quoting the PLACE consultation number that the APProch record links to, within 365 days. Window closes 2024-02-05.",
+   "saw": {
+    "date": "2023-02-05",
+    "identifier": "PLACE2325414",
+    "organisation": "Ministère de la Transition écologique et solidaire - Ministère de la Cohésion des Territoires",
+    "url": "https://projets-achats.marches-publics.gouv.fr/project/31459",
+    "what": "Mission d'animation de déclinaisons régionales des plans nationaux d'actions (PNA)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "SGAMI EST",
+    "date": "2025-10-21",
+    "days_after_signal": 12,
+    "in_viran_dataset": false,
+    "notice": "boamp:25-117172",
+    "tender": "La consultation a pour objet le remplacement d’une chaudière et mise en conformité d’une chaufferie à l’Escadron de Gendarmerie Mobile à DECIZE (58).",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:25-117172"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a planned purchase appears on APProch, expect a BOAMP call for tenders quoting the PLACE consultation number that the APProch record links to, within 365 days. Window closes 2026-10-09.",
+   "saw": {
+    "date": "2025-10-09",
+    "identifier": "PLACE2872692",
+    "organisation": "Ministère de l'Intérieur",
+    "url": "https://projets-achats.marches-publics.gouv.fr/project/59419",
+    "what": "Remplacement chaudière à l'EGM DECIZE (58)"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 605,
+  "ci95": [
+   0.0152,
+   0.0178
+  ],
+  "of": 36844,
+  "rate": 0.0164
+ },
+ "id": "fr-plan-approch-projects",
+ "idea": "When a ministry lists a planned purchase on APProch, the call for tenders follows on the State platform PLACE, and the APProch record itself later links to it.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 35,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 144,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 189,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 136,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 101,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 64.0,
+  "n": 605,
+  "p10": 12.4,
+  "p25": 25.0,
+  "p75": 138.0,
+  "p90": 240.4,
+  "share_30_days_or_more": 0.712,
+  "share_90_days_or_more": 0.397
+ },
+ "leakage": {
+  "hits_within_7_days": 29,
+  "identifier_in_a_call_on_or_before_signal": 5,
+  "identifier_in_a_notice_on_or_before_signal": 5,
+  "identifier_only_in_awards_or_prior_notices": 5,
+  "identifier_seen_in_a_call": 868,
+  "identifier_seen_in_any_notice": 873,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 0,
+   "rate": null,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.048,
+  "share_not_ahead": 0.005,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 44346,
+  "signals_with_any_linked_tender": 868,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 5,
+  "tender_on_or_before_signal_only": 4
+ },
+ "organisations": {
+  "by_exact_name": 118,
+  "by_key_words": 23,
+  "by_name_inside_name": 31,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "Préfecture dela région Auvergne-Rhône-Alpes - SGAR - PFRA"
+    ],
+    "org": "PFRA - Auvergne-Rhône-Alpes"
+   },
+   {
+    "matched": [
+     "PREFECTURE DE LA REGION PROVENCE-ALPES-¨CÔTE D&#039;AZUR - SGAR - PFRA",
+     "PREFECTURE DE LA REGION PROVENCE-ALPES-¨CÔTE D'AZUR - SGAR - PFRA",
+     "PREFECTURE DE LA REGION PROVENCE-ALPES-CÔTE DAZUR - SGAR - PFRA"
+    ],
+    "org": "PFRA - Provence-Alpes Côte d'Azur"
+   },
+   {
+    "matched": [
+     "Secrétariat Général aux Affaires de Corse - PFRA"
+    ],
+    "org": "PFRA - Corse"
+   },
+   {
+    "matched": [
+     "GROUPEMENT DE COOPERATION SANITAIRE GROUPEMENT REGIONAL D'ACHATS MULTI SEGMENTS  - GCS GRAM"
+    ],
+    "org": "GROUPEMENT DE COOPERATION SANITAIRE ACHATS DU CENTRE"
+   },
+   {
+    "matched": [
+     "agence Départementale d''ingénierie pour les Collectivités de l''aisne",
+     "agence Departementale D''Ingenierie Pour Les Collectivites De L''Aisne (Adica)",
+     "Tisséo Ingénierie, agissant au nom et pour le compte de Tisséo Collectivités"
+    ],
+    "org": "SM D'INGENIERIE POUR LES COLLECTIVITES ET TERRITOIRES INNOVANTS DES ALPES-MEDITERRANEE"
+   },
+   {
+    "matched": [
+     "CTRE hospital. rég. universit. Guadeloupe"
+    ],
+    "org": "CTRE HOSPITAL REGION UNIVERSIT GUADELOUP"
+   },
+   {
+    "matched": [
+     "commune d'ermont"
+    ],
+    "org": "COMMUNE DE ERMONT"
+   },
+   {
+    "matched": [
+     "groupement de commandes constitué entre la Communauté d'Agglomération de Haguenau (CAH) - 84, route de Strasbourg - B.P. 50244 - 67504 HAGUENAU (coordonnateur) et les Communes de Berstheim, Bilwisheim, Bitschhoffen, Donnenheim, Hochstett, Krautwiller, Olwisheim, Rottelsheim, Wahlenheim, Batzendorf, Bernolsheim, Engwiller, Huttendorf, Kindwiller, Kriegsheim, Mittelschaeffolsheim, Morschwiller, Nied",
+     "groupement de commandes constitué entre la Communauté d'Agglomération de Haguenau (CAH) - 84, route de Strasbourg - B.P. 50244 - 67504 HAGUENAU (coordonnateur) et les Communes de Bischwiller, Brumath, Haguenau, Kaltenhouse et Olwisheim.",
+     "groupement de commandes constitué entre la Communauté d'Agglomération de Haguenau (CAH) - 84, route de Strasbourg - B.P. 50244 - 67504 HAGUENAU (coordonnateur) et les communes de Haguenau et Schweighouse-sur-Moder, la SPL.AJEF (Accueil du Jeune Enfant et de la Famille, crèche La Maison de l'Enfance et crèche La Courte Échelle) et l'association Horizons Jeunes de Brumath."
+    ],
+    "org": "COMMUNE DE STRASBOURG"
+   }
+  ],
+  "not_found_examples": [
+   "Ministères de l'Économie, des Finances et de la Relance",
+   "PFRA - Centre Val-de-Loire",
+   "PFRA - Grand Est",
+   "PFRA - Bretagne",
+   "PFRA - Bourgogne Franche-Comté",
+   "PFRA - Martinique",
+   "CTRE COOP INTERNAT RECHERCHE AGRO DEV",
+   "COMMUNE DE CRECY COUVE",
+   "AGENCE NATIONALE POUR LA GARANTIE DES DROITS DES MINEURS",
+   "PFRA - Ile de France",
+   "COMMUNE DE ALENCON",
+   "OFFICE PUB AMENAGEMENT CONSTRUCTION",
+   "CONSEIL NATIONAL DES ACTIVITES PRIVEES DE SECURITE",
+   "EHPAD PUBLIC DE MORNANT",
+   "GROUPEMENT EUROPEEN DE COOPERATION TERRITORIALE - Hôpital de Cerdagne"
+  ],
+  "not_found_in_corpus": 32,
+  "organisations": 204,
+  "resolved": 172
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 78,
+   "hit_ci": [
+    0.0057,
+    0.0089
+   ],
+   "hit_rate": 0.0071,
+   "lift_random_days": null,
+   "median_lead_days": 60.5,
+   "predictions": 10947
+  },
+  "before": {
+   "came_true": 527,
+   "hit_ci": [
+    0.0187,
+    0.0221
+   ],
+   "hit_rate": 0.0203,
+   "lift_random_days": null,
+   "median_lead_days": 65.0,
+   "predictions": 25897
+  },
+  "cut_date": "2025-02-15",
+  "holds": false,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a planned purchase appears on APProch, expect a BOAMP call for tenders quoting the PLACE consultation number that the APProch record links to, within 365 days.",
+ "signal_file": "lab/signals/fr-plan-approch-projects.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 44346,
+  "estimated_dates_scored_days_later": 1,
+  "first": "2022-02-22",
+  "in_file": 44346,
+  "last": "2026-11-29",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every project the endpoint returns on 28 Nov 2026, all statuses except drafts (active, current, closed, cancelled): 44346 projects of 204 buying entities, created 2022-01 to 2026-11. Event id = the PLACE consultation number the record links to (PLACE+number), or APPROCH+project number when the record has no link.",
+  "scoreable": 36844,
+  "usable": 44346
+ },
+ "source": {
+  "date_late_by_days": 1,
+  "date_late_why": "creation and first publication differ by at most one day for 99.6% of the 4,167 records where both are recorded",
+  "how_dated": "createdAt of the project record. Check: of 4,167 projects created since the site began to record firstPublicationDate (10 Oct 2025), 99.6% were first published within one day of creation.",
+  "name": "APProch, the French State's planned-purchases site (public GraphQL endpoint, no key)",
+  "url": "https://projets-achats.marches-publics.gouv.fr/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "France: planned purchases of the State on APProch (projets-achats.marches-publics.gouv.fr)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 437,
+    "hit_ci": [
+     0.0091,
+     0.011
+    ],
+    "hit_rate": 0.01,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 31.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 43615,
+    "share_of_tenders_caught": 0.0028,
+    "tenders_caught": 50,
+    "tenders_in_scope": 17563,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 568,
+    "hit_ci": [
+     0.0122,
+     0.0144
+    ],
+    "hit_rate": 0.0132,
+    "label": "cautious",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 45.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 42934,
+    "share_of_tenders_caught": 0.0043,
+    "tenders_caught": 75,
+    "tenders_in_scope": 17563,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 608,
+    "hit_ci": [
+     0.014,
+     0.0164
+    ],
+    "hit_rate": 0.0151,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 59.5,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 40194,
+    "share_of_tenders_caught": 0.0047,
+    "tenders_caught": 83,
+    "tenders_in_scope": 17563,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 605,
+    "hit_ci": [
+     0.0152,
+     0.0178
+    ],
+    "hit_rate": 0.0164,
+    "label": "balanced",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 64.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 36844,
+    "share_of_tenders_caught": 0.0049,
+    "tenders_caught": 86,
+    "tenders_in_scope": 17563,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 627,
+    "hit_ci": [
+     0.0164,
+     0.0192
+    ],
+    "hit_rate": 0.0177,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 80.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 35364,
+    "share_of_tenders_caught": 0.0054,
+    "tenders_caught": 94,
+    "tenders_in_scope": 17563,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 609,
+    "hit_ci": [
+     0.0246,
+     0.0288
+    ],
+    "hit_rate": 0.0266,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 89.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 22904,
+    "share_of_tenders_caught": 0.0056,
+    "tenders_caught": 99,
+    "tenders_in_scope": 17563,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 535,
+    "hit_ci": [
+     0.0307,
+     0.0362
+    ],
+    "hit_rate": 0.0333,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 97.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 16057,
+    "share_of_tenders_caught": 0.0058,
+    "tenders_caught": 101,
+    "tenders_in_scope": 17563,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 568,
+    "hit_ci": [
+     0.0122,
+     0.0144
+    ],
+    "hit_rate": 0.0132,
+    "label": "cautious",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 45.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 42934,
+    "share_of_tenders_caught": 0.0043,
+    "tenders_caught": 75,
+    "tenders_in_scope": 17563,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 605,
+    "hit_ci": [
+     0.0152,
+     0.0178
+    ],
+    "hit_rate": 0.0164,
+    "label": "balanced",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 64.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 36844,
+    "share_of_tenders_caught": 0.0049,
+    "tenders_caught": 86,
+    "tenders_in_scope": 17563,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 609,
+    "hit_ci": [
+     0.0246,
+     0.0288
+    ],
+    "hit_rate": 0.0266,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 89.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 22904,
+    "share_of_tenders_caught": 0.0056,
+    "tenders_caught": 99,
+    "tenders_in_scope": 17563,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: complete tender list (only matched tenders exist for this source: no baseline)",
+  "fails: hit rate (1.6%, 95% interval 1.5% to 1.8% (lower end must reach 10%))",
+  "fails: holds after the cut date (cut 2025-02-15: before 2.0% (527 of 25897), after 0.7% (78 of 10947))"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

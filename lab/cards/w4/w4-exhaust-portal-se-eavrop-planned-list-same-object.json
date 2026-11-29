@@ -1,0 +1,803 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.3577,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 14.52,
+   "lift": 10.08,
+   "lo": 7.0
+  },
+  "lift_vs_random_days": {
+   "hi": 6.86,
+   "lift": 5.25,
+   "lo": 4.02
+  },
+  "matched_orgs_same_days": 0.0349,
+  "matched_orgs_used": 209,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.0676,
+  "same_orgs_window_before": 0.0583,
+  "signals_compared": 836
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "only signals already matched to a tender: no hit rate can be computed",
+   "ok": false
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "836 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "36%, 95% interval 33% to 39% (lower end must reach 10%); not a hit rate, the list holds only signals someone already matched",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 5.25 (95% interval 4.02 to 6.86) over a baseline of 6.8%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 10.08 (95% interval 7.00 to 14.52) over a baseline of 3.5%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 83.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-02-11: before 36% (234 of 657), after 36% (65 of 179)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 69509,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 549,
+  "in_viran_dataset": {
+   "caught": 19,
+   "tenders_in_scope": 217
+  },
+  "missed": 7338,
+  "period": [
+   "2013-11-05",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "SWE"
+   ]
+  },
+  "share_caught": 0.0696,
+  "tenders_in_scope": 7887
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-01-22",
+   "happened": "no matching tender in the corpus by 2022-01-22",
+   "identifier": "EAV-56626",
+   "organisation": "Säffle kommun",
+   "url": "https://web.archive.org/web/20210122120324/https://www.e-avrop.com/saffle/e-Upphandling/planedComing.aspx",
+   "what": "Arbetskläder Gymnasie yrkes | planned: Quarter 1 2021"
+  },
+  {
+   "date": "2022-12-09",
+   "happened": "no matching tender in the corpus by 2023-12-09",
+   "identifier": "EAV-75787",
+   "organisation": "Färgelanda kommun",
+   "url": "https://web.archive.org/web/20221209095832/https://www.e-avrop.com/fargelanda/e-Upphandling/planedComing.aspx",
+   "what": "Hantverkstjänster Ventilation | planned: Quarter 3 2022"
+  },
+  {
+   "date": "2024-11-19",
+   "happened": "no matching tender in the corpus by 2025-11-19",
+   "identifier": "EAV-105964",
+   "organisation": "Arvidsjaur kommun",
+   "url": "https://web.archive.org/web/20241119095037/https://www.e-avrop.com/arvidsjaur/e-Upphandling/planedComing.aspx",
+   "what": "Snöröjning | planned: Quarter 1 2025"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825287-2026",
+   "tender": "Slamsugning och spolning av ledningsnät",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825287-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826349-2026",
+   "tender": "Dehydreringsutrustning",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826349-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826818-2026",
+   "tender": "Mejeri",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826818-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "SKELLEFTEÅ KOMMUN",
+    "date": "2021-08-10",
+    "days_after_signal": 163,
+    "in_viran_dataset": false,
+    "notice": "ted:406391-2021",
+    "tender": "Gas och gasol",
+    "url": "https://ted.europa.eu/en/notice/-/detail/406391-2021"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Swedish buyer lists a planned procurement on its e-Avrop page, expect its call for competition whose title or description contains the two rarest words of the listed title within 365 days of the first archived sighting. Window closes 2022-02-28.",
+   "saw": {
+    "date": "2021-02-28",
+    "identifier": "EAV-61155",
+    "organisation": "Skellefteå kommun",
+    "url": "https://web.archive.org/web/20210228064756/https://www.e-avrop.com/skelleftea/e-Upphandling/planedComing.aspx",
+    "what": "Gas och gasol | planned: Quarter 3 2021"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "EKERÖ KOMMUN",
+    "date": "2021-12-13",
+    "days_after_signal": 83,
+    "in_viran_dataset": false,
+    "notice": "ted:634797-2021",
+    "tender": "Livsmedel - Kolonialvaror",
+    "url": "https://ted.europa.eu/en/notice/-/detail/634797-2021"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Swedish buyer lists a planned procurement on its e-Avrop page, expect its call for competition whose title or description contains the two rarest words of the listed title within 365 days of the first archived sighting. Window closes 2022-09-21.",
+   "saw": {
+    "date": "2021-09-21",
+    "identifier": "EAV-49362",
+    "organisation": "Ekerö kommun",
+    "url": "https://web.archive.org/web/20210921030836/https://www.e-avrop.com/ekero/e-Upphandling/planedComing.aspx",
+    "what": "Livsmedel - Kolonialvaror | planned: Quarter 4 2021"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Upphandlingscenter Falun Borlänge-regionen",
+    "date": "2025-08-26",
+    "days_after_signal": 251,
+    "in_viran_dataset": false,
+    "notice": "ted:554484-2025",
+    "tender": "Drivmedel stationstankning - Bemannad station",
+    "url": "https://ted.europa.eu/en/notice/-/detail/554484-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Swedish buyer lists a planned procurement on its e-Avrop page, expect its call for competition whose title or description contains the two rarest words of the listed title within 365 days of the first archived sighting. Window closes 2025-12-18.",
+   "saw": {
+    "date": "2024-12-18",
+    "identifier": "EAV-94072",
+    "organisation": "Borlänge kommun",
+    "url": "https://web.archive.org/web/20241218140132/https://www.e-avrop.com/borlange/e-Upphandling/planedComing.aspx",
+    "what": "Drivmedel stationstankning - Bemannad station | planned: Quarter 2 2025"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Region Värmland",
+    "date": "2025-02-25",
+    "days_after_signal": 14,
+    "in_viran_dataset": false,
+    "notice": "ted:124200-2025",
+    "tender": "SKYLTAR, MONITORER och STYRSYSTEM till hållplatser, bussterminaler, resecentrum och andra intressepunkter för allmänna kollektivtrafiken",
+    "url": "https://ted.europa.eu/en/notice/-/detail/124200-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Swedish buyer lists a planned procurement on its e-Avrop page, expect its call for competition whose title or description contains the two rarest words of the listed title within 365 days of the first archived sighting. Window closes 2026-02-11.",
+   "saw": {
+    "date": "2025-02-11",
+    "identifier": "EAV-101206",
+    "organisation": "Region Värmland",
+    "url": "https://web.archive.org/web/20250211113132/https://www.e-avrop.com/liv/e-Upphandling/planedComing.aspx",
+    "what": "SKYLTAR, MONITORER och STYRSYSTEM till hållplatser, bussterminaler, resecentrum och andra intressepunkter för allmänna kollektivtrafiken | planned: Quarter 3 2025"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Skellefteå kommun",
+    "date": "2025-08-19",
+    "days_after_signal": 37,
+    "in_viran_dataset": false,
+    "notice": "ted:539401-2025",
+    "tender": "En (1) lastbil treaxlig TK 210",
+    "url": "https://ted.europa.eu/en/notice/-/detail/539401-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Swedish buyer lists a planned procurement on its e-Avrop page, expect its call for competition whose title or description contains the two rarest words of the listed title within 365 days of the first archived sighting. Window closes 2026-07-13.",
+   "saw": {
+    "date": "2025-07-13",
+    "identifier": "EAV-115787",
+    "organisation": "Skellefteå kommun",
+    "url": "https://web.archive.org/web/20250713171713/https://www.e-avrop.com/skelleftea/e-Upphandling/planedComing.aspx",
+    "what": "En (1) lastbil treaxlig TK 210 | planned: Quarter 3 2025"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 299,
+  "ci95": [
+   0.3259,
+   0.3907
+  ],
+  "of": 836,
+  "rate": 0.3577
+ },
+ "id": "w4-exhaust-portal-se-eavrop-planned-list-same-object",
+ "idea": "Swedish buyers that use e-Avrop can list procurements in the planning stage on a public page, with a planned year or quarter. These are not TED prior notices. The call for the same thing follows.",
+ "join": "org",
+ "lead_days": {
+  "all_links_median": 88.5,
+  "histogram": [
+   {
+    "from": 0,
+    "n": 15,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 51,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 99,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 74,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 60,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 83.0,
+  "n": 299,
+  "p10": 14.0,
+  "p25": 37.0,
+  "p75": 163.5,
+  "p90": 251.2,
+  "share_30_days_or_more": 0.786,
+  "share_90_days_or_more": 0.462
+ },
+ "leakage": {
+  "hits_within_7_days": 13,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 686,
+   "rate": 0.0583,
+   "with_matching_tender": 40
+  },
+  "share_hits_within_7_days": 0.043,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 1431,
+  "signals_with_any_linked_tender": 418,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 71,
+  "by_key_words": 1,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "Upphandlingsenheten Mora, Orsa och Älvdalen"
+    ],
+    "org": "Upphandlingsenheten Mora, Orsa, Älvdalen"
+   }
+  ],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 72,
+  "resolved": 72
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 65,
+   "hit_ci": [
+    0.2962,
+    0.4358
+   ],
+   "hit_rate": 0.3631,
+   "lift_random_days": {
+    "hi": 12.77,
+    "lift": 6.73,
+    "lo": 3.54
+   },
+   "median_lead_days": 84.0,
+   "predictions": 179
+  },
+  "before": {
+   "came_true": 234,
+   "hit_ci": [
+    0.3205,
+    0.3935
+   ],
+   "hit_rate": 0.3562,
+   "lift_random_days": {
+    "hi": 6.57,
+    "lift": 4.91,
+    "lo": 3.67
+   },
+   "median_lead_days": 82.5,
+   "predictions": 657
+  },
+  "cut_date": "2025-02-11",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Swedish buyer lists a planned procurement on its e-Avrop page, expect its call for competition whose title or description contains the two rarest words of the listed title within 365 days of the first archived sighting.",
+ "signal_file": "lab/signals/w4-exhaust-portal-se-eavrop-planned-list-same-object.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": false,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": 0,
+  "first": "2013-11-05",
+  "in_file": 1431,
+  "last": "2026-11-05",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "1431 distinct items seen in 544 archived captures of e-Avrop planned-procurement pages, 2019-2026. NOT complete: the page shows 15 items per page and only the first page is archived; captures are irregular; the portal gives no publication date and keeps no history. Hits and non-hits are all kept. 844 titles give two words. Check against the live list fetched on 2026-11-28 (639 items, 65 organisations): 502 of the 639 live items are in no archived capture, so the archive list misses most items.",
+  "scoreable": 836,
+  "usable": 1431
+ },
+ "source": {
+  "date_late_by_days": 0,
+  "how_dated": "date of the first archived capture that shows the item (the item was public on that day or earlier)",
+  "name": "e-Avrop 'Planerade upphandlingar' pages (planedComing.aspx), copies in the Wayback Machine",
+  "url": "https://www.e-avrop.com/e-Upphandling/planedComing.aspx"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Sweden: planned procurements on e-Avrop buyer pages (archived copies), same object",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 207,
+    "hit_ci": [
+     0.1732,
+     0.2211
+    ],
+    "hit_rate": 0.196,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 25.07,
+     "lift": 14.72,
+     "lo": 8.64
+    },
+    "lift_random_days": {
+     "hi": 10.14,
+     "lift": 6.97,
+     "lo": 4.79
+    },
+    "median_lead_days": 38.0,
+    "org_level": {
+     "matched_org_rate": 0.0129,
+     "n": 1056,
+     "random_day_rate": 0.0277,
+     "signal_rate": 0.196
+    },
+    "predictions": 1056,
+    "share_of_tenders_caught": 0.0308,
+    "tenders_caught": 243,
+    "tenders_in_scope": 7887,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 296,
+    "hit_ci": [
+     0.2575,
+     0.3122
+    ],
+    "hit_rate": 0.2841,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 18.84,
+     "lift": 12.51,
+     "lo": 8.31
+    },
+    "lift_random_days": {
+     "hi": 9.66,
+     "lift": 7.07,
+     "lo": 5.18
+    },
+    "median_lead_days": 62.0,
+    "org_level": {
+     "matched_org_rate": 0.0223,
+     "n": 1042,
+     "random_day_rate": 0.0398,
+     "signal_rate": 0.2841
+    },
+    "predictions": 1042,
+    "share_of_tenders_caught": 0.051,
+    "tenders_caught": 402,
+    "tenders_in_scope": 7887,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 298,
+    "hit_ci": [
+     0.2971,
+     0.3579
+    ],
+    "hit_rate": 0.3268,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 15.73,
+     "lift": 10.78,
+     "lo": 7.38
+    },
+    "lift_random_days": {
+     "hi": 7.77,
+     "lift": 5.86,
+     "lo": 4.41
+    },
+    "median_lead_days": 71.0,
+    "org_level": {
+     "matched_org_rate": 0.0298,
+     "n": 912,
+     "random_day_rate": 0.0553,
+     "signal_rate": 0.3268
+    },
+    "predictions": 912,
+    "share_of_tenders_caught": 0.0623,
+    "tenders_caught": 491,
+    "tenders_in_scope": 7887,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 299,
+    "hit_ci": [
+     0.3259,
+     0.3907
+    ],
+    "hit_rate": 0.3577,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 14.52,
+     "lift": 10.08,
+     "lo": 7.0
+    },
+    "lift_random_days": {
+     "hi": 6.86,
+     "lift": 5.25,
+     "lo": 4.02
+    },
+    "median_lead_days": 83.0,
+    "org_level": {
+     "matched_org_rate": 0.0349,
+     "n": 836,
+     "random_day_rate": 0.0676,
+     "signal_rate": 0.3577
+    },
+    "predictions": 836,
+    "share_of_tenders_caught": 0.0696,
+    "tenders_caught": 549,
+    "tenders_in_scope": 7887,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 266,
+    "hit_ci": [
+     0.3243,
+     0.3931
+    ],
+    "hit_rate": 0.358,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 11.15,
+     "lift": 7.91,
+     "lo": 5.61
+    },
+    "lift_random_days": {
+     "hi": 5.78,
+     "lift": 4.45,
+     "lo": 3.43
+    },
+    "median_lead_days": 86.0,
+    "org_level": {
+     "matched_org_rate": 0.0447,
+     "n": 743,
+     "random_day_rate": 0.08,
+     "signal_rate": 0.358
+    },
+    "predictions": 743,
+    "share_of_tenders_caught": 0.0713,
+    "tenders_caught": 562,
+    "tenders_in_scope": 7887,
+    "value": 452,
+    "window_days": [
+     0,
+     452
+    ]
+   },
+   {
+    "came_true": 257,
+    "hit_ci": [
+     0.3298,
+     0.4007
+    ],
+    "hit_rate": 0.3645,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 10.27,
+     "lift": 7.34,
+     "lo": 5.24
+    },
+    "lift_random_days": {
+     "hi": 5.16,
+     "lift": 4.01,
+     "lo": 3.11
+    },
+    "median_lead_days": 86.0,
+    "org_level": {
+     "matched_org_rate": 0.0491,
+     "n": 705,
+     "random_day_rate": 0.0905,
+     "signal_rate": 0.3645
+    },
+    "predictions": 705,
+    "share_of_tenders_caught": 0.074,
+    "tenders_caught": 584,
+    "tenders_in_scope": 7887,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 181,
+    "hit_ci": [
+     0.3265,
+     0.4114
+    ],
+    "hit_rate": 0.3679,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 7.83,
+     "lift": 5.52,
+     "lo": 3.89
+    },
+    "lift_random_days": {
+     "hi": 3.2,
+     "lift": 2.45,
+     "lo": 1.87
+    },
+    "median_lead_days": 92.0,
+    "org_level": {
+     "matched_org_rate": 0.0659,
+     "n": 350,
+     "random_day_rate": 0.1636,
+     "signal_rate": 0.4029
+    },
+    "predictions": 492,
+    "share_of_tenders_caught": 0.0818,
+    "tenders_caught": 645,
+    "tenders_in_scope": 7887,
+    "value": 810,
+    "window_days": [
+     0,
+     810
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 296,
+    "hit_ci": [
+     0.2575,
+     0.3122
+    ],
+    "hit_rate": 0.2841,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 18.84,
+     "lift": 12.51,
+     "lo": 8.31
+    },
+    "lift_random_days": {
+     "hi": 9.66,
+     "lift": 7.07,
+     "lo": 5.18
+    },
+    "median_lead_days": 62.0,
+    "org_level": {
+     "matched_org_rate": 0.0223,
+     "n": 1042,
+     "random_day_rate": 0.0398,
+     "signal_rate": 0.2841
+    },
+    "predictions": 1042,
+    "share_of_tenders_caught": 0.051,
+    "tenders_caught": 402,
+    "tenders_in_scope": 7887,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 299,
+    "hit_ci": [
+     0.3259,
+     0.3907
+    ],
+    "hit_rate": 0.3577,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 14.52,
+     "lift": 10.08,
+     "lo": 7.0
+    },
+    "lift_random_days": {
+     "hi": 6.86,
+     "lift": 5.25,
+     "lo": 4.02
+    },
+    "median_lead_days": 83.0,
+    "org_level": {
+     "matched_org_rate": 0.0349,
+     "n": 836,
+     "random_day_rate": 0.0676,
+     "signal_rate": 0.3577
+    },
+    "predictions": 836,
+    "share_of_tenders_caught": 0.0696,
+    "tenders_caught": 549,
+    "tenders_in_scope": 7887,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 257,
+    "hit_ci": [
+     0.3298,
+     0.4007
+    ],
+    "hit_rate": 0.3645,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 10.27,
+     "lift": 7.34,
+     "lo": 5.24
+    },
+    "lift_random_days": {
+     "hi": 5.16,
+     "lift": 4.01,
+     "lo": 3.11
+    },
+    "median_lead_days": 86.0,
+    "org_level": {
+     "matched_org_rate": 0.0491,
+     "n": 705,
+     "random_day_rate": 0.0905,
+     "signal_rate": 0.3645
+    },
+    "predictions": 705,
+    "share_of_tenders_caught": 0.074,
+    "tenders_caught": 584,
+    "tenders_in_scope": 7887,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the call"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: complete signal list (only signals already matched to a tender: no hit rate can be computed)",
+  "fails: hit rate (36%, 95% interval 33% to 39% (lower end must reach 10%); not a hit rate, the list holds only signals someone already matched)"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

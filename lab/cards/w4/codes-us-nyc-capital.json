@@ -1,0 +1,783 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.0,
+   "lift": 1.0,
+   "lo": 1.0
+  },
+  "lift_vs_random_days": {
+   "hi": 1.01,
+   "lift": 1.0,
+   "lo": 0.99
+  },
+  "matched_orgs_same_days": 1.0,
+  "matched_orgs_used": 5,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 1.0,
+  "same_orgs_window_before": 1.0,
+  "signals_compared": 176
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "1644 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "1.9%, 95% interval 1.3% to 2.7% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "11 of 75 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.00 (95% interval 0.99 to 1.01) over a baseline of 100%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "13% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": false
+  },
+  {
+   "check": "lead time",
+   "detail": "median 987.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2019-04-25: before 1.4% (19 of 1328), after 3.8% (12 of 316)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 15595,
+  "extra": {
+   "added": 15568,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4ca-us-nyc-capital.jsonl",
+   "from": "2015-01-02",
+   "tenders": 15568,
+   "to": "2026-11-27"
+  },
+  "from": "2015-01-02",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 47,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 1173,
+  "period": [
+   "2019-04-25",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "USA"
+   ]
+  },
+  "share_caught": 0.0385,
+  "tenders_in_scope": 1220
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2019-04-25",
+   "happened": "no matching tender in the corpus by 2024-04-23",
+   "identifier": "NYC-CP-HH112PJBO",
+   "organisation": "Design and Construction",
+   "url": "https://data.cityofnewyork.us/resource/wa2y-rh4b.json?project_id=HH112PJBO&pub_date=20190425",
+   "what": "PAMOJA - BOILER (SHELTERS FOR HOMELESS INDIVIDUALS)"
+  },
+  {
+   "date": "2019-04-25",
+   "happened": "no matching tender in the corpus by 2024-04-23",
+   "identifier": "NYC-CP-HWMWTCA8B",
+   "organisation": "Design and Construction",
+   "url": "https://data.cityofnewyork.us/resource/wa2y-rh4b.json?project_id=HWMWTCA8B&pub_date=20190425",
+   "what": "RECONSTRUCTION OF FULTON ST & ANCILLARY STREETSCAPE (PRIMARY STREET RECONSTRUCTION)"
+  },
+  {
+   "date": "2019-04-25",
+   "happened": "no matching tender in the corpus by 2024-04-23",
+   "identifier": "NYC-CP-HED559",
+   "organisation": "Design and Construction",
+   "url": "https://data.cityofnewyork.us/resource/wa2y-rh4b.json?project_id=HED-559&pub_date=20190425",
+   "what": "WM & SE WORK IN RECON. OF METROPOLITAN AV. (TRUNK AND DISTRIBUTION MAIN REPLACEMENT)"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-24",
+   "notice": "nyccr:20261117023",
+   "tender": "BCR Flood Forecasting",
+   "url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261117023"
+  },
+  {
+   "date": "2026-11-20",
+   "notice": "nyccr:20261116019",
+   "tender": "HWXPRATT - RECONSTRUCTION OF PRATT AVENUE RETAINING WALL, THE BRONX",
+   "url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261116019"
+  },
+  {
+   "date": "2026-11-13",
+   "notice": "nyccr:20261106026",
+   "tender": "FMC-ROLLUP DOOR-2027 - Installation and Repair of overhead roll up doors, Citywide",
+   "url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261106026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Design and Construction",
+    "date": "2022-01-06",
+    "days_after_signal": 987,
+    "in_viran_dataset": false,
+    "notice": "nyccr:20211230132",
+    "tender": "85021B0132 - SER200258 THE CONSTRUCTION OF STORM AND SANITARY SEWER AND APPURTENANCES IN WEST CASTOR PLACE",
+    "url": "https://a856-cityrecord.nyc.gov/RequestDetail/20211230132"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the NYC Capital Commitment Plan lists a project ID under the Department of Design and Construction or Environmental Protection, expect a City Record solicitation naming that ID within 1825 days. Window closes 2024-04-23.",
+   "saw": {
+    "date": "2019-04-25",
+    "identifier": "NYC-CP-SER200258",
+    "organisation": "Design and Construction",
+    "url": "https://data.cityofnewyork.us/resource/wa2y-rh4b.json?project_id=SER200258&pub_date=20190425",
+    "what": "Sanitary and Storm Sewer in West Castor Place between Alvers (REPLACEMENT OR AUGMENTATION OF EXISTING SYSTEMS)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Design and Construction",
+    "date": "2022-12-23",
+    "days_after_signal": 1338,
+    "in_viran_dataset": false,
+    "notice": "nyccr:20221216106",
+    "tender": "SANDBOMB: NYPD Bomb Squad Building",
+    "url": "https://a856-cityrecord.nyc.gov/RequestDetail/20221216106"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the NYC Capital Commitment Plan lists a project ID under the Department of Design and Construction or Environmental Protection, expect a City Record solicitation naming that ID within 1825 days. Window closes 2024-04-23.",
+   "saw": {
+    "date": "2019-04-25",
+    "identifier": "NYC-CP-SANDBOMB",
+    "organisation": "Design and Construction",
+    "url": "https://data.cityofnewyork.us/resource/wa2y-rh4b.json?project_id=SANDBOMB&pub_date=20190425",
+    "what": "Reconstruct Hurricane Sandy Damaged Bomb Sq bldg (POLICE FACILITIES)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Design and Construction",
+    "date": "2019-10-08",
+    "days_after_signal": 166,
+    "in_viran_dataset": false,
+    "notice": "nyccr:20191008044",
+    "tender": "PO002-116 (REBID)",
+    "url": "https://a856-cityrecord.nyc.gov/RequestDetail/20191008044"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the NYC Capital Commitment Plan lists a project ID under the Department of Design and Construction or Environmental Protection, expect a City Record solicitation naming that ID within 1825 days. Window closes 2024-04-23.",
+   "saw": {
+    "date": "2019-04-25",
+    "identifier": "NYC-CP-PO002116",
+    "organisation": "Design and Construction",
+    "url": "https://data.cityofnewyork.us/resource/wa2y-rh4b.json?project_id=PO002-116&pub_date=20190425",
+    "what": "NEW 116TH PCT (POLICE FACILITIES)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Environmental Protection",
+    "date": "2023-09-05",
+    "days_after_signal": 1594,
+    "in_viran_dataset": false,
+    "notice": "nyccr:20230804124",
+    "tender": "Bid Extension: 82623B0030-BEDC - CRO-534 West Branch Auxiliary Dam Slope Safety Improvements",
+    "url": "https://a856-cityrecord.nyc.gov/RequestDetail/20230804124"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the NYC Capital Commitment Plan lists a project ID under the Department of Design and Construction or Environmental Protection, expect a City Record solicitation naming that ID within 1825 days. Window closes 2024-04-23.",
+   "saw": {
+    "date": "2019-04-25",
+    "identifier": "NYC-CP-CRO534",
+    "organisation": "Environmental Protection",
+    "url": "https://data.cityofnewyork.us/resource/wa2y-rh4b.json?project_id=CRO-534&pub_date=20190425",
+    "what": "WEST BRANCH AUXILIARY DAM-CREEP REMEDIATION (WATER QUALITY PRESERVATION)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Environmental Protection",
+    "date": "2022-06-03",
+    "days_after_signal": 302,
+    "in_viran_dataset": false,
+    "notice": "nyccr:20220412119",
+    "tender": "Bid Extension: CAT-506 Preliminiary design, design and design services during contruction",
+    "url": "https://a856-cityrecord.nyc.gov/RequestDetail/20220412119"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the NYC Capital Commitment Plan lists a project ID under the Department of Design and Construction or Environmental Protection, expect a City Record solicitation naming that ID within 1825 days. Window closes 2026-08-04.",
+   "saw": {
+    "date": "2021-08-05",
+    "identifier": "NYC-CP-CAT506",
+    "organisation": "Environmental Protection",
+    "url": "https://data.cityofnewyork.us/resource/wa2y-rh4b.json?project_id=CAT-506&pub_date=20210805",
+    "what": "Watershed WRRFs RBC Replacement (WATER QUALITY PRESERVATION)"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 31,
+  "ci95": [
+   0.0133,
+   0.0266
+  ],
+  "of": 1644,
+  "rate": 0.0189
+ },
+ "id": "codes-us-nyc-capital",
+ "idea": "New York City publishes every capital project with an ID in its Capital Commitment Plan; two agencies put that ID in the title of the City Record solicitation.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 1,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 2,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 1,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 5,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 6,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 16,
+    "to": null
+   }
+  ],
+  "median": 987.0,
+  "n": 31,
+  "p10": 166.0,
+  "p25": 330.5,
+  "p75": 1353.5,
+  "p90": 1594.0,
+  "share_30_days_or_more": 0.968,
+  "share_90_days_or_more": 0.903
+ },
+ "leakage": {
+  "hits_within_7_days": 1,
+  "identifier_in_a_call_on_or_before_signal": 11,
+  "identifier_in_a_notice_on_or_before_signal": 11,
+  "identifier_only_in_awards_or_prior_notices": 0,
+  "identifier_seen_in_a_call": 75,
+  "identifier_seen_in_any_notice": 75,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 235,
+   "rate": 1.0,
+   "with_matching_tender": 235
+  },
+  "share_hits_within_7_days": 0.032,
+  "share_not_ahead": 0.133,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 75,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 11,
+  "tender_on_or_before_signal_only": 10
+ },
+ "organisations": {
+  "by_exact_name": 2,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 2,
+  "resolved": 2
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 12,
+   "hit_ci": [
+    0.0219,
+    0.0652
+   ],
+   "hit_rate": 0.038,
+   "lift_random_days": {
+    "hi": 1.01,
+    "lift": 1.0,
+    "lo": 0.99
+   },
+   "median_lead_days": 330.5,
+   "predictions": 316
+  },
+  "before": {
+   "came_true": 19,
+   "hit_ci": [
+    0.0092,
+    0.0222
+   ],
+   "hit_rate": 0.0143,
+   "lift_random_days": null,
+   "median_lead_days": 1266.0,
+   "predictions": 1328
+  },
+  "cut_date": "2019-04-25",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If the NYC Capital Commitment Plan lists a project ID under the Department of Design and Construction or Environmental Protection, expect a City Record solicitation naming that ID within 1825 days.",
+ "signal_file": "lab/signals/codes-us-nyc-capital.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2019-04-25",
+  "in_file": 1804,
+  "last": "2023-10-26",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every capital project ID managed by the Department of Design and Construction or the Department of Environmental Protection in any snapshot 2019-04-25 to 2026, dated by its first snapshot. Id = the project ID without punctuation, with the prefix NYC-CP-. The other agencies are left out because they do not put the ID in the notice title (1 match in 287 transport notices).",
+  "scoreable": 1644,
+  "usable": 1804
+ },
+ "source": {
+  "how_dated": "publication date of the first plan snapshot that lists the project ID; the first snapshot in the open dataset is 2019-04-25, so IDs first seen there may be older",
+  "name": "NYC OMB Capital Commitment Plan, Capital Project Detail Data (NYC Open Data wa2y-rh4b)",
+  "url": "https://data.cityofnewyork.us/City-Government/Capital-Commitment-Plan-Capital-Project-Detail-Data/wa2y-rh4b"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "New York City: capital project ID in the City Record solicitation",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 16,
+    "hit_ci": [
+     0.0055,
+     0.0144
+    ],
+    "hit_rate": 0.0089,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 178.5,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 1804,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1804,
+    "share_of_tenders_caught": 0.0131,
+    "tenders_caught": 16,
+    "tenders_in_scope": 1220,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 25,
+    "hit_ci": [
+     0.0094,
+     0.0204
+    ],
+    "hit_rate": 0.0139,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 258.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 1804,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1804,
+    "share_of_tenders_caught": 0.0205,
+    "tenders_caught": 25,
+    "tenders_in_scope": 1220,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 30,
+    "hit_ci": [
+     0.0118,
+     0.024
+    ],
+    "hit_rate": 0.0169,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 551.5,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 1700,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1780,
+    "share_of_tenders_caught": 0.027,
+    "tenders_caught": 33,
+    "tenders_in_scope": 1220,
+    "value": 1278,
+    "window_days": [
+     0,
+     1278
+    ]
+   },
+   {
+    "came_true": 31,
+    "hit_ci": [
+     0.0133,
+     0.0266
+    ],
+    "hit_rate": 0.0189,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "lift_random_days": {
+     "hi": 1.01,
+     "lift": 1.0,
+     "lo": 0.99
+    },
+    "median_lead_days": 987.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 176,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1644,
+    "share_of_tenders_caught": 0.0385,
+    "tenders_caught": 47,
+    "tenders_in_scope": 1220,
+    "value": 1825,
+    "window_days": [
+     0,
+     1825
+    ]
+   },
+   {
+    "came_true": 28,
+    "hit_ci": [
+     0.0125,
+     0.0259
+    ],
+    "hit_rate": 0.018,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "lift_random_days": {
+     "hi": 1.04,
+     "lift": 1.0,
+     "lo": 0.96
+    },
+    "median_lead_days": 1031.5,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 50,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1553,
+    "share_of_tenders_caught": 0.0393,
+    "tenders_caught": 48,
+    "tenders_in_scope": 1220,
+    "value": 2008,
+    "window_days": [
+     0,
+     2008
+    ]
+   },
+   {
+    "came_true": 32,
+    "hit_ci": [
+     0.0148,
+     0.0292
+    ],
+    "hit_rate": 0.0208,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "lift_random_days": null,
+    "median_lead_days": 1207.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 1539,
+    "share_of_tenders_caught": 0.0426,
+    "tenders_caught": 52,
+    "tenders_in_scope": 1220,
+    "value": 2190,
+    "window_days": [
+     0,
+     2190
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.0541,
+    "tenders_caught": 66,
+    "tenders_in_scope": 1220,
+    "value": 3285,
+    "window_days": [
+     0,
+     3285
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 25,
+    "hit_ci": [
+     0.0094,
+     0.0204
+    ],
+    "hit_rate": 0.0139,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 258.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 1804,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1804,
+    "share_of_tenders_caught": 0.0205,
+    "tenders_caught": 25,
+    "tenders_in_scope": 1220,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 31,
+    "hit_ci": [
+     0.0133,
+     0.0266
+    ],
+    "hit_rate": 0.0189,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "lift_random_days": {
+     "hi": 1.01,
+     "lift": 1.0,
+     "lo": 0.99
+    },
+    "median_lead_days": 987.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 176,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1644,
+    "share_of_tenders_caught": 0.0385,
+    "tenders_caught": 47,
+    "tenders_in_scope": 1220,
+    "value": 1825,
+    "window_days": [
+     0,
+     1825
+    ]
+   },
+   {
+    "came_true": 32,
+    "hit_ci": [
+     0.0148,
+     0.0292
+    ],
+    "hit_rate": 0.0208,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "lift_random_days": null,
+    "median_lead_days": 1207.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 1539,
+    "share_of_tenders_caught": 0.0426,
+    "tenders_caught": 52,
+    "tenders_in_scope": 1220,
+    "value": 2190,
+    "window_days": [
+     0,
+     2190
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: hit rate (1.9%, 95% interval 1.3% to 2.7% (lower end must reach 10%))",
+  "fails: the code is not in tenders before the signal (11 of 75 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.00 (95% interval 0.99 to 1.01) over a baseline of 100%; need 1.5 with the lower end above 1.2)",
+  "fails: signal really ahead of the tender (13% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%))"
+ ],
+ "window_days": [
+  0,
+  1825
+ ]
+}

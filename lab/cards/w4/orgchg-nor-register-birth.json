@@ -1,0 +1,763 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.7857,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.24,
+   "lift": 0.97,
+   "lo": 0.76
+  },
+  "lift_vs_random_days": {
+   "hi": 2.73,
+   "lift": 1.53,
+   "lo": 0.86
+  },
+  "matched_orgs_same_days": 0.8857,
+  "matched_orgs_used": 231,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.5,
+  "same_orgs_window_before": 0.4167,
+  "signals_compared": 14
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "21 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "86%, 95% interval 65% to 95% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.53 (95% interval 0.86 to 2.73) over a baseline of 50%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 0.97 (95% interval 0.76 to 1.24) over a baseline of 89%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 109.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-04-27: before 87% (13 of 15), after 83% (5 of 6); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 39472,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 446,
+  "in_viran_dataset": {
+   "caught": 7,
+   "tenders_in_scope": 136
+  },
+  "missed": 3109,
+  "period": [
+   "2021-01-07",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "NOR"
+   ]
+  },
+  "share_caught": 0.1255,
+  "tenders_in_scope": 3555
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-06-12",
+   "happened": "no matching tender in the corpus by 2023-06-12",
+   "identifier": "927150700",
+   "organisation": "VÅLER KOMMUNESKOGER KF",
+   "url": "https://data.brreg.no/enhetsregisteret/api/enheter/927150700",
+   "what": "New unit registered in Enhetsregisteret: legal form KF, institutional sector 1510, industry Avvirkning"
+  },
+  {
+   "date": "2021-11-23",
+   "happened": "no matching tender in the corpus by 2023-11-23",
+   "identifier": "928033821",
+   "organisation": "HEMIT HF",
+   "url": "https://data.brreg.no/enhetsregisteret/api/enheter/928033821",
+   "what": "New unit registered in Enhetsregisteret: legal form SÆR, institutional sector 6100, industry Somatiske sykehustjenester"
+  },
+  {
+   "date": "2023-08-22",
+   "happened": "no matching tender in the corpus by 2025-08-21",
+   "identifier": "831713062",
+   "organisation": "DRAMMEN HAVN FARVANNSFORVALTNING IKS",
+   "url": "https://data.brreg.no/enhetsregisteret/api/enheter/831713062",
+   "what": "New unit registered in Enhetsregisteret: legal form IKS, institutional sector 6500, industry Eiendomsforvaltning på oppdrag"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825965-2026",
+   "tender": "Workwear and protective equipment",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825965-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826440-2026",
+   "tender": "Framework agreement - Furniture for Kristiansand municipality - Main Tender (New notice)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826440-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826837-2026",
+   "tender": "Framework agreement for the procurement of consumables to the Laboratory.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826837-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Nye Troms fylkeskommune",
+    "date": "2023-11-22",
+    "days_after_signal": 396,
+    "in_viran_dataset": false,
+    "notice": "ted:710677-2023",
+    "tender": "Framework agreement for the procurement of real time columns and monitors.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/710677-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a public body or publicly owned company is newly registered in Enhetsregisteret, expect a call for tenders with that organisation as buyer within 730 days of the registration date. Window closes 2024-10-21.",
+   "saw": {
+    "date": "2022-10-22",
+    "identifier": "930068128",
+    "organisation": "TROMS FYLKESKOMMUNE",
+    "url": "https://data.brreg.no/enhetsregisteret/api/enheter/930068128",
+    "what": "New unit registered in Enhetsregisteret: legal form FYLK, institutional sector 6500, industry Generell offentlig administrasjon"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "TROMS OG FINNMARK FYLKESKOMMUNE",
+    "date": "2022-10-28",
+    "days_after_signal": 3,
+    "in_viran_dataset": false,
+    "notice": "ted:599550-2022",
+    "tender": "Contest for safety courses for sixth form colleges - Troms og Finnmark County - Department Troms",
+    "url": "https://ted.europa.eu/en/notice/-/detail/599550-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a public body or publicly owned company is newly registered in Enhetsregisteret, expect a call for tenders with that organisation as buyer within 730 days of the registration date. Window closes 2024-10-24.",
+   "saw": {
+    "date": "2022-10-25",
+    "identifier": "830090282",
+    "organisation": "FINNMARK FYLKESKOMMUNE",
+    "url": "https://data.brreg.no/enhetsregisteret/api/enheter/830090282",
+    "what": "New unit registered in Enhetsregisteret: legal form FYLK, institutional sector 6500, industry Generell offentlig administrasjon"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Akershus fylkeskommune",
+    "date": "2024-01-24",
+    "days_after_signal": 385,
+    "in_viran_dataset": true,
+    "notice": "v:doffin:NO:2024-101076",
+    "tender": "Kontrakt 32-2024-02 Akershus: Forsterkning og asfaltering",
+    "url": "https://doffin.no/en/Notice/Details/2024-101076"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a public body or publicly owned company is newly registered in Enhetsregisteret, expect a call for tenders with that organisation as buyer within 730 days of the registration date. Window closes 2025-01-03.",
+   "saw": {
+    "date": "2023-01-04",
+    "identifier": "930580783",
+    "organisation": "AKERSHUS FYLKESKOMMUNE",
+    "url": "https://data.brreg.no/enhetsregisteret/api/enheter/930580783",
+    "what": "New unit registered in Enhetsregisteret: legal form FYLK, institutional sector 6500, industry Generell offentlig administrasjon"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "OFA IKS",
+    "date": "2023-10-27",
+    "days_after_signal": 24,
+    "in_viran_dataset": false,
+    "notice": "ted:655098-2023",
+    "tender": "Framework agreement legal services",
+    "url": "https://ted.europa.eu/en/notice/-/detail/655098-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a public body or publicly owned company is newly registered in Enhetsregisteret, expect a call for tenders with that organisation as buyer within 730 days of the registration date. Window closes 2025-10-02.",
+   "saw": {
+    "date": "2023-10-03",
+    "identifier": "931832336",
+    "organisation": "OFA IKS",
+    "url": "https://data.brreg.no/enhetsregisteret/api/enheter/931832336",
+    "what": "New unit registered in Enhetsregisteret: legal form IKS, institutional sector 6500, industry Aktiviteter utført av utflukts- og eventarrangører"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Digitaliserings- og forvaltningsdepartementet (DFD)",
+    "date": "2024-02-13",
+    "days_after_signal": 104,
+    "in_viran_dataset": false,
+    "notice": "ted:90359-2024",
+    "tender": "Procurement of process and project management for the implementation of a national public panel.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/90359-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a public body or publicly owned company is newly registered in Enhetsregisteret, expect a call for tenders with that organisation as buyer within 730 days of the registration date. Window closes 2025-10-31.",
+   "saw": {
+    "date": "2023-11-01",
+    "identifier": "932384469",
+    "organisation": "DIGITALISERINGS- OG FORVALTNINGSDEPARTEMENTET (DFD)",
+    "url": "https://data.brreg.no/enhetsregisteret/api/enheter/932384469",
+    "what": "New unit registered in Enhetsregisteret: legal form STAT, institutional sector 6100, industry Generell offentlig administrasjon"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 18,
+  "ci95": [
+   0.6536,
+   0.9502
+  ],
+  "of": 21,
+  "rate": 0.8571
+ },
+ "id": "orgchg-nor-register-birth",
+ "idea": "When a new public body or publicly owned company appears in the Norwegian business register, its first call for tenders follows within two years.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 2,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 4,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 2,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 2,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 1,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 7,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 109.0,
+  "n": 18,
+  "p10": 6.5,
+  "p25": 24.8,
+  "p75": 385.0,
+  "p90": 400.5,
+  "share_30_days_or_more": 0.667,
+  "share_90_days_or_more": 0.556
+ },
+ "leakage": {
+  "hits_within_7_days": 2,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 12,
+   "rate": 0.4167,
+   "with_matching_tender": 5
+  },
+  "share_hits_within_7_days": 0.111,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 93,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 30,
+  "by_key_words": 5,
+  "by_name_inside_name": 62,
+  "by_national_id": 33,
+  "key_word_examples": [
+   {
+    "matched": [
+     "Abakus AS på vegne av Interkommunalt politisk råd Nord-Østerdal"
+    ],
+    "org": "INTERKOMMUNALT POLITISK RÅD FOR NORD-ØSTERDAL"
+   },
+   {
+    "matched": [
+     "Agder Kommunerevisjon IKS",
+     "Agder Renovasjon IKS",
+     "IKT Agder IKS"
+    ],
+    "org": "110 AGDER IKS"
+   },
+   {
+    "matched": [
+     "Aurora kino IKS"
+    ],
+    "org": "AURORA KINO AS"
+   },
+   {
+    "matched": [
+     "Halse Eiendom AS"
+    ],
+    "org": "HALSE EIENDOM 2 AS"
+   },
+   {
+    "matched": [
+     "Indre Namdal Legetjeneste KO"
+    ],
+    "org": "INDRE NAMDAL LEGETJENESTE KOMMUNALT OPPGAVEFELLESSKAP"
+   }
+  ],
+  "not_found_examples": [
+   "SOLSTEIN AS",
+   "ØSTFOLD KONTROLLUTVALGSSEKRETARIAT KOMMUNALT OPPGAVEFELLESSKAP",
+   "SIVA EIENDOMSTOMTER AS",
+   "SIVA ANDENES EIENDOM AS",
+   "SIVA SKJERVØY EIENDOM AS",
+   "SIVA HALDEN EIENDOMSTOMT AS",
+   "SIVA FINNFJORD EIENDOM AS",
+   "SIVA KALDFJORD EIENDOM AS",
+   "SIVA UTVIKLING 9 AS",
+   "NORCE RISAVIKA EIENDOM AS",
+   "DEN MAGISKE FABRIKKEN AS",
+   "VOLDA UTVIKLING AS",
+   "MENOVA KOMMUNALE TJENESTER AS",
+   "OPPLÆRINGSKONTORET I FOLLO AS",
+   "KONGSBERG NÆRINGSBYGG 15 AS"
+  ],
+  "not_found_in_corpus": 852,
+  "organisations": 982,
+  "resolved": 130
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 5,
+   "hit_ci": [
+    0.4365,
+    0.9699
+   ],
+   "hit_rate": 0.8333,
+   "lift_random_days": {
+    "hi": 6.39,
+    "lift": 2.2,
+    "lo": 0.76
+   },
+   "median_lead_days": 114.0,
+   "predictions": 6
+  },
+  "before": {
+   "came_true": 13,
+   "hit_ci": [
+    0.6212,
+    0.9626
+   ],
+   "hit_rate": 0.8667,
+   "lift_random_days": {
+    "hi": 2.29,
+    "lift": 1.18,
+    "lo": 0.61
+   },
+   "median_lead_days": 85.0,
+   "predictions": 15
+  },
+  "cut_date": "2023-04-27",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a public body or publicly owned company is newly registered in Enhetsregisteret, expect a call for tenders with that organisation as buyer within 730 days of the registration date.",
+ "signal_file": "lab/signals/orgchg-nor-register-birth.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-01-07",
+  "in_file": 982,
+  "last": "2025-11-28",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 982 units still in the register on 28 Nov 2026 that were registered 2021-01-01..2025-11-30 with legal form IKS, KF, FKF, SF, SÆR, KOMM, FYLK, ORGL or STAT, or with institutional sector code 1110, 1120, 1510, 1520, 6100 or 6500 (state or municipal administration and publicly owned companies). Units registered in the period and deleted since are not in the open dump.",
+  "scoreable": 21,
+  "usable": 982
+ },
+ "source": {
+  "how_dated": "registreringsdatoEnhetsregisteret (date the unit was entered in the public register)",
+  "name": "Enhetsregisteret open API (Brønnøysund Register Centre), licence NLOD",
+  "url": "https://data.brreg.no/enhetsregisteret/api/enheter"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Norway: newly registered public bodies (Enhetsregisteret) -> first call for tenders",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.7225,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.25,
+     "lift": 1.02,
+     "lo": 0.83
+    },
+    "lift_random_days": {
+     "hi": 3.26,
+     "lift": 1.4,
+     "lo": 0.6
+    },
+    "median_lead_days": 244.0,
+    "org_level": {
+     "matched_org_rate": 0.98,
+     "n": 3,
+     "random_day_rate": 0.6667,
+     "signal_rate": 1.0
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.0923,
+    "tenders_caught": 328,
+    "tenders_in_scope": 3555,
+    "value": [
+     "KOMM",
+     "FYLK",
+     "STAT"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 18,
+    "hit_ci": [
+     0.6536,
+     0.9502
+    ],
+    "hit_rate": 0.8571,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.24,
+     "lift": 0.97,
+     "lo": 0.76
+    },
+    "lift_random_days": {
+     "hi": 2.73,
+     "lift": 1.53,
+     "lo": 0.86
+    },
+    "median_lead_days": 109.0,
+    "org_level": {
+     "matched_org_rate": 0.8857,
+     "n": 14,
+     "random_day_rate": 0.5,
+     "signal_rate": 0.7857
+    },
+    "predictions": 21,
+    "share_of_tenders_caught": 0.1255,
+    "tenders_caught": 446,
+    "tenders_in_scope": 3555,
+    "value": [
+     "KOMM",
+     "FYLK",
+     "STAT",
+     "IKS",
+     "KF",
+     "FKF",
+     "SÆR",
+     "SF"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 84,
+    "hit_ci": [
+     0.6624,
+     0.821
+    ],
+    "hit_rate": 0.75,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.2,
+     "lift": 1.03,
+     "lo": 0.88
+    },
+    "lift_random_days": {
+     "hi": 1.42,
+     "lift": 1.17,
+     "lo": 0.96
+    },
+    "median_lead_days": 90.0,
+    "org_level": {
+     "matched_org_rate": 0.7286,
+     "n": 99,
+     "random_day_rate": 0.6143,
+     "signal_rate": 0.7172
+    },
+    "predictions": 112,
+    "share_of_tenders_caught": 0.3809,
+    "tenders_caught": 1354,
+    "tenders_in_scope": 3555,
+    "value": [
+     "AS/1120",
+     "AS/1520",
+     "AS/6100",
+     "AS/6500",
+     "FKF",
+     "FYLK",
+     "IKS",
+     "KF",
+     "KOMM",
+     "ORGL",
+     "STAT",
+     "SÆR",
+     "other/1520",
+     "other/6100",
+     "other/6500"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.7225,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.25,
+     "lift": 1.02,
+     "lo": 0.83
+    },
+    "lift_random_days": {
+     "hi": 3.26,
+     "lift": 1.4,
+     "lo": 0.6
+    },
+    "median_lead_days": 244.0,
+    "org_level": {
+     "matched_org_rate": 0.98,
+     "n": 3,
+     "random_day_rate": 0.6667,
+     "signal_rate": 1.0
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.0923,
+    "tenders_caught": 328,
+    "tenders_in_scope": 3555,
+    "value": [
+     "KOMM",
+     "FYLK",
+     "STAT"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 18,
+    "hit_ci": [
+     0.6536,
+     0.9502
+    ],
+    "hit_rate": 0.8571,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.24,
+     "lift": 0.97,
+     "lo": 0.76
+    },
+    "lift_random_days": {
+     "hi": 2.73,
+     "lift": 1.53,
+     "lo": 0.86
+    },
+    "median_lead_days": 109.0,
+    "org_level": {
+     "matched_org_rate": 0.8857,
+     "n": 14,
+     "random_day_rate": 0.5,
+     "signal_rate": 0.7857
+    },
+    "predictions": 21,
+    "share_of_tenders_caught": 0.1255,
+    "tenders_caught": 446,
+    "tenders_in_scope": 3555,
+    "value": [
+     "KOMM",
+     "FYLK",
+     "STAT",
+     "IKS",
+     "KF",
+     "FKF",
+     "SÆR",
+     "SF"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 84,
+    "hit_ci": [
+     0.6624,
+     0.821
+    ],
+    "hit_rate": 0.75,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.2,
+     "lift": 1.03,
+     "lo": 0.88
+    },
+    "lift_random_days": {
+     "hi": 1.42,
+     "lift": 1.17,
+     "lo": 0.96
+    },
+    "median_lead_days": 90.0,
+    "org_level": {
+     "matched_org_rate": 0.7286,
+     "n": 99,
+     "random_day_rate": 0.6143,
+     "signal_rate": 0.7172
+    },
+    "predictions": 112,
+    "share_of_tenders_caught": 0.3809,
+    "tenders_caught": 1354,
+    "tenders_in_scope": 3555,
+    "value": [
+     "AS/1120",
+     "AS/1520",
+     "AS/6100",
+     "AS/6500",
+     "FKF",
+     "FYLK",
+     "IKS",
+     "KF",
+     "KOMM",
+     "ORGL",
+     "STAT",
+     "SÆR",
+     "other/1520",
+     "other/6100",
+     "other/6500"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "keep only the strictest source",
+   "fewer_misses": "add the looser sources",
+   "knob": "source",
+   "label": "which legal forms we alert on (only municipalities, counties and ministries; plus inter-municipal companies, municipal enterprises and health trusts; or every public-sector unit incl. publicly owned companies)"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (21 scoreable signals (need 30))",
+  "fails: beats the same organisations on random days (lift 1.53 (95% interval 0.86 to 2.73) over a baseline of 50%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 0.97 (95% interval 0.76 to 1.24) over a baseline of 89%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2023-04-27: before 87% (13 of 15), after 83% (5 of 6); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

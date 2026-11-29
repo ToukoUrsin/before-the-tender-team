@@ -1,0 +1,775 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.94,
+   "lift": 1.23,
+   "lo": 0.78
+  },
+  "lift_vs_random_days": {
+   "hi": 1.34,
+   "lift": 1.0,
+   "lo": 0.75
+  },
+  "matched_orgs_same_days": 0.72,
+  "matched_orgs_used": 17,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 1.0,
+  "same_orgs_window_before": 0.9,
+  "signals_compared": 6
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "10 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "90%, 95% interval 60% to 98% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.00 (95% interval 0.75 to 1.34) over a baseline of 100%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.23 (95% interval 0.78 to 1.94) over a baseline of 72%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 187.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-07-12: before 90% (9 of 10), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 281,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 47,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 76,
+  "period": [
+   "2024-02-05",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "CZE"
+   ]
+  },
+  "share_caught": 0.3821,
+  "tenders_in_scope": 123
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-02-05",
+   "happened": "no matching tender in the corpus by 2024-10-29",
+   "identifier": "CZ-AMBULANCE-00212423-2012",
+   "organisation": "Vězeňská služba České republiky",
+   "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+   "what": "13 ambulances first registered 2012 (VOLKSWAGEN CRAFTER) operated by Vězeňská služba České republiky; they reach age 12 in 2024"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-09",
+   "notice": "ted:777663-2026",
+   "tender": "Technický nákladní automobil pro mimořádné situace",
+   "url": "https://ted.europa.eu/en/notice/-/detail/777663-2026"
+  },
+  {
+   "date": "2026-11-04",
+   "notice": "ted:765262-2026",
+   "tender": "Dodávka 5 ks sanitních vozidel",
+   "url": "https://ted.europa.eu/en/notice/-/detail/765262-2026"
+  },
+  {
+   "date": "2026-09-30",
+   "notice": "ted:671308-2026",
+   "tender": "FTN – nákup sanitních vozů 2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/671308-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Zdravotnická záchranná služba hl. m. Prahy",
+    "date": "2024-02-13",
+    "days_after_signal": 8,
+    "in_viran_dataset": false,
+    "notice": "ted:92265-2024",
+    "tender": "Sanitní vozidla RZP",
+    "url": "https://ted.europa.eu/en/notice/-/detail/92265-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If ambulances operated by a Czech public buyer reach age 12 (first registration + 12 years), expect that buyer's ambulance / emergency vehicle tender (CPV 341141*) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Window closes 2024-10-29.",
+   "saw": {
+    "date": "2024-02-05",
+    "identifier": "CZ-AMBULANCE-00638927-2012",
+    "organisation": "Zdravotnická záchranná služba hlavního města Prahy",
+    "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+    "what": "6 ambulances first registered 2012 (MERCEDES-BENZ SPRINTER 519 CDI) operated by Zdravotnická záchranná služba hlavního města Prahy; they reach age 12 in 2024"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Zdravotnická záchranná služba Moravskoslezského kraje, příspěvková organizace",
+    "date": "2025-01-15",
+    "days_after_signal": 187,
+    "in_viran_dataset": false,
+    "notice": "ted:28430-2025",
+    "tender": "Dodání sanitních vozidel",
+    "url": "https://ted.europa.eu/en/notice/-/detail/28430-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If ambulances operated by a Czech public buyer reach age 12 (first registration + 12 years), expect that buyer's ambulance / emergency vehicle tender (CPV 341141*) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Window closes 2026-10-29.",
+   "saw": {
+    "date": "2024-07-12",
+    "identifier": "CZ-AMBULANCE-48804525-2014",
+    "organisation": "Zdravotnická záchranná služba Moravskoslezského kraje, příspěvková organizace",
+    "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+    "what": "7 ambulances first registered 2014 (VOLKSWAGEN TRANSPORTER) operated by Zdravotnická záchranná služba Moravskoslezského kraje, příspěvková organizace; they reach age 12 in 2026"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Zdravotnická záchranná služba Zlínského kraje, příspěvková organizace",
+    "date": "2024-10-17",
+    "days_after_signal": 97,
+    "in_viran_dataset": false,
+    "notice": "ted:629520-2024",
+    "tender": "ZZS ZK – sanitní vozidla 2024",
+    "url": "https://ted.europa.eu/en/notice/-/detail/629520-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If ambulances operated by a Czech public buyer reach age 12 (first registration + 12 years), expect that buyer's ambulance / emergency vehicle tender (CPV 341141*) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Window closes 2026-10-29.",
+   "saw": {
+    "date": "2024-07-12",
+    "identifier": "CZ-AMBULANCE-62182137-2014",
+    "organisation": "Zdravotnická záchranná služba Zlínského kraje, příspěvková organizace",
+    "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+    "what": "6 ambulances first registered 2014 (VOLKSWAGEN FD SERVIS AMBULANCE) operated by Zdravotnická záchranná služba Zlínského kraje, příspěvková organizace; they reach age 12 in 2026"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Zdravotnická záchranná služba Pardubického kraje",
+    "date": "2025-04-01",
+    "days_after_signal": 263,
+    "in_viran_dataset": false,
+    "notice": "ted:209444-2025",
+    "tender": "ZZS Pardubického kraje – Speciální sanitní vozidlo typ C 2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/209444-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If ambulances operated by a Czech public buyer reach age 12 (first registration + 12 years), expect that buyer's ambulance / emergency vehicle tender (CPV 341141*) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Window closes 2026-10-29.",
+   "saw": {
+    "date": "2024-07-12",
+    "identifier": "CZ-AMBULANCE-69172196-2014",
+    "organisation": "Zdravotnická záchranná služba Pardubického kraje",
+    "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+    "what": "5 ambulances first registered 2014 (VOLKSWAGEN TRANSPORTER) operated by Zdravotnická záchranná služba Pardubického kraje; they reach age 12 in 2026"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Zdravotnická záchranná služba Plzeňského kraje, příspěvková organizace",
+    "date": "2025-04-17",
+    "days_after_signal": 279,
+    "in_viran_dataset": false,
+    "notice": "ted:252831-2025",
+    "tender": "Vozidla pro ZZS PK 2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/252831-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If ambulances operated by a Czech public buyer reach age 12 (first registration + 12 years), expect that buyer's ambulance / emergency vehicle tender (CPV 341141*) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Window closes 2026-10-29.",
+   "saw": {
+    "date": "2024-07-12",
+    "identifier": "CZ-AMBULANCE-45333009-2014",
+    "organisation": "Zdravotnická záchranná služba Plzeňského kraje, příspěvková organizace",
+    "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+    "what": "6 ambulances first registered 2014 (VOLKSWAGEN TRANSPORTER D.3 SERVIS AMBULANCE) operated by Zdravotnická záchranná služba Plzeňského kraje, příspěvková organizace; they reach age 12 in 2026"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 9,
+  "ci95": [
+   0.5958,
+   0.9821
+  ],
+  "of": 10,
+  "rate": 0.9
+ },
+ "id": "w4-asset-age-cz-ambulance-cohort",
+ "idea": "The Czech vehicle register lists every vehicle with its first-registration date and, for organisations, the owner's registration number; when a group of ambulances registered in the same year reaches the age at which such vehicles usually leave a public fleet (12 years, measured), that buyer should publish a replacement tender.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 2,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 2,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 4,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 1,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 187.0,
+  "n": 9,
+  "p10": 16.0,
+  "p25": 97.0,
+  "p75": 263.0,
+  "p90": 307.4,
+  "share_30_days_or_more": 0.778,
+  "share_90_days_or_more": 0.778
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 10,
+   "rate": 0.9,
+   "with_matching_tender": 9
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 128,
+  "signals_with_any_linked_tender": 62,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 25,
+  "tender_on_or_before_signal_only": 9
+ },
+ "organisations": {
+  "by_exact_name": 6,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 65,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 71,
+  "resolved": 71
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    null,
+    null
+   ],
+   "hit_rate": null,
+   "lift_random_days": null,
+   "median_lead_days": null,
+   "predictions": 0
+  },
+  "before": {
+   "came_true": 9,
+   "hit_ci": [
+    0.5958,
+    0.9821
+   ],
+   "hit_rate": 0.9,
+   "lift_random_days": {
+    "hi": 1.34,
+    "lift": 1.0,
+    "lo": 0.75
+   },
+   "median_lead_days": 187.0,
+   "predictions": 10
+  },
+  "cut_date": "2024-07-12",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If ambulances operated by a Czech public buyer reach age 12 (first registration + 12 years), expect that buyer's ambulance / emergency vehicle tender (CPV 341141*) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04.",
+ "signal_file": "lab/signals/w4-asset-age-cz-ambulance-cohort.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2024-02-05",
+  "in_file": 128,
+  "last": "2025-07-12",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Every registration-year cohort of ambulances that was in the fleet of a Czech TED buyer (any buyer id seen on TED 2021-01-04..2024-02-04, 2830 ids) on 2024-02-05 and reaches age 12 in 2024-2027. 128 cohorts. Replacement age 12 = median exit age of 565 vehicles that left such fleets 2015-2024 (quartiles 9.3-15.4).",
+  "scoreable": 10,
+  "usable": 128
+ },
+ "source": {
+  "how_dated": "An event is dated the day its cohort comes within 24 months of the expected exit date, but never before 2024-02-05 = first Wayback capture of the open-data section (dataovozidlech.cz/otevrenaData). We parsed the monthly file of 2026-11-01; its ownership history (Datum od / Datum do) rebuilds each buyer's fleet as it stood on the signal day, and first-registration dates never change. We could not open the Feb 2024 file itself. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Proof of 2024-11-04: a printout of the ministry page www.dataovozidlech.cz/otevrenaData/vypisy made on that day lists 'Vlastník a provozovatel vozidla (01.10.2024)' among the files to download (https://www.burzaspravcu.cz/wp-content/uploads/2024/11/technicky-prukaz-elektronicky.pdf). Event dates before that day show what the register would have shown, not what was proven public; the 2024-02-05 floor is not an archive copy (the audit found none readable).",
+  "name": "Registr silničních vozidel, otevřená data (Ministry of Transport CZ): Vozidla - technické údaje + Vlastník a provozovatel vozidla",
+  "url": "https://download.dataovozidlech.cz/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "341141"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Czechia: ambulances reaching replacement age in a public buyer's fleet (national vehicle register, open data)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.2077,
+     0.9385
+    ],
+    "hit_rate": 0.6667,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 4.73,
+     "lift": 1.32,
+     "lo": 0.37
+    },
+    "lift_random_days": {
+     "hi": 3.1,
+     "lift": 1.0,
+     "lo": 0.32
+    },
+    "median_lead_days": 60.0,
+    "org_level": {
+     "matched_org_rate": 0.4667,
+     "n": 1,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.2114,
+    "tenders_caught": 26,
+    "tenders_in_scope": 123,
+    "value": 0.5,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.3006,
+     0.9544
+    ],
+    "hit_rate": 0.75,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.5,
+     "lift": 1.3,
+     "lo": 0.48
+    },
+    "lift_random_days": {
+     "hi": 3.1,
+     "lift": 1.0,
+     "lo": 0.32
+    },
+    "median_lead_days": 102.0,
+    "org_level": {
+     "matched_org_rate": 0.55,
+     "n": 1,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.2764,
+    "tenders_caught": 34,
+    "tenders_in_scope": 123,
+    "value": 0.4,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.5958,
+     0.9821
+    ],
+    "hit_rate": 0.9,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.94,
+     "lift": 1.23,
+     "lo": 0.78
+    },
+    "lift_random_days": {
+     "hi": 1.34,
+     "lift": 1.0,
+     "lo": 0.75
+    },
+    "median_lead_days": 187.0,
+    "org_level": {
+     "matched_org_rate": 0.72,
+     "n": 6,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.3821,
+    "tenders_caught": 47,
+    "tenders_in_scope": 123,
+    "value": 0.25,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 16,
+    "hit_ci": [
+     0.6243,
+     0.9448
+    ],
+    "hit_rate": 0.8421,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.76,
+     "lift": 1.22,
+     "lo": 0.85
+    },
+    "lift_random_days": {
+     "hi": 1.97,
+     "lift": 1.25,
+     "lo": 0.8
+    },
+    "median_lead_days": 212.0,
+    "org_level": {
+     "matched_org_rate": 0.6842,
+     "n": 13,
+     "random_day_rate": 0.6667,
+     "signal_rate": 0.8462
+    },
+    "predictions": 19,
+    "share_of_tenders_caught": 0.4959,
+    "tenders_caught": 61,
+    "tenders_in_scope": 123,
+    "value": 0.15,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 21,
+    "hit_ci": [
+     0.4504,
+     0.761
+    ],
+    "hit_rate": 0.6176,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.64,
+     "lift": 1.1,
+     "lo": 0.74
+    },
+    "lift_random_days": {
+     "hi": 1.82,
+     "lift": 1.18,
+     "lo": 0.76
+    },
+    "median_lead_days": 210.0,
+    "org_level": {
+     "matched_org_rate": 0.5588,
+     "n": 21,
+     "random_day_rate": 0.6032,
+     "signal_rate": 0.7143
+    },
+    "predictions": 34,
+    "share_of_tenders_caught": 0.6748,
+    "tenders_caught": 83,
+    "tenders_in_scope": 123,
+    "value": 0.1,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 36,
+    "hit_ci": [
+     0.2979,
+     0.4935
+    ],
+    "hit_rate": 0.3913,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.12,
+     "lift": 0.81,
+     "lo": 0.58
+    },
+    "lift_random_days": {
+     "hi": 1.85,
+     "lift": 1.2,
+     "lo": 0.78
+    },
+    "median_lead_days": 212.0,
+    "org_level": {
+     "matched_org_rate": 0.4848,
+     "n": 56,
+     "random_day_rate": 0.3839,
+     "signal_rate": 0.4643
+    },
+    "predictions": 92,
+    "share_of_tenders_caught": 0.8537,
+    "tenders_caught": 105,
+    "tenders_in_scope": 123,
+    "value": 0.05,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 36,
+    "hit_ci": [
+     0.2979,
+     0.4935
+    ],
+    "hit_rate": 0.3913,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.12,
+     "lift": 0.81,
+     "lo": 0.58
+    },
+    "lift_random_days": {
+     "hi": 1.85,
+     "lift": 1.2,
+     "lo": 0.78
+    },
+    "median_lead_days": 212.0,
+    "org_level": {
+     "matched_org_rate": 0.4848,
+     "n": 56,
+     "random_day_rate": 0.3839,
+     "signal_rate": 0.4643
+    },
+    "predictions": 92,
+    "share_of_tenders_caught": 0.8537,
+    "tenders_caught": 105,
+    "tenders_in_scope": 123,
+    "value": 0.0,
+    "window_days": [
+     -730,
+     120
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.2077,
+     0.9385
+    ],
+    "hit_rate": 0.6667,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 4.73,
+     "lift": 1.32,
+     "lo": 0.37
+    },
+    "lift_random_days": {
+     "hi": 3.1,
+     "lift": 1.0,
+     "lo": 0.32
+    },
+    "median_lead_days": 60.0,
+    "org_level": {
+     "matched_org_rate": 0.4667,
+     "n": 1,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.2114,
+    "tenders_caught": 26,
+    "tenders_in_scope": 123,
+    "value": 0.5,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.5958,
+     0.9821
+    ],
+    "hit_rate": 0.9,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.94,
+     "lift": 1.23,
+     "lo": 0.78
+    },
+    "lift_random_days": {
+     "hi": 1.34,
+     "lift": 1.0,
+     "lo": 0.75
+    },
+    "median_lead_days": 187.0,
+    "org_level": {
+     "matched_org_rate": 0.72,
+     "n": 6,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.3821,
+    "tenders_caught": 47,
+    "tenders_in_scope": 123,
+    "value": 0.25,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 36,
+    "hit_ci": [
+     0.2979,
+     0.4935
+    ],
+    "hit_rate": 0.3913,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.12,
+     "lift": 0.81,
+     "lo": 0.58
+    },
+    "lift_random_days": {
+     "hi": 1.85,
+     "lift": 1.2,
+     "lo": 0.78
+    },
+    "median_lead_days": 212.0,
+    "org_level": {
+     "matched_org_rate": 0.4848,
+     "n": 56,
+     "random_day_rate": 0.3839,
+     "signal_rate": 0.4643
+    },
+    "predictions": 92,
+    "share_of_tenders_caught": 0.8537,
+    "tenders_caught": 105,
+    "tenders_in_scope": 123,
+    "value": 0.0,
+    "window_days": [
+     -730,
+     120
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "raise the confidence threshold: keep only the signals the source or the extraction is sure about",
+   "fewer_misses": "lower the confidence threshold",
+   "knob": "confidence",
+   "label": "minimum cohort size (confidence = vehicles in the cohort / 20, capped at 1)"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 1.00, interval 0.75 to 1.34, a lift of 1.5 is ruled out"
+ ],
+ "window_days": [
+  -730,
+  120
+ ]
+}

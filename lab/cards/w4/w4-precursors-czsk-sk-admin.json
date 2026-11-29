@@ -1,0 +1,712 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.1067,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 289.36,
+   "lift": 17.0,
+   "lo": 1.0
+  },
+  "lift_vs_random_days": {
+   "hi": 25.16,
+   "lift": 5.0,
+   "lo": 0.99
+  },
+  "matched_orgs_same_days": 0.0,
+  "matched_orgs_used": 220,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.016,
+  "same_orgs_window_before": 0.0,
+  "signals_compared": 75
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "75 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "11%, 95% interval 5.5% to 20% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 5.00 (95% interval 0.99 to 25.16) over a baseline of 1.6%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 17.00 (95% interval 1.00 to 289.36) over a baseline of 0%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 245.5 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-01-01: before 2.6% (1 of 39), after 19% (7 of 36)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 19769,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 33,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 26
+  },
+  "missed": 3020,
+  "period": [
+   "2021-12-17",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "SVK"
+   ]
+  },
+  "share_caught": 0.0108,
+  "tenders_in_scope": 3053
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2022-01-20",
+   "happened": "no matching tender in the corpus by 2023-07-14",
+   "identifier": "CRZ-6160698",
+   "organisation": "SLOVENSKÝ VODOHOSPODÁRSKY PODNIK, štátny podnik",
+   "url": "https://www.crz.gov.sk/zmluva/6160698/",
+   "what": "project words: externe obstara podlimit"
+  },
+  {
+   "date": "2023-01-27",
+   "happened": "no matching tender in the corpus by 2024-07-20",
+   "identifier": "CRZ-7437879",
+   "organisation": "Základná škola, Nábrežie mládeže 5, Nitra",
+   "url": "https://www.crz.gov.sk/zmluva/7437879/",
+   "what": "project words: ostatny cinnostia"
+  },
+  {
+   "date": "2024-08-06",
+   "happened": "no matching tender in the corpus by 2026-01-28",
+   "identifier": "CRZ-9591290",
+   "organisation": "Mesto Ilava",
+   "url": "https://www.crz.gov.sk/zmluva/9591290/",
+   "what": "project words: miestn vodovod pripoj"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825603-2026",
+   "tender": "Cisternová automobilová striekačka na hasenie lesných požiarov na podvozku 4x4",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825603-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "ted:821763-2026",
+   "tender": "Nákup 7 ks kráčajúcich rýpadiel",
+   "url": "https://ted.europa.eu/en/notice/-/detail/821763-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "ted:822363-2026",
+   "tender": "Opravy, údržba a kontroly protipožiarnych zariadení",
+   "url": "https://ted.europa.eu/en/notice/-/detail/822363-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Stredoslovenská vodárenská spoločnosť, a.s.",
+    "date": "2024-10-03",
+    "days_after_signal": 266,
+    "in_viran_dataset": false,
+    "notice": "ted:596184-2024",
+    "tender": "Stavebný dozor na vybraných stavbách kanalizácií, ČOV a vodovodov",
+    "url": "https://ted.europa.eu/en/notice/-/detail/596184-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Slovak public buyer publishes a contract for running a procurement that names a project, expect a TED tender from the same buyer whose title or description holds the project words within 540 days. Window closes 2025-07-04.",
+   "saw": {
+    "date": "2024-01-11",
+    "identifier": "CRZ-8808641",
+    "organisation": "Stredoslovenská vodárenská spoločnosť, a.s.",
+    "url": "https://www.crz.gov.sk/zmluva/8808641/",
+    "what": "project words: hlin hron zdan"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Mesto Prešov",
+    "date": "2025-05-20",
+    "days_after_signal": 214,
+    "in_viran_dataset": false,
+    "notice": "ted:322359-2025",
+    "tender": "Most na ulici Jána Pavla II. v Prešove",
+    "url": "https://ted.europa.eu/en/notice/-/detail/322359-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Slovak public buyer publishes a contract for running a procurement that names a project, expect a TED tender from the same buyer whose title or description holds the project words within 540 days. Window closes 2026-04-11.",
+   "saw": {
+    "date": "2024-10-18",
+    "identifier": "CRZ-9913961",
+    "organisation": "Mesto Prešov",
+    "url": "https://www.crz.gov.sk/zmluva/9913961/",
+    "what": "project words: mostny riek"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Stredoslovenská vodárenská spoločnosť, a.s.",
+    "date": "2025-12-10",
+    "days_after_signal": 239,
+    "in_viran_dataset": false,
+    "notice": "ted:820017-2025",
+    "tender": "Slaská – rekonštrukcia prívodného potrubia",
+    "url": "https://ted.europa.eu/en/notice/-/detail/820017-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Slovak public buyer publishes a contract for running a procurement that names a project, expect a TED tender from the same buyer whose title or description holds the project words within 540 days. Window closes 2026-10-07.",
+   "saw": {
+    "date": "2025-04-15",
+    "identifier": "CRZ-10688033",
+    "organisation": "Stredoslovenská vodárenská spoločnosť, a.s.",
+    "url": "https://www.crz.gov.sk/zmluva/10688033/",
+    "what": "project words: slas privodne"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Mesto Košice",
+    "date": "2025-06-25",
+    "days_after_signal": 71,
+    "in_viran_dataset": false,
+    "notice": "ted:406277-2025",
+    "tender": "Konto Košičana",
+    "url": "https://ted.europa.eu/en/notice/-/detail/406277-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Slovak public buyer publishes a contract for running a procurement that names a project, expect a TED tender from the same buyer whose title or description holds the project words within 540 days. Window closes 2026-10-07.",
+   "saw": {
+    "date": "2025-04-15",
+    "identifier": "CRZ-10690811",
+    "organisation": "Mesto Košice",
+    "url": "https://www.crz.gov.sk/zmluva/10690811/",
+    "what": "project words: ekosyste kont kosica"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Stredoslovenská vodárenská spoločnosť, a.s.",
+    "date": "2026-01-19",
+    "days_after_signal": 279,
+    "in_viran_dataset": false,
+    "notice": "ted:37550-2026",
+    "tender": "Stavebný dozor na vybraných stavbách vodovodov a kanalizácií",
+    "url": "https://ted.europa.eu/en/notice/-/detail/37550-2026"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Slovak public buyer publishes a contract for running a procurement that names a project, expect a TED tender from the same buyer whose title or description holds the project words within 540 days. Window closes 2026-10-07.",
+   "saw": {
+    "date": "2025-04-15",
+    "identifier": "CRZ-10687109",
+    "organisation": "Stredoslovenská vodárenská spoločnosť, a.s.",
+    "url": "https://www.crz.gov.sk/zmluva/10687109/",
+    "what": "project words: zavad hron verej"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 8,
+  "ci95": [
+   0.055,
+   0.1966
+  ],
+  "of": 75,
+  "rate": 0.1067
+ },
+ "id": "w4-precursors-czsk-sk-admin",
+ "idea": "When a Slovak public buyer hires someone to run a named procurement, the tender for it follows from the same buyer.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 1,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 7,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 245.5,
+  "n": 8,
+  "p10": 171.1,
+  "p25": 228.2,
+  "p75": 269.2,
+  "p90": 300.3,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 0.875
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 66,
+   "rate": 0.0,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 31,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 34,
+  "by_key_words": 6,
+  "by_name_inside_name": 21,
+  "by_national_id": 65,
+  "key_word_examples": [
+   {
+    "matched": [
+     "Obec Slovenská Nová Ves"
+    ],
+    "org": "Obec Slovenská Ves"
+   },
+   {
+    "matched": [
+     "Obec Čab"
+    ],
+    "org": "Obec Čab, Čab 1, 951 24"
+   },
+   {
+    "matched": [
+     "Stredná priemyselná škola dopravná, Študentská 23, Trnava",
+     "Stredná priemyselná škola dopravná Trnava",
+     "Stredná priemyselná škola elektrotechnická, Brezová 2, Piešťany"
+    ],
+    "org": "Stredná priemyselná škola elektrotechnická, Hálova 16, Bratislava"
+   },
+   {
+    "matched": [
+     "Obec Janova Lehota",
+     "Obec Jánovce"
+    ],
+    "org": "Obec Janov"
+   },
+   {
+    "matched": [
+     "Obchodná akadémia, Dlhá 256/10, Senica"
+    ],
+    "org": "Obchodná akadémia, Senica, Dlhá 256/10"
+   },
+   {
+    "matched": [
+     "Obec Divina",
+     "Obec Divinka"
+    ],
+    "org": "Obec Divín"
+   }
+  ],
+  "not_found_examples": [
+   "Mesto Podolínec",
+   "Obec Helcmanovce",
+   "Obec Švábovce",
+   "Klieština",
+   "Obec Sebechleby",
+   "Centrum pedagogicko-psychologického poradenstva a prevencie, Spišská Nová Ves",
+   "Obchodná akadémia, Akademika Hronca 8, Rožňava",
+   "Obec Podolie",
+   "Obec Jakubovany, Hlavná 24/13, 08301 Jakubovany",
+   "Múzeum Spiša v Spišskej Novej Vsi",
+   "Obec Beckov",
+   "KOMUNAL SERVIS - Verejné obstarávanie, s.r.o.",
+   "Obec Lipovec",
+   "Obec Komjatice",
+   "2021 s.r.o."
+  ],
+  "not_found_in_corpus": 43,
+  "organisations": 169,
+  "resolved": 126
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 7,
+   "hit_ci": [
+    0.0975,
+    0.3503
+   ],
+   "hit_rate": 0.1944,
+   "lift_random_days": {
+    "hi": 57.46,
+    "lift": 7.5,
+    "lo": 0.98
+   },
+   "median_lead_days": 239.0,
+   "predictions": 36
+  },
+  "before": {
+   "came_true": 1,
+   "hit_ci": [
+    0.0045,
+    0.1318
+   ],
+   "hit_rate": 0.0256,
+   "lift_random_days": {
+    "hi": 13.24,
+    "lift": 1.25,
+    "lo": 0.12
+   },
+   "median_lead_days": 350.0,
+   "predictions": 39
+  },
+  "cut_date": "2024-01-01",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Slovak public buyer publishes a contract for running a procurement that names a project, expect a TED tender from the same buyer whose title or description holds the project words within 540 days.",
+ "signal_file": "lab/signals/w4-precursors-czsk-sk-admin.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-12-17",
+  "in_file": 249,
+  "last": "2026-11-11",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Every CRZ record in the daily exports 2021-01-01 to 2026-11-27 (6 days of 2026 could not be downloaded) whose subject or title matches the Slovak procurement-service key-words, amendments excluded: 1647 records from 2021-07-01. Left out by the rule: 1385 with no distinctive project word, 13 where the buyer had already published a same-name notice on TED in the 730 days before. 249 signals remain. Tender side is TED only: Slovak below-threshold tenders (national journal) are not in the list, so the hit rate is a lower bound.",
+  "scoreable": 75,
+  "usable": 249
+ },
+ "source": {
+  "how_dated": "datum_zverejnene = day the contract was published in the register",
+  "name": "Centrálny register zmlúv (CRZ), daily XML exports",
+  "url": "https://www.crz.gov.sk/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Slovakia: procurement-service contracts in the central register of contracts",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.0519,
+     0.25
+    ],
+    "hit_rate": 0.119,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 192.86,
+     "lift": 11.0,
+     "lo": 0.63
+    },
+    "lift_random_days": {
+     "hi": 21.21,
+     "lift": 3.67,
+     "lo": 0.63
+    },
+    "median_lead_days": 252.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 42,
+     "random_day_rate": 0.0238,
+     "signal_rate": 0.119
+    },
+    "predictions": 42,
+    "share_of_tenders_caught": 0.0075,
+    "tenders_caught": 23,
+    "tenders_in_scope": 3053,
+    "value": 0.9,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.055,
+     0.1966
+    ],
+    "hit_rate": 0.1067,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 289.36,
+     "lift": 17.0,
+     "lo": 1.0
+    },
+    "lift_random_days": {
+     "hi": 25.16,
+     "lift": 5.0,
+     "lo": 0.99
+    },
+    "median_lead_days": 245.5,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 75,
+     "random_day_rate": 0.016,
+     "signal_rate": 0.1067
+    },
+    "predictions": 75,
+    "share_of_tenders_caught": 0.0108,
+    "tenders_caught": 33,
+    "tenders_in_scope": 3053,
+    "value": 0.6,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 26,
+    "hit_ci": [
+     0.1245,
+     0.2481
+    ],
+    "hit_rate": 0.1781,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 22.54,
+     "lift": 7.57,
+     "lo": 2.54
+    },
+    "lift_random_days": {
+     "hi": 17.72,
+     "lift": 6.44,
+     "lo": 2.34
+    },
+    "median_lead_days": 251.5,
+    "org_level": {
+     "matched_org_rate": 0.0205,
+     "n": 146,
+     "random_day_rate": 0.0248,
+     "signal_rate": 0.1781
+    },
+    "predictions": 146,
+    "share_of_tenders_caught": 0.0242,
+    "tenders_caught": 74,
+    "tenders_in_scope": 3053,
+    "value": 0.3,
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.0519,
+     0.25
+    ],
+    "hit_rate": 0.119,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 192.86,
+     "lift": 11.0,
+     "lo": 0.63
+    },
+    "lift_random_days": {
+     "hi": 21.21,
+     "lift": 3.67,
+     "lo": 0.63
+    },
+    "median_lead_days": 252.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 42,
+     "random_day_rate": 0.0238,
+     "signal_rate": 0.119
+    },
+    "predictions": 42,
+    "share_of_tenders_caught": 0.0075,
+    "tenders_caught": 23,
+    "tenders_in_scope": 3053,
+    "value": 0.9,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.055,
+     0.1966
+    ],
+    "hit_rate": 0.1067,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 289.36,
+     "lift": 17.0,
+     "lo": 1.0
+    },
+    "lift_random_days": {
+     "hi": 25.16,
+     "lift": 5.0,
+     "lo": 0.99
+    },
+    "median_lead_days": 245.5,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 75,
+     "random_day_rate": 0.016,
+     "signal_rate": 0.1067
+    },
+    "predictions": 75,
+    "share_of_tenders_caught": 0.0108,
+    "tenders_caught": 33,
+    "tenders_in_scope": 3053,
+    "value": 0.6,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 26,
+    "hit_ci": [
+     0.1245,
+     0.2481
+    ],
+    "hit_rate": 0.1781,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 22.54,
+     "lift": 7.57,
+     "lo": 2.54
+    },
+    "lift_random_days": {
+     "hi": 17.72,
+     "lift": 6.44,
+     "lo": 2.34
+    },
+    "median_lead_days": 251.5,
+    "org_level": {
+     "matched_org_rate": 0.0205,
+     "n": 146,
+     "random_day_rate": 0.0248,
+     "signal_rate": 0.1781
+    },
+    "predictions": 146,
+    "share_of_tenders_caught": 0.0242,
+    "tenders_caught": 74,
+    "tenders_in_scope": 3053,
+    "value": 0.3,
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "raise the confidence threshold: keep only the signals the source or the extraction is sure about",
+   "fewer_misses": "lower the confidence threshold",
+   "knob": "confidence",
+   "label": "how specific the project name must be (0.3 = one distinctive word, 0.6 = two, 0.9 = three or more)"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: hit rate (11%, 95% interval 5.5% to 20% (lower end must reach 10%))",
+  "fails: beats the same organisations on random days (lift 5.00 (95% interval 0.99 to 25.16) over a baseline of 1.6%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 17.00 (95% interval 1.00 to 289.36) over a baseline of 0%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  0,
+  540
+ ]
+}

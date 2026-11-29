@@ -1,0 +1,831 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.3158,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 3.09,
+   "lift": 1.18,
+   "lo": 0.45
+  },
+  "lift_vs_random_days": {
+   "hi": 2.44,
+   "lift": 1.0,
+   "lo": 0.41
+  },
+  "matched_orgs_same_days": 0.25,
+  "matched_orgs_used": 32,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.3158,
+  "same_orgs_window_before": 0.3,
+  "signals_compared": 19
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "240 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "1.7%, 95% interval 0.7% to 4.2% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "6 of 14 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.00 (95% interval 0.41 to 2.44) over a baseline of 32%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "29% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": false
+  },
+  {
+   "check": "lead time",
+   "detail": "median 387.5 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-09-19: before 1.1% (2 of 176), after 3.1% (2 of 64)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 4526,
+  "extra": {
+   "added": 3337,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4sa-uk-school-building-calls.jsonl",
+   "from": "2021-01-04",
+   "tenders": 3337,
+   "to": "2026-11-26"
+  },
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-26"
+ },
+ "coverage": {
+  "caught": 8,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 379
+  },
+  "missed": 2403,
+  "period": [
+   "2023-09-06",
+   "2026-11-26"
+  ],
+  "scope": {
+   "buyers": "all",
+   "countries": [
+    "GBR"
+   ]
+  },
+  "share_caught": 0.0033,
+  "tenders_in_scope": 2411
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-02-08",
+   "happened": "no matching tender in the corpus by 2026-02-07",
+   "identifier": "URN130424",
+   "organisation": "Barking and Dagenham College",
+   "url": "https://www.gov.uk/government/publications/reinforced-autoclaved-aerated-concrete-raac-management-information",
+   "what": "Barking and Dagenham College (Barking and Dagenham, 16 plus; list of 8 Feb 2024 (final list, with removal routes)); confirmed RAAC; removal route named on 8 Feb 2024: Grant"
+  },
+  {
+   "date": "2023-09-19",
+   "happened": "no matching tender in the corpus by 2025-09-18",
+   "identifier": "URN136907",
+   "organisation": "Myton School",
+   "url": "https://www.gov.uk/government/publications/reinforced-autoclaved-aerated-concrete-raac-management-information",
+   "what": "Myton School (Warwickshire, Secondary; list of 19 Sep 2023 (confirmed by 14 Sep 2023)); confirmed RAAC; removal route named on 8 Feb 2024: School Rebuilding Programme"
+  },
+  {
+   "date": "2023-09-06",
+   "happened": "no matching tender in the corpus by 2025-09-05",
+   "identifier": "URN142485",
+   "organisation": "Northampton International Academy",
+   "url": "https://www.gov.uk/government/publications/reinforced-autoclaved-aerated-concrete-raac-management-information",
+   "what": "Northampton International Academy (West Northamptonshire, All-through; list of 6 Sep 2023 (settings confirmed by 30 Aug 2023)); confirmed RAAC; removal route named on 8 Feb 2024: Grant"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-26",
+   "notice": "fts:ocds-h6vhtk-07c501",
+   "tender": "Refurbishment Works to Block of Flats on Jenner and College Road Barry to Achieve PAS2035 Standards",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112286-2026"
+  },
+  {
+   "date": "2026-11-25",
+   "notice": "v:sell2wales:GB:NOV675099",
+   "tender": "SWTRA Highways & Structures Framework 2027",
+   "url": "https://www.sell2wales.gov.wales/search/show/search_view.aspx?ID=NOV675099"
+  },
+  {
+   "date": "2026-11-25",
+   "notice": "v:uk_find_a_tender:GB:111463-2026",
+   "tender": "The Supply of UK Deployable Food",
+   "url": null
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Devon County Council",
+    "date": "2025-01-29",
+    "days_after_signal": 511,
+    "in_viran_dataset": false,
+    "notice": "cf:ocds-b5fd17-e7b9dbb0-6849-46e7-b359-304e0d10fabf",
+    "tender": "CP2549-24: Devon and Somerset Standing List of Approved Contractors (SLoAC) 2025",
+    "url": "https://www.contractsfinder.service.gov.uk/Published/OCDS/Record/ocds-b5fd17-e7b9dbb0-6849-46e7-b359-304e0d10fabf"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a school is named on the DfE list of settings with confirmed RAAC, expect an open tender or planning notice for building work (temporary classrooms, RAAC removal, roof, rebuild, design team) that names the school within 730 days. Window closes 2025-09-05.",
+   "saw": {
+    "date": "2023-09-06",
+    "identifier": "URN130646",
+    "organisation": "Petroc",
+    "url": "https://www.gov.uk/government/publications/reinforced-autoclaved-aerated-concrete-raac-management-information",
+    "what": "Petroc (Devon, 16 plus; list of 6 Sep 2023 (settings confirmed by 30 Aug 2023)); confirmed RAAC; removal route named on 8 Feb 2024: Grant"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "THE LONDON ORATORY SCHOOL",
+    "date": "2025-05-07",
+    "days_after_signal": 609,
+    "in_viran_dataset": false,
+    "notice": "fts:ocds-h6vhtk-050de8",
+    "tender": "RAAC Wall Remediation",
+    "url": "https://www.find-tender.service.gov.uk/Notice/019402-2025"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a school is named on the DfE list of settings with confirmed RAAC, expect an open tender or planning notice for building work (temporary classrooms, RAAC removal, roof, rebuild, design team) that names the school within 730 days. Window closes 2025-09-05.",
+   "saw": {
+    "date": "2023-09-06",
+    "identifier": "URN137157",
+    "organisation": "The London Oratory School",
+    "url": "https://www.gov.uk/government/publications/reinforced-autoclaved-aerated-concrete-raac-management-information",
+    "what": "The London Oratory School (Hammersmith and Fulham, Secondary; list of 6 Sep 2023 (settings confirmed by 30 Aug 2023)); confirmed RAAC; removal route named on 8 Feb 2024: Grant"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "University of Exeter",
+    "date": "2024-07-09",
+    "days_after_signal": 264,
+    "in_viran_dataset": false,
+    "notice": "cf:ocds-b5fd17-f35ee75c-c1e8-4593-9905-f92bb7298199",
+    "tender": "Fusion Bead Machine",
+    "url": "https://www.contractsfinder.service.gov.uk/Published/OCDS/Record/ocds-b5fd17-f35ee75c-c1e8-4593-9905-f92bb7298199"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a school is named on the DfE list of settings with confirmed RAAC, expect an open tender or planning notice for building work (temporary classrooms, RAAC removal, roof, rebuild, design team) that names the school within 730 days. Window closes 2025-10-18.",
+   "saw": {
+    "date": "2023-10-19",
+    "identifier": "URN130627",
+    "organisation": "Camborne College (part of Cornwall College)",
+    "url": "https://www.gov.uk/government/publications/reinforced-autoclaved-aerated-concrete-raac-management-information",
+    "what": "Camborne College (part of Cornwall College) (Cornwall, 16 plus; list of 19 Oct 2023 (confirmed by 16 Oct 2023)); confirmed RAAC; removal route named on 8 Feb 2024: Other"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Barnet and Southgate College",
+    "date": "2024-05-21",
+    "days_after_signal": 167,
+    "in_viran_dataset": false,
+    "notice": "cf:ocds-b5fd17-0dcc7c0f-534f-4967-a03f-08a053dcd9cf",
+    "tender": "RA341996 - B&SC - Cisco equipment",
+    "url": "https://www.contractsfinder.service.gov.uk/Published/OCDS/Record/ocds-b5fd17-0dcc7c0f-534f-4967-a03f-08a053dcd9cf"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a school is named on the DfE list of settings with confirmed RAAC, expect an open tender or planning notice for building work (temporary classrooms, RAAC removal, roof, rebuild, design team) that names the school within 730 days. Window closes 2025-12-05.",
+   "saw": {
+    "date": "2023-12-06",
+    "identifier": "URN130425",
+    "organisation": "Barnet and Southgate College",
+    "url": "https://www.gov.uk/government/publications/reinforced-autoclaved-aerated-concrete-raac-management-information",
+    "what": "Barnet and Southgate College (Enfield, 16 plus; list of 6 Dec 2023 (confirmed by 27 Nov 2023)); confirmed RAAC; removal route named on 8 Feb 2024: Grant"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 4,
+  "ci95": [
+   0.0065,
+   0.0421
+  ],
+  "of": 240,
+  "rate": 0.0167
+ },
+ "id": "w4sa-uk-raac-schools-open-tender",
+ "idea": "When a school is listed with confirmed RAAC, its council, trust or the school itself should soon publish an open tender for temporary classrooms, RAAC removal, a roof or a rebuild that names the school.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 1,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 1,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 2,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 387.5,
+  "n": 4,
+  "p10": 196.1,
+  "p25": 239.8,
+  "p75": 535.5,
+  "p90": 579.6,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "identifier_in_a_call_on_or_before_signal": 6,
+  "identifier_in_a_notice_on_or_before_signal": 6,
+  "identifier_only_in_awards_or_prior_notices": 0,
+  "identifier_seen_in_a_call": 14,
+  "identifier_seen_in_any_notice": 14,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 20,
+   "rate": 0.3,
+   "with_matching_tender": 6
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.286,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 14,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 6,
+  "tender_on_or_before_signal_only": 4
+ },
+ "organisations": {
+  "by_exact_name": 10,
+  "by_key_words": 7,
+  "by_name_inside_name": 3,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "London Borough of Barking and Dagenham",
+     "NHS North East London CCG  On behalf of Barking and Dagenham, Havering and Redbridge (BHR) ICP and Tower Hamlets, Newham and Waltham Forest (TNW) ICP  (Integrated Care Partnership)",
+     "London Borough of Barking and Dagenham"
+    ],
+    "org": "Barking and Dagenham College"
+   },
+   {
+    "matched": [
+     "St John Fisher Catholic College"
+    ],
+    "org": "St John Fisher Catholic Primary School"
+   },
+   {
+    "matched": [
+     "NHS Bury CCG, NHS Heywood Middleton and Rochdale CCG, NHS Manchester CCG, NHS Oldham CCG, NHS Salford CCG, NHS Stockport CCG, NHS Tameside and Glossop CCG, NHS Trafford CCG"
+    ],
+    "org": "Marple Sixth Form College (part of Trafford College Group)"
+   },
+   {
+    "matched": [
+     "Denbighshire County Council"
+    ],
+    "org": "Denbigh School"
+   },
+   {
+    "matched": [
+     "Our Lady Immaculate Catholic Academies Trust (OLICAT)",
+     "The Ascension Catholic Academy Trust for St Ignatius Catholic Primary School and Our Lady of the Rosary Catholic Primary School",
+     "The Roman Catholic Federation of Holy Name and Our Lady’s"
+    ],
+    "org": "Our Lady's Catholic High School"
+   },
+   {
+    "matched": [
+     "Saint Gregory's Catholic College"
+    ],
+    "org": "St Gregory's Catholic Science College"
+   },
+   {
+    "matched": [
+     "The Ascension Catholic Academy Trust for St Ignatius Catholic Primary School and Our Lady of the Rosary Catholic Primary School"
+    ],
+    "org": "St Ignatius College"
+   }
+  ],
+  "not_found_examples": [
+   "Thornleigh Salesian College",
+   "Abingdon and Witney College",
+   "Bramhall High School",
+   "Cheadle Hulme High School",
+   "Fairfields School",
+   "Featherstone High School",
+   "Glade Academy",
+   "Haslingden St James Church of England Primary School",
+   "Pewley Down Infant School",
+   "Royal School, Manchester",
+   "Shadwell Primary School",
+   "St James Academy",
+   "St Thomas à Becket Catholic Secondary School, A Voluntary Academy",
+   "St Thomas' Church of England Primary School Stockport",
+   "Stour Valley Community School"
+  ],
+  "not_found_in_corpus": 218,
+  "organisations": 238,
+  "resolved": 20
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 2,
+   "hit_ci": [
+    0.0086,
+    0.107
+   ],
+   "hit_rate": 0.0312,
+   "lift_random_days": {
+    "hi": 2.22,
+    "lift": 0.78,
+    "lo": 0.27
+   },
+   "median_lead_days": 215.5,
+   "predictions": 64
+  },
+  "before": {
+   "came_true": 2,
+   "hit_ci": [
+    0.0031,
+    0.0405
+   ],
+   "hit_rate": 0.0114,
+   "lift_random_days": {
+    "hi": 5.75,
+    "lift": 1.4,
+    "lo": 0.34
+   },
+   "median_lead_days": 560.0,
+   "predictions": 176
+  },
+  "cut_date": "2023-09-19",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a school is named on the DfE list of settings with confirmed RAAC, expect an open tender or planning notice for building work (temporary classrooms, RAAC removal, roof, rebuild, design team) that names the school within 730 days.",
+ "signal_file": "lab/signals/w4sa-uk-raac-schools-open-tender.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2023-09-06",
+  "in_file": 240,
+  "last": "2024-02-08",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "All 240 settings ever on the list (see w4sa-uk-raac-schools-dfe-calloff). Hits and non-hits.",
+  "scoreable": 240,
+  "usable": 240
+ },
+ "source": {
+  "how_dated": "day the list edition that first names the setting was published on gov.uk (change history of the page; the final spreadsheet has a column Publication Group that says on which edition each setting first appeared)",
+  "name": "Department for Education: list of education settings with confirmed RAAC (gov.uk, five dated editions 6 Sep 2023 to 8 Feb 2024)",
+  "url": "https://www.gov.uk/government/publications/reinforced-autoclaved-aerated-concrete-raac-management-information"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition",
+   "planning"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "UK: school on the DfE confirmed-RAAC list, then an open call for building work naming the school",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0007,
+     0.0232
+    ],
+    "hit_rate": 0.0042,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.22,
+     "lift": 0.71,
+     "lo": 0.16
+    },
+    "lift_random_days": {
+     "hi": 5.42,
+     "lift": 1.03,
+     "lo": 0.2
+    },
+    "median_lead_days": 167.0,
+    "org_level": {
+     "matched_org_rate": 0.15,
+     "n": 20,
+     "random_day_rate": 0.0963,
+     "signal_rate": 0.1
+    },
+    "predictions": 240,
+    "share_of_tenders_caught": 0.0004,
+    "tenders_caught": 1,
+    "tenders_in_scope": 2411,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0023,
+     0.0299
+    ],
+    "hit_rate": 0.0083,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.1,
+     "lift": 0.64,
+     "lo": 0.19
+    },
+    "lift_random_days": {
+     "hi": 3.21,
+     "lift": 0.87,
+     "lo": 0.24
+    },
+    "median_lead_days": 215.5,
+    "org_level": {
+     "matched_org_rate": 0.25,
+     "n": 20,
+     "random_day_rate": 0.175,
+     "signal_rate": 0.15
+    },
+    "predictions": 240,
+    "share_of_tenders_caught": 0.0017,
+    "tenders_caught": 4,
+    "tenders_in_scope": 2411,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.0043,
+     0.0361
+    ],
+    "hit_rate": 0.0125,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.43,
+     "lift": 0.82,
+     "lo": 0.28
+    },
+    "lift_random_days": {
+     "hi": 2.27,
+     "lift": 0.78,
+     "lo": 0.27
+    },
+    "median_lead_days": 264.0,
+    "org_level": {
+     "matched_org_rate": 0.25,
+     "n": 20,
+     "random_day_rate": 0.2644,
+     "signal_rate": 0.2
+    },
+    "predictions": 240,
+    "share_of_tenders_caught": 0.0021,
+    "tenders_caught": 5,
+    "tenders_in_scope": 2411,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.0065,
+     0.0421
+    ],
+    "hit_rate": 0.0167,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 3.09,
+     "lift": 1.18,
+     "lo": 0.45
+    },
+    "lift_random_days": {
+     "hi": 2.44,
+     "lift": 1.0,
+     "lo": 0.41
+    },
+    "median_lead_days": 387.5,
+    "org_level": {
+     "matched_org_rate": 0.25,
+     "n": 19,
+     "random_day_rate": 0.3158,
+     "signal_rate": 0.3158
+    },
+    "predictions": 240,
+    "share_of_tenders_caught": 0.0033,
+    "tenders_caught": 8,
+    "tenders_in_scope": 2411,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.017,
+     0.0644
+    ],
+    "hit_rate": 0.0333,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.57,
+     "lift": 1.03,
+     "lo": 0.41
+    },
+    "lift_random_days": {
+     "hi": 2.31,
+     "lift": 1.0,
+     "lo": 0.43
+    },
+    "median_lead_days": 674.5,
+    "org_level": {
+     "matched_org_rate": 0.29,
+     "n": 10,
+     "random_day_rate": 0.5,
+     "signal_rate": 0.5
+    },
+    "predictions": 240,
+    "share_of_tenders_caught": 0.005,
+    "tenders_caught": 12,
+    "tenders_in_scope": 2411,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.0186,
+     0.0704
+    ],
+    "hit_rate": 0.0365,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.3,
+     "lift": 0.82,
+     "lo": 0.29
+    },
+    "lift_random_days": null,
+    "median_lead_days": 764.5,
+    "org_level": {
+     "matched_org_rate": 0.3333,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 219,
+    "share_of_tenders_caught": 0.0075,
+    "tenders_caught": 18,
+    "tenders_in_scope": 2411,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.0075,
+    "tenders_caught": 18,
+    "tenders_in_scope": 2411,
+    "value": 1642,
+    "window_days": [
+     0,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0023,
+     0.0299
+    ],
+    "hit_rate": 0.0083,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.1,
+     "lift": 0.64,
+     "lo": 0.19
+    },
+    "lift_random_days": {
+     "hi": 3.21,
+     "lift": 0.87,
+     "lo": 0.24
+    },
+    "median_lead_days": 215.5,
+    "org_level": {
+     "matched_org_rate": 0.25,
+     "n": 20,
+     "random_day_rate": 0.175,
+     "signal_rate": 0.15
+    },
+    "predictions": 240,
+    "share_of_tenders_caught": 0.0017,
+    "tenders_caught": 4,
+    "tenders_in_scope": 2411,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.0065,
+     0.0421
+    ],
+    "hit_rate": 0.0167,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 3.09,
+     "lift": 1.18,
+     "lo": 0.45
+    },
+    "lift_random_days": {
+     "hi": 2.44,
+     "lift": 1.0,
+     "lo": 0.41
+    },
+    "median_lead_days": 387.5,
+    "org_level": {
+     "matched_org_rate": 0.25,
+     "n": 19,
+     "random_day_rate": 0.3158,
+     "signal_rate": 0.3158
+    },
+    "predictions": 240,
+    "share_of_tenders_caught": 0.0033,
+    "tenders_caught": 8,
+    "tenders_in_scope": 2411,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.0186,
+     0.0704
+    ],
+    "hit_rate": 0.0365,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.3,
+     "lift": 0.82,
+     "lo": 0.29
+    },
+    "lift_random_days": null,
+    "median_lead_days": 764.5,
+    "org_level": {
+     "matched_org_rate": 0.3333,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 219,
+    "share_of_tenders_caught": 0.0075,
+    "tenders_caught": 18,
+    "tenders_in_scope": 2411,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the notice that names the school"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: hit rate (1.7%, 95% interval 0.7% to 4.2% (lower end must reach 10%))",
+  "fails: the code is not in tenders before the signal (6 of 14 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.00 (95% interval 0.41 to 2.44) over a baseline of 32%; need 1.5 with the lower end above 1.2)",
+  "fails: signal really ahead of the tender (29% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%))"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

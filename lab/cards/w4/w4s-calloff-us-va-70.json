@@ -1,0 +1,801 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.1147,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 856.39,
+   "lift": 206.05,
+   "lo": 49.58
+  },
+  "lift_vs_random_days": {
+   "hi": 1.2,
+   "lift": 1.05,
+   "lo": 0.92
+  },
+  "matched_orgs_same_days": 0.0004,
+  "matched_orgs_used": 20,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.1093,
+  "same_orgs_window_before": 0.1152,
+  "signals_compared": 3408
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "3408 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "11%, 95% interval 10% to 13% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.05 (95% interval 0.92 to 1.20) over a baseline of 11%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 206.05 (95% interval 49.58 to 856.39) over a baseline of 0.0%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0.2% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 167.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-05-23: before 12% (282 of 2385), after 11% (109 of 1023)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 69708,
+  "extra": {
+   "added": 192060,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4s-us-sam-va.jsonl",
+   "from": "2019-10-01",
+   "tenders": 192060,
+   "to": "2026-11-27"
+  },
+  "from": "2019-10-01",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 1135,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 68390,
+  "period": [
+   "2019-10-01",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "USA"
+   ]
+  },
+  "share_caught": 0.0163,
+  "tenders_in_scope": 69525
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2019-10-01",
+   "happened": "no matching tender in the corpus by 2020-09-30",
+   "identifier": "36C24218D0013",
+   "organisation": "US Department of Veterans Affairs contracting office 36C242",
+   "url": "https://www.usaspending.gov/award/CONT_IDV_36C24218D0013_3600/",
+   "what": "IDC 36C24218D0013 (IDIQ CONTRACT FOR DELIVERY OF PET RADIOPHARMACEUTICALS TO THE VA WESTERN NY HEALTHCARE SYS): orders reached 94% of the ceiling of USD 368,550 with order 36C24220N0026 of 2019-10-01; ordering period ends 2021-08-28"
+  },
+  {
+   "date": "2022-05-19",
+   "happened": "no matching tender in the corpus by 2023-05-19",
+   "identifier": "36C24218D0064",
+   "organisation": "US Department of Veterans Affairs contracting office 36C242",
+   "url": "https://www.usaspending.gov/award/CONT_IDV_36C24218D0064_3600/",
+   "what": "IDC 36C24218D0064 (IGF::OT:IGF - HOME OXYGEN SERVICES FOR VETERAN BENEFICIARIES IN VISN 2 NORTH.): orders reached 71% of the ceiling of USD 25,210,722 with order 36C24222K0160 of 2022-03-01; ordering period ends 2023-10-31"
+  },
+  {
+   "date": "2024-03-13",
+   "happened": "no matching tender in the corpus by 2025-03-13",
+   "identifier": "36C26322D0080",
+   "organisation": "US Department of Veterans Affairs contracting office 36C263",
+   "url": "https://www.usaspending.gov/award/CONT_IDV_36C26322D0080_3600/",
+   "what": "IDC 36C26322D0080 (5 YEAR IDC FOR FLORENCE HOME.): orders reached 79% of the ceiling of USD 4,640,000 with order 36C26324K0152 of 2024-03-13; ordering period ends 2027-04-30"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "sam:387e13e547a74445b9679abe7d29f0c4",
+   "tender": "Blood Bank Reagents, Consumables, and Automated Analyzer (Reagent Rental) � VA Pittsburgh Healthcare System",
+   "url": "https://sam.gov/opp/387e13e547a74445b9679abe7d29f0c4/view"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "sam:60c9d873b4b54d9e9c96b74e093f16d6",
+   "tender": "Mouse Pulse Oximetry-Ann Arbor",
+   "url": "https://sam.gov/opp/60c9d873b4b54d9e9c96b74e093f16d6/view"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "sam:cd2dc3bddd2947348e4db0b049f17d56",
+   "tender": "H912--Fire Dampers Inspection and Testing Services",
+   "url": "https://sam.gov/opp/cd2dc3bddd2947348e4db0b049f17d56/view"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "US Department of Veterans Affairs contracting office 36C256",
+    "date": "2022-02-17",
+    "days_after_signal": 59,
+    "in_viran_dataset": false,
+    "notice": "sam:720db37c051645fb97135886128119c4",
+    "tender": "Q402--Community Nursing Home Services Shreveport, LA and Alexandria, LA VA Catchment Areas Multiple Award IDC(s) Projected",
+    "url": "https://sam.gov/opp/720db37c051645fb97135886128119c4/view"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the published orders under a VA framework contract reach 70% of its stated ceiling more than 6 months before the ordering period ends, expect a new solicitation from the same contracting office with the same product or service code and the same two object words within 12 months. Window closes 2022-12-20.",
+   "saw": {
+    "date": "2021-12-20",
+    "identifier": "36C25621D0021",
+    "organisation": "US Department of Veterans Affairs contracting office 36C256",
+    "url": "https://www.usaspending.gov/award/CONT_IDV_36C25621D0021_3600/",
+    "what": "IDC 36C25621D0021 (CONTRACT NURSING HOME): orders reached 72% of the ceiling of USD 7,542,354 with order 36C25622N0298 of 2021-12-20; ordering period ends 2023-12-31"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "US Department of Veterans Affairs contracting office 36C261",
+    "date": "2022-11-30",
+    "days_after_signal": 167,
+    "in_viran_dataset": false,
+    "notice": "sam:f14c01d911c544a9a1288c6ca4480a87",
+    "tender": "Community Nursing Home Services",
+    "url": "https://sam.gov/opp/f14c01d911c544a9a1288c6ca4480a87/view"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the published orders under a VA framework contract reach 70% of its stated ceiling more than 6 months before the ordering period ends, expect a new solicitation from the same contracting office with the same product or service code and the same two object words within 12 months. Window closes 2023-06-16.",
+   "saw": {
+    "date": "2022-06-16",
+    "identifier": "36C26120D0097",
+    "organisation": "US Department of Veterans Affairs contracting office 36C261",
+    "url": "https://www.usaspending.gov/award/CONT_IDV_36C26120D0097_3600/",
+    "what": "IDC 36C26120D0097 (COMMUNITY NURSING HOME): orders reached 93% of the ceiling of USD 6,500,000 with order 36C26122K0322 of 2022-06-16; ordering period ends 2025-07-31"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "US Department of Veterans Affairs contracting office 36C246",
+    "date": "2023-09-13",
+    "days_after_signal": 331,
+    "in_viran_dataset": false,
+    "notice": "sam:d6b47f543ed34e9db6ffc44e7106620a",
+    "tender": "R602--Laboratory Courier Service",
+    "url": "https://sam.gov/opp/d6b47f543ed34e9db6ffc44e7106620a/view"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the published orders under a VA framework contract reach 70% of its stated ceiling more than 6 months before the ordering period ends, expect a new solicitation from the same contracting office with the same product or service code and the same two object words within 12 months. Window closes 2023-10-17.",
+   "saw": {
+    "date": "2022-10-17",
+    "identifier": "36C24619D0033",
+    "organisation": "US Department of Veterans Affairs contracting office 36C246",
+    "url": "https://www.usaspending.gov/award/CONT_IDV_36C24619D0033_3600/",
+    "what": "IDC 36C24619D0033 (LABORATORY COURIER SERVICES): orders reached 75% of the ceiling of USD 662,154 with order 36C24623N0115 of 2022-10-17; ordering period ends 2023-10-31"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "US Department of Veterans Affairs contracting office 36C256",
+    "date": "2023-11-14",
+    "days_after_signal": 21,
+    "in_viran_dataset": false,
+    "notice": "sam:2ce8db38734b4927b6a1223c4621c6ba",
+    "tender": "RFQ- Community Nursing Home Services",
+    "url": "https://sam.gov/opp/2ce8db38734b4927b6a1223c4621c6ba/view"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the published orders under a VA framework contract reach 70% of its stated ceiling more than 6 months before the ordering period ends, expect a new solicitation from the same contracting office with the same product or service code and the same two object words within 12 months. Window closes 2024-10-23.",
+   "saw": {
+    "date": "2023-10-24",
+    "identifier": "36C25624D0007",
+    "organisation": "US Department of Veterans Affairs contracting office 36C256",
+    "url": "https://www.usaspending.gov/award/CONT_IDV_36C25624D0007_3600/",
+    "what": "IDC 36C25624D0007 (CONWAY COMMUNITY NURSING HOME SERVICES): orders reached 100% of the ceiling of USD 4,150,554 with order 36C25624N0301 of 2023-10-24; ordering period ends 2024-10-31"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "US Department of Veterans Affairs contracting office 36C262",
+    "date": "2025-03-21",
+    "days_after_signal": 264,
+    "in_viran_dataset": false,
+    "notice": "sam:2aa1af0b884c4cb09e5242edf8978b08",
+    "tender": "V212--Non-Emergent Medical Transportation",
+    "url": "https://sam.gov/opp/2aa1af0b884c4cb09e5242edf8978b08/view"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the published orders under a VA framework contract reach 70% of its stated ceiling more than 6 months before the ordering period ends, expect a new solicitation from the same contracting office with the same product or service code and the same two object words within 12 months. Window closes 2025-06-30.",
+   "saw": {
+    "date": "2024-06-30",
+    "identifier": "36C26224D0064",
+    "organisation": "US Department of Veterans Affairs contracting office 36C262",
+    "url": "https://www.usaspending.gov/award/CONT_IDV_36C26224D0064_3600/",
+    "what": "IDC 36C26224D0064 (TRANSPORTATION): orders reached 100% of the ceiling of USD 3,100,000 with order 36C26224N0829 of 2024-06-30; ordering period ends 2024-12-31"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 391,
+  "ci95": [
+   0.1045,
+   0.1259
+  ],
+  "of": 3408,
+  "rate": 0.1147
+ },
+ "id": "w4s-calloff-us-va-70",
+ "idea": "Every order under a US federal framework contract (IDIQ or blanket purchase agreement) is published with its date and amount. Add them up: when the total reaches 70% of the stated ceiling more than 6 months before the ordering period ends, the buyer may have to re-compete early.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 14,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 40,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 71,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 93,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 173,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 167.0,
+  "n": 391,
+  "p10": 21.0,
+  "p25": 60.5,
+  "p75": 264.5,
+  "p90": 331.0,
+  "share_30_days_or_more": 0.864,
+  "share_90_days_or_more": 0.685
+ },
+ "leakage": {
+  "hits_within_7_days": 13,
+  "same_procedure_as_signal": 1,
+  "same_window_before_signal": {
+   "n": 3152,
+   "rate": 0.1152,
+   "with_matching_tender": 363
+  },
+  "share_hits_within_7_days": 0.033,
+  "share_not_ahead": 0.002,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 609,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 45,
+  "by_key_words": 0,
+  "by_name_inside_name": 6,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 51,
+  "resolved": 51
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 109,
+   "hit_ci": [
+    0.0891,
+    0.127
+   ],
+   "hit_rate": 0.1065,
+   "lift_random_days": {
+    "hi": 1.16,
+    "lift": 0.91,
+    "lo": 0.71
+   },
+   "median_lead_days": 162.0,
+   "predictions": 1023
+  },
+  "before": {
+   "came_true": 282,
+   "hit_ci": [
+    0.1059,
+    0.1318
+   ],
+   "hit_rate": 0.1182,
+   "lift_random_days": {
+    "hi": 1.31,
+    "lift": 1.12,
+    "lo": 0.95
+   },
+   "median_lead_days": 168.0,
+   "predictions": 2385
+  },
+  "cut_date": "2024-05-23",
+  "holds": false,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If the published orders under a VA framework contract reach 70% of its stated ceiling more than 6 months before the ordering period ends, expect a new solicitation from the same contracting office with the same product or service code and the same two object words within 12 months.",
+ "signal_file": "lab/signals/w4s-calloff-us-va-70.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2019-10-01",
+  "in_file": 3889,
+  "last": "2026-10-22",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Every VA indefinite-delivery contract (IDC) and blanket purchase agreement (BPA) signed from 1 Oct 2017 with a ceiling of at least USD 100,000 whose cumulative order obligations crossed 70% of the ceiling (as recorded on that day) more than 180 days before the end of the ordering period (as recorded on that day), crossing public between 1 Oct 2019 and 4 Nov 2026. Hits and misses alike. source = sector from the product or service code.",
+  "scoreable": 3408,
+  "usable": 3889
+ },
+ "source": {
+  "how_dated": "later of the action date and the initial report date of the order that crosses the threshold (the record is in the public FPDS feed that day; USAspending shows it the next day)",
+  "name": "USAspending.gov award data archive (FPDS contract actions), Department of Veterans Affairs, fiscal years 2018 to 2026; public domain",
+  "url": "https://files.usaspending.gov/award_data_archive/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": 4,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "USA (Veterans Affairs): orders under a framework contract reach 70% of its ceiling early",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 136,
+    "hit_ci": [
+     0.0301,
+     0.0419
+    ],
+    "hit_rate": 0.0355,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 454.56,
+     "lift": 91.0,
+     "lo": 18.22
+    },
+    "lift_random_days": {
+     "hi": 1.06,
+     "lift": 0.84,
+     "lo": 0.68
+    },
+    "median_lead_days": 36.5,
+    "org_level": {
+     "matched_org_rate": 0.0003,
+     "n": 3826,
+     "random_day_rate": 0.0421,
+     "signal_rate": 0.0355
+    },
+    "predictions": 3826,
+    "share_of_tenders_caught": 0.005,
+    "tenders_caught": 348,
+    "tenders_in_scope": 69525,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 233,
+    "hit_ci": [
+     0.0556,
+     0.0712
+    ],
+    "hit_rate": 0.0629,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 511.99,
+     "lift": 122.89,
+     "lo": 29.5
+    },
+    "lift_random_days": {
+     "hi": 1.09,
+     "lift": 0.91,
+     "lo": 0.77
+    },
+    "median_lead_days": 72.0,
+    "org_level": {
+     "matched_org_rate": 0.0004,
+     "n": 3702,
+     "random_day_rate": 0.0688,
+     "signal_rate": 0.0629
+    },
+    "predictions": 3702,
+    "share_of_tenders_caught": 0.0087,
+    "tenders_caught": 608,
+    "tenders_in_scope": 69525,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 307,
+    "hit_ci": [
+     0.0782,
+     0.0969
+    ],
+    "hit_rate": 0.0871,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 673.29,
+     "lift": 161.84,
+     "lo": 38.9
+    },
+    "lift_random_days": {
+     "hi": 1.12,
+     "lift": 0.96,
+     "lo": 0.83
+    },
+    "median_lead_days": 119.0,
+    "org_level": {
+     "matched_org_rate": 0.0004,
+     "n": 3525,
+     "random_day_rate": 0.0904,
+     "signal_rate": 0.0871
+    },
+    "predictions": 3525,
+    "share_of_tenders_caught": 0.0127,
+    "tenders_caught": 884,
+    "tenders_in_scope": 69525,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 391,
+    "hit_ci": [
+     0.1045,
+     0.1259
+    ],
+    "hit_rate": 0.1147,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 856.39,
+     "lift": 206.05,
+     "lo": 49.58
+    },
+    "lift_random_days": {
+     "hi": 1.2,
+     "lift": 1.05,
+     "lo": 0.92
+    },
+    "median_lead_days": 167.0,
+    "org_level": {
+     "matched_org_rate": 0.0004,
+     "n": 3408,
+     "random_day_rate": 0.1093,
+     "signal_rate": 0.1147
+    },
+    "predictions": 3408,
+    "share_of_tenders_caught": 0.0163,
+    "tenders_caught": 1135,
+    "tenders_in_scope": 69525,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 427,
+    "hit_ci": [
+     0.1227,
+     0.1464
+    ],
+    "hit_rate": 0.1341,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3755.31,
+     "lift": 475.0,
+     "lo": 60.08
+    },
+    "lift_random_days": {
+     "hi": 1.23,
+     "lift": 1.08,
+     "lo": 0.95
+    },
+    "median_lead_days": 189.0,
+    "org_level": {
+     "matched_org_rate": 0.0001,
+     "n": 3184,
+     "random_day_rate": 0.1238,
+     "signal_rate": 0.1341
+    },
+    "predictions": 3184,
+    "share_of_tenders_caught": 0.0185,
+    "tenders_caught": 1287,
+    "tenders_in_scope": 69525,
+    "value": 452,
+    "window_days": [
+     0,
+     452
+    ]
+   },
+   {
+    "came_true": 454,
+    "hit_ci": [
+     0.1359,
+     0.1611
+    ],
+    "hit_rate": 0.1481,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3991.88,
+     "lift": 505.0,
+     "lo": 63.89
+    },
+    "lift_random_days": {
+     "hi": 1.22,
+     "lift": 1.08,
+     "lo": 0.96
+    },
+    "median_lead_days": 214.5,
+    "org_level": {
+     "matched_org_rate": 0.0001,
+     "n": 3066,
+     "random_day_rate": 0.1369,
+     "signal_rate": 0.1481
+    },
+    "predictions": 3066,
+    "share_of_tenders_caught": 0.0199,
+    "tenders_caught": 1382,
+    "tenders_in_scope": 69525,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 459,
+    "hit_ci": [
+     0.1687,
+     0.199
+    ],
+    "hit_rate": 0.1834,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2710.89,
+     "lift": 417.73,
+     "lo": 64.37
+    },
+    "lift_random_days": {
+     "hi": 1.36,
+     "lift": 1.19,
+     "lo": 1.05
+    },
+    "median_lead_days": 289.0,
+    "org_level": {
+     "matched_org_rate": 0.0002,
+     "n": 2357,
+     "random_day_rate": 0.1541,
+     "signal_rate": 0.1841
+    },
+    "predictions": 2503,
+    "share_of_tenders_caught": 0.0245,
+    "tenders_caught": 1702,
+    "tenders_in_scope": 69525,
+    "value": 810,
+    "window_days": [
+     0,
+     810
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 233,
+    "hit_ci": [
+     0.0556,
+     0.0712
+    ],
+    "hit_rate": 0.0629,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 511.99,
+     "lift": 122.89,
+     "lo": 29.5
+    },
+    "lift_random_days": {
+     "hi": 1.09,
+     "lift": 0.91,
+     "lo": 0.77
+    },
+    "median_lead_days": 72.0,
+    "org_level": {
+     "matched_org_rate": 0.0004,
+     "n": 3702,
+     "random_day_rate": 0.0688,
+     "signal_rate": 0.0629
+    },
+    "predictions": 3702,
+    "share_of_tenders_caught": 0.0087,
+    "tenders_caught": 608,
+    "tenders_in_scope": 69525,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 391,
+    "hit_ci": [
+     0.1045,
+     0.1259
+    ],
+    "hit_rate": 0.1147,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 856.39,
+     "lift": 206.05,
+     "lo": 49.58
+    },
+    "lift_random_days": {
+     "hi": 1.2,
+     "lift": 1.05,
+     "lo": 0.92
+    },
+    "median_lead_days": 167.0,
+    "org_level": {
+     "matched_org_rate": 0.0004,
+     "n": 3408,
+     "random_day_rate": 0.1093,
+     "signal_rate": 0.1147
+    },
+    "predictions": 3408,
+    "share_of_tenders_caught": 0.0163,
+    "tenders_caught": 1135,
+    "tenders_in_scope": 69525,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 454,
+    "hit_ci": [
+     0.1359,
+     0.1611
+    ],
+    "hit_rate": 0.1481,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3991.88,
+     "lift": 505.0,
+     "lo": 63.89
+    },
+    "lift_random_days": {
+     "hi": 1.22,
+     "lift": 1.08,
+     "lo": 0.96
+    },
+    "median_lead_days": 214.5,
+    "org_level": {
+     "matched_org_rate": 0.0001,
+     "n": 3066,
+     "random_day_rate": 0.1369,
+     "signal_rate": 0.1481
+    },
+    "predictions": 3066,
+    "share_of_tenders_caught": 0.0199,
+    "tenders_caught": 1382,
+    "tenders_in_scope": 69525,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the new solicitation (the threshold itself is the second knob: files -70, -80, -90)"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 1.05, interval 0.92 to 1.20, a lift of 1.5 is ruled out"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

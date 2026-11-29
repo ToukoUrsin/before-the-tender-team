@@ -1,0 +1,805 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.14,
+   "lift": 1.01,
+   "lo": 0.89
+  },
+  "lift_vs_random_days": {
+   "hi": 1.36,
+   "lift": 1.12,
+   "lo": 0.93
+  },
+  "matched_orgs_same_days": 0.9571,
+  "matched_orgs_used": 192,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.8889,
+  "same_orgs_window_before": 0.8889,
+  "signals_compared": 18
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "28 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "96%, 95% interval 82% to 99% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.12 (95% interval 0.93 to 1.36) over a baseline of 89%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.01 (95% interval 0.89 to 1.14) over a baseline of 96%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 28.0 days (need 30)",
+   "ok": false
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2022-11-18: before 94% (17 of 18), after 100% (10 of 10)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 372961,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 2041,
+  "in_viran_dataset": {
+   "caught": 17,
+   "tenders_in_scope": 58
+  },
+  "missed": 5638,
+  "period": [
+   "2019-03-21",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "BGR",
+    "CYP",
+    "EST",
+    "GRC",
+    "HRV",
+    "LTU",
+    "LVA",
+    "POL",
+    "ROU",
+    "SVN"
+   ]
+  },
+  "share_caught": 0.2658,
+  "tenders_in_scope": 7679
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2022-09-21",
+   "happened": "no matching tender in the corpus by 2024-09-20",
+   "identifier": "EBRD-53910-EU",
+   "organisation": "БУЛГАРГАЗ ЕАД",
+   "url": "https://www.ebrd.com/home/work-with-us/projects/psd/53910.html",
+   "what": "RLF - Bulgargaz Energy Security [client: Bulgargaz; Natural Resources; status Cancelled]"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824974-2026",
+   "tender": "VOZILA S OPREMOM ZA KONTROLU NEPROPISNOG PARKIRANJA I ZAUSTAVLJANJA",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824974-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825711-2026",
+   "tender": "INLOCUIRE CONTORI EXISTENTI CU CONTORI CU CITIRE LA DISTANTA IN ZONA DE OPERARE A RAJA SA",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825711-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826594-2026",
+   "tender": "IZVOĐENJE RADOVA REKONSTRUKCIJE OBJEKTA OŠ IVANA GRANĐE",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826594-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Akciju sabiedrība \"Latvenergo\"",
+    "date": "2021-08-20",
+    "days_after_signal": 67,
+    "in_viran_dataset": false,
+    "notice": "ted:425353-2021",
+    "tender": "Degvielas, preču un pakalpojumu iegāde mazumtirdzniecības vietās, izmantojot kredītkartes",
+    "url": "https://ted.europa.eu/en/notice/-/detail/425353-2021"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the EBRD discloses a project summary document for a state-sector client in an EU member state, expect a works or goods tender from that client on TED within 730 days. Window closes 2023-06-14.",
+   "saw": {
+    "date": "2021-06-14",
+    "identifier": "EBRD-51879-EU",
+    "organisation": "Akciju sabiedrība “Latvenergo”",
+    "url": "https://www.ebrd.com/home/work-with-us/projects/psd/51879.html",
+    "what": "Latvenergo Green Bonds [client: Latvenergo; Energy; status Signed]"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Hrvatska elektroprivreda d.d.",
+    "date": "2022-05-27",
+    "days_after_signal": 2,
+    "in_viran_dataset": false,
+    "notice": "ted:286987-2022",
+    "tender": "Amirano-betonski nogari",
+    "url": "https://ted.europa.eu/en/notice/-/detail/286987-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the EBRD discloses a project summary document for a state-sector client in an EU member state, expect a works or goods tender from that client on TED within 730 days. Window closes 2024-05-24.",
+   "saw": {
+    "date": "2022-05-25",
+    "identifier": "EBRD-52803-EU",
+    "organisation": "HEP d.d.",
+    "url": "https://www.ebrd.com/home/work-with-us/projects/psd/52803.html",
+    "what": "Hrvatska Elektroprivreda d.d. GoGreen [client: Hrvatska elektroprivreda (HEP); Energy; status Disbursing]"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "ВОДОСНАБДЯВАНЕ И КАНАЛИЗАЦИЯ - СЛИВЕН ООД",
+    "date": "2023-09-22",
+    "days_after_signal": 374,
+    "in_viran_dataset": false,
+    "notice": "ted:571047-2023",
+    "tender": "Доставка на оборудване за изграждане на фиксирана система за дистанционно отчитане и интеграция на данни в софтуер за фактуриране на “Водоснабдяване и канализация - Сливен” ООД",
+    "url": "https://ted.europa.eu/en/notice/-/detail/571047-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the EBRD discloses a project summary document for a state-sector client in an EU member state, expect a works or goods tender from that client on TED within 730 days. Window closes 2024-09-12.",
+   "saw": {
+    "date": "2022-09-13",
+    "identifier": "EBRD-53562-EU",
+    "organisation": "ВОДОСНАБДЯВАНЕ И КАНАЛИЗАЦИЯ - СЛИВЕН ООД",
+    "url": "https://www.ebrd.com/home/work-with-us/projects/psd/53562.html",
+    "what": "ESIF: Sliven Water Project [client: Water and sewage company of Sliven; Municipal Infrastructure; status Cancelled]"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "ELES, d.o.o., sistemski operater prenosnega elektroenergetskega omrežja",
+    "date": "2022-11-23",
+    "days_after_signal": 5,
+    "in_viran_dataset": false,
+    "notice": "ted:649479-2022",
+    "tender": "Podaljšanje pravice za nadgradnje licenc Maximo",
+    "url": "https://ted.europa.eu/en/notice/-/detail/649479-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the EBRD discloses a project summary document for a state-sector client in an EU member state, expect a works or goods tender from that client on TED within 730 days. Window closes 2024-11-17.",
+   "saw": {
+    "date": "2022-11-18",
+    "identifier": "EBRD-54099-EU",
+    "organisation": "ELES, d. o. o., operater kombiniranega prenosnega in distribucijskega elektroenergetskega omrežja",
+    "url": "https://www.ebrd.com/home/work-with-us/projects/psd/54099.html",
+    "what": "RLF - ELES WCF [client: ELES; Energy; status Cancelled]"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "AQUATIM S.A. Timisoara",
+    "date": "2022-12-20",
+    "days_after_signal": 28,
+    "in_viran_dataset": false,
+    "notice": "ted:709776-2022",
+    "tender": "Autocuratitor combinat cu perete fix, capacitate minim 9 mc",
+    "url": "https://ted.europa.eu/en/notice/-/detail/709776-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the EBRD discloses a project summary document for a state-sector client in an EU member state, expect a works or goods tender from that client on TED within 730 days. Window closes 2024-11-21.",
+   "saw": {
+    "date": "2022-11-22",
+    "identifier": "EBRD-53923-EU",
+    "organisation": "AQUATIM S.A. Timisoara",
+    "url": "https://www.ebrd.com/home/work-with-us/projects/psd/53923.html",
+    "what": "14.4 million loan to Aquatim in Romania [client: Aquatim; Municipal Infrastructure; status Disbursing]"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 27,
+  "ci95": [
+   0.8229,
+   0.9937
+  ],
+  "of": 28,
+  "rate": 0.9643
+ },
+ "id": "w4df-ebrd-psd-eu-org-works-goods",
+ "idea": "EBRD clients in EU member states tender on TED, not on the EBRD portal, and do not quote the project number; the summary may still announce buying by that client.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 8,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 6,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 6,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 2,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 1,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 4,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 28.0,
+  "n": 27,
+  "p10": 2.6,
+  "p25": 6.0,
+  "p75": 88.5,
+  "p90": 440.0,
+  "share_30_days_or_more": 0.481,
+  "share_90_days_or_more": 0.259
+ },
+ "leakage": {
+  "hits_within_7_days": 7,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 9,
+   "rate": 0.8889,
+   "with_matching_tender": 8
+  },
+  "share_hits_within_7_days": 0.259,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 51,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 44,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "Water and sewage company of Smolyan",
+   "Odvodnja Zadar",
+   "Karlovac district heating company",
+   "Vejas LT"
+  ],
+  "not_found_in_corpus": 4,
+  "organisations": 48,
+  "resolved": 44
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 10,
+   "hit_ci": [
+    0.7225,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 1.58,
+    "lift": 1.13,
+    "lo": 0.81
+   },
+   "median_lead_days": 35.5,
+   "predictions": 10
+  },
+  "before": {
+   "came_true": 17,
+   "hit_ci": [
+    0.7424,
+    0.9901
+   ],
+   "hit_rate": 0.9444,
+   "lift_random_days": {
+    "hi": 1.44,
+    "lift": 1.11,
+    "lo": 0.85
+   },
+   "median_lead_days": 28.0,
+   "predictions": 18
+  },
+  "cut_date": "2022-11-18",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If the EBRD discloses a project summary document for a state-sector client in an EU member state, expect a works or goods tender from that client on TED within 730 days.",
+ "signal_file": "lab/signals/w4df-ebrd-psd-eu-org-works-goods.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2019-03-21",
+  "in_file": 56,
+  "last": "2026-10-23",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 56 state-sector summaries disclosed 2019-01-01 to 2026-11-27 whose country is an EU member state (48 distinct clients); the client was matched by hand to its buyer name on TED for 52 summaries (44 clients), the rest keep the English name and will not be found; hits and non-hits",
+  "scoreable": 28,
+  "usable": 56
+ },
+ "source": {
+  "how_dated": "\"Publication date\" of the PSD in the export; where the PSD page shows a later \"Disclosure date\", that later date",
+  "name": "EBRD project summary documents (PSD), full export projectsData.csv",
+  "url": "https://www.ebrd.com/content/dam/ebrd_dxp/projectsData.csv"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "45",
+   "03",
+   "09",
+   "14",
+   "15",
+   "16",
+   "18",
+   "19",
+   "22",
+   "24",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "35",
+   "37",
+   "38",
+   "39",
+   "41",
+   "42",
+   "43",
+   "44",
+   "48"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "EBRD: project summary for a state-sector client in an EU member state -> works or goods tender from that client on TED",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 25,
+    "hit_ci": [
+     0.6124,
+     0.8898
+    ],
+    "hit_rate": 0.7812,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.21,
+     "lift": 0.95,
+     "lo": 0.74
+    },
+    "lift_random_days": {
+     "hi": 1.13,
+     "lift": 0.9,
+     "lo": 0.71
+    },
+    "median_lead_days": 21.0,
+    "org_level": {
+     "matched_org_rate": 0.825,
+     "n": 32,
+     "random_day_rate": 0.8699,
+     "signal_rate": 0.7812
+    },
+    "predictions": 32,
+    "share_of_tenders_caught": 0.0565,
+    "tenders_caught": 434,
+    "tenders_in_scope": 7679,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 26,
+    "hit_ci": [
+     0.6737,
+     0.9291
+    ],
+    "hit_rate": 0.8387,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.11,
+     "lift": 0.92,
+     "lo": 0.75
+    },
+    "lift_random_days": {
+     "hi": 1.17,
+     "lift": 0.95,
+     "lo": 0.77
+    },
+    "median_lead_days": 23.0,
+    "org_level": {
+     "matched_org_rate": 0.9161,
+     "n": 31,
+     "random_day_rate": 0.8811,
+     "signal_rate": 0.8387
+    },
+    "predictions": 31,
+    "share_of_tenders_caught": 0.1176,
+    "tenders_caught": 903,
+    "tenders_in_scope": 7679,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 26,
+    "hit_ci": [
+     0.7361,
+     0.9642
+    ],
+    "hit_rate": 0.8966,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.12,
+     "lift": 0.95,
+     "lo": 0.81
+    },
+    "lift_random_days": {
+     "hi": 1.23,
+     "lift": 1.02,
+     "lo": 0.84
+    },
+    "median_lead_days": 26.5,
+    "org_level": {
+     "matched_org_rate": 0.9448,
+     "n": 29,
+     "random_day_rate": 0.8793,
+     "signal_rate": 0.8966
+    },
+    "predictions": 29,
+    "share_of_tenders_caught": 0.1832,
+    "tenders_caught": 1407,
+    "tenders_in_scope": 7679,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 27,
+    "hit_ci": [
+     0.8229,
+     0.9937
+    ],
+    "hit_rate": 0.9643,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.14,
+     "lift": 1.01,
+     "lo": 0.89
+    },
+    "lift_random_days": {
+     "hi": 1.36,
+     "lift": 1.12,
+     "lo": 0.93
+    },
+    "median_lead_days": 28.0,
+    "org_level": {
+     "matched_org_rate": 0.9571,
+     "n": 18,
+     "random_day_rate": 0.8889,
+     "signal_rate": 1.0
+    },
+    "predictions": 28,
+    "share_of_tenders_caught": 0.2658,
+    "tenders_caught": 2041,
+    "tenders_in_scope": 7679,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 25,
+    "hit_ci": [
+     0.8111,
+     0.9932
+    ],
+    "hit_rate": 0.9615,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.14,
+     "lift": 1.0,
+     "lo": 0.88
+    },
+    "lift_random_days": {
+     "hi": 1.68,
+     "lift": 1.15,
+     "lo": 0.79
+    },
+    "median_lead_days": 28.0,
+    "org_level": {
+     "matched_org_rate": 0.9615,
+     "n": 7,
+     "random_day_rate": 0.8571,
+     "signal_rate": 1.0
+    },
+    "predictions": 26,
+    "share_of_tenders_caught": 0.3681,
+    "tenders_caught": 2827,
+    "tenders_in_scope": 7679,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 22,
+    "hit_ci": [
+     0.7901,
+     0.9923
+    ],
+    "hit_rate": 0.9565,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.13,
+     "lift": 0.98,
+     "lo": 0.86
+    },
+    "lift_random_days": null,
+    "median_lead_days": 26.5,
+    "org_level": {
+     "matched_org_rate": 0.9739,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 23,
+    "share_of_tenders_caught": 0.4631,
+    "tenders_caught": 3556,
+    "tenders_in_scope": 7679,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.7225,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.2,
+     "lift": 1.0,
+     "lo": 0.83
+    },
+    "lift_random_days": null,
+    "median_lead_days": 26.5,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.7014,
+    "tenders_caught": 5386,
+    "tenders_in_scope": 7679,
+    "value": 1642,
+    "window_days": [
+     0,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 26,
+    "hit_ci": [
+     0.6737,
+     0.9291
+    ],
+    "hit_rate": 0.8387,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.11,
+     "lift": 0.92,
+     "lo": 0.75
+    },
+    "lift_random_days": {
+     "hi": 1.17,
+     "lift": 0.95,
+     "lo": 0.77
+    },
+    "median_lead_days": 23.0,
+    "org_level": {
+     "matched_org_rate": 0.9161,
+     "n": 31,
+     "random_day_rate": 0.8811,
+     "signal_rate": 0.8387
+    },
+    "predictions": 31,
+    "share_of_tenders_caught": 0.1176,
+    "tenders_caught": 903,
+    "tenders_in_scope": 7679,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 27,
+    "hit_ci": [
+     0.8229,
+     0.9937
+    ],
+    "hit_rate": 0.9643,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.14,
+     "lift": 1.01,
+     "lo": 0.89
+    },
+    "lift_random_days": {
+     "hi": 1.36,
+     "lift": 1.12,
+     "lo": 0.93
+    },
+    "median_lead_days": 28.0,
+    "org_level": {
+     "matched_org_rate": 0.9571,
+     "n": 18,
+     "random_day_rate": 0.8889,
+     "signal_rate": 1.0
+    },
+    "predictions": 28,
+    "share_of_tenders_caught": 0.2658,
+    "tenders_caught": 2041,
+    "tenders_in_scope": 7679,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 22,
+    "hit_ci": [
+     0.7901,
+     0.9923
+    ],
+    "hit_rate": 0.9565,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.13,
+     "lift": 0.98,
+     "lo": 0.86
+    },
+    "lift_random_days": null,
+    "median_lead_days": 26.5,
+    "org_level": {
+     "matched_org_rate": 0.9739,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 23,
+    "share_of_tenders_caught": 0.4631,
+    "tenders_caught": 3556,
+    "tenders_in_scope": 7679,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 1.12, interval 0.93 to 1.36, a lift of 1.5 is ruled out",
+  "these organisations publish such a tender anyway: 89% of random days are followed by one inside the window, so the best possible lift is 1.12 and the measured one is 1.12"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

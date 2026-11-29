@@ -1,0 +1,783 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.1369,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1662.97,
+   "lift": 103.0,
+   "lo": 6.38
+  },
+  "lift_vs_random_days": {
+   "hi": 6.99,
+   "lift": 3.73,
+   "lo": 1.99
+  },
+  "matched_orgs_same_days": 0.0,
+  "matched_orgs_used": 100,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.0355,
+  "same_orgs_window_before": 0.0447,
+  "signals_compared": 314
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "377 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "14%, 95% interval 10% to 17% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 3.73 (95% interval 1.99 to 6.99) over a baseline of 3.5%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 103.00 (95% interval 6.38 to 1662.97) over a baseline of 0%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 293.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-10-17: before 17% (44 of 264), after 6.2% (7 of 113)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 3988,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 121,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 20
+  },
+  "missed": 2418,
+  "period": [
+   "2021-01-04",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "SVK"
+   ]
+  },
+  "share_caught": 0.0477,
+  "tenders_in_scope": 2539
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-01-04",
+   "happened": "no matching tender in the corpus by 2023-01-04",
+   "identifier": "161055",
+   "organisation": "Slovenská správa ciest",
+   "url": "https://www.enviroportal.sk/eia/detail/i-68-041-sabinov-most-",
+   "what": "I/68 – 041 Sabinov most"
+  },
+  {
+   "date": "2022-04-28",
+   "happened": "no matching tender in the corpus by 2024-04-27",
+   "identifier": "165884",
+   "organisation": "MARIANUM - Pohrebníctvo mesta Bratislavy",
+   "url": "https://www.enviroportal.sk/eia/detail/instalacia-tretej-kremacnej-pece",
+   "what": "Inštalácia tretej kremačnej pece"
+  },
+  {
+   "date": "2023-10-05",
+   "happened": "no matching tender in the corpus by 2025-10-04",
+   "identifier": "167525",
+   "organisation": "Obec Kračúnovce",
+   "url": "https://www.enviroportal.sk/eia/detail/obec-kracunovce-uprava-kracunovskeho-potoka",
+   "what": "Obec Kračúnovce – úprava Kračúnovského potoka"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824625-2026",
+   "tender": "„Vybudovanie zdravotno - sociálneho zariadenia sociálnych služieb v Mani - „KAMILKA“, ZSS Maňa“",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824625-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826099-2026",
+   "tender": "Zníženie energetickej náročnosti SOŠ technickej Dubnica nad Váhom",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826099-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826323-2026",
+   "tender": "Rochovce – Slavošovce – Čierna Lehota – kanalizácia a ČOV",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826323-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Slovenská správa ciest",
+    "date": "2023-01-04",
+    "days_after_signal": 643,
+    "in_viran_dataset": false,
+    "notice": "ted:5150-2023",
+    "tender": "I/66-083 Podspády most",
+    "url": "https://ted.europa.eu/en/notice/-/detail/5150-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Slovak public buyer has the screening decision (rozhodnutie zo zisťovacieho konania) of an EIA procedure for its project published in the EIA register, expect its call for tenders for works (CPV 45) naming the same scheme on TED within 730 days. Window closes 2023-04-01.",
+   "saw": {
+    "date": "2021-04-01",
+    "identifier": "164071",
+    "organisation": "Slovenská správa ciest",
+    "url": "https://www.enviroportal.sk/eia/detail/i-66-083-podspady-most",
+    "what": "I/66 - 083 Podspády most"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Železnice Slovenskej republiky",
+    "date": "2021-10-13",
+    "days_after_signal": 181,
+    "in_viran_dataset": false,
+    "notice": "ted:520330-2021",
+    "tender": "ŽSR, ŽST Dvory nad Žitavou,  rekonštrukcia výhybiek č. 14, 15, 16, 17, 18, 19, 20",
+    "url": "https://ted.europa.eu/en/notice/-/detail/520330-2021"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Slovak public buyer has the screening decision (rozhodnutie zo zisťovacieho konania) of an EIA procedure for its project published in the EIA register, expect its call for tenders for works (CPV 45) naming the same scheme on TED within 730 days. Window closes 2023-04-15.",
+   "saw": {
+    "date": "2021-04-15",
+    "identifier": "164671",
+    "organisation": "Železnice Slovenskej republiky",
+    "url": "https://www.enviroportal.sk/eia/detail/-zsr-zst-dvory-nad-zitavou-rekonstrukcia-vyhybiek-c-14-15-16-17-18-19-",
+    "what": "„ŽSR, ŽST Dvory nad Žitavou rekonštrukcia výhybiek č. 14, 15, 16, 17, 18, 19, 20“ - Oznámenie o zmene navrhovanej činnosti"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Západoslovenská vodárenská spoločnosť, a.s.",
+    "date": "2022-12-21",
+    "days_after_signal": 293,
+    "in_viran_dataset": false,
+    "notice": "ted:712973-2022",
+    "tender": "Kolárovo - dobudovanie kanalizácie a intenzifikácia ČOV",
+    "url": "https://ted.europa.eu/en/notice/-/detail/712973-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Slovak public buyer has the screening decision (rozhodnutie zo zisťovacieho konania) of an EIA procedure for its project published in the EIA register, expect its call for tenders for works (CPV 45) naming the same scheme on TED within 730 days. Window closes 2024-03-02.",
+   "saw": {
+    "date": "2022-03-03",
+    "identifier": "165815",
+    "organisation": "Západoslovenská vodárenská spoločnosť, a.s.",
+    "url": "https://www.enviroportal.sk/eia/detail/kolarovo-obnova-dobudovanie-kanalizacie",
+    "what": "Kolárovo – obnova a dobudovanie kanalizácie"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "BB - TRADE, s.r.o.",
+    "date": "2024-07-10",
+    "days_after_signal": 391,
+    "in_viran_dataset": false,
+    "notice": "ted:412501-2024",
+    "tender": "Výber zhotoviteľa na stavbe „Modernizácia prekladiskového terminálu INTERPORT v Haniske pri Košiciach“",
+    "url": "https://ted.europa.eu/en/notice/-/detail/412501-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Slovak public buyer has the screening decision (rozhodnutie zo zisťovacieho konania) of an EIA procedure for its project published in the EIA register, expect its call for tenders for works (CPV 45) naming the same scheme on TED within 730 days. Window closes 2025-06-14.",
+   "saw": {
+    "date": "2023-06-15",
+    "identifier": "167782",
+    "organisation": "BB - TRADE, s.r.o.",
+    "url": "https://www.enviroportal.sk/eia/detail/modernizacia-prekladiskoveho-terminalu-interport-v-haniske-pri-kosicia",
+    "what": "Modernizácia prekladiskového terminálu INTERPORT v Haniske pri Košiciach"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Slovenská správa ciest",
+    "date": "2024-12-23",
+    "days_after_signal": 77,
+    "in_viran_dataset": false,
+    "notice": "ted:790379-2024",
+    "tender": "I/65 Stará Kremnička – rekonštrukcia mostov  (most ev. č. 65 – 059 a most ev. č. 65 – 060)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/790379-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Slovak public buyer has the screening decision (rozhodnutie zo zisťovacieho konania) of an EIA procedure for its project published in the EIA register, expect its call for tenders for works (CPV 45) naming the same scheme on TED within 730 days. Window closes 2026-10-07.",
+   "saw": {
+    "date": "2024-10-07",
+    "identifier": "169439",
+    "organisation": "Slovenská správa ciest",
+    "url": "https://www.enviroportal.sk/eia/detail/cesta-i-65-stara-kremnicka-protihlukova-stena",
+    "what": "Cesta I/65 Stará Kremnička – Protihluková stena"
+   }
+  }
+ ],
+ "family": "w4-permits-infra",
+ "hit_rate": {
+  "came_true": 51,
+  "ci95": [
+   0.1044,
+   0.1735
+  ],
+  "of": 377,
+  "rate": 0.1353
+ },
+ "id": "w4pi-sk-eia-screening",
+ "idea": "When a Slovak public body (motorway company, railways, road administration, region, city, water company, utility) has the screening decision (rozhodnutie zo zisťovacieho konania) of its project published in the national EIA register, the works tender for the same named scheme follows.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 1,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 5,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 6,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 23,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 16,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 293.0,
+  "n": 51,
+  "p10": 77.0,
+  "p25": 181.5,
+  "p75": 399.0,
+  "p90": 643.0,
+  "share_30_days_or_more": 0.98,
+  "share_90_days_or_more": 0.882
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 179,
+   "rate": 0.0447,
+   "with_matching_tender": 8
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 72,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 25,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 150,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 175,
+  "resolved": 175
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 7,
+   "hit_ci": [
+    0.0303,
+    0.1224
+   ],
+   "hit_rate": 0.0619,
+   "lift_random_days": {
+    "hi": 7.49,
+    "lift": 2.16,
+    "lo": 0.62
+   },
+   "median_lead_days": 328.0,
+   "predictions": 113
+  },
+  "before": {
+   "came_true": 44,
+   "hit_ci": [
+    0.1266,
+    0.2163
+   ],
+   "hit_rate": 0.1667,
+   "lift_random_days": {
+    "hi": 8.59,
+    "lift": 4.21,
+    "lo": 2.06
+   },
+   "median_lead_days": 291.0,
+   "predictions": 264
+  },
+  "cut_date": "2023-10-17",
+  "holds": false,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Slovak public buyer has the screening decision (rozhodnutie zo zisťovacieho konania) of an EIA procedure for its project published in the EIA register, expect its call for tenders for works (CPV 45) naming the same scheme on TED within 730 days.",
+ "signal_file": "lab/signals/w4pi-sk-eia-screening.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-01-04",
+  "in_file": 489,
+  "last": "2026-11-17",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "The register lists 18,680 records (EIA projects and strategic plans); 11,927 are EIA projects, 5,064 of them changed since 2019-01-01. The register can be searched by the proponent's organisation number: it was searched for the 421 buyer numbers with at least one call for works on TED 2021 to 2026 and the 1014 other Slovak buyer numbers on TED; 812 detail records of EIA projects changed since 2019 were read, and 805 of them have such a buyer as proponent (state road or rail body 201, municipality 172, other buyer on TED 133, energy or heat utility 103, water company or river basin body 80, ministry or state body 35, self-governing region 28, hospital or university 26, regional road administration 19, transport operator 8). Projects of private proponents and of public bodies outside that buyer list are not in the file. The proponent (navrhovateľ) carries an organisation number (IČO) in the register; it is joined to the buyer number on TED. Every such project with the step dated 2021-01-04 to 2026-11-27 is an event, hits and non-hits alike; events whose title gives no usable two-part name carry the never-matching regex. Strategic plans (SEA part of the register) are left out. Tender side: TED only (Slovak works below the EU threshold are in the national bulletin, not on TED). ",
+  "scoreable": 377,
+  "usable": 489
+ },
+ "source": {
+  "how_dated": "date shown beside the first document of the step in the register record (the day the document was posted in the register), read through the register's own data interface /api/eia_projects/<record>",
+  "name": "Enviroportál, central information system EIA/SEA (Slovak Environment Agency for the Ministry of the Environment)",
+  "url": "https://www.enviroportal.sk/eia-sea/informacny-system"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "45"
+  ],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Slovakia: decision from the EIA screening procedure (rozhodnutie zo zisťovacieho konania) for a project of a public buyer, then its works tender for the same named scheme",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 19,
+    "hit_ci": [
+     0.0263,
+     0.0629
+    ],
+    "hit_rate": 0.0409,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 644.06,
+     "lift": 39.0,
+     "lo": 2.36
+    },
+    "lift_random_days": {
+     "hi": 4.4,
+     "lift": 2.05,
+     "lo": 0.95
+    },
+    "median_lead_days": 81.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 465,
+     "random_day_rate": 0.0194,
+     "signal_rate": 0.0409
+    },
+    "predictions": 465,
+    "share_of_tenders_caught": 0.011,
+    "tenders_caught": 28,
+    "tenders_in_scope": 2539,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 40,
+    "hit_ci": [
+     0.0669,
+     0.1204
+    ],
+    "hit_rate": 0.0901,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1313.26,
+     "lift": 81.0,
+     "lo": 5.0
+    },
+    "lift_random_days": {
+     "hi": 5.05,
+     "lift": 2.81,
+     "lo": 1.56
+    },
+    "median_lead_days": 188.5,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 444,
+     "random_day_rate": 0.0314,
+     "signal_rate": 0.0901
+    },
+    "predictions": 444,
+    "share_of_tenders_caught": 0.0252,
+    "tenders_caught": 64,
+    "tenders_in_scope": 2539,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 47,
+    "hit_ci": [
+     0.0856,
+     0.1463
+    ],
+    "hit_rate": 0.1124,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1536.09,
+     "lift": 95.0,
+     "lo": 5.88
+    },
+    "lift_random_days": {
+     "hi": 4.38,
+     "lift": 2.6,
+     "lo": 1.54
+    },
+    "median_lead_days": 230.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 418,
+     "random_day_rate": 0.0426,
+     "signal_rate": 0.1124
+    },
+    "predictions": 418,
+    "share_of_tenders_caught": 0.0358,
+    "tenders_caught": 91,
+    "tenders_in_scope": 2539,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 51,
+    "hit_ci": [
+     0.1044,
+     0.1735
+    ],
+    "hit_rate": 0.1353,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1662.97,
+     "lift": 103.0,
+     "lo": 6.38
+    },
+    "lift_random_days": {
+     "hi": 6.99,
+     "lift": 3.73,
+     "lo": 1.99
+    },
+    "median_lead_days": 293.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 314,
+     "random_day_rate": 0.0355,
+     "signal_rate": 0.1369
+    },
+    "predictions": 377,
+    "share_of_tenders_caught": 0.0477,
+    "tenders_caught": 121,
+    "tenders_in_scope": 2539,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 48,
+    "hit_ci": [
+     0.1154,
+     0.1939
+    ],
+    "hit_rate": 0.1505,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1566.36,
+     "lift": 97.0,
+     "lo": 6.01
+    },
+    "lift_random_days": {
+     "hi": 8.97,
+     "lift": 3.87,
+     "lo": 1.67
+    },
+    "median_lead_days": 302.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 135,
+     "random_day_rate": 0.0432,
+     "signal_rate": 0.1778
+    },
+    "predictions": 319,
+    "share_of_tenders_caught": 0.0571,
+    "tenders_caught": 145,
+    "tenders_in_scope": 2539,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 48,
+    "hit_ci": [
+     0.1343,
+     0.2238
+    ],
+    "hit_rate": 0.1745,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1565.28,
+     "lift": 97.0,
+     "lo": 6.01
+    },
+    "lift_random_days": null,
+    "median_lead_days": 302.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 275,
+    "share_of_tenders_caught": 0.0638,
+    "tenders_caught": 162,
+    "tenders_in_scope": 2539,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 36,
+    "hit_ci": [
+     0.1799,
+     0.3163
+    ],
+    "hit_rate": 0.2416,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1178.56,
+     "lift": 73.0,
+     "lo": 4.52
+    },
+    "lift_random_days": null,
+    "median_lead_days": 356.5,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 149,
+    "share_of_tenders_caught": 0.0733,
+    "tenders_caught": 186,
+    "tenders_in_scope": 2539,
+    "value": 1642,
+    "window_days": [
+     0,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 40,
+    "hit_ci": [
+     0.0669,
+     0.1204
+    ],
+    "hit_rate": 0.0901,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1313.26,
+     "lift": 81.0,
+     "lo": 5.0
+    },
+    "lift_random_days": {
+     "hi": 5.05,
+     "lift": 2.81,
+     "lo": 1.56
+    },
+    "median_lead_days": 188.5,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 444,
+     "random_day_rate": 0.0314,
+     "signal_rate": 0.0901
+    },
+    "predictions": 444,
+    "share_of_tenders_caught": 0.0252,
+    "tenders_caught": 64,
+    "tenders_in_scope": 2539,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 51,
+    "hit_ci": [
+     0.1044,
+     0.1735
+    ],
+    "hit_rate": 0.1353,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1662.97,
+     "lift": 103.0,
+     "lo": 6.38
+    },
+    "lift_random_days": {
+     "hi": 6.99,
+     "lift": 3.73,
+     "lo": 1.99
+    },
+    "median_lead_days": 293.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 314,
+     "random_day_rate": 0.0355,
+     "signal_rate": 0.1369
+    },
+    "predictions": 377,
+    "share_of_tenders_caught": 0.0477,
+    "tenders_caught": 121,
+    "tenders_in_scope": 2539,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 48,
+    "hit_ci": [
+     0.1343,
+     0.2238
+    ],
+    "hit_rate": 0.1745,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1565.28,
+     "lift": 97.0,
+     "lo": 6.01
+    },
+    "lift_random_days": null,
+    "median_lead_days": 302.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 275,
+    "share_of_tenders_caught": 0.0638,
+    "tenders_caught": 162,
+    "tenders_in_scope": 2539,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the works tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: holds after the cut date (cut 2023-10-17: before 17% (44 of 264), after 6.2% (7 of 113))"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

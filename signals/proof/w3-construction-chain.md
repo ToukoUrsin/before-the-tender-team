@@ -1,6 +1,6 @@
 # Construction chain: a works tender for a named public building, then the tenders for what goes inside
 
-Status: v4, 28 Nov 2026 18:10 UTC. Finland, EU, US and the non-tender steps final; the satellite test is a first result (Finland, n=45), the EU satellite test is running and lands by 21:00 UTC. Data: Finland, all Hilma notices Sept 2018 to 28 Nov 2026; EU/EEA, all TED notices Jan 2017 to 27 Nov 2026; US, SAM.gov fiscal 2020 to Nov 2026. Organisations only.
+Status: final, 28 Nov 2026 19:05 UTC. Finland, EU, US, the non-tender steps and the satellite test are all final. Data: Finland, all Hilma notices Sept 2018 to 28 Nov 2026; EU/EEA, all TED notices Jan 2017 to 27 Nov 2026; US, SAM.gov fiscal 2020 to Nov 2026. Organisations only.
 
 ## Verdict
 
@@ -312,13 +312,33 @@ Outside the portals (Finland, sub-lane result, final): 311 dated steps on 112 of
 
 ## What the satellite adds
 
-Tested on the Finnish buildings where both exist (sub-lane result, 17:42 UTC; Sentinel-2 ground-break date, Sentinel-1 radar structure date; detail in the work folder, sat/RESULT.md).
-- 45 buildings have a works tender date, a ground-break date read from orbit and a fit-out tender. Error of the predicted first fit-out tender: works tender date 7.7 months, orbit ground-break date 8.7 months, the mean of the two 7.7. Ground-break was closer at 23 buildings, the works tender at 22. Difference: bootstrap 95% range -2.0 to +3.5 months.
-- Furniture only (n=31): works tender 8.0, ground-break 8.2, both 7.6.
-- Radar "structure up" date (n=31): 12.6 vs 9.2 for the works tender. Worse: at 14 of the 31 the fit-out tender is out before the radar sees the structure.
-- **Answer: "months since ground-break" does NOT predict the fit-out tender better than the works tender date alone.** Equal within the noise at n=45. Reasons: at 12 of the 45 the first fit-out call comes before the dated ground-break; in Finland only June to September scenes are usable, so the orbit date itself is good to about 8 months.
-- What orbit does add: (a) a check that the building is really going up (of 68 fit-out buildings on a green plot at the works tender, ground-break was seen within 12 months at 26 and within 24 months at 39); (b) a date where there is no paper. On paper the same milestones exist as trade lots and do help: the roof works call cuts the furniture error from 9.4 to 7.6 months (n=369, EU).
-- One lead, not a finding: IT and AV calls sit 10 to 15 months after the orbit ground-break (n=9) against 17.5 to 28 months after the works tender.
+Tested on buildings where both exist (sub-lane; Sentinel-2 ground-break date, Sentinel-1 radar "structure up" date; every ground-break scene page was fetched and its date matches: Finland 244, EU 382; detail in the work folder, sat/RESULT.md, dates per building in w3-construction-chain-orbit-dates.csv). Error = leave-one-out mean error in months of the predicted first fit-out tender.
+
+**Answer: "months since ground-break" does NOT predict the fit-out tender better than the works tender date alone. DEAD as a better timer, in Finland and in the EU, clearest in Germany. Radar "structure up" is equal to the works tender, not better. What does beat the works tender is on paper: the interior finishing call.**
+
+EU (TED new builds and extensions, final):
+- 156 buildings with a works tender, an orbit ground-break and a fit-out tender (107 in Germany): works tender + 17.7 months, error 10.4; orbit ground-break + 11.8 months, error 11.8. Ground-break closer at 69 of 156. Difference (ground-break minus tender), bootstrap 95%: 0.0 to 2.9 months.
+- Germany alone (n=107): 9.6 vs 12.1 (ground-break closer at 43 of 107; bootstrap 1.1 to 4.3). Furniture (n=99): 9.2 vs 11.1 (closer at 41 of 99; 0 to 3.8).
+- Sharp orbit dates only (last green and first bare scene at most 92 days apart, n=70): 9.7 vs 11.5 (closer at 29 of 70). So the winter gap is not the reason.
+- Radar structure date (n=133): 10.3 vs 10.3 (closer at 72 of 133; bootstrap -1.7 to 1.7). Furniture (n=88): 10.0 vs 10.0. At 44 of the 133 the first fit-out tender is out before the radar sees the structure.
+- Paper milestones, same test: interior finishing call 7.5 vs 9.0 for the works tender (n=282, closer at 162; bootstrap -2.5 to -0.7): better. Roof works call 8.3 vs 9.1 (n=216, closer at 112; bootstrap -2.3 to 0.2): ahead, not safely. Ground works call 12.7 vs 9.6 (n=218): worse. Works award 11.8 vs 10.8 (n=357): worse.
+- Same buildings, three anchors: works tender / orbit ground-break / paper roof call (n=89): 9.2 / 10.4 / 7.7. Works tender / orbit ground-break / paper interior finishing call (n=107): 9.0 / 11.8 / 8.1.
+- Rank correlation with the lateness of the fit-out tender: orbit ground-break 0.1 (n=156), radar structure 0.34 (n=133), paper ground works call 0.01 (n=218), paper roof works call 0.4 (n=216), paper interior finishing call 0.44 (n=282).
+- Paper and orbit do not agree on the ground: the orbit ground-break is within 3 months of the paper ground works call at 15 of 87 buildings; at 43 the plot was bare before that call. The radar structure month is within 3 months of the paper roof call at 28 of 83, a median 5.3 months after it.
+- Two leads, not shown: (a) outside Germany (n=49) the orbit ground-break is ahead, 10.2 vs 12.4, closer at 27 of 49, but the bootstrap spans zero (-4.0 to 0.8); (b) where the ground-break is seen before any fit-out tender is out (n=121): 9.0 vs 9.9 (closer at 62 of 121; bootstrap -2.3 to 0.4).
+
+Finland (Hilma buildings, final):
+- 44 buildings: works tender + 17.2 months, error 7.6; orbit ground-break + 8.5 months, error 8.8; mean of the two 7.7. Ground-break closer at 22, works tender at 22. Bootstrap -2.1 to +3.4 months.
+- Furniture (n=30): 8.0 vs 8.4. Radar structure (n=30): works tender 8.9, structure 12.6; at 13 of the 30 the fit-out tender is out before the radar sees the structure.
+- Sharp dates only (n=16): 9.9 vs 12.0. A late ground-break does go with a late fit-out tender (rank correlation 0.44, n=44), but not tightly enough to beat the works tender.
+- Where the ground-break is seen before any fit-out tender is out (33 of the 44): ground-break + 11.2 months has error 5.6 against 8.5 for the works tender; closer at 24 of 33; bootstrap -4.3 to 0.0. This subset is picked knowing the order of events, so it is a lead of about 3 months, not proof.
+
+Why orbit loses: the ground is often broken before or regardless of the fit-out schedule (Finland: at 11 of the 44 a fit-out tender is out before the dated ground-break), the reading is made at the named building, often an existing school or hospital that stays in use, and the fit-out tender follows the buyer's procurement calendar, which the trade lots show and the bare soil does not.
+
+What orbit does add:
+- A go or no-go check, Finland (small numbers, not run for the EU): of new builds on a green plot at the works tender, 16 of 34 with a ground-break seen got a fit-out tender we can find, against 4 of 26 with no ground-break seen. The 12-month cut does not separate them (8 of 22 against 12 of 38): "stalled at 12 months" is too early a call.
+- A date where there is no paper trail at all (one general contractor, no trade lots, the group with the lowest hit rate in knob 4).
+- One lead: Finnish IT and AV calls sit 10.1 to 14.8 months after the orbit ground-break (n=9) against 17.5 to 28.0 months after the works tender.
 
 ## United States
 
@@ -366,9 +386,10 @@ w3-construction-chain-pairs.csv: **1,330 pairs, every one with both ends re-fetc
 ## Files
 
 - w3-construction-chain-pairs.csv: the verified pairs (proof-table columns).
-- w3-construction-chain-buildings.csv: 8,798 buildings (1,359 Finland, 7,439 TED) with buyer, place, works tender and award dates, paper milestones and fit-out tender ids; 1,071 have coordinates so far (Finland first; the sub-lane is still geocoding).
+- w3-construction-chain-buildings.csv: 8,798 buildings (1,359 Finland, 7,439 TED) with buyer, place, works tender and award dates, paper milestones and fit-out tender ids; 1,859 have coordinates (1,327 Finland, 532 TED; column geocode_source says whether it is a name match or only the town centre).
 - w3-construction-chain-clock.csv: the building clock, every region, kind, step and category.
 - w3-construction-chain-watchlist.csv: open predictions.
+- w3-construction-chain-orbit-dates.csv: 661 buildings with the orbit ground-break date (313) and the radar structure date (220) and the scene they were read from.
 - Work folder /bulk2/runs/prompthack-viran/work/w3-construction-chain: fi/ and ted/ statistics (stats_out.txt), ted/ted_backtest.csv, sat/, steps/, us/.
 
 ## How to rerun

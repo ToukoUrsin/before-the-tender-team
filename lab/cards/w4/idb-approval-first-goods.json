@@ -1,0 +1,799 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.4172,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 2.76,
+   "lift": 2.33,
+   "lo": 1.96
+  },
+  "lift_vs_random_days": {
+   "hi": 1.57,
+   "lift": 1.38,
+   "lo": 1.21
+  },
+  "matched_orgs_same_days": 0.1776,
+  "matched_orgs_used": 129,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.3029,
+  "same_orgs_window_before": 0.2777,
+  "signals_compared": 827
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "1091 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "20%, 95% interval 18% to 23% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "5 of 375 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.38 (95% interval 1.21 to 1.57) over a baseline of 30%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "1420 of 1420 dates are estimates; scored 30 days later, the latest day they can have become public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0.5% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 599.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2020-02-28: before 21% (164 of 765), after 17% (55 of 326)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 3215,
+  "extra": {
+   "added": 29624,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4df-idb-notices.jsonl",
+   "from": "2010-02-26",
+   "tenders": 29624,
+   "to": "2026-11-26"
+  },
+  "from": "2010-02-26",
+  "notices": 4720359,
+  "to": "2026-11-26"
+ },
+ "coverage": {
+  "caught": 0,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 0,
+  "period": [
+   "2012-02-11",
+   "2026-11-26"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": []
+  },
+  "share_caught": null,
+  "tenders_in_scope": 0
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2015-08-28",
+   "happened": "no matching tender in the corpus by 2018-08-27",
+   "identifier": "AR-G1002",
+   "organisation": "MINISTERIO DE AMBIENTE Y DESARROLLO SOSTENIBLE",
+   "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22AR-G1002%22%7D",
+   "what": "IDB approves investment grants: Energy Efficiency and Renewable Energy in Low-income Housing (Urban Development And Housing, USD 15m)"
+  },
+  {
+   "date": "2023-11-12",
+   "happened": "no matching tender in the corpus by 2026-11-11",
+   "identifier": "BR-L1605",
+   "organisation": "IDB project BR-L1605 (Brazil)",
+   "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22BR-L1605%22%7D",
+   "what": "IDB approves loan operation: Linhares Urban Development and Land Use Planning Program (Urban Development And Housing, USD 56m)"
+  },
+  {
+   "date": "2013-06-28",
+   "happened": "no matching tender in the corpus by 2016-06-27",
+   "identifier": "HO-L1087",
+   "organisation": "PROGRAMA DE ASIGNACION FAMILIAR",
+   "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22HO-L1087%22%7D",
+   "what": "IDB approves loan operation: Social Safety Net Support Program II (Social Investment, USD 100m)"
+  }
+ ],
+ "example_tenders_without_signal": [],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "MINISTERIO DE CIENCIA TECNOLOGIA E INNOVACION",
+    "date": "2018-03-12",
+    "days_after_signal": 961,
+    "in_viran_dataset": false,
+    "notice": "idb:2787",
+    "tender": "ADQUISICION DE UN (1) SISTEMA AMS DESTINADO AL INSTITUTO DE DATACION Y ARQUEOMETRIA ",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%222787%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the IDB approves a sovereign investment operation, expect a specific procurement notice for goods quoting the project number within 1,095 days. Window closes 2018-07-24.",
+   "saw": {
+    "date": "2015-07-25",
+    "identifier": "AR-L1181",
+    "organisation": "MINISTERIO DE CIENCIA TECNOLOGIA E INNOVACION",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22AR-L1181%22%7D",
+    "what": "IDB approves loan operation: Technological Innovation Program IV (Science And Technology, USD 150m)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "MINISTERIO DE GANADERIA, AGRICULTURA Y PESCA",
+    "date": "2018-08-07",
+    "days_after_signal": 599,
+    "in_viran_dataset": false,
+    "notice": "idb:2208",
+    "tender": "Adquisición de cromatógrafo y plataforma de automatización de manejo de líquidos ",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%222208%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the IDB approves a sovereign investment operation, expect a specific procurement notice for goods quoting the project number within 1,095 days. Window closes 2019-12-16.",
+   "saw": {
+    "date": "2016-12-16",
+    "identifier": "UR-L1135",
+    "organisation": "MINISTERIO DE GANADERIA, AGRICULTURA Y PESCA",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22UR-L1135%22%7D",
+    "what": "IDB approves loan operation: Program to Support Agricultural Public Management II (Agriculture And Rural Development, USD 8m)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "INSTITUTO NACIONAL DE ESTADISTICA",
+    "date": "2023-07-21",
+    "days_after_signal": 854,
+    "in_viran_dataset": false,
+    "notice": "idb:31120",
+    "tender": "ADQUISICIÓN DE VEHICULOS PARA EL PROGRAMA DE FORTALECIMIENTO DEL SISTEMA  ESTADISTICO NACIONAL DEL PARAGUAY",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2231120%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the IDB approves a sovereign investment operation, expect a specific procurement notice for goods quoting the project number within 1,095 days. Window closes 2024-03-18.",
+   "saw": {
+    "date": "2021-03-19",
+    "identifier": "PR-L1176",
+    "organisation": "INSTITUTO NACIONAL DE ESTADISTICA",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22PR-L1176%22%7D",
+    "what": "IDB approves loan operation: Program to Strengthen Paraguay’s National Statistics System (Reform / Modernization Of The State, USD 43m)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "MINISTERIO DE OBRAS PUBLICAS",
+    "date": "2022-11-23",
+    "days_after_signal": 241,
+    "in_viran_dataset": false,
+    "notice": "idb:29801",
+    "tender": "PMFCIP-13-CP-B COMPARACIÓN DE PRECIOS  ADQUISICIÓN DE PC&#039;S DE ESCRITORIO",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2229801%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the IDB approves a sovereign investment operation, expect a specific procurement notice for goods quoting the project number within 1,095 days. Window closes 2025-03-26.",
+   "saw": {
+    "date": "2022-03-27",
+    "identifier": "AR-L1332",
+    "organisation": "MINISTERIO DE OBRAS PUBLICAS",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22AR-L1332%22%7D",
+    "what": "IDB approves loan operation: Multisectoral Program to Strengthen the Public Investment Cycle (Reform / Modernization Of The State, USD 37m)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "INSTITUTO NACIONAL DE ESTADISTICA",
+    "date": "2023-05-24",
+    "days_after_signal": 377,
+    "in_viran_dataset": false,
+    "notice": "idb:30758",
+    "tender": "ADQUISICIÓN DE SERVIDORES DE APLICACIÓN Y ALMACENAMIENTO",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2230758%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the IDB approves a sovereign investment operation, expect a specific procurement notice for goods quoting the project number within 1,095 days. Window closes 2025-05-11.",
+   "saw": {
+    "date": "2022-05-12",
+    "identifier": "BO-L1220",
+    "organisation": "INSTITUTO NACIONAL DE ESTADISTICA",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22BO-L1220%22%7D",
+    "what": "IDB approves loan operation: Program to Strengthen the Statistics System in the Plurinational State of Bolivia (Reform / Modernization Of The State, USD 100m)"
+   }
+  }
+ ],
+ "family": "devbank-plans",
+ "hit_rate": {
+  "came_true": 219,
+  "ci95": [
+   0.178,
+   0.2255
+  ],
+  "of": 1091,
+  "rate": 0.2007
+ },
+ "id": "idb-approval-first-goods",
+ "idea": "When the Inter-American Development Bank approves an investment loan, the first goods tender (equipment, vehicles, IT, medical) quoting that project number follows within three years.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 1,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 1,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 1,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 8,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 39,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 88,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 81,
+    "to": null
+   }
+  ],
+  "median": 599.0,
+  "n": 219,
+  "p10": 245.8,
+  "p25": 379.0,
+  "p75": 859.0,
+  "p90": 963.2,
+  "share_30_days_or_more": 0.991,
+  "share_90_days_or_more": 0.986
+ },
+ "leakage": {
+  "hits_within_7_days": 1,
+  "identifier_in_a_call_on_or_before_signal": 5,
+  "identifier_in_a_notice_on_or_before_signal": 100,
+  "identifier_only_in_awards_or_prior_notices": 526,
+  "identifier_seen_in_a_call": 375,
+  "identifier_seen_in_any_notice": 901,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 731,
+   "rate": 0.2777,
+   "with_matching_tender": 203
+  },
+  "share_hits_within_7_days": 0.005,
+  "share_not_ahead": 0.005,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 1420,
+  "signals_with_any_linked_tender": 375,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 5,
+  "tender_on_or_before_signal_only": 2
+ },
+ "organisations": {
+  "by_exact_name": 576,
+  "by_key_words": 0,
+  "by_name_inside_name": 1,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "SECRETARÍA DE AMBIENTE Y ORDENAMIENTO TERRITORIAL",
+   "IDB project AR-L1130 (Argentina)",
+   "IDB project AR-L1280 (Argentina)",
+   "IDB project AR-L1281 (Argentina)",
+   "IDB project AR-L1282 (Argentina)",
+   "IDB project AR-L1335 (Argentina)",
+   "IDB project AR-L1340 (Argentina)",
+   "IDB project AR-L1353 (Argentina)",
+   "AGENCIA NACIONAL DE DISCAPACIDAD",
+   "IDB project AR-L1367 (Argentina)",
+   "IDB project AR-L1411 (Argentina)",
+   "IDB project AR-L1416 (Argentina)",
+   "IDB project AR-L1417 (Argentina)",
+   "IDB project AR-L1419 (Argentina)",
+   "IDB project AR-L1420 (Argentina)"
+  ],
+  "not_found_in_corpus": 476,
+  "organisations": 1053,
+  "resolved": 577
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 55,
+   "hit_ci": [
+    0.132,
+    0.2132
+   ],
+   "hit_rate": 0.1687,
+   "lift_random_days": {
+    "hi": 2.59,
+    "lift": 1.92,
+    "lo": 1.43
+   },
+   "median_lead_days": 591.0,
+   "predictions": 326
+  },
+  "before": {
+   "came_true": 164,
+   "hit_ci": [
+    0.1868,
+    0.2449
+   ],
+   "hit_rate": 0.2144,
+   "lift_random_days": {
+    "hi": 1.45,
+    "lift": 1.25,
+    "lo": 1.08
+   },
+   "median_lead_days": 616.0,
+   "predictions": 765
+  },
+  "cut_date": "2020-02-28",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If the IDB approves a sovereign investment operation, expect a specific procurement notice for goods quoting the project number within 1,095 days.",
+ "signal_file": "lab/signals/idb-approval-first-goods.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 1420,
+  "estimated_dates_scored_days_later": 30,
+  "first": "2012-02-11",
+  "in_file": 1420,
+  "last": "2026-12-25",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every sovereign-guaranteed investment loan, investment grant and grant-financed investment operation approved by the IDB from 2012-01-01 to 2026-11-27 (policy-based loans, technical cooperation and private-sector operations left out), including cancelled ones; 1420 events",
+  "scoreable": 1091,
+  "usable": 1420
+ },
+ "source": {
+  "date_late_by_days": 30,
+  "how_dated": "apprvl_dt = the day the IDB Board approved the operation (field of the open-data file). That the approval was published on that very day is not shown per operation, so every date is marked estimated and scored 30 days later; operations whose approval date is 1 January (a placeholder) are left out",
+  "name": "IDB Projects Dataset (IDB open data, CC BY 4.0)",
+  "url": "https://data.iadb.org/dataset/idb-projects-dataset"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "GO"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "goods_call"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "IDB: investment loan approved, then the first goods tender quoting the project number",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 54,
+    "hit_ci": [
+     0.0323,
+     0.0544
+    ],
+    "hit_rate": 0.042,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.33,
+     "lift": 1.83,
+     "lo": 1.44
+    },
+    "lift_random_days": {
+     "hi": 1.25,
+     "lift": 1.03,
+     "lo": 0.85
+    },
+    "median_lead_days": 267.0,
+    "org_level": {
+     "matched_org_rate": 0.1008,
+     "n": 924,
+     "random_day_rate": 0.1781,
+     "signal_rate": 0.1829
+    },
+    "predictions": 1286,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 144,
+    "hit_ci": [
+     0.104,
+     0.1412
+    ],
+    "hit_rate": 0.1214,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.68,
+     "lift": 2.21,
+     "lo": 1.82
+    },
+    "lift_random_days": {
+     "hi": 1.42,
+     "lift": 1.23,
+     "lo": 1.06
+    },
+    "median_lead_days": 455.5,
+    "org_level": {
+     "matched_org_rate": 0.1408,
+     "n": 891,
+     "random_day_rate": 0.2553,
+     "signal_rate": 0.3131
+    },
+    "predictions": 1186,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 185,
+    "hit_ci": [
+     0.1418,
+     0.1845
+    ],
+    "hit_rate": 0.162,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.77,
+     "lift": 2.31,
+     "lo": 1.92
+    },
+    "lift_random_days": {
+     "hi": 1.47,
+     "lift": 1.28,
+     "lo": 1.12
+    },
+    "median_lead_days": 539.0,
+    "org_level": {
+     "matched_org_rate": 0.1562,
+     "n": 862,
+     "random_day_rate": 0.2843,
+     "signal_rate": 0.3643
+    },
+    "predictions": 1142,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 219,
+    "hit_ci": [
+     0.178,
+     0.2255
+    ],
+    "hit_rate": 0.2007,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.76,
+     "lift": 2.33,
+     "lo": 1.96
+    },
+    "lift_random_days": {
+     "hi": 1.57,
+     "lift": 1.38,
+     "lo": 1.21
+    },
+    "median_lead_days": 599.0,
+    "org_level": {
+     "matched_org_rate": 0.1776,
+     "n": 827,
+     "random_day_rate": 0.3029,
+     "signal_rate": 0.4172
+    },
+    "predictions": 1091,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 235,
+    "hit_ci": [
+     0.2028,
+     0.2538
+    ],
+    "hit_rate": 0.2273,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.78,
+     "lift": 2.35,
+     "lo": 1.99
+    },
+    "lift_random_days": {
+     "hi": 1.59,
+     "lift": 1.4,
+     "lo": 1.23
+    },
+    "median_lead_days": 669.0,
+    "org_level": {
+     "matched_org_rate": 0.1914,
+     "n": 794,
+     "random_day_rate": 0.3257,
+     "signal_rate": 0.4559
+    },
+    "predictions": 1034,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1278,
+    "window_days": [
+     0,
+     1278
+    ]
+   },
+   {
+    "came_true": 257,
+    "hit_ci": [
+     0.2342,
+     0.2889
+    ],
+    "hit_rate": 0.2606,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.74,
+     "lift": 2.34,
+     "lo": 1.99
+    },
+    "lift_random_days": {
+     "hi": 1.63,
+     "lift": 1.44,
+     "lo": 1.28
+    },
+    "median_lead_days": 748.0,
+    "org_level": {
+     "matched_org_rate": 0.2101,
+     "n": 757,
+     "random_day_rate": 0.3417,
+     "signal_rate": 0.4941
+    },
+    "predictions": 986,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1460,
+    "window_days": [
+     0,
+     1460
+    ]
+   },
+   {
+    "came_true": 266,
+    "hit_ci": [
+     0.2966,
+     0.361
+    ],
+    "hit_rate": 0.328,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.52,
+     "lift": 2.17,
+     "lo": 1.88
+    },
+    "lift_random_days": {
+     "hi": 1.69,
+     "lift": 1.48,
+     "lo": 1.3
+    },
+    "median_lead_days": 899.5,
+    "org_level": {
+     "matched_org_rate": 0.2656,
+     "n": 469,
+     "random_day_rate": 0.4,
+     "signal_rate": 0.5928
+    },
+    "predictions": 811,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 2190,
+    "window_days": [
+     0,
+     2190
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 144,
+    "hit_ci": [
+     0.104,
+     0.1412
+    ],
+    "hit_rate": 0.1214,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.68,
+     "lift": 2.21,
+     "lo": 1.82
+    },
+    "lift_random_days": {
+     "hi": 1.42,
+     "lift": 1.23,
+     "lo": 1.06
+    },
+    "median_lead_days": 455.5,
+    "org_level": {
+     "matched_org_rate": 0.1408,
+     "n": 891,
+     "random_day_rate": 0.2553,
+     "signal_rate": 0.3131
+    },
+    "predictions": 1186,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 219,
+    "hit_ci": [
+     0.178,
+     0.2255
+    ],
+    "hit_rate": 0.2007,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.76,
+     "lift": 2.33,
+     "lo": 1.96
+    },
+    "lift_random_days": {
+     "hi": 1.57,
+     "lift": 1.38,
+     "lo": 1.21
+    },
+    "median_lead_days": 599.0,
+    "org_level": {
+     "matched_org_rate": 0.1776,
+     "n": 827,
+     "random_day_rate": 0.3029,
+     "signal_rate": 0.4172
+    },
+    "predictions": 1091,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 257,
+    "hit_ci": [
+     0.2342,
+     0.2889
+    ],
+    "hit_rate": 0.2606,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.74,
+     "lift": 2.34,
+     "lo": 1.99
+    },
+    "lift_random_days": {
+     "hi": 1.63,
+     "lift": 1.44,
+     "lo": 1.28
+    },
+    "median_lead_days": 748.0,
+    "org_level": {
+     "matched_org_rate": 0.2101,
+     "n": 757,
+     "random_day_rate": 0.3417,
+     "signal_rate": 0.4941
+    },
+    "predictions": 986,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1460,
+    "window_days": [
+     0,
+     1460
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the first goods tender"
+  }
+ },
+ "verdict": "PROVEN",
+ "warnings": [],
+ "why": [
+  "passes every fixed threshold"
+ ],
+ "window_days": [
+  0,
+  1095
+ ]
+}

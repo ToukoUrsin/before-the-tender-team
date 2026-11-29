@@ -1,0 +1,788 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.4615,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 97.53,
+   "lift": 9.29,
+   "lo": 0.88
+  },
+  "lift_vs_random_days": {
+   "hi": 2.79,
+   "lift": 1.18,
+   "lo": 0.5
+  },
+  "matched_orgs_same_days": 0.0154,
+  "matched_orgs_used": 67,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.3846,
+  "same_orgs_window_before": 0.4,
+  "signals_compared": 13
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "13 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "46%, 95% interval 23% to 71% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.18 (95% interval 0.50 to 2.79) over a baseline of 38%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 9.29 (95% interval 0.88 to 97.53) over a baseline of 1.5%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 230.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-11-21: before 56% (5 of 9), after 25% (1 of 4); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 113647,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 50,
+  "in_viran_dataset": {
+   "caught": 3,
+   "tenders_in_scope": 258
+  },
+  "missed": 6324,
+  "period": [
+   "2021-06-22",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FIN",
+    "DNK",
+    "NOR"
+   ]
+  },
+  "share_caught": 0.0078,
+  "tenders_in_scope": 6374
+ },
+ "demand": "replacement",
+ "example_signals_without_tender": [
+  {
+   "date": "2023-05-17",
+   "happened": "no matching tender in the corpus by 2025-05-16",
+   "identifier": "VTV-VERO",
+   "organisation": "Liikenne- ja viestintävirasto Traficom",
+   "url": "https://vtv.fi/raportti/vanhat-tietojarjestelmat/",
+   "what": "Vehicle tax system VERO (legacy) | VERO-järjestelmän elinkaaren hallintaa; järjestelmää käytetään ajoneuvoveron keräämisessä."
+  },
+  {
+   "date": "2024-06-14",
+   "happened": "no matching tender in the corpus by 2026-06-14",
+   "identifier": "VTV-VITJA",
+   "organisation": "Poliisihallitus",
+   "url": "https://vtv.fi/raportti/poliisin-ja-oikeushallinnon-tietojarjestelmahankkeet/",
+   "what": "Police system Vitja replacing Patja"
+  },
+  {
+   "date": "2024-06-14",
+   "happened": "no matching tender in the corpus by 2026-06-14",
+   "identifier": "VTV-ROTI",
+   "organisation": "Rikosseuraamuslaitos",
+   "url": "https://vtv.fi/raportti/poliisin-ja-oikeushallinnon-tietojarjestelmahankkeet/",
+   "what": "Prison service client system Roti"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824632-2026",
+   "tender": "Udbud af kontrakt om drift af webshop og levering af merchandise",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824632-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825005-2026",
+   "tender": "Billeje i ind- og udland",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825005-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825106-2026",
+   "tender": "Project 1250901 AHO - Ventilation and ENVIRONMENTAL, windows and roofing work K201 Turnkey contract.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825106-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Felles Kommunal Journal Interim AS",
+    "date": "2022-01-31",
+    "days_after_signal": 223,
+    "in_viran_dataset": false,
+    "notice": "ted:53488-2022",
+    "tender": "Request for information - Digital data platform for the health sector.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/53488-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Nordic national audit office report names a specific system or building of a public body as legacy, vendor-locked, to be replaced or under construction, that body publishes a tender, prior notice or market consultation naming the same object within 730 days. Window closes 2023-06-22.",
+   "saw": {
+    "date": "2021-06-22",
+    "identifier": "RRNO-JOURNAL",
+    "organisation": "Direktoratet for e-helse",
+    "url": "https://www.riksrevisjonen.no/rapporter-mappe/no-2020-2021/undersokelser-av-en-innbygger---en-journal-styring-og-anskaffelser/",
+    "what": "One citizen - one record, common municipal record | Det er svakheter ved helsemyndighetenes styring og kontroll av IT-satsingen Én innbygger - én journal."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "FORSVARSMATERIELL",
+    "date": "2023-03-14",
+    "days_after_signal": 161,
+    "in_viran_dataset": false,
+    "notice": "ted:153144-2023",
+    "tender": "Tactical Mobile Broadband Link - Market survey (RFI)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/153144-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Nordic national audit office report names a specific system or building of a public body as legacy, vendor-locked, to be replaced or under construction, that body publishes a tender, prior notice or market consultation naming the same object within 730 days. Window closes 2024-10-03.",
+   "saw": {
+    "date": "2022-10-04",
+    "identifier": "RRNO-MIME",
+    "organisation": "Forsvarsmateriell",
+    "url": "https://www.riksrevisjonen.no/rapporter-mappe/no-2022-2023/undersokelse-av-forsvarets-informasjonssystemer-informasjonssystemer-til-bruk-i-operasjoner/",
+    "what": "Armed forces ICT programme Mime | Det er vesentlig risiko knyttet til den pågående IKT-satsingen i Mime og MAST."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Oikeusrekisterikeskus",
+    "date": "2024-01-09",
+    "days_after_signal": 237,
+    "in_viran_dataset": false,
+    "notice": "ted:12766-2024",
+    "tender": "Tietopyyntö - Ulosoton toiminnanohjausjärjestelmän toimittajariippuvuuden ratkaiseminen",
+    "url": "https://ted.europa.eu/en/notice/-/detail/12766-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Nordic national audit office report names a specific system or building of a public body as legacy, vendor-locked, to be replaced or under construction, that body publishes a tender, prior notice or market consultation naming the same object within 730 days. Window closes 2025-05-16.",
+   "saw": {
+    "date": "2023-05-17",
+    "identifier": "VTV-ULJAS",
+    "organisation": "Ulosottolaitos",
+    "url": "https://vtv.fi/raportti/vanhat-tietojarjestelmat/",
+    "what": "Enforcement system Uljas (legacy, vendor lock-in) | Ulosoton Uljas-järjestelmässä ongelmana on oikeudellinen riippuvuus toimittajasta."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "STATSBYGG",
+    "date": "2023-09-08",
+    "days_after_signal": 74,
+    "in_viran_dataset": false,
+    "notice": "ted:540603-2023",
+    "tender": "Project 1004910 New Government Quarter - H176 ITB and test manager",
+    "url": "https://ted.europa.eu/en/notice/-/detail/540603-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Nordic national audit office report names a specific system or building of a public body as legacy, vendor-locked, to be replaced or under construction, that body publishes a tender, prior notice or market consultation naming the same object within 730 days. Window closes 2025-06-25.",
+   "saw": {
+    "date": "2023-06-26",
+    "identifier": "RRNO-REGJ",
+    "organisation": "Statsbygg",
+    "url": "https://www.riksrevisjonen.no/rapporter-mappe/no-2022-2023/gjennomforingen-av-byggetrinn-1-nytt-regjeringskvartal/",
+    "what": "New government quarter, building stage 1 | Det er per februar 2023 uvisst om byggetrinn 1 blir gjennomført innenfor gjeldende kostnadsramme."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Region Hovedstaden",
+    "date": "2024-12-05",
+    "days_after_signal": 395,
+    "in_viran_dataset": false,
+    "notice": "ted:743943-2024",
+    "tender": "Transport robots for New Hospital North Zealand",
+    "url": "https://ted.europa.eu/en/notice/-/detail/743943-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Nordic national audit office report names a specific system or building of a public body as legacy, vendor-locked, to be replaced or under construction, that body publishes a tender, prior notice or market consultation naming the same object within 730 days. Window closes 2025-11-05.",
+   "saw": {
+    "date": "2023-11-06",
+    "identifier": "RIGS-NHN",
+    "organisation": "Region Hovedstaden",
+    "url": "https://www.rigsrevisionen.dk/revisionssager-arkiv/2023/nov/beretning-om-byggeriet-af-nyt-hospital-nordsjaelland",
+    "what": "New hospital Nordsjælland construction"
+   }
+  }
+ ],
+ "family": "audit-office",
+ "hit_rate": {
+  "came_true": 6,
+  "ci95": [
+   0.2321,
+   0.7086
+  ],
+  "of": 13,
+  "rate": 0.4615
+ },
+ "id": "w4sa-audits-nordic-audit-named-asset",
+ "idea": "The national audit offices of Finland (VTV), Sweden (Riksrevisionen) and Denmark (Rigsrevisionen) publish performance audits. When a report names a specific IT system or building of a specific body as legacy, vendor-locked, to be replaced or under construction, the owner should tender for that named object.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 1,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 1,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 2,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 2,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 230.0,
+  "n": 6,
+  "p10": 117.5,
+  "p25": 176.5,
+  "p75": 355.5,
+  "p90": 461.0,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 0.833
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 10,
+   "rate": 0.4,
+   "with_matching_tender": 4
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 7,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 15,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 15,
+  "resolved": 15
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 1,
+   "hit_ci": [
+    0.0456,
+    0.6994
+   ],
+   "hit_rate": 0.25,
+   "lift_random_days": {
+    "hi": 6.64,
+    "lift": 1.0,
+    "lo": 0.15
+   },
+   "median_lead_days": 527.0,
+   "predictions": 4
+  },
+  "before": {
+   "came_true": 5,
+   "hit_ci": [
+    0.2666,
+    0.8112
+   ],
+   "hit_rate": 0.5556,
+   "lift_random_days": {
+    "hi": 2.96,
+    "lift": 1.22,
+    "lo": 0.5
+   },
+   "median_lead_days": 223.0,
+   "predictions": 9
+  },
+  "cut_date": "2023-11-21",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Nordic national audit office report names a specific system or building of a public body as legacy, vendor-locked, to be replaced or under construction, that body publishes a tender, prior notice or market consultation naming the same object within 730 days.",
+ "signal_file": "lab/signals/w4sa-audits-nordic-audit-named-asset.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-06-22",
+  "in_file": 15,
+  "last": "2026-06-23",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "All 753 report titles of the four offices for 2021-2026 were listed and classified by title; reports whose title pointed at systems, buildings or estates were opened and read. 15 named objects in 11 reports are events (Finland 6 systems in 2 reports, Denmark 4 in 4 reports, Norway 5 in 5 reports). Sweden: 0 of 177 reports name a specific system or building to replace (they are about asset classes, e.g. the property stock of Statens fastighetsverk). Not events because they name an asset class and no object: Danish regions hospital building maintenance (2022), Danish defence building maintenance (2025), Senaatti office space (2025), critical state IT systems portfolio (2023), Norwegian hospital trusts buildings and medical-technical equipment (2021-12-14). The other reports name nothing to buy. Norwegian tender table starts 2021-01-04, so the before-window of the 2021 and 2022 Norwegian events is cut short.",
+  "scoreable": 13,
+  "usable": 15
+ },
+ "source": {
+  "how_dated": "Publication day shown on the report page of each audit office",
+  "name": "VTV reports 2021-2026 (275 Finnish-language reports), Riksrevisionen granskningsrapporter 2021-2026 (177), Rigsrevisionen beretninger 2021-2026 (128), Riksrevisjonen reports of sessions 2020-21 to 2026-27 (173)",
+  "url": "https://vtv.fi/julkaisut-ja-raportit/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition",
+   "planning",
+   "consultation"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Finland and Denmark: national audit office report names a system or building that is old, being replaced or being built",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0401,
+     0.3994
+    ],
+    "hit_rate": 0.1429,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 95.61,
+     "lift": 5.0,
+     "lo": 0.26
+    },
+    "lift_random_days": {
+     "hi": 2.48,
+     "lift": 0.61,
+     "lo": 0.15
+    },
+    "median_lead_days": 117.5,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 14,
+     "random_day_rate": 0.2564,
+     "signal_rate": 0.1429
+    },
+    "predictions": 14,
+    "share_of_tenders_caught": 0.0008,
+    "tenders_caught": 5,
+    "tenders_in_scope": 6374,
+    "value": 182,
+    "window_days": [
+     1,
+     182
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.1172,
+     0.5465
+    ],
+    "hit_rate": 0.2857,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 152.93,
+     "lift": 9.0,
+     "lo": 0.53
+    },
+    "lift_random_days": {
+     "hi": 2.25,
+     "lift": 0.81,
+     "lo": 0.29
+    },
+    "median_lead_days": 192.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 14,
+     "random_day_rate": 0.3594,
+     "signal_rate": 0.2857
+    },
+    "predictions": 14,
+    "share_of_tenders_caught": 0.0025,
+    "tenders_caught": 16,
+    "tenders_in_scope": 6374,
+    "value": 365,
+    "window_days": [
+     1,
+     365
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.2138,
+     0.6741
+    ],
+    "hit_rate": 0.4286,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 210.82,
+     "lift": 13.0,
+     "lo": 0.8
+    },
+    "lift_random_days": {
+     "hi": 2.05,
+     "lift": 0.93,
+     "lo": 0.42
+    },
+    "median_lead_days": 230.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 14,
+     "random_day_rate": 0.4643,
+     "signal_rate": 0.4286
+    },
+    "predictions": 14,
+    "share_of_tenders_caught": 0.006,
+    "tenders_caught": 38,
+    "tenders_in_scope": 6374,
+    "value": 548,
+    "window_days": [
+     1,
+     548
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.2321,
+     0.7086
+    ],
+    "hit_rate": 0.4615,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 97.53,
+     "lift": 9.29,
+     "lo": 0.88
+    },
+    "lift_random_days": {
+     "hi": 2.79,
+     "lift": 1.18,
+     "lo": 0.5
+    },
+    "median_lead_days": 230.0,
+    "org_level": {
+     "matched_org_rate": 0.0154,
+     "n": 13,
+     "random_day_rate": 0.3846,
+     "signal_rate": 0.4615
+    },
+    "predictions": 13,
+    "share_of_tenders_caught": 0.0078,
+    "tenders_caught": 50,
+    "tenders_in_scope": 6374,
+    "value": 730,
+    "window_days": [
+     1,
+     730
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.2666,
+     0.8112
+    ],
+    "hit_rate": 0.5556,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 80.57,
+     "lift": 7.86,
+     "lo": 0.77
+    },
+    "lift_random_days": {
+     "hi": 2.93,
+     "lift": 1.0,
+     "lo": 0.34
+    },
+    "median_lead_days": 223.0,
+    "org_level": {
+     "matched_org_rate": 0.0222,
+     "n": 3,
+     "random_day_rate": 0.6667,
+     "signal_rate": 0.6667
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.0096,
+    "tenders_caught": 61,
+    "tenders_in_scope": 6374,
+    "value": 912,
+    "window_days": [
+     1,
+     912
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.2666,
+     0.8112
+    ],
+    "hit_rate": 0.5556,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 80.57,
+     "lift": 7.86,
+     "lo": 0.77
+    },
+    "lift_random_days": null,
+    "median_lead_days": 223.0,
+    "org_level": {
+     "matched_org_rate": 0.0222,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.011,
+    "tenders_caught": 70,
+    "tenders_in_scope": 6374,
+    "value": 1095,
+    "window_days": [
+     1,
+     1095
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0945,
+     0.9055
+    ],
+    "hit_rate": 0.5,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 47.96,
+     "lift": 3.0,
+     "lo": 0.19
+    },
+    "lift_random_days": null,
+    "median_lead_days": 223.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 2,
+    "share_of_tenders_caught": 0.0113,
+    "tenders_caught": 72,
+    "tenders_in_scope": 6374,
+    "value": 1642,
+    "window_days": [
+     1,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.1172,
+     0.5465
+    ],
+    "hit_rate": 0.2857,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 152.93,
+     "lift": 9.0,
+     "lo": 0.53
+    },
+    "lift_random_days": {
+     "hi": 2.25,
+     "lift": 0.81,
+     "lo": 0.29
+    },
+    "median_lead_days": 192.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 14,
+     "random_day_rate": 0.3594,
+     "signal_rate": 0.2857
+    },
+    "predictions": 14,
+    "share_of_tenders_caught": 0.0025,
+    "tenders_caught": 16,
+    "tenders_in_scope": 6374,
+    "value": 365,
+    "window_days": [
+     1,
+     365
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.2321,
+     0.7086
+    ],
+    "hit_rate": 0.4615,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 97.53,
+     "lift": 9.29,
+     "lo": 0.88
+    },
+    "lift_random_days": {
+     "hi": 2.79,
+     "lift": 1.18,
+     "lo": 0.5
+    },
+    "median_lead_days": 230.0,
+    "org_level": {
+     "matched_org_rate": 0.0154,
+     "n": 13,
+     "random_day_rate": 0.3846,
+     "signal_rate": 0.4615
+    },
+    "predictions": 13,
+    "share_of_tenders_caught": 0.0078,
+    "tenders_caught": 50,
+    "tenders_in_scope": 6374,
+    "value": 730,
+    "window_days": [
+     1,
+     730
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.2666,
+     0.8112
+    ],
+    "hit_rate": 0.5556,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 80.57,
+     "lift": 7.86,
+     "lo": 0.77
+    },
+    "lift_random_days": null,
+    "median_lead_days": 223.0,
+    "org_level": {
+     "matched_org_rate": 0.0222,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.011,
+    "tenders_caught": 70,
+    "tenders_in_scope": 6374,
+    "value": 1095,
+    "window_days": [
+     1,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (13 scoreable signals (need 30))",
+  "fails: beats the same organisations on random days (lift 1.18 (95% interval 0.50 to 2.79) over a baseline of 38%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 9.29 (95% interval 0.88 to 97.53) over a baseline of 1.5%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2023-11-21: before 56% (5 of 9), after 25% (1 of 4); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  1,
+  730
+ ]
+}

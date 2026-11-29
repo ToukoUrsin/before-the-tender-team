@@ -1,0 +1,543 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": null,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": null,
+  "lift_vs_random_days": null,
+  "matched_orgs_same_days": null,
+  "matched_orgs_used": 0,
+  "random_draws_per_signal": 0,
+  "same_orgs_random_days": null,
+  "same_orgs_window_before": null,
+  "signals_compared": 0
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "only matched tenders exist for this source: no baseline",
+   "ok": false
+  },
+  {
+   "check": "enough signals",
+   "detail": "3 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "67%, 95% interval 21% to 94% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "no baseline could be computed (organisations not found in the corpus, no complete tender list, or a window so long that no random day lies outside the signal's own window)",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "no baseline could be computed (organisations not found in the corpus, no complete tender list, or a window so long that no random day lies outside the signal's own window)",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 356.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2022-09-29: before 50% (1 of 2), after 100% (1 of 1); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 327148,
+  "extra": {
+   "added": 585,
+   "already_in_corpus": 0,
+   "complete": false,
+   "file": "lab/corpus_extra/w4oc-fr-boamp-register-buyers.jsonl",
+   "from": "2021-01-14",
+   "tenders": 585,
+   "to": "2026-11-27"
+  },
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 7,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 470,
+  "period": [
+   "2021-01-15",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FRA"
+   ]
+  },
+  "share_caught": 0.0147,
+  "tenders_in_scope": 477
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2022-09-29",
+   "happened": "no matching tender in the corpus by 2024-09-28",
+   "identifier": "27030002300065/202201401/MODIFICATION-2022-09-29",
+   "organisation": "Allier Habitat (public housing office)",
+   "url": "https://static.data.gouv.fr/resources/donnees-essentielles-de-la-commande-publique-fichiers-consolides/20260808-022147/decp-2019.json",
+   "what": "Contract modification in the DECP register justified by the buyer's own reorganisation: Long-term rental of light vehicles: one more vehicle after a reorganisation of the buyer (Location longue durée de véhicules légers)"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824727-2026",
+   "tender": "Travaux de voirie sur diverses voies localisées sur le territoire intercommunal",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824727-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825588-2026",
+   "tender": "ACQUISITION DE DENREES ALIMENTAIRES ISSUES DE L'AGRICULTURE CONVENTIONNELLE, BIOLOGIQUE, EN CIRCUITS COURTS ET DIRECT PRODUCTEURS",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825588-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "boamp:26-114730",
+   "tender": "Travaux de voirie sur diverses voies localisées sur le territoire intercommunal",
+   "url": "https://www.boamp.fr/pages/avis/?q=idweb:%2226-114730%22"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "SIVAAD (83)",
+    "date": "2024-07-15",
+    "days_after_signal": 693,
+    "in_viran_dataset": false,
+    "notice": "boamp:24-82880",
+    "tender": "FOURNITURES DE DENREES ALIMENTAIRES ISSUES DE L'AGRICULTURE CONVENTIONNELLE, BIOLOGIQUES, CIRCUITS COURTS ET DIRECTS PRODUCTEURS",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:%2224-82880%22"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a French buyer publishes a modification in the national contract register that prolongs or tops up a service or supply contract (not an IT system) and gives its own merger, pooling or transfer of the task as the reason, expect an open call from the same buyer or the successor named in the reason for the same object within 730 days. Window closes 2024-08-21.",
+   "saw": {
+    "date": "2022-08-22",
+    "identifier": "21830098600013/202114AO01/MODIFICATION-2022-08-22",
+    "organisation": "Commune Le Pradet",
+    "url": "https://static.data.gouv.fr/resources/donnees-essentielles-de-la-commande-publique-fichiers-consolides/20260808-022147/decp-2019.json",
+    "what": "Contract modification in the DECP register justified by the buyer's own reorganisation: Food supplies for the municipal sites, lot 1 general groceries: first period prolonged from 12 to 17 months because the commune joins the inter-municipal purchasing syndicate (Fournitures de denrées alimentaires "
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Syndicat Mixte du Lac d'Annecy",
+    "date": "2024-02-18",
+    "days_after_signal": 19,
+    "in_viran_dataset": false,
+    "notice": "boamp:24-20168",
+    "tender": "Transport de déchets issus du territoire de la Communauté de Communes des Sources du Lac d'Annecy",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:%2224-20168%22"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a French buyer publishes a modification in the national contract register that prolongs or tops up a service or supply contract (not an IT system) and gives its own merger, pooling or transfer of the task as the reason, expect an open call from the same buyer or the successor named in the reason for the same object within 730 days. Window closes 2026-01-29.",
+   "saw": {
+    "date": "2024-01-30",
+    "identifier": "24740077300096/2023D3SDECL1/MODIFICATION-2024-01-30",
+    "organisation": "Communauté de communes des Sources du Lac d'Annecy",
+    "url": "https://static.data.gouv.fr/resources/donnees-essentielles-de-la-commande-publique-fichiers-consolides/20260908-161119/decp-global.json",
+    "what": "Contract modification in the DECP register justified by the buyer's own reorganisation: Waste collection centre, transport and treatment of waste: services added while waiting for the inter-municipal syndicate to take over the task (« Déchèterie. Transport et traitement de déchets. »)"
+   }
+  }
+ ],
+ "family": "org-change",
+ "hit_rate": {
+  "came_true": 2,
+  "ci95": [
+   0.2077,
+   0.9385
+  ],
+  "of": 3,
+  "rate": 0.6667
+ },
+ "id": "orgchg-fra-merger-bridge-register",
+ "idea": "The same sentence as in the TED bridge signal, looked for where French buyers record contract changes: the national contract register (DECP). A buyer that prolongs or tops up a contract 'because of' its merger, pooling or transfer of the task has told the market that the joint tender is still to come.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 1,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 1,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 356.0,
+  "n": 2,
+  "p10": 86.4,
+  "p25": 187.5,
+  "p75": 524.5,
+  "p90": 625.6,
+  "share_30_days_or_more": 0.5,
+  "share_90_days_or_more": 0.5
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 0,
+   "rate": null,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 3,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 1,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 3,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 4,
+  "resolved": 4
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 1,
+   "hit_ci": [
+    0.2065,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": null,
+   "median_lead_days": 19.0,
+   "predictions": 1
+  },
+  "before": {
+   "came_true": 1,
+   "hit_ci": [
+    0.0945,
+    0.9055
+   ],
+   "hit_rate": 0.5,
+   "lift_random_days": null,
+   "median_lead_days": 693.0,
+   "predictions": 2
+  },
+  "cut_date": "2022-09-29",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a French buyer publishes a modification in the national contract register that prolongs or tops up a service or supply contract (not an IT system) and gives its own merger, pooling or transfer of the task as the reason, expect an open call from the same buyer or the successor named in the reason for the same object within 730 days.",
+ "signal_file": "lab/signals/orgchg-fra-merger-bridge-register.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-01-15",
+  "in_file": 4,
+  "last": "2024-01-30",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Every modification 2021 to Nov 2026 in the legacy 2019-format files (605,570 modification texts, PES flow, two platform files) and the 2022-format file (4,317 texts) whose text gives the buyer's own reorganisation as the reason for a prolongation or top-up, read by hand: 6 found, 4 of them with a publication date (the 4 events here). The other 2 (a social-welfare centre, cleaning, notified 2021-11-22, miss; a community of communes, glass collection, notified 2023-06-19, national call 500 days later) have only a notification date and are in bridge_decp.csv. The field is a short label in nearly all records (median 31 characters) and is missing from the tabular version and, since 2024, from all platforms but one.",
+  "scoreable": 3,
+  "usable": 4
+ },
+ "source": {
+  "how_dated": "Publication date of the modification in the register (datePublicationDonneesModification); modifications without that date are left out",
+  "name": "Données essentielles de la commande publique (DECP), consolidated files on data.gouv.fr: field objetModification of the contract modifications",
+  "url": "https://www.data.gouv.fr/datasets/donnees-essentielles-de-la-commande-publique-fichiers-consolides/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "France: a contract-register modification that gives the buyer's own reorganisation as the reason",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.2065,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 19.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 1,
+    "share_of_tenders_caught": 0.0105,
+    "tenders_caught": 5,
+    "tenders_in_scope": 477,
+    "value": [
+     "service or maintenance contract"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.2077,
+     0.9385
+    ],
+    "hit_rate": 0.6667,
+    "label": "balanced",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 356.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.0147,
+    "tenders_caught": 7,
+    "tenders_in_scope": 477,
+    "value": [
+     "service or maintenance contract",
+     "supply contract"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.3006,
+     0.9544
+    ],
+    "hit_rate": 0.75,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 182.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.0168,
+    "tenders_caught": 8,
+    "tenders_in_scope": 477,
+    "value": [
+     "service or maintenance contract",
+     "supply contract",
+     "IT system"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.2065,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 19.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 1,
+    "share_of_tenders_caught": 0.0105,
+    "tenders_caught": 5,
+    "tenders_in_scope": 477,
+    "value": [
+     "service or maintenance contract"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.2077,
+     0.9385
+    ],
+    "hit_rate": 0.6667,
+    "label": "balanced",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 356.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.0147,
+    "tenders_caught": 7,
+    "tenders_in_scope": 477,
+    "value": [
+     "service or maintenance contract",
+     "supply contract"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.3006,
+     0.9544
+    ],
+    "hit_rate": 0.75,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 182.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.0168,
+    "tenders_caught": 8,
+    "tenders_in_scope": 477,
+    "value": [
+     "service or maintenance contract",
+     "supply contract",
+     "IT system"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "keep only the strictest source",
+   "fewer_misses": "add the looser sources",
+   "knob": "source",
+   "label": "what kind of contract was prolonged or topped up"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: complete tender list (only matched tenders exist for this source: no baseline)",
+  "fails: enough signals (3 scoreable signals (need 30))",
+  "fails: beats the same organisations on random days (no baseline could be computed (organisations not found in the corpus, no complete tender list, or a window so long that no random day lies outside the signal's own window))",
+  "fails: beats matched organisations without the signal (no baseline could be computed (organisations not found in the corpus, no complete tender list, or a window so long that no random day lies outside the signal's own window))",
+  "fails: holds after the cut date (cut 2022-09-29: before 50% (1 of 2), after 100% (1 of 1); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

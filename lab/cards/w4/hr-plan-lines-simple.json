@@ -1,0 +1,877 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.2215,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 2.07,
+   "lift": 1.96,
+   "lo": 1.86
+  },
+  "lift_vs_random_days": {
+   "hi": 1.13,
+   "lift": 1.06,
+   "lo": 1.0
+  },
+  "matched_orgs_same_days": 0.1128,
+  "matched_orgs_used": 300,
+  "random_draws_per_signal": 4,
+  "same_orgs_random_days": 0.208,
+  "same_orgs_window_before": 0.1854,
+  "signals_compared": 7906
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "16428 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "0.6%, 95% interval 0.5% to 0.7% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "3 of 284 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.06 (95% interval 1.00 to 1.13) over a baseline of 21%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "1.1% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 98.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-01-22: before 0.7% (76 of 11586), after 0.5% (24 of 4842)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 55851,
+  "extra": {
+   "added": 62712,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4pe-hr-eojn-tenders.jsonl",
+   "from": "2023-09-29",
+   "tenders": 62712,
+   "to": "2026-11-28"
+  },
+  "from": "2023-09-29",
+  "notices": 4720359,
+  "to": "2026-11-28"
+ },
+ "coverage": {
+  "caught": 306,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 8091,
+  "period": [
+   "2023-12-19",
+   "2026-11-28"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "HRV"
+   ]
+  },
+  "share_caught": 0.0364,
+  "tenders_in_scope": 8397
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-01-04",
+   "happened": "no matching tender in the corpus by 2025-01-03",
+   "identifier": "HRPLAN-29929",
+   "organisation": "TEHNOSTAN d.o.o.",
+   "url": "https://eojn.hr/plan-eo/1012",
+   "what": "Nabava uredskog materijala (evid. broj JeN-01/24; Jednostavna nabava; planned 1. kvartal 2024)"
+  },
+  {
+   "date": "2025-02-03",
+   "happened": "no matching tender in the corpus by 2026-02-03",
+   "identifier": "HRPLAN-288066",
+   "organisation": "Javna ustanova \"Nacionalni park Mljet\"",
+   "url": "https://eojn.hr/plan-eo/5397",
+   "what": "Održavanje dežurstva HGSS (evid. broj 18; Jednostavna nabava; planned 2. kvartal 2025)"
+  },
+  {
+   "date": "2025-01-10",
+   "happened": "no matching tender in the corpus by 2026-01-10",
+   "identifier": "HRPLAN-234916",
+   "organisation": "Osnovna škola Stjepana Basaričeka",
+   "url": "https://eojn.hr/plan-eo/7057",
+   "what": "Piletina (evid. broj 3.4.1; Jednostavna nabava; planned ? 2025)"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "eojn:115971",
+   "tender": "Kruh i krušni proizvodi",
+   "url": "https://eojn.hr/tender-eo/115971"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "eojn:116094",
+   "tender": "Mlijeko i mliječni proizvodi",
+   "url": "https://eojn.hr/tender-eo/116094"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "eojn:116137",
+   "tender": "Proizvodi od žitarica",
+   "url": "https://eojn.hr/tender-eo/116137"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "GRAD VRLIKA",
+    "date": "2024-05-08",
+    "days_after_signal": 98,
+    "in_viran_dataset": false,
+    "notice": "eojn:8663",
+    "tender": "Radovi na utvrdi Prozor",
+    "url": "https://eojn.hr/tender-eo/8663"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a Croatian buyer's plan gains a simple-procurement line (below EUR 26,540 goods and services, EUR 66,360 works), expect a public call on EOJN RH linked to that line within 365 days. Window closes 2025-01-30.",
+   "saw": {
+    "date": "2024-01-31",
+    "identifier": "HRPLAN-97487",
+    "organisation": "GRAD VRLIKA",
+    "url": "https://eojn.hr/plan-eo/1809",
+    "what": "Radovi na utvrdi Prozor (evid. broj 15/24-JN; Jednostavna nabava; planned 3. kvartal 2024)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "GRAD VRLIKA",
+    "date": "2024-07-29",
+    "days_after_signal": 7,
+    "in_viran_dataset": false,
+    "notice": "eojn:16604",
+    "tender": "Nabava i ugradnja reflektora na velikom nogometnom igralištu ŠRC Česma",
+    "url": "https://eojn.hr/tender-eo/16604"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a Croatian buyer's plan gains a simple-procurement line (below EUR 26,540 goods and services, EUR 66,360 works), expect a public call on EOJN RH linked to that line within 365 days. Window closes 2025-07-22.",
+   "saw": {
+    "date": "2024-07-22",
+    "identifier": "HRPLAN-143700",
+    "organisation": "GRAD VRLIKA",
+    "url": "https://eojn.hr/plan-eo/1809",
+    "what": "Nabava i ugradnja reflektora na velikom nogometnom igralištu ŠRC Česma (evid. broj 23/24-JN; ; planned 3. kvartal 2024)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "GRAD HRVATSKA KOSTAJNICA",
+    "date": "2024-12-30",
+    "days_after_signal": 27,
+    "in_viran_dataset": false,
+    "notice": "eojn:32988",
+    "tender": "Transformacija Prostornog plana uređenja grada Hrvatske Kostajnice i Urbanističkog plana uređenja grada Hrvatske Kostajnice",
+    "url": "https://eojn.hr/tender-eo/32988"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a Croatian buyer's plan gains a simple-procurement line (below EUR 26,540 goods and services, EUR 66,360 works), expect a public call on EOJN RH linked to that line within 365 days. Window closes 2025-12-03.",
+   "saw": {
+    "date": "2024-12-03",
+    "identifier": "HRPLAN-169146",
+    "organisation": "GRAD HRVATSKA KOSTAJNICA",
+    "url": "https://eojn.hr/plan-eo/1953",
+    "what": "Transformacija Prostornog plana uređenja grada Hrvatske Kostajnice (evid. broj N54; Jednostavna nabava; planned 4. kvartal 2024)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "KOPRIVNIČKO-KRIŽEVAČKA ŽUPANIJA",
+    "date": "2025-10-13",
+    "days_after_signal": 297,
+    "in_viran_dataset": false,
+    "notice": "eojn:60629",
+    "tender": "Računalne licence",
+    "url": "https://eojn.hr/tender-eo/60629"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a Croatian buyer's plan gains a simple-procurement line (below EUR 26,540 goods and services, EUR 66,360 works), expect a public call on EOJN RH linked to that line within 365 days. Window closes 2025-12-20.",
+   "saw": {
+    "date": "2024-12-20",
+    "identifier": "HRPLAN-187140",
+    "organisation": "KOPRIVNIČKO-KRIŽEVAČKA ŽUPANIJA",
+    "url": "https://eojn.hr/plan-eo/5812",
+    "what": "Računalne licence (evid. broj JN 42/2025; Jednostavna nabava; planned ? 2025)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "OPĆINA GORNJA RIJEKA",
+    "date": "2025-07-09",
+    "days_after_signal": 181,
+    "in_viran_dataset": false,
+    "notice": "eojn:51393",
+    "tender": "Stručni nadzor nad rekonstrukcijom nerazvrstane ceste NC-10 Dropkovec-Bogačevo Riječko",
+    "url": "https://eojn.hr/tender-eo/51393"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a Croatian buyer's plan gains a simple-procurement line (below EUR 26,540 goods and services, EUR 66,360 works), expect a public call on EOJN RH linked to that line within 365 days. Window closes 2026-01-09.",
+   "saw": {
+    "date": "2025-01-09",
+    "identifier": "HRPLAN-231619",
+    "organisation": "OPĆINA GORNJA RIJEKA",
+    "url": "https://eojn.hr/plan-eo/6962",
+    "what": "Stručni nadzor nad rekonstrukcijom nerazvrstane ceste NC-10 Dropkovec-Bogačevo Riječko (evid. broj JN 12/2025; Jednostavna nabava; planned ? 2025)"
+   }
+  }
+ ],
+ "family": "statutory-plans-europe",
+ "hit_rate": {
+  "came_true": 100,
+  "ci95": [
+   0.005,
+   0.0074
+  ],
+  "of": 16428,
+  "rate": 0.0061
+ },
+ "id": "hr-plan-lines-simple",
+ "idea": "Small purchases are in the plan too; few are ever put out as a public call.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 11,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 15,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 22,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 26,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 26,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 98.0,
+  "n": 100,
+  "p10": 7.0,
+  "p25": 27.0,
+  "p75": 182.2,
+  "p90": 297.4,
+  "share_30_days_or_more": 0.74,
+  "share_90_days_or_more": 0.52
+ },
+ "leakage": {
+  "hits_within_7_days": 9,
+  "identifier_in_a_call_on_or_before_signal": 3,
+  "identifier_in_a_notice_on_or_before_signal": 3,
+  "identifier_only_in_awards_or_prior_notices": 107,
+  "identifier_seen_in_a_call": 284,
+  "identifier_seen_in_any_notice": 391,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 10760,
+   "rate": 0.1854,
+   "with_matching_tender": 1995
+  },
+  "share_hits_within_7_days": 0.09,
+  "share_not_ahead": 0.011,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 284,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 3,
+  "tender_on_or_before_signal_only": 3
+ },
+ "organisations": {
+  "by_exact_name": 290,
+  "by_key_words": 25,
+  "by_name_inside_name": 16,
+  "by_national_id": 129,
+  "key_word_examples": [
+   {
+    "matched": [
+     "Osnovna škola Matija Antun Reljković",
+     "Osnovna škola Matija Gubec",
+     "OSNOVNA ŠKOLA MATIJA VLAČIĆ"
+    ],
+    "org": "Osnovna škola \" Matija Antun Relković \""
+   },
+   {
+    "matched": [
+     "Osnovna škola Braća Bobetko",
+     "OSNOVNA ŠKOLA ˝BRAĆA BOBETKO˝ SISAK",
+     "OSNOVNA ŠKOLA \"BRAĆA RADIĆ\" KOPRIVNICA"
+    ],
+    "org": "OSNOVNA ŠKOLA ˝BRAĆA GLUMAC˝"
+   },
+   {
+    "matched": [
+     "Srednja škola Stjepana Sulimanca",
+     "Srednja škola Stjepana Sulimanca"
+    ],
+    "org": "SREDNJA ŠKOLA \"STJEPAN IVŠIĆ\""
+   },
+   {
+    "matched": [
+     "Hrvatski Crveni križ - Gradsko društvo Crvenog križa Buje",
+     "Hrvatski Crveni križ Gradsko društvo Crvenog križa Osijek",
+     "HRVATSKI CRVENI KRIŽ - GRADSKO DRUŠTVO CRVENOG KRIŽA ŠIBENIK"
+    ],
+    "org": "HRVATSKI CRVENI KRIŽ GRADSKO DRUŠTVO CRVENOG KRIŽA HRVATSKA KOSTAJNICA"
+   },
+   {
+    "matched": [
+     "Javna ustanova \"Zavod za prostorno uređenje\"",
+     "Javna ustanova Zavod za prostorno uređenje Istarske županije",
+     "Javna ustanova Zavod za prostorno uređenje Karlovačke županije"
+    ],
+    "org": "Zavod za prostorno uređenje Osječko-baranjske županije"
+   },
+   {
+    "matched": [
+     "GRAD PLETERNICA",
+     "Osnovna škola fra Kaje Adžića Pleternica",
+     "GRAD PLETERNICA"
+    ],
+    "org": "JU Pleternica"
+   },
+   {
+    "matched": [
+     "Javna ustanova \"Zavod za prostorno uređenje\"",
+     "Javna ustanova Zavod za prostorno uređenje Istarske županije",
+     "Javna ustanova Zavod za prostorno uređenje Karlovačke županije"
+    ],
+    "org": "Zavod za prostorno uređenje Zagrebačke županije"
+   },
+   {
+    "matched": [
+     "Hrvatski Crveni križ - Gradsko društvo Crvenog križa Buje",
+     "Hrvatski Crveni križ Gradsko društvo Crvenog križa Osijek",
+     "HRVATSKI CRVENI KRIŽ - GRADSKO DRUŠTVO CRVENOG KRIŽA ŠIBENIK"
+    ],
+    "org": "Hrvatski Crveni križ - Društvo Crvenog križa Primorsko goranske županije"
+   }
+  ],
+  "not_found_examples": [
+   "XVIII. gimnazija",
+   "Osnovna škola Alojzija Stepinca",
+   "DJEČJI VRTIĆ MARKUŠEVEC",
+   "Dječji vrtić Srednjaci",
+   "ZSUGV",
+   "HPMS",
+   "Osnovna škola Janjina",
+   "ZAVOD ZA INFORMATIKU, Osijek",
+   "TZO VRHOVINE",
+   "Dječji vrtić Remetinec",
+   "KOMAG d.o.o.",
+   "ŠKOLA ZA CESTOVNI PROMET",
+   "DJEČJI VRTIĆ DRNIŠ",
+   "HKS",
+   "Osnovna škola Otona Ivekovića"
+  ],
+  "not_found_in_corpus": 105,
+  "organisations": 565,
+  "resolved": 460
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 24,
+   "hit_ci": [
+    0.0033,
+    0.0074
+   ],
+   "hit_rate": 0.005,
+   "lift_random_days": {
+    "hi": 1.23,
+    "lift": 1.1,
+    "lo": 0.99
+   },
+   "median_lead_days": 21.0,
+   "predictions": 4842
+  },
+  "before": {
+   "came_true": 76,
+   "hit_ci": [
+    0.0052,
+    0.0082
+   ],
+   "hit_rate": 0.0066,
+   "lift_random_days": {
+    "hi": 1.13,
+    "lift": 1.05,
+    "lo": 0.98
+   },
+   "median_lead_days": 110.5,
+   "predictions": 11586
+  },
+  "cut_date": "2025-01-22",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Croatian buyer's plan gains a simple-procurement line (below EUR 26,540 goods and services, EUR 66,360 works), expect a public call on EOJN RH linked to that line within 365 days.",
+ "signal_file": "lab/signals/hr-plan-lines-simple.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2023-12-19",
+  "in_file": 20424,
+  "last": "2026-11-27",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every plan line marked simple procurement (jednostavna nabava) in every version of 600 plans: a seeded random sample of the 12,851 EOJN plans (150 of plan year 2024, 350 of 2025, 100 of 2026; order = md5 of 'w4pe-hr|plan id'), 20424 lines",
+  "scoreable": 16428,
+  "usable": 20424
+ },
+ "source": {
+  "how_dated": "publication timestamp of the first plan version that contains the line (EOJN version list of the plan, PLN notice number)",
+  "name": "EOJN RH procurement plans (plan nabave), every published version",
+  "url": "https://eojn.hr/procurement-plans-all"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "eojn_call"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": 3,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Croatia: plan lines for simple procurement (below the thresholds)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 127,
+    "hit_ci": [
+     0.0053,
+     0.0075
+    ],
+    "hit_rate": 0.0063,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.95,
+     "lift": 1.82,
+     "lo": 1.71
+    },
+    "lift_random_days": {
+     "hi": 1.26,
+     "lift": 1.19,
+     "lo": 1.12
+    },
+    "median_lead_days": 27.0,
+    "org_level": {
+     "matched_org_rate": 0.066,
+     "n": 18937,
+     "random_day_rate": 0.1012,
+     "signal_rate": 0.1203
+    },
+    "predictions": 20105,
+    "share_of_tenders_caught": 0.0193,
+    "tenders_caught": 162,
+    "tenders_in_scope": 8397,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 187,
+    "hit_ci": [
+     0.0082,
+     0.0109
+    ],
+    "hit_rate": 0.0094,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.97,
+     "lift": 1.87,
+     "lo": 1.77
+    },
+    "lift_random_days": {
+     "hi": 1.16,
+     "lift": 1.11,
+     "lo": 1.06
+    },
+    "median_lead_days": 62.0,
+    "org_level": {
+     "matched_org_rate": 0.0915,
+     "n": 18264,
+     "random_day_rate": 0.1544,
+     "signal_rate": 0.1708
+    },
+    "predictions": 19871,
+    "share_of_tenders_caught": 0.0282,
+    "tenders_caught": 237,
+    "tenders_in_scope": 8397,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 202,
+    "hit_ci": [
+     0.0091,
+     0.012
+    ],
+    "hit_rate": 0.0104,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.96,
+     "lift": 1.86,
+     "lo": 1.77
+    },
+    "lift_random_days": {
+     "hi": 1.1,
+     "lift": 1.05,
+     "lo": 1.0
+    },
+    "median_lead_days": 82.5,
+    "org_level": {
+     "matched_org_rate": 0.1064,
+     "n": 15463,
+     "random_day_rate": 0.1895,
+     "signal_rate": 0.199
+    },
+    "predictions": 19373,
+    "share_of_tenders_caught": 0.0323,
+    "tenders_caught": 271,
+    "tenders_in_scope": 8397,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 100,
+    "hit_ci": [
+     0.005,
+     0.0074
+    ],
+    "hit_rate": 0.0061,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.07,
+     "lift": 1.96,
+     "lo": 1.86
+    },
+    "lift_random_days": {
+     "hi": 1.13,
+     "lift": 1.06,
+     "lo": 1.0
+    },
+    "median_lead_days": 98.0,
+    "org_level": {
+     "matched_org_rate": 0.1128,
+     "n": 7906,
+     "random_day_rate": 0.208,
+     "signal_rate": 0.2215
+    },
+    "predictions": 16428,
+    "share_of_tenders_caught": 0.0364,
+    "tenders_caught": 306,
+    "tenders_in_scope": 8397,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 96,
+    "hit_ci": [
+     0.0051,
+     0.0076
+    ],
+    "hit_rate": 0.0062,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.04,
+     "lift": 1.94,
+     "lo": 1.84
+    },
+    "lift_random_days": {
+     "hi": 1.07,
+     "lift": 0.97,
+     "lo": 0.89
+    },
+    "median_lead_days": 102.5,
+    "org_level": {
+     "matched_org_rate": 0.1235,
+     "n": 2959,
+     "random_day_rate": 0.2334,
+     "signal_rate": 0.2274
+    },
+    "predictions": 15446,
+    "share_of_tenders_caught": 0.0364,
+    "tenders_caught": 306,
+    "tenders_in_scope": 8397,
+    "value": 452,
+    "window_days": [
+     0,
+     452
+    ]
+   },
+   {
+    "came_true": 93,
+    "hit_ci": [
+     0.0051,
+     0.0077
+    ],
+    "hit_rate": 0.0063,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.0,
+     "lift": 1.9,
+     "lo": 1.81
+    },
+    "lift_random_days": {
+     "hi": 1.37,
+     "lift": 0.91,
+     "lo": 0.6
+    },
+    "median_lead_days": 109.0,
+    "org_level": {
+     "matched_org_rate": 0.1324,
+     "n": 93,
+     "random_day_rate": 0.3441,
+     "signal_rate": 0.3118
+    },
+    "predictions": 14877,
+    "share_of_tenders_caught": 0.0364,
+    "tenders_caught": 306,
+    "tenders_in_scope": 8397,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 24,
+    "hit_ci": [
+     0.0033,
+     0.0074
+    ],
+    "hit_rate": 0.005,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.02,
+     "lift": 1.87,
+     "lo": 1.74
+    },
+    "lift_random_days": null,
+    "median_lead_days": 102.5,
+    "org_level": {
+     "matched_org_rate": 0.1719,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 4841,
+    "share_of_tenders_caught": 0.0364,
+    "tenders_caught": 306,
+    "tenders_in_scope": 8397,
+    "value": 810,
+    "window_days": [
+     0,
+     810
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 187,
+    "hit_ci": [
+     0.0082,
+     0.0109
+    ],
+    "hit_rate": 0.0094,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.97,
+     "lift": 1.87,
+     "lo": 1.77
+    },
+    "lift_random_days": {
+     "hi": 1.16,
+     "lift": 1.11,
+     "lo": 1.06
+    },
+    "median_lead_days": 62.0,
+    "org_level": {
+     "matched_org_rate": 0.0915,
+     "n": 18264,
+     "random_day_rate": 0.1544,
+     "signal_rate": 0.1708
+    },
+    "predictions": 19871,
+    "share_of_tenders_caught": 0.0282,
+    "tenders_caught": 237,
+    "tenders_in_scope": 8397,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 100,
+    "hit_ci": [
+     0.005,
+     0.0074
+    ],
+    "hit_rate": 0.0061,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.07,
+     "lift": 1.96,
+     "lo": 1.86
+    },
+    "lift_random_days": {
+     "hi": 1.13,
+     "lift": 1.06,
+     "lo": 1.0
+    },
+    "median_lead_days": 98.0,
+    "org_level": {
+     "matched_org_rate": 0.1128,
+     "n": 7906,
+     "random_day_rate": 0.208,
+     "signal_rate": 0.2215
+    },
+    "predictions": 16428,
+    "share_of_tenders_caught": 0.0364,
+    "tenders_caught": 306,
+    "tenders_in_scope": 8397,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 93,
+    "hit_ci": [
+     0.0051,
+     0.0077
+    ],
+    "hit_rate": 0.0063,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.0,
+     "lift": 1.9,
+     "lo": 1.81
+    },
+    "lift_random_days": {
+     "hi": 1.37,
+     "lift": 0.91,
+     "lo": 0.6
+    },
+    "median_lead_days": 109.0,
+    "org_level": {
+     "matched_org_rate": 0.1324,
+     "n": 93,
+     "random_day_rate": 0.3441,
+     "signal_rate": 0.3118
+    },
+    "predictions": 14877,
+    "share_of_tenders_caught": 0.0364,
+    "tenders_caught": 306,
+    "tenders_in_scope": 8397,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: hit rate (0.6%, 95% interval 0.5% to 0.7% (lower end must reach 10%))"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

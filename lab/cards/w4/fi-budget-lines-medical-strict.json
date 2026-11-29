@@ -1,0 +1,733 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 6.35,
+   "lift": 2.91,
+   "lo": 1.33
+  },
+  "lift_vs_random_days": {
+   "hi": 1.75,
+   "lift": 1.24,
+   "lo": 0.87
+  },
+  "matched_orgs_same_days": 0.3167,
+  "matched_orgs_used": 7,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.8,
+  "same_orgs_window_before": 0.6667,
+  "signals_compared": 10
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "12 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "100%, 95% interval 76% to 100% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.24 (95% interval 0.87 to 1.75) over a baseline of 80%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 2.91 (95% interval 1.33 to 6.35) over a baseline of 32%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "5 of 24 dates are estimates; scored 45 days later, the latest day they can have become public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 318.5 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-02-10: before 100% (9 of 9), after 100% (3 of 3); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 4368,
+  "extra": {
+   "added": 66687,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4-budget-lines-fi-hilma.jsonl",
+   "from": "2021-06-01",
+   "tenders": 66687,
+   "to": "2026-11-28"
+  },
+  "from": "2021-06-01",
+  "notices": 4720359,
+  "to": "2026-11-28"
+ },
+ "coverage": {
+  "caught": 34,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 442,
+  "period": [
+   "2022-12-27",
+   "2026-11-28"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FIN"
+   ]
+  },
+  "share_caught": 0.0714,
+  "tenders_in_scope": 476
+ },
+ "demand": "both",
+ "example_signals_without_tender": [],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-25",
+   "notice": "hilma:2026-062980",
+   "tender": "TP44/26EU Hoivasängyt",
+   "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/40767/enotice/62980/"
+  },
+  {
+   "date": "2026-11-20",
+   "notice": "hilma:2026-062638",
+   "tender": "Audiometrit ja kuulokojesovituksen in-situ-mittauslaitteet",
+   "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/40564/enotice/62638/"
+  },
+  {
+   "date": "2026-11-19",
+   "notice": "hilma:2026-062404",
+   "tender": "DPS Ommelaineet, ligeeraus ja haavansulku",
+   "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/40436/enotice/62404/"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Varsinais-Suomen hyvinvointialue",
+    "date": "2024-04-05",
+    "days_after_signal": 465,
+    "in_viran_dataset": false,
+    "notice": "hilma:2024-007853",
+    "tender": "Liikuteltava kartiokeila-TT toimenpidekuvantamiseen ja kaksi navigaatiolaitteistoa",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/6165/enotice/7853/"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an adopted budget or investment plan of a wellbeing county names an item for year Y, expect a Hilma purchase notice (call for tenders or direct-award notice, not upkeep) from that county, or a central buyer naming it, whose title names the same item, after the document and between 1 July of Y-1 and 31 December of Y. Window closes 2025-07-02.",
+   "saw": {
+    "date": "2022-12-27",
+    "identifier": null,
+    "organisation": "Varsinais-Suomen hyvinvointialue",
+    "url": "https://www.varha.fi/sites/default/files/2022-12/Investointisuunnitelma%202024-2027.pdf",
+    "what": "2024: Tietokonetomografia / K147 (Loimaa) / Tietokonetomografia / K942 (Päivystys)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Varsinais-Suomen hyvinvointialue",
+    "date": "2025-08-10",
+    "days_after_signal": 957,
+    "in_viran_dataset": false,
+    "notice": "hilma:2025-028100",
+    "tender": "Magneettikuvauslaite 3T",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/18726/enotice/28100/"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an adopted budget or investment plan of a wellbeing county names an item for year Y, expect a Hilma purchase notice (call for tenders or direct-award notice, not upkeep) from that county, or a central buyer naming it, whose title names the same item, after the document and between 1 July of Y-1 and 31 December of Y. Window closes 2026-07-02.",
+   "saw": {
+    "date": "2022-12-27",
+    "identifier": null,
+    "organisation": "Varsinais-Suomen hyvinvointialue",
+    "url": "https://www.varha.fi/sites/default/files/2022-12/Investointisuunnitelma%202024-2027.pdf",
+    "what": "2025: magneettikuvauslaite / Magneettikuvauslaite /K947 (TC2) / Magneettikuvauslaitteen uusinta / 250120 Magneettikuvauslaite /K947 Ingenia 3T / 250093 magneettikuvauslaite /K940 Skyra fit 3T"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Varsinais-Suomen hyvinvointialue",
+    "date": "2023-02-21",
+    "days_after_signal": 11,
+    "in_viran_dataset": false,
+    "notice": "hilma:2023-120704",
+    "tender": "Sädehoitolaite ja tietokonetomografialaite | Sädehoitolaite | Tietokonetomografialaite",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procurement/83035/notice/120704/overview"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an adopted budget or investment plan of a wellbeing county names an item for year Y, expect a Hilma purchase notice (call for tenders or direct-award notice, not upkeep) from that county, or a central buyer naming it, whose title names the same item, after the document and between 1 July of Y-1 and 31 December of Y. Window closes 2024-07-01.",
+   "saw": {
+    "date": "2023-02-10",
+    "identifier": null,
+    "organisation": "Varsinais-Suomen hyvinvointialue",
+    "url": "https://www.varha.fi/sites/default/files/2024-01/talousarvio_2023_ja_taloussuunnitelma_2023-2025.pdf",
+    "what": "2023: Sädehoitolaitteen uusinta (H3)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Varsinais-Suomen hyvinvointialue",
+    "date": "2023-02-17",
+    "days_after_signal": 7,
+    "in_viran_dataset": false,
+    "notice": "hilma:2023-120413",
+    "tender": "Tietokonetomografialaitteet",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procurement/82817/notice/120413/overview"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an adopted budget or investment plan of a wellbeing county names an item for year Y, expect a Hilma purchase notice (call for tenders or direct-award notice, not upkeep) from that county, or a central buyer naming it, whose title names the same item, after the document and between 1 July of Y-1 and 31 December of Y. Window closes 2024-07-01.",
+   "saw": {
+    "date": "2023-02-10",
+    "identifier": null,
+    "organisation": "Varsinais-Suomen hyvinvointialue",
+    "url": "https://www.varha.fi/sites/default/files/2024-01/talousarvio_2023_ja_taloussuunnitelma_2023-2025.pdf",
+    "what": "2023: Tietokonetomografia K941/T4 / Tietokonetomografia K946/Tmp / Tietokonetomografialaitteen uusinta"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Pirkanmaan hyvinvointialue",
+    "date": "2025-01-28",
+    "days_after_signal": 274,
+    "in_viran_dataset": false,
+    "notice": "hilma:2025-019676",
+    "tender": "Angiografialaitteisto HAN/1051/25",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/13524/enotice/19676/"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an adopted budget or investment plan of a wellbeing county names an item for year Y, expect a Hilma purchase notice (call for tenders or direct-award notice, not upkeep) from that county, or a central buyer naming it, whose title names the same item, after the document and between 1 July of Y-1 and 31 December of Y. Window closes 2026-07-02.",
+   "saw": {
+    "date": "2024-04-29",
+    "identifier": null,
+    "organisation": "Pirkanmaan hyvinvointialue",
+    "url": "https://pirha.cloudnc.fi/download/noname/%7B70509f36-72b8-4f84-a047-f182dc3a7c17%7D/54331",
+    "what": "2025: Angiolaite (TA209) / Angiolaitteen elinkaarivaihto (TA209)"
+   }
+  }
+ ],
+ "family": "w4-budget-lines",
+ "hit_rate": {
+  "came_true": 12,
+  "ci95": [
+   0.7575,
+   1.0
+  ],
+  "of": 12,
+  "rate": 1.0
+ },
+ "id": "fi-budget-lines-medical-strict",
+ "idea": "A county budget or investment plan that names an MRI, CT, linear accelerator, angiography unit or PET/SPECT camera for a year tells a supplier, a year ahead, which county will tender it. STRICT VARIANT of fi-budget-lines-medical, added in round 2: only the five device types whose name is unambiguous. Not an independent signal.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 2,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 2,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 3,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 2,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 3,
+    "to": null
+   }
+  ],
+  "median": 318.5,
+  "n": 12,
+  "p10": 7.4,
+  "p25": 18.5,
+  "p75": 588.0,
+  "p90": 1150.5,
+  "share_30_days_or_more": 0.667,
+  "share_90_days_or_more": 0.667
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 3,
+   "rate": 0.6667,
+   "with_matching_tender": 2
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 5,
+  "signals_with_any_linked_tender": 19,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 3,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 3,
+  "resolved": 3
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 3,
+   "hit_ci": [
+    0.4385,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 3.26,
+    "lift": 1.4,
+    "lo": 0.6
+   },
+   "median_lead_days": 274.0,
+   "predictions": 3
+  },
+  "before": {
+   "came_true": 9,
+   "hit_ci": [
+    0.7008,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 1.68,
+    "lift": 1.15,
+    "lo": 0.79
+   },
+   "median_lead_days": 465.0,
+   "predictions": 9
+  },
+  "cut_date": "2023-02-10",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If an adopted budget or investment plan of a wellbeing county names an item for year Y, expect a Hilma purchase notice (call for tenders or direct-award notice, not upkeep) from that county, or a central buyer naming it, whose title names the same item, after the document and between 1 July of Y-1 and 31 December of Y.",
+ "signal_file": "lab/signals/fi-budget-lines-medical-strict.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 5,
+  "estimated_dates_scored_days_later": 45,
+  "first": "2022-12-27",
+  "in_file": 24,
+  "last": "2025-12-29",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every named line of the item classes of this sector in 35 documents of 14 bodies (first two plan years), one event per body, item class and budget year (earliest document); misses and open windows included; class dictionary and documents in /bulk2/runs/prompthack-viran/work/w4-budget-lines/fi/scripts",
+  "scoreable": 12,
+  "usable": 24
+ },
+ "source": {
+  "date_late_by_days": 45,
+  "how_dated": "council or board meeting date, or the later HTTP Last-Modified / upload time of the file; PDF creation date where nothing else exists (marked estimated)",
+  "name": "Adopted budgets and investment plans of Finnish wellbeing counties (council meeting systems and county sites)",
+  "url": "https://www.finlex.fi/fi/laki/ajantasa/2021/20210611#L2P16"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "33",
+   "38"
+  ],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "hilma_purchase"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Finland: heavy imaging and radiotherapy devices named in county plans (strict item classes)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.552,
+     0.953
+    ],
+    "hit_rate": 0.8333,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 9.27,
+     "lift": 3.39,
+     "lo": 1.24
+    },
+    "lift_random_days": {
+     "hi": 2.3,
+     "lift": 1.36,
+     "lo": 0.81
+    },
+    "median_lead_days": 269.5,
+    "org_level": {
+     "matched_org_rate": 0.2167,
+     "n": 12,
+     "random_day_rate": 0.5999,
+     "signal_rate": 0.8333
+    },
+    "predictions": 12,
+    "share_of_tenders_caught": 0.0672,
+    "tenders_caught": 32,
+    "tenders_in_scope": 476,
+    "value": 0,
+    "window_days": [
+     -548,
+     0
+    ]
+   },
+   {
+    "came_true": 11,
+    "hit_ci": [
+     0.6461,
+     0.9851
+    ],
+    "hit_rate": 0.9167,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 7.52,
+     "lift": 3.11,
+     "lo": 1.28
+    },
+    "lift_random_days": {
+     "hi": 1.97,
+     "lift": 1.29,
+     "lo": 0.85
+    },
+    "median_lead_days": 274.0,
+    "org_level": {
+     "matched_org_rate": 0.2667,
+     "n": 12,
+     "random_day_rate": 0.6991,
+     "signal_rate": 0.9167
+    },
+    "predictions": 12,
+    "share_of_tenders_caught": 0.0693,
+    "tenders_caught": 33,
+    "tenders_in_scope": 476,
+    "value": 92,
+    "window_days": [
+     -548,
+     92
+    ]
+   },
+   {
+    "came_true": 12,
+    "hit_ci": [
+     0.7575,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 6.35,
+     "lift": 2.91,
+     "lo": 1.33
+    },
+    "lift_random_days": {
+     "hi": 1.75,
+     "lift": 1.24,
+     "lo": 0.87
+    },
+    "median_lead_days": 318.5,
+    "org_level": {
+     "matched_org_rate": 0.3167,
+     "n": 10,
+     "random_day_rate": 0.8,
+     "signal_rate": 1.0
+    },
+    "predictions": 12,
+    "share_of_tenders_caught": 0.0714,
+    "tenders_caught": 34,
+    "tenders_in_scope": 476,
+    "value": 183,
+    "window_days": [
+     -548,
+     183
+    ]
+   },
+   {
+    "came_true": 12,
+    "hit_ci": [
+     0.7575,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 5.17,
+     "lift": 2.55,
+     "lo": 1.26
+    },
+    "lift_random_days": {
+     "hi": 2.6,
+     "lift": 1.44,
+     "lo": 0.8
+    },
+    "median_lead_days": 318.5,
+    "org_level": {
+     "matched_org_rate": 0.3667,
+     "n": 6,
+     "random_day_rate": 0.6667,
+     "signal_rate": 1.0
+    },
+    "predictions": 12,
+    "share_of_tenders_caught": 0.0714,
+    "tenders_caught": 34,
+    "tenders_in_scope": 476,
+    "value": 274,
+    "window_days": [
+     -548,
+     274
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.6097,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 6.27,
+     "lift": 2.41,
+     "lo": 0.92
+    },
+    "lift_random_days": null,
+    "median_lead_days": 16.0,
+    "org_level": {
+     "matched_org_rate": 0.3667,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 6,
+    "share_of_tenders_caught": 0.0714,
+    "tenders_caught": 34,
+    "tenders_in_scope": 476,
+    "value": 365,
+    "window_days": [
+     -548,
+     365
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.6097,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 5.54,
+     "lift": 2.24,
+     "lo": 0.91
+    },
+    "lift_random_days": null,
+    "median_lead_days": 16.0,
+    "org_level": {
+     "matched_org_rate": 0.4,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 6,
+    "share_of_tenders_caught": 0.0714,
+    "tenders_caught": 34,
+    "tenders_in_scope": 476,
+    "value": 548,
+    "window_days": [
+     -548,
+     548
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.552,
+     0.953
+    ],
+    "hit_rate": 0.8333,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 9.27,
+     "lift": 3.39,
+     "lo": 1.24
+    },
+    "lift_random_days": {
+     "hi": 2.3,
+     "lift": 1.36,
+     "lo": 0.81
+    },
+    "median_lead_days": 269.5,
+    "org_level": {
+     "matched_org_rate": 0.2167,
+     "n": 12,
+     "random_day_rate": 0.5999,
+     "signal_rate": 0.8333
+    },
+    "predictions": 12,
+    "share_of_tenders_caught": 0.0672,
+    "tenders_caught": 32,
+    "tenders_in_scope": 476,
+    "value": 0,
+    "window_days": [
+     -548,
+     0
+    ]
+   },
+   {
+    "came_true": 12,
+    "hit_ci": [
+     0.7575,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 6.35,
+     "lift": 2.91,
+     "lo": 1.33
+    },
+    "lift_random_days": {
+     "hi": 1.75,
+     "lift": 1.24,
+     "lo": 0.87
+    },
+    "median_lead_days": 318.5,
+    "org_level": {
+     "matched_org_rate": 0.3167,
+     "n": 10,
+     "random_day_rate": 0.8,
+     "signal_rate": 1.0
+    },
+    "predictions": 12,
+    "share_of_tenders_caught": 0.0714,
+    "tenders_caught": 34,
+    "tenders_in_scope": 476,
+    "value": 183,
+    "window_days": [
+     -548,
+     183
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.6097,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 6.27,
+     "lift": 2.41,
+     "lo": 0.92
+    },
+    "lift_random_days": null,
+    "median_lead_days": 16.0,
+    "org_level": {
+     "matched_org_rate": 0.3667,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 6,
+    "share_of_tenders_caught": 0.0714,
+    "tenders_caught": 34,
+    "tenders_in_scope": 476,
+    "value": 365,
+    "window_days": [
+     -548,
+     365
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long after the end of the budget year we still wait (days)"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "these organisations publish such a tender anyway: 80% of random days are followed by one inside the window, so the best possible lift is 1.25 and the measured one is 1.24"
+ ],
+ "window_days": [
+  -548,
+  183
+ ]
+}

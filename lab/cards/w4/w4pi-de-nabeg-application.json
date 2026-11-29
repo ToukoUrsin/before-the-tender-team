@@ -1,0 +1,725 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.0625,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 100.33,
+   "lift": 5.0,
+   "lo": 0.25
+  },
+  "lift_vs_random_days": {
+   "hi": 20.31,
+   "lift": 2.27,
+   "lo": 0.25
+  },
+  "matched_orgs_same_days": 0.0,
+  "matched_orgs_used": 25,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.0187,
+  "same_orgs_window_before": 0.0,
+  "signals_compared": 32
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "33 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "6.1%, 95% interval 1.7% to 20% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 2.27 (95% interval 0.25 to 20.31) over a baseline of 1.9%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 5.00 (95% interval 0.25 to 100.33) over a baseline of 0%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 592.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-02-01: before 4.3% (1 of 23), after 10% (1 of 10)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 169649,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 2,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 220,
+  "period": [
+   "2021-02-22",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "DEU"
+   ]
+  },
+  "share_caught": 0.009,
+  "tenders_in_scope": 222
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-02-22",
+   "happened": "no matching tender in the corpus by 2023-02-22",
+   "identifier": "DE-0257",
+   "organisation": "TenneT TSO GmbH",
+   "url": "https://www.netzausbau.de/Vorhaben/ansicht/de.html?nummer=4&gruppe=bbplg",
+   "what": "application: project 4, Abschnitt D3 - Planfeststellungsantrag für Abschnitt D3 von Vorhaben 4 eingereicht"
+  },
+  {
+   "date": "2021-08-06",
+   "happened": "no matching tender in the corpus by 2023-08-06",
+   "identifier": "DE-0313",
+   "organisation": "50Hertz Transmission GmbH",
+   "url": "https://www.netzausbau.de/SharedDocs/Textbausteine/DE/RSS/2021/V05a-55-PF-Antrag_A1_A2.html",
+   "what": "application: project 5a, Abschnitt A1 Abschnitt A2 - SuedOstLink: Planfeststellung für die Abschnitte A1 und A2 beantragt"
+  },
+  {
+   "date": "2022-07-26",
+   "happened": "no matching tender in the corpus by 2024-07-25",
+   "identifier": "DE-0418",
+   "organisation": "Amprion GmbH",
+   "url": "https://www.netzausbau.de/SharedDocs/Textbausteine/DE/RSS/2022/V02-10-PF-Antrag_E2.html",
+   "what": "application: project 2, Abschnitt E2 - Ultranet: Planfeststellung für Abschnitt E2 von Vorhaben 2 beantragt"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-16",
+   "notice": "ted:794348-2026",
+   "tender": "COSMOS – Reparatur- & Modifikationsleistungen an DC-Offshore-Netzanlagen der TenneT TSO GmbH",
+   "url": "https://ted.europa.eu/en/notice/-/detail/794348-2026"
+  },
+  {
+   "date": "2026-11-16",
+   "notice": "ted:794378-2026",
+   "tender": "COSMOS - Struktur",
+   "url": "https://ted.europa.eu/en/notice/-/detail/794378-2026"
+  },
+  {
+   "date": "2026-11-06",
+   "notice": "ted:771477-2026",
+   "tender": "Ersatzneubau Umspannwerk UW Reuter",
+   "url": "https://ted.europa.eu/en/notice/-/detail/771477-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "50Hertz Transmission GmbH",
+    "date": "2024-03-21",
+    "days_after_signal": 566,
+    "in_viran_dataset": false,
+    "notice": "ted:171035-2024",
+    "tender": "Netzanbindung Südharz - Montage-/Demontageleistungen zum Ersatzneubau der 380-kV-Leitung Wolkramshausen – Vieselbach 473/474",
+    "url": "https://ted.europa.eu/en/notice/-/detail/171035-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the Bundesnetzagentur register shows that the operator applies for plan approval of a section (§ 19 NABEG), expect a works call for tenders (CPV starting 45) that names the same section or stretch from the operator of that section within 730 days. Window closes 2024-09-01.",
+   "saw": {
+    "date": "2022-09-02",
+    "identifier": "DE-0426",
+    "organisation": "50Hertz Transmission GmbH",
+    "url": "https://www.netzausbau.de/SharedDocs/Textbausteine/DE/RSS/2022/V44-12-PF-Antrag_S.html",
+    "what": "application: project 44, Abschnitt Süd - Vorhaben 44: Planfeststellung für Abschnitt Süd beantragt"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "50Hertz Transmission GmbH",
+    "date": "2025-02-12",
+    "days_after_signal": 618,
+    "in_viran_dataset": false,
+    "notice": "ted:95177-2025",
+    "tender": "Netzanbindung Südharz Abschnitt Nord (Schraplau/Obhausen - Wolkramshausen) - Montage-/Demontageleistungen zum Ersatzneubau der 380-kV-Leitung Querfurt - Wolkramshausen 469/470",
+    "url": "https://ted.europa.eu/en/notice/-/detail/95177-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the Bundesnetzagentur register shows that the operator applies for plan approval of a section (§ 19 NABEG), expect a works call for tenders (CPV starting 45) that names the same section or stretch from the operator of that section within 730 days. Window closes 2025-06-04.",
+   "saw": {
+    "date": "2023-06-05",
+    "identifier": "DE-0528",
+    "organisation": "50Hertz Transmission GmbH",
+    "url": "https://www.netzausbau.de/SharedDocs/Textbausteine/DE/RSS/2023/V44-15-PF-Antrag_Nord.html",
+    "what": "application: project 44, Abschnitt Nord - Vorhaben 44: Planfeststellung für Abschnitt Nord beantragt"
+   }
+  }
+ ],
+ "family": "w4-permits-infra",
+ "hit_rate": {
+  "came_true": 2,
+  "ci95": [
+   0.0168,
+   0.1961
+  ],
+  "of": 33,
+  "rate": 0.0606
+ },
+ "id": "w4pi-de-nabeg-application",
+ "idea": "When the federal grid register shows that the operator applies for plan approval of a section (§ 19 NABEG), a works call for tenders (CPV starting 45) that names the same section or stretch from the transmission operator of that section follows.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 2,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 592.0,
+  "n": 2,
+  "p10": 571.2,
+  "p25": 579.0,
+  "p75": 605.0,
+  "p90": 612.8,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 11,
+   "rate": 0.0,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 3,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 6,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 6,
+  "resolved": 6
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 1,
+   "hit_ci": [
+    0.0179,
+    0.4042
+   ],
+   "hit_rate": 0.1,
+   "lift_random_days": {
+    "hi": 65.91,
+    "lift": 3.0,
+    "lo": 0.14
+   },
+   "median_lead_days": 618.0,
+   "predictions": 10
+  },
+  "before": {
+   "came_true": 1,
+   "hit_ci": [
+    0.0077,
+    0.2099
+   ],
+   "hit_rate": 0.0435,
+   "lift_random_days": {
+    "hi": 14.9,
+    "lift": 1.36,
+    "lo": 0.12
+   },
+   "median_lead_days": 566.0,
+   "predictions": 23
+  },
+  "cut_date": "2023-02-01",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If the Bundesnetzagentur register shows that the operator applies for plan approval of a section (§ 19 NABEG), expect a works call for tenders (CPV starting 45) that names the same section or stretch from the operator of that section within 730 days.",
+ "signal_file": "lab/signals/w4pi-de-nabeg-application.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-02-22",
+  "in_file": 37,
+  "last": "2025-07-01",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Complete for the 41 project pages that carry dated items (the projects the Bundesnetzagentur approves itself under NABEG); the 94 other pages (lines approved by state authorities, EnLAG lines, offshore links) carry no dated steps and are not covered. All 135 pages fetched 2026-11-28; 37 items of step \"application\" dated 2021-01-04 or later, one event per register item (an item listed on several project pages counted once). Changes of an approved plan, online consultations and scoping steps are left out. Join table read by hand: every operator call naming one of these projects was read (27 notices in the table); a call that names one stretch counts only for the section it names. Tender side: lab corpus, notices of TenneT, 50Hertz, Amprion, TransnetBW from 2021-01-04; qualification-system notices are not counted as calls.",
+  "scoreable": 33,
+  "usable": 37
+ },
+ "source": {
+  "how_dated": "the date printed next to the item on the register: for a public-display item the first day of the display period (documents are online from that day), for a news item its publication date",
+  "name": "netzausbau.de (Bundesnetzagentur): project pages of the federal requirements plan, list \"Termine und Meldungen\", open, no key",
+  "url": "https://www.netzausbau.de/Vorhaben/uebersicht/liste/liste.html"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "45"
+  ],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "DE: Bundesnetzagentur grid-expansion register, plan-approval step \"application\" per line section",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.0941
+    ],
+    "hit_rate": 0.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 49.11,
+     "lift": 1.0,
+     "lo": 0.02
+    },
+    "lift_random_days": {
+     "hi": 27.28,
+     "lift": 0.73,
+     "lo": 0.02
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 37,
+     "random_day_rate": 0.005,
+     "signal_rate": 0.0
+    },
+    "predictions": 37,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 222,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.0941
+    ],
+    "hit_rate": 0.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 49.11,
+     "lift": 1.0,
+     "lo": 0.02
+    },
+    "lift_random_days": {
+     "hi": 16.15,
+     "lift": 0.54,
+     "lo": 0.02
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 37,
+     "random_day_rate": 0.0117,
+     "signal_rate": 0.0
+    },
+    "predictions": 37,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 222,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.1043
+    ],
+    "hit_rate": 0.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 48.96,
+     "lift": 1.0,
+     "lo": 0.02
+    },
+    "lift_random_days": {
+     "hi": 12.44,
+     "lift": 0.45,
+     "lo": 0.02
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 33,
+     "random_day_rate": 0.0182,
+     "signal_rate": 0.0
+    },
+    "predictions": 33,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 222,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0168,
+     0.1961
+    ],
+    "hit_rate": 0.0606,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 100.33,
+     "lift": 5.0,
+     "lo": 0.25
+    },
+    "lift_random_days": {
+     "hi": 20.31,
+     "lift": 2.27,
+     "lo": 0.25
+    },
+    "median_lead_days": 592.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 32,
+     "random_day_rate": 0.0187,
+     "signal_rate": 0.0625
+    },
+    "predictions": 33,
+    "share_of_tenders_caught": 0.009,
+    "tenders_caught": 2,
+    "tenders_in_scope": 222,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0185,
+     0.2132
+    ],
+    "hit_rate": 0.0667,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 99.96,
+     "lift": 5.0,
+     "lo": 0.25
+    },
+    "lift_random_days": {
+     "hi": 7.5,
+     "lift": 0.33,
+     "lo": 0.01
+    },
+    "median_lead_days": 592.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 13,
+     "random_day_rate": 0.0769,
+     "signal_rate": 0.0
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.009,
+    "tenders_caught": 2,
+    "tenders_in_scope": 222,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0206,
+     0.2337
+    ],
+    "hit_rate": 0.0741,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 99.52,
+     "lift": 5.0,
+     "lo": 0.25
+    },
+    "lift_random_days": null,
+    "median_lead_days": 592.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 27,
+    "share_of_tenders_caught": 0.009,
+    "tenders_caught": 2,
+    "tenders_in_scope": 222,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0094,
+     0.2464
+    ],
+    "hit_rate": 0.0526,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 69.32,
+     "lift": 3.0,
+     "lo": 0.13
+    },
+    "lift_random_days": null,
+    "median_lead_days": 1109.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 19,
+    "share_of_tenders_caught": 0.018,
+    "tenders_caught": 4,
+    "tenders_in_scope": 222,
+    "value": 1642,
+    "window_days": [
+     0,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.0941
+    ],
+    "hit_rate": 0.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 49.11,
+     "lift": 1.0,
+     "lo": 0.02
+    },
+    "lift_random_days": {
+     "hi": 16.15,
+     "lift": 0.54,
+     "lo": 0.02
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 37,
+     "random_day_rate": 0.0117,
+     "signal_rate": 0.0
+    },
+    "predictions": 37,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 222,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0168,
+     0.1961
+    ],
+    "hit_rate": 0.0606,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 100.33,
+     "lift": 5.0,
+     "lo": 0.25
+    },
+    "lift_random_days": {
+     "hi": 20.31,
+     "lift": 2.27,
+     "lo": 0.25
+    },
+    "median_lead_days": 592.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 32,
+     "random_day_rate": 0.0187,
+     "signal_rate": 0.0625
+    },
+    "predictions": 33,
+    "share_of_tenders_caught": 0.009,
+    "tenders_caught": 2,
+    "tenders_in_scope": 222,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0206,
+     0.2337
+    ],
+    "hit_rate": 0.0741,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 99.52,
+     "lift": 5.0,
+     "lo": 0.25
+    },
+    "lift_random_days": null,
+    "median_lead_days": 592.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 27,
+    "share_of_tenders_caught": 0.009,
+    "tenders_caught": 2,
+    "tenders_in_scope": 222,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: hit rate (6.1%, 95% interval 1.7% to 20% (lower end must reach 10%))",
+  "fails: beats the same organisations on random days (lift 2.27 (95% interval 0.25 to 20.31) over a baseline of 1.9%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 5.00 (95% interval 0.25 to 100.33) over a baseline of 0%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

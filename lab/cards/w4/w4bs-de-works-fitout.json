@@ -1,0 +1,798 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.191,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 877.78,
+   "lift": 110.56,
+   "lo": 13.92
+  },
+  "lift_vs_random_days": {
+   "hi": 2.63,
+   "lift": 1.64,
+   "lo": 1.02
+  },
+  "matched_orgs_same_days": 0.0007,
+  "matched_orgs_used": 576,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.1156,
+  "same_orgs_window_before": 0.0595,
+  "signals_compared": 199
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "534 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "19%, 95% interval 15% to 22% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.64 (95% interval 1.02 to 2.63) over a baseline of 12%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 110.56 (95% interval 13.92 to 877.78) over a baseline of 0.1%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0.5% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 301.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-04-22: before 20% (73 of 374), after 16% (26 of 160)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 75729,
+  "extra": {
+   "added": 322916,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4bs-de-national-works-supply.jsonl",
+   "from": "2022-04-09",
+   "tenders": 322916,
+   "to": "2026-11-27"
+  },
+  "from": "2022-04-09",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 341,
+  "in_viran_dataset": {
+   "caught": 4,
+   "tenders_in_scope": 82
+  },
+  "missed": 17680,
+  "period": [
+   "2021-02-24",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "DEU"
+   ]
+  },
+  "share_caught": 0.0189,
+  "tenders_in_scope": 18021
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2023-07-05",
+   "happened": "no matching tender in the corpus by 2025-07-04",
+   "identifier": null,
+   "organisation": "Samtgemeinde Bevensen-Ebstorf",
+   "url": "https://oeffentlichevergabe.de/ui/de/search/details?noticeId=20308636",
+   "what": "Sanierung Freibad Waldemar in Ebstorf: Edelstahlbecken"
+  },
+  {
+   "date": "2022-06-18",
+   "happened": "no matching tender in the corpus by 2024-06-17",
+   "identifier": null,
+   "organisation": "Bau- und Liegenschaftsbetrieb NRW Duisburg",
+   "url": "https://oeffentlichevergabe.de/ui/de/search/details?noticeId=18084662",
+   "what": "BLB DU / von-Seydlitz-Kaserne / Neubau Bürogebäude 42 / Abbrucharbeiten Geb. 23 und 25 / 020-22-00430"
+  },
+  {
+   "date": "2023-11-30",
+   "happened": "no matching tender in the corpus by 2025-11-29",
+   "identifier": null,
+   "organisation": "SBH | Schulbau Hamburg",
+   "url": "https://ted.europa.eu/en/notice/-/detail/726483-2023",
+   "what": "SBH VOB OV 243-23 WH Sielsanierung, Brekelbaums Park 6"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824593-2026",
+   "tender": "Feste Einbauten und Küchen (Aufstockung Oberschule)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824593-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824738-2026",
+   "tender": "Ausschreibung zum Abschluss eines Rahmenvertrages über die Lieferung, Installation und Wartung von WLAN-Netzkomponenten für die Schulen der Stadt Köln",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824738-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824822-2026",
+   "tender": "Triftstraße 43 - Küche",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824822-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Bezirksverband Oldenburg",
+    "date": "2024-03-24",
+    "days_after_signal": 504,
+    "in_viran_dataset": false,
+    "notice": "bkms:21808058",
+    "tender": "Umbau, Sanierung und Erweiterung des Kreisaltenheimes Wildeshausen",
+    "url": "https://oeffentlichevergabe.de/ui/de/search/details?noticeId=21808058"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a German public buyer publishes the first works call (CPV 45) naming a building it tendered planning services for, expect a supply call for furniture, kitchen, AV/IT, lab, medical or sports equipment (CPV 39, 33, 38, 30, 32, 37, 4221) from the same buyer naming the same building within 24 months. Window closes 2024-11-05.",
+   "saw": {
+    "date": "2022-11-06",
+    "identifier": null,
+    "organisation": "Bezirksverband Oldenburg",
+    "url": "https://oeffentlichevergabe.de/ui/de/search/details?noticeId=18894972",
+    "what": "Umbau,Sanierung und Erweiterung des Kreisaltenheimes Wildeshausen - Haus D (Anbau für den Hausmeister)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Rennbahngemeinde Hoppegarten",
+    "date": "2024-09-11",
+    "days_after_signal": 630,
+    "in_viran_dataset": false,
+    "notice": "bkms:22702752",
+    "tender": "Los 22 - Wäschereitechnik Feuerwehr - Gerätehaus FFW Hoppegarten/ Ortswehr Hönow",
+    "url": "https://oeffentlichevergabe.de/ui/de/search/details?noticeId=22702752"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a German public buyer publishes the first works call (CPV 45) naming a building it tendered planning services for, expect a supply call for furniture, kitchen, AV/IT, lab, medical or sports equipment (CPV 39, 33, 38, 30, 32, 37, 4221) from the same buyer naming the same building within 24 months. Window closes 2024-12-20.",
+   "saw": {
+    "date": "2022-12-21",
+    "identifier": null,
+    "organisation": "Rennbahngemeinde Hoppegarten",
+    "url": "https://oeffentlichevergabe.de/ui/de/search/details?noticeId=19173904",
+    "what": "Rohbau (Massivbau) für Neubau Feuerwehrgerätehaus FFW Hoppegarten / Ortswehr Hönow"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "SBH | Schulbau Hamburg",
+    "date": "2025-01-17",
+    "days_after_signal": 143,
+    "in_viran_dataset": false,
+    "notice": "ted:32906-2025",
+    "tender": "Küche - Wesperloh 19",
+    "url": "https://ted.europa.eu/en/notice/-/detail/32906-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a German public buyer publishes the first works call (CPV 45) naming a building it tendered planning services for, expect a supply call for furniture, kitchen, AV/IT, lab, medical or sports equipment (CPV 39, 33, 38, 30, 32, 37, 4221) from the same buyer naming the same building within 24 months. Window closes 2026-08-27.",
+   "saw": {
+    "date": "2024-08-27",
+    "identifier": null,
+    "organisation": "SBH | Schulbau Hamburg",
+    "url": "https://ted.europa.eu/en/notice/-/detail/513363-2024",
+    "what": "GaLa-Bau, Wesperloh 19"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Stadt Nürnberg Hochbauamt",
+    "date": "2024-10-14",
+    "days_after_signal": 33,
+    "in_viran_dataset": false,
+    "notice": "ted:619770-2024",
+    "tender": "Pommernstr. 10 - Neubau Schulzentrum Südwest / 2.BA - B4.2000 Heizung - SSG, PHR, GGB",
+    "url": "https://ted.europa.eu/en/notice/-/detail/619770-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a German public buyer publishes the first works call (CPV 45) naming a building it tendered planning services for, expect a supply call for furniture, kitchen, AV/IT, lab, medical or sports equipment (CPV 39, 33, 38, 30, 32, 37, 4221) from the same buyer naming the same building within 24 months. Window closes 2026-09-11.",
+   "saw": {
+    "date": "2024-09-11",
+    "identifier": null,
+    "organisation": "Stadt Nürnberg Hochbauamt",
+    "url": "https://ted.europa.eu/en/notice/-/detail/544427-2024",
+    "what": "Pommernstr. 10 - Neubau Schulzentrum Südwest / 2.BA - B4.3002 Lüftung II - PHR+GGB"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Stadt Großalmerode - der Magistrat",
+    "date": "2025-08-14",
+    "days_after_signal": 301,
+    "in_viran_dataset": false,
+    "notice": "bkms:24277820",
+    "tender": "Erweiterung der KiTa Pusteblume Rommerode - Montieren von Möbeln samt Lieferung",
+    "url": "https://oeffentlichevergabe.de/ui/de/search/details?noticeId=24277820"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a German public buyer publishes the first works call (CPV 45) naming a building it tendered planning services for, expect a supply call for furniture, kitchen, AV/IT, lab, medical or sports equipment (CPV 39, 33, 38, 30, 32, 37, 4221) from the same buyer naming the same building within 24 months. Window closes 2026-10-17.",
+   "saw": {
+    "date": "2024-10-17",
+    "identifier": null,
+    "organisation": "Stadt Großalmerode - Der Magistrat",
+    "url": "https://oeffentlichevergabe.de/ui/de/search/details?noticeId=22881632",
+    "what": "Rohbauarbeiten"
+   }
+  }
+ ],
+ "family": "w4-build-steps",
+ "hit_rate": {
+  "came_true": 99,
+  "ci95": [
+   0.1547,
+   0.2206
+  ],
+  "of": 534,
+  "rate": 0.1854
+ },
+ "id": "w4bs-de-works-fitout",
+ "idea": "Once the first works lot of a planned building is out, the furniture, kitchen, AV, lab and medical equipment calls follow one to two years later.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 5,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 4,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 10,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 14,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 28,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 38,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 301.0,
+  "n": 99,
+  "p10": 33.8,
+  "p25": 148.5,
+  "p75": 506.5,
+  "p90": 633.8,
+  "share_30_days_or_more": 0.909,
+  "share_90_days_or_more": 0.808
+ },
+ "leakage": {
+  "hits_within_7_days": 5,
+  "same_procedure_as_signal": 1,
+  "same_window_before_signal": {
+   "n": 168,
+   "rate": 0.0595,
+   "with_matching_tender": 10
+  },
+  "share_hits_within_7_days": 0.051,
+  "share_not_ahead": 0.005,
+  "signal_is_a_tender_portal_notice": 487,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 208,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 760,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 760,
+  "resolved": 760
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 26,
+   "hit_ci": [
+    0.1134,
+    0.2275
+   ],
+   "hit_rate": 0.1625,
+   "lift_random_days": {
+    "hi": 6.07,
+    "lift": 2.73,
+    "lo": 1.23
+   },
+   "median_lead_days": 291.0,
+   "predictions": 160
+  },
+  "before": {
+   "came_true": 73,
+   "hit_ci": [
+    0.1582,
+    0.2384
+   ],
+   "hit_rate": 0.1952,
+   "lift_random_days": {
+    "hi": 2.01,
+    "lift": 1.12,
+    "lo": 0.62
+   },
+   "median_lead_days": 311.0,
+   "predictions": 374
+  },
+  "cut_date": "2024-04-22",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a German public buyer publishes the first works call (CPV 45) naming a building it tendered planning services for, expect a supply call for furniture, kitchen, AV/IT, lab, medical or sports equipment (CPV 39, 33, 38, 30, 32, 37, 4221) from the same buyer naming the same building within 24 months.",
+ "signal_file": "lab/signals/w4bs-de-works-fitout.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-02-24",
+  "in_file": 1036,
+  "last": "2026-11-27",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every building of the planning list (w4bs-de-plan-works) whose first works call came after the planning call, 2021 to Nov 2026; the event is that first works call; hits and misses",
+  "scoreable": 534,
+  "usable": 1036
+ },
+ "source": {
+  "how_dated": "publication date of the first works call naming the building",
+  "name": "TED contract notices and oeffentlichevergabe.de (German federal notice service): works calls (CPV 45) naming a building that had a planning-service call before",
+  "url": "https://ted.europa.eu/ ; https://oeffentlichevergabe.de/ (monthly export api/notice-exports?pubMonth=YYYY-MM&format=csv.zip)"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "39",
+   "33",
+   "38",
+   "301",
+   "302",
+   "322",
+   "323",
+   "324",
+   "325",
+   "374",
+   "3753",
+   "4221"
+  ],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Germany: first works call for a planned named building -> fit-out supply calls",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 48,
+    "hit_ci": [
+     0.0406,
+     0.0702
+    ],
+    "hit_rate": 0.0535,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 432.67,
+     "lift": 53.89,
+     "lo": 6.71
+    },
+    "lift_random_days": {
+     "hi": 2.27,
+     "lift": 1.47,
+     "lo": 0.95
+    },
+    "median_lead_days": 72.0,
+    "org_level": {
+     "matched_org_rate": 0.0004,
+     "n": 897,
+     "random_day_rate": 0.0362,
+     "signal_rate": 0.0535
+    },
+    "predictions": 897,
+    "share_of_tenders_caught": 0.0048,
+    "tenders_caught": 86,
+    "tenders_in_scope": 18021,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 84,
+    "hit_ci": [
+     0.0853,
+     0.1277
+    ],
+    "hit_rate": 0.1046,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 747.55,
+     "lift": 93.89,
+     "lo": 11.79
+    },
+    "lift_random_days": {
+     "hi": 2.25,
+     "lift": 1.62,
+     "lo": 1.16
+    },
+    "median_lead_days": 174.5,
+    "org_level": {
+     "matched_org_rate": 0.0005,
+     "n": 803,
+     "random_day_rate": 0.0644,
+     "signal_rate": 0.1046
+    },
+    "predictions": 803,
+    "share_of_tenders_caught": 0.0105,
+    "tenders_caught": 189,
+    "tenders_in_scope": 18021,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 106,
+    "hit_ci": [
+     0.1286,
+     0.1824
+    ],
+    "hit_rate": 0.1536,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 939.7,
+     "lift": 118.33,
+     "lo": 14.9
+    },
+    "lift_random_days": {
+     "hi": 2.71,
+     "lift": 1.96,
+     "lo": 1.42
+    },
+    "median_lead_days": 286.0,
+    "org_level": {
+     "matched_org_rate": 0.0006,
+     "n": 638,
+     "random_day_rate": 0.0779,
+     "signal_rate": 0.1536
+    },
+    "predictions": 690,
+    "share_of_tenders_caught": 0.0154,
+    "tenders_caught": 277,
+    "tenders_in_scope": 18021,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 99,
+    "hit_ci": [
+     0.1547,
+     0.2206
+    ],
+    "hit_rate": 0.1854,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 877.78,
+     "lift": 110.56,
+     "lo": 13.92
+    },
+    "lift_random_days": {
+     "hi": 2.63,
+     "lift": 1.64,
+     "lo": 1.02
+    },
+    "median_lead_days": 301.0,
+    "org_level": {
+     "matched_org_rate": 0.0007,
+     "n": 199,
+     "random_day_rate": 0.1156,
+     "signal_rate": 0.191
+    },
+    "predictions": 534,
+    "share_of_tenders_caught": 0.0189,
+    "tenders_caught": 341,
+    "tenders_in_scope": 18021,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 89,
+    "hit_ci": [
+     0.1812,
+     0.2614
+    ],
+    "hit_rate": 0.2187,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 789.53,
+     "lift": 99.44,
+     "lo": 12.53
+    },
+    "lift_random_days": null,
+    "median_lead_days": 343.0,
+    "org_level": {
+     "matched_org_rate": 0.001,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 407,
+    "share_of_tenders_caught": 0.0218,
+    "tenders_caught": 393,
+    "tenders_in_scope": 18021,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 76,
+    "hit_ci": [
+     0.214,
+     0.3145
+    ],
+    "hit_rate": 0.2612,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 674.82,
+     "lift": 85.0,
+     "lo": 10.71
+    },
+    "lift_random_days": null,
+    "median_lead_days": 441.0,
+    "org_level": {
+     "matched_org_rate": 0.0014,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 291,
+    "share_of_tenders_caught": 0.0236,
+    "tenders_caught": 426,
+    "tenders_in_scope": 18021,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 11,
+    "hit_ci": [
+     0.2357,
+     0.5759
+    ],
+    "hit_rate": 0.3929,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 372.33,
+     "lift": 23.0,
+     "lo": 1.42
+    },
+    "lift_random_days": null,
+    "median_lead_days": 752.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 28,
+    "share_of_tenders_caught": 0.026,
+    "tenders_caught": 469,
+    "tenders_in_scope": 18021,
+    "value": 1642,
+    "window_days": [
+     0,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 84,
+    "hit_ci": [
+     0.0853,
+     0.1277
+    ],
+    "hit_rate": 0.1046,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 747.55,
+     "lift": 93.89,
+     "lo": 11.79
+    },
+    "lift_random_days": {
+     "hi": 2.25,
+     "lift": 1.62,
+     "lo": 1.16
+    },
+    "median_lead_days": 174.5,
+    "org_level": {
+     "matched_org_rate": 0.0005,
+     "n": 803,
+     "random_day_rate": 0.0644,
+     "signal_rate": 0.1046
+    },
+    "predictions": 803,
+    "share_of_tenders_caught": 0.0105,
+    "tenders_caught": 189,
+    "tenders_in_scope": 18021,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 99,
+    "hit_ci": [
+     0.1547,
+     0.2206
+    ],
+    "hit_rate": 0.1854,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 877.78,
+     "lift": 110.56,
+     "lo": 13.92
+    },
+    "lift_random_days": {
+     "hi": 2.63,
+     "lift": 1.64,
+     "lo": 1.02
+    },
+    "median_lead_days": 301.0,
+    "org_level": {
+     "matched_org_rate": 0.0007,
+     "n": 199,
+     "random_day_rate": 0.1156,
+     "signal_rate": 0.191
+    },
+    "predictions": 534,
+    "share_of_tenders_caught": 0.0189,
+    "tenders_caught": 341,
+    "tenders_in_scope": 18021,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 76,
+    "hit_ci": [
+     0.214,
+     0.3145
+    ],
+    "hit_rate": 0.2612,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 674.82,
+     "lift": 85.0,
+     "lo": 10.71
+    },
+    "lift_random_days": null,
+    "median_lead_days": 441.0,
+    "org_level": {
+     "matched_org_rate": 0.0014,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 291,
+    "share_of_tenders_caught": 0.0236,
+    "tenders_caught": 426,
+    "tenders_in_scope": 18021,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the fit-out call"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: beats the same organisations on random days (lift 1.64 (95% interval 1.02 to 2.63) over a baseline of 12%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

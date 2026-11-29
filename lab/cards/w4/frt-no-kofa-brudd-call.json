@@ -1,0 +1,804 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.2788,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 47.74,
+   "lift": 12.83,
+   "lo": 3.45
+  },
+  "lift_vs_random_days": {
+   "hi": 1.81,
+   "lift": 1.15,
+   "lo": 0.73
+  },
+  "matched_orgs_same_days": 0.0173,
+  "matched_orgs_used": 182,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.242,
+  "same_orgs_window_before": 0.6296,
+  "signals_compared": 104
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "104 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "28%, 95% interval 20% to 37% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.15 (95% interval 0.73 to 1.81) over a baseline of 24%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 12.83 (95% interval 3.45 to 47.74) over a baseline of 1.7%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 98.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-11-05: before 22% (16 of 73), after 42% (13 of 31)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 102456,
+  "extra": {
+   "added": 62984,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4frt-no-doffin.jsonl",
+   "from": "2021-01-04",
+   "tenders": 62984,
+   "to": "2026-11-28"
+  },
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-28"
+ },
+ "coverage": {
+  "caught": 99,
+  "in_viran_dataset": {
+   "caught": 2,
+   "tenders_in_scope": 574
+  },
+  "missed": 43278,
+  "period": [
+   "2021-01-22",
+   "2026-11-28"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "NOR"
+   ]
+  },
+  "share_caught": 0.0023,
+  "tenders_in_scope": 43377
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-06-24",
+   "happened": "no matching tender in the corpus by 2022-06-24",
+   "identifier": "KOFA:2020/1007",
+   "organisation": "Bjørnafjorden kommune",
+   "url": "https://www.klagenemndssekretariatet.no/sak/2020-1007",
+   "what": "breach found in the call documents or the cancellation: en totalentreprise for bygging av nytt parkeringshus"
+  },
+  {
+   "date": "2023-02-08",
+   "happened": "no matching tender in the corpus by 2024-02-08",
+   "identifier": "KOFA:2022/1797",
+   "organisation": "Tromsø kommune",
+   "url": "https://www.klagenemndssekretariatet.no/sak/2022-1797",
+   "what": "breach found in the call documents or the cancellation: inngåelse av parallelle rammeavtaler for kjøp av vikarbyråtjenester"
+  },
+  {
+   "date": "2024-10-24",
+   "happened": "no matching tender in the corpus by 2025-10-24",
+   "identifier": "KOFA:2024/1195",
+   "organisation": "Tromsø kommune",
+   "url": "https://www.klagenemndssekretariatet.no/sak/2024-1195",
+   "what": "breach found in the call documents or the cancellation: tjenestekonsesjonskontrakter for helse og sosialtjenester for anskaffelse av brukerstyrt personlig assistanse (BPA)"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-28",
+   "notice": "doffin:2026-118464",
+   "tender": "Fv 26 34-0168 Ormutta bru",
+   "url": "https://www.doffin.no/notices/2026-118464"
+  },
+  {
+   "date": "2026-11-28",
+   "notice": "doffin:2026-118473",
+   "tender": "Rv. 36 Hønså bru",
+   "url": "https://www.doffin.no/notices/2026-118473"
+  },
+  {
+   "date": "2026-11-28",
+   "notice": "doffin:2026-118475",
+   "tender": "BV 2026-24 - Rammeavtale for gjennomføring av årlig brukerundersøkelse",
+   "url": "https://www.doffin.no/notices/2026-118475"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "SYKEHUSINNKJØP HF",
+    "date": "2021-10-12",
+    "days_after_signal": 169,
+    "in_viran_dataset": false,
+    "notice": "doffin:2021-338999",
+    "tender": "Glassarbeider, vinduer og dører - Helse Bergen HF og Helse Førde HF",
+    "url": "https://www.doffin.no/notices/2021-338999"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If KOFA finds a breach that sits in the call documents, the award criteria, the notice or a cancellation, expect a new call from the same buyer for the same object 14 to 365 days after the decision. Window closes 2022-04-26.",
+   "saw": {
+    "date": "2021-04-26",
+    "identifier": "KOFA:2021/424",
+    "organisation": "Sykehusinnkjøp HF",
+    "url": "https://www.klagenemndssekretariatet.no/sak/2021-424",
+    "what": "breach found in the call documents or the cancellation: inngåelse av rammeavtale om håndverkertjenester til Universitetssykehuset Nord-Norge HF"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Trøndelag fylkeskommune",
+    "date": "2022-05-09",
+    "days_after_signal": 154,
+    "in_viran_dataset": false,
+    "notice": "doffin:2022-305661",
+    "tender": "Åfjord vgs - simulator for anleggsmaskiner",
+    "url": "https://www.doffin.no/notices/2022-305661"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If KOFA finds a breach that sits in the call documents, the award criteria, the notice or a cancellation, expect a new call from the same buyer for the same object 14 to 365 days after the decision. Window closes 2022-12-06.",
+   "saw": {
+    "date": "2021-12-06",
+    "identifier": "KOFA:2021/1335",
+    "organisation": "Trøndelag fylkeskommune",
+    "url": "https://www.klagenemndssekretariatet.no/sak/2021-1335",
+    "what": "breach found in the call documents or the cancellation: en totalentreprisekontrakt for oppgradering av Åfjord videregående skole"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Asker kommune",
+    "date": "2022-05-08",
+    "days_after_signal": 45,
+    "in_viran_dataset": false,
+    "notice": "doffin:2022-348103",
+    "tender": "Leasing av biler med biladministrasjon",
+    "url": "https://www.doffin.no/notices/2022-348103"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If KOFA finds a breach that sits in the call documents, the award criteria, the notice or a cancellation, expect a new call from the same buyer for the same object 14 to 365 days after the decision. Window closes 2023-03-24.",
+   "saw": {
+    "date": "2022-03-24",
+    "identifier": "KOFA:2022/242",
+    "organisation": "Asker kommune",
+    "url": "https://www.klagenemndssekretariatet.no/sak/2022-242",
+    "what": "breach found in the call documents or the cancellation: inngåelse av rammeavtale om leasing av biler med biladministrasjon"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Statens vegvesen",
+    "date": "2025-10-09",
+    "days_after_signal": 98,
+    "in_viran_dataset": false,
+    "notice": "doffin:2025-114514",
+    "tender": "E16 skredsikring Nakkagjeltunnelen vest",
+    "url": "https://www.doffin.no/notices/2025-114514"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If KOFA finds a breach that sits in the call documents, the award criteria, the notice or a cancellation, expect a new call from the same buyer for the same object 14 to 365 days after the decision. Window closes 2026-07-03.",
+   "saw": {
+    "date": "2025-07-03",
+    "identifier": "KOFA:2025/0726",
+    "organisation": "Statens vegvesen",
+    "url": "https://www.klagenemndssekretariatet.no/sak/2025-0726",
+    "what": "breach found in the call documents or the cancellation: inngåelse av rammeavtale for kjøp av fanggjerde til bruk som beredskap"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Rogaland fylkeskommune",
+    "date": "2025-10-01",
+    "days_after_signal": 21,
+    "in_viran_dataset": false,
+    "notice": "doffin:2025-114004",
+    "tender": "Konkurransen om levering av ventilasjon og kuldetjenester versjon 3",
+    "url": "https://www.doffin.no/notices/2025-114004"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If KOFA finds a breach that sits in the call documents, the award criteria, the notice or a cancellation, expect a new call from the same buyer for the same object 14 to 365 days after the decision. Window closes 2026-09-10.",
+   "saw": {
+    "date": "2025-09-10",
+    "identifier": "KOFA:2025/0992/2",
+    "organisation": "Rogaland fylkeskommune",
+    "url": "https://www.klagenemndssekretariatet.no/sak/2025-0992-2",
+    "what": "breach found in the call documents or the cancellation: inngåelse av rammeavtaler om ventilasjon- og kuldetjenester"
+   }
+  }
+ ],
+ "family": "market-court",
+ "hit_rate": {
+  "came_true": 29,
+  "ci95": [
+   0.2017,
+   0.3717
+  ],
+  "of": 104,
+  "rate": 0.2788
+ },
+ "id": "frt-no-kofa-brudd-call",
+ "idea": "The board says the competition itself was unlawful: the buyer has to run it again.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 5,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 9,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 12,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 3,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 98.0,
+  "n": 29,
+  "p10": 23.4,
+  "p25": 45.0,
+  "p75": 154.0,
+  "p90": 178.8,
+  "share_30_days_or_more": 0.828,
+  "share_90_days_or_more": 0.517
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 81,
+   "rate": 0.6296,
+   "with_matching_tender": 51
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 36,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 33,
+  "by_key_words": 0,
+  "by_name_inside_name": 10,
+  "by_national_id": 52,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "Innkjøpssirkelen v/22 kommuner",
+   "Nord-Troms interkommunale politiske råd"
+  ],
+  "not_found_in_corpus": 2,
+  "organisations": 97,
+  "resolved": 95
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 13,
+   "hit_ci": [
+    0.2642,
+    0.5923
+   ],
+   "hit_rate": 0.4194,
+   "lift_random_days": {
+    "hi": 2.42,
+    "lift": 1.28,
+    "lo": 0.67
+   },
+   "median_lead_days": 98.0,
+   "predictions": 31
+  },
+  "before": {
+   "came_true": 16,
+   "hit_ci": [
+    0.1397,
+    0.3268
+   ],
+   "hit_rate": 0.2192,
+   "lift_random_days": {
+    "hi": 1.95,
+    "lift": 1.06,
+    "lo": 0.57
+   },
+   "median_lead_days": 96.0,
+   "predictions": 73
+  },
+  "cut_date": "2024-11-05",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If KOFA finds a breach that sits in the call documents, the award criteria, the notice or a cancellation, expect a new call from the same buyer for the same object 14 to 365 days after the decision.",
+ "signal_file": "lab/signals/frt-no-kofa-brudd-call.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-01-22",
+  "in_file": 132,
+  "last": "2026-11-12",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "All 132 published rulings of this class, 2021-01-22 to 2026-11-12; 10 more have no readable object and are left out. object_regex = the most distinctive word stem of the object (or of the original notice title) if rare in the country's TED calls, else any two of its three most distinctive stems. Scored against every Doffin competition notice 2021-01-01 to 2026-11-28 (62,984 notices from the portal's public search API, national and EEA-wide), plus TED. Case list: every KOFA case registered 2020-2026 whose public summary mentions a breach, a fine, a direct award or a cancellation (917 of 5,043 cases). object_regex is built on Norwegian word stems counted in the Doffin notices: a stem alone if 60 or fewer notices contain it, else two of the three rarest.",
+  "scoreable": 104,
+  "usable": 132
+ },
+ "source": {
+  "how_dated": "Avsluttet: the day the case was closed; the decision is put on the case page at or shortly after that day, so the rule only counts calls from day 14",
+  "name": "KOFA (Norwegian complaints board for public procurement) decided cases",
+  "url": "https://www.klagenemndssekretariatet.no/klagenemda-for-offentlige-anskaffelser-kofa/innkomne-avgjorte-saker"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Norway: KOFA finds a breach in the call documents or the cancellation",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 15,
+    "hit_ci": [
+     0.0753,
+     0.1915
+    ],
+    "hit_rate": 0.122,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 142.13,
+     "lift": 17.22,
+     "lo": 2.09
+    },
+    "lift_random_days": {
+     "hi": 2.94,
+     "lift": 1.41,
+     "lo": 0.68
+    },
+    "median_lead_days": 45.0,
+    "org_level": {
+     "matched_org_rate": 0.0033,
+     "n": 123,
+     "random_day_rate": 0.085,
+     "signal_rate": 0.122
+    },
+    "predictions": 123,
+    "share_of_tenders_caught": 0.0005,
+    "tenders_caught": 22,
+    "tenders_in_scope": 43377,
+    "value": 90,
+    "window_days": [
+     14,
+     90
+    ]
+   },
+   {
+    "came_true": 28,
+    "hit_ci": [
+     0.1726,
+     0.3267
+    ],
+    "hit_rate": 0.2414,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 96.18,
+     "lift": 19.0,
+     "lo": 3.75
+    },
+    "lift_random_days": {
+     "hi": 2.59,
+     "lift": 1.53,
+     "lo": 0.91
+    },
+    "median_lead_days": 79.5,
+    "org_level": {
+     "matched_org_rate": 0.0086,
+     "n": 116,
+     "random_day_rate": 0.1562,
+     "signal_rate": 0.2414
+    },
+    "predictions": 116,
+    "share_of_tenders_caught": 0.0015,
+    "tenders_caught": 66,
+    "tenders_in_scope": 43377,
+    "value": 180,
+    "window_days": [
+     14,
+     180
+    ]
+   },
+   {
+    "came_true": 29,
+    "hit_ci": [
+     0.1978,
+     0.3652
+    ],
+    "hit_rate": 0.2736,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 99.23,
+     "lift": 19.67,
+     "lo": 3.9
+    },
+    "lift_random_days": {
+     "hi": 2.23,
+     "lift": 1.37,
+     "lo": 0.84
+    },
+    "median_lead_days": 98.0,
+    "org_level": {
+     "matched_org_rate": 0.0094,
+     "n": 106,
+     "random_day_rate": 0.1983,
+     "signal_rate": 0.2736
+    },
+    "predictions": 106,
+    "share_of_tenders_caught": 0.0021,
+    "tenders_caught": 89,
+    "tenders_in_scope": 43377,
+    "value": 272,
+    "window_days": [
+     14,
+     272
+    ]
+   },
+   {
+    "came_true": 29,
+    "hit_ci": [
+     0.2017,
+     0.3717
+    ],
+    "hit_rate": 0.2788,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 47.74,
+     "lift": 12.83,
+     "lo": 3.45
+    },
+    "lift_random_days": {
+     "hi": 1.81,
+     "lift": 1.15,
+     "lo": 0.73
+    },
+    "median_lead_days": 98.0,
+    "org_level": {
+     "matched_org_rate": 0.0173,
+     "n": 104,
+     "random_day_rate": 0.242,
+     "signal_rate": 0.2788
+    },
+    "predictions": 104,
+    "share_of_tenders_caught": 0.0023,
+    "tenders_caught": 99,
+    "tenders_in_scope": 43377,
+    "value": 365,
+    "window_days": [
+     14,
+     365
+    ]
+   },
+   {
+    "came_true": 27,
+    "hit_ci": [
+     0.1968,
+     0.3712
+    ],
+    "hit_rate": 0.2755,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 30.79,
+     "lift": 9.48,
+     "lo": 2.92
+    },
+    "lift_random_days": {
+     "hi": 1.74,
+     "lift": 1.1,
+     "lo": 0.69
+    },
+    "median_lead_days": 108.0,
+    "org_level": {
+     "matched_org_rate": 0.0245,
+     "n": 98,
+     "random_day_rate": 0.2511,
+     "signal_rate": 0.2755
+    },
+    "predictions": 98,
+    "share_of_tenders_caught": 0.0025,
+    "tenders_caught": 109,
+    "tenders_in_scope": 43377,
+    "value": 452,
+    "window_days": [
+     14,
+     452
+    ]
+   },
+   {
+    "came_true": 22,
+    "hit_ci": [
+     0.1754,
+     0.3571
+    ],
+    "hit_rate": 0.2558,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 25.41,
+     "lift": 7.76,
+     "lo": 2.37
+    },
+    "lift_random_days": {
+     "hi": 1.55,
+     "lift": 0.95,
+     "lo": 0.58
+    },
+    "median_lead_days": 147.5,
+    "org_level": {
+     "matched_org_rate": 0.0279,
+     "n": 85,
+     "random_day_rate": 0.2741,
+     "signal_rate": 0.2588
+    },
+    "predictions": 86,
+    "share_of_tenders_caught": 0.0026,
+    "tenders_caught": 112,
+    "tenders_in_scope": 43377,
+    "value": 540,
+    "window_days": [
+     14,
+     540
+    ]
+   },
+   {
+    "came_true": 19,
+    "hit_ci": [
+     0.1927,
+     0.4064
+    ],
+    "hit_rate": 0.2879,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 19.86,
+     "lift": 6.29,
+     "lo": 1.99
+    },
+    "lift_random_days": {
+     "hi": 1.27,
+     "lift": 0.73,
+     "lo": 0.42
+    },
+    "median_lead_days": 145.0,
+    "org_level": {
+     "matched_org_rate": 0.0394,
+     "n": 48,
+     "random_day_rate": 0.4019,
+     "signal_rate": 0.2917
+    },
+    "predictions": 66,
+    "share_of_tenders_caught": 0.0029,
+    "tenders_caught": 127,
+    "tenders_in_scope": 43377,
+    "value": 810,
+    "window_days": [
+     14,
+     810
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 28,
+    "hit_ci": [
+     0.1726,
+     0.3267
+    ],
+    "hit_rate": 0.2414,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 96.18,
+     "lift": 19.0,
+     "lo": 3.75
+    },
+    "lift_random_days": {
+     "hi": 2.59,
+     "lift": 1.53,
+     "lo": 0.91
+    },
+    "median_lead_days": 79.5,
+    "org_level": {
+     "matched_org_rate": 0.0086,
+     "n": 116,
+     "random_day_rate": 0.1562,
+     "signal_rate": 0.2414
+    },
+    "predictions": 116,
+    "share_of_tenders_caught": 0.0015,
+    "tenders_caught": 66,
+    "tenders_in_scope": 43377,
+    "value": 180,
+    "window_days": [
+     14,
+     180
+    ]
+   },
+   {
+    "came_true": 29,
+    "hit_ci": [
+     0.2017,
+     0.3717
+    ],
+    "hit_rate": 0.2788,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 47.74,
+     "lift": 12.83,
+     "lo": 3.45
+    },
+    "lift_random_days": {
+     "hi": 1.81,
+     "lift": 1.15,
+     "lo": 0.73
+    },
+    "median_lead_days": 98.0,
+    "org_level": {
+     "matched_org_rate": 0.0173,
+     "n": 104,
+     "random_day_rate": 0.242,
+     "signal_rate": 0.2788
+    },
+    "predictions": 104,
+    "share_of_tenders_caught": 0.0023,
+    "tenders_caught": 99,
+    "tenders_in_scope": 43377,
+    "value": 365,
+    "window_days": [
+     14,
+     365
+    ]
+   },
+   {
+    "came_true": 22,
+    "hit_ci": [
+     0.1754,
+     0.3571
+    ],
+    "hit_rate": 0.2558,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 25.41,
+     "lift": 7.76,
+     "lo": 2.37
+    },
+    "lift_random_days": {
+     "hi": 1.55,
+     "lift": 0.95,
+     "lo": 0.58
+    },
+    "median_lead_days": 147.5,
+    "org_level": {
+     "matched_org_rate": 0.0279,
+     "n": 85,
+     "random_day_rate": 0.2741,
+     "signal_rate": 0.2588
+    },
+    "predictions": 86,
+    "share_of_tenders_caught": 0.0026,
+    "tenders_caught": 112,
+    "tenders_in_scope": 43377,
+    "value": 540,
+    "window_days": [
+     14,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the new call"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: beats the same organisations on random days (lift 1.15 (95% interval 0.73 to 1.81) over a baseline of 24%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  14,
+  365
+ ]
+}

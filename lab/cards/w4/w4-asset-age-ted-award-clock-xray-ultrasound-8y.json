@@ -1,0 +1,891 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 0.4433,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.1,
+   "lift": 1.02,
+   "lo": 0.94
+  },
+  "lift_vs_random_days": {
+   "hi": 1.09,
+   "lift": 1.0,
+   "lo": 0.92
+  },
+  "matched_orgs_same_days": 0.435,
+  "matched_orgs_used": 828,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.4427,
+  "same_orgs_window_before": 0.4614,
+  "signals_compared": 1446
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "1693 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "44%, 95% interval 41% to 46% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.00 (95% interval 0.92 to 1.09) over a baseline of 44%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.02 (95% interval 0.94 to 1.10) over a baseline of 44%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 144.5 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-10-25: before 46% (547 of 1187), after 39% (195 of 506)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 13233,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 2996,
+  "in_viran_dataset": {
+   "caught": 13,
+   "tenders_in_scope": 88
+  },
+  "missed": 3471,
+  "period": [
+   "2021-01-02",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "AUT",
+    "BEL",
+    "BGR",
+    "CHE",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DNK",
+    "EST",
+    "ESP",
+    "FIN",
+    "FRA",
+    "GBR",
+    "GRC",
+    "HRV",
+    "HUN",
+    "IRL",
+    "ISL",
+    "ITA",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MKD",
+    "MLT",
+    "NLD",
+    "NOR",
+    "POL",
+    "PRT",
+    "ROU",
+    "SWE",
+    "SVN",
+    "SVK"
+   ]
+  },
+  "share_caught": 0.4633,
+  "tenders_in_scope": 6467
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-01-06",
+   "happened": "no matching tender in the corpus by 2023-01-06",
+   "identifier": null,
+   "organisation": "CHU de Bordeaux",
+   "url": "https://ted.europa.eu/en/notice/-/detail/3695-2014",
+   "what": "Acquisition et maintenance d'une salle d'angiographie vasculaire numérisée monoplan (award notice of 2014-01-06, CPV 33111700)"
+  },
+  {
+   "date": "2022-07-22",
+   "happened": "no matching tender in the corpus by 2024-07-21",
+   "identifier": null,
+   "organisation": "VšĮ Respublikinė Klaipėdos ligoninė",
+   "url": "https://ted.europa.eu/en/notice/-/detail/261317-2015",
+   "what": "Ultragarsinė diagnostikos sistema (award notice of 2015-07-22, CPV 33112200)"
+  },
+  {
+   "date": "2023-10-18",
+   "happened": "no matching tender in the corpus by 2025-10-17",
+   "identifier": null,
+   "organisation": "DRK Krankenhaus Neuwied",
+   "url": "https://ted.europa.eu/en/notice/-/detail/367537-2016",
+   "what": "X-ray and ultrasound devices (award notice of 2016-10-17, CPV 33111000)"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825124-2026",
+   "tender": "Dostawy materiałów do zabiegów kardiologicznych wieńcowych",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825124-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825921-2026",
+   "tender": "Dostawa urządzeń z podziałem na 2 części",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825921-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826521-2026",
+   "tender": "Dostawa sprzętu jednorazowego użytku do koronarografii, PTCA dla SPWSZ w Szczecinie –12 zadań – część II",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826521-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Krakowski Szpital Specjalistyczny im. Jana Pawła II",
+    "date": "2021-05-21",
+    "days_after_signal": 23,
+    "in_viran_dataset": false,
+    "notice": "ted:253936-2021",
+    "tender": "Dostawa wyrobów medycznych do wysokospecjalistycznych procedur kardiologicznych i naczyniowych",
+    "url": "https://ted.europa.eu/en/notice/-/detail/253936-2021"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's TED award notice shows it bought X-ray and ultrasound devices, expect its call for the same class (same first five CPV digits) within one year either side of the 8th anniversary of that award. Window closes 2023-04-28.",
+   "saw": {
+    "date": "2021-04-28",
+    "identifier": null,
+    "organisation": "Krakowski Szpital Specjalistyczny im. Jana Pawła II",
+    "url": "https://ted.europa.eu/en/notice/-/detail/146122-2014",
+    "what": ". (award notice of 2014-04-28, CPV 33111730)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Region Nordjylland",
+    "date": "2024-07-08",
+    "days_after_signal": 520,
+    "in_viran_dataset": false,
+    "notice": "ted:404800-2024",
+    "tender": "PET-CT til Nyt Aalborg Universitetshospital(NAU)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/404800-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's TED award notice shows it bought X-ray and ultrasound devices, expect its call for the same class (same first five CPV digits) within one year either side of the 8th anniversary of that award. Window closes 2025-02-03.",
+   "saw": {
+    "date": "2023-02-04",
+    "identifier": null,
+    "organisation": "Region Nordjylland",
+    "url": "https://ted.europa.eu/en/notice/-/detail/41910-2016",
+    "what": "X-ray and ultrasound devices (award notice of 2016-02-04, CPV 33111620)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Szabolcs-Szatmár-Bereg Megyei Kórházak és Egyetemi Oktatókórház",
+    "date": "2023-04-19",
+    "days_after_signal": 56,
+    "in_viran_dataset": false,
+    "notice": "ted:230840-2023",
+    "tender": "Onkológiai és Kardiológiai Eszközök Beszerzése",
+    "url": "https://ted.europa.eu/en/notice/-/detail/230840-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's TED award notice shows it bought X-ray and ultrasound devices, expect its call for the same class (same first five CPV digits) within one year either side of the 8th anniversary of that award. Window closes 2025-02-21.",
+   "saw": {
+    "date": "2023-02-22",
+    "identifier": null,
+    "organisation": "B-A-Z Megyei Kórház és Egyetemi Oktató Kórház",
+    "url": "https://ted.europa.eu/en/notice/-/detail/65208-2016",
+    "what": "110. ajánlati rész (award notice of 2016-02-22, CPV 33111710)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Steiermärkische Krankenanstaltengesellschaft m.b.H.",
+    "date": "2024-11-22",
+    "days_after_signal": 144,
+    "in_viran_dataset": false,
+    "notice": "ted:715111-2024",
+    "tender": "314041_RK2020_93.305A Röntgenaufnahmegeräte",
+    "url": "https://ted.europa.eu/en/notice/-/detail/715111-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's TED award notice shows it bought X-ray and ultrasound devices, expect its call for the same class (same first five CPV digits) within one year either side of the 8th anniversary of that award. Window closes 2026-07-01.",
+   "saw": {
+    "date": "2024-07-01",
+    "identifier": null,
+    "organisation": "Steiermärkische Krankenanstaltengesellschaft m.b.H.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/1796-2017",
+    "what": "Röntgen C-Bogen (award notice of 2017-07-01, CPV 33111000)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Fakultní nemocnice Královské Vinohrady",
+    "date": "2025-06-12",
+    "days_after_signal": 346,
+    "in_viran_dataset": false,
+    "notice": "ted:380105-2025",
+    "tender": "Dodávka 2 kusů echokardiografů pro FNKV",
+    "url": "https://ted.europa.eu/en/notice/-/detail/380105-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's TED award notice shows it bought X-ray and ultrasound devices, expect its call for the same class (same first five CPV digits) within one year either side of the 8th anniversary of that award. Window closes 2026-07-01.",
+   "saw": {
+    "date": "2024-07-01",
+    "identifier": null,
+    "organisation": "Fakultní nemocnice Královské Vinohrady",
+    "url": "https://ted.europa.eu/en/notice/-/detail/368451-2017",
+    "what": "FNKV – Ultrazvukové přístroje (award notice of 2017-07-01, CPV 33112000)"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 742,
+  "ci95": [
+   0.4148,
+   0.462
+  ],
+  "of": 1693,
+  "rate": 0.4383
+ },
+ "id": "w4-asset-age-ted-award-clock-xray-ultrasound-8y",
+ "idea": "The buyer's own award notice is the birth certificate of the asset: 8 years later it is due for replacement.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 24,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 78,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 176,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 136,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 155,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 173,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 144.5,
+  "n": 742,
+  "p10": 23.0,
+  "p25": 56.0,
+  "p75": 346.8,
+  "p90": 525.4,
+  "share_30_days_or_more": 0.867,
+  "share_90_days_or_more": 0.629
+ },
+ "leakage": {
+  "hits_within_7_days": 21,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 830,
+   "rate": 0.4614,
+   "with_matching_tender": 383
+  },
+  "share_hits_within_7_days": 0.028,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 1913,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 857,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 885,
+  "by_key_words": 78,
+  "by_name_inside_name": 146,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "Centralny Szpital Kliniczny Ministerstwa Spraw Wewnętrznych i Administracji w Warszawie",
+     "Samodzielny Publiczny Zakład Opieki Zdrowotnej Centralny Szpital Kliniczny w Łodzi",
+     "SP ZOZ Centralny Szpital Kliniczny w Łodzi"
+    ],
+    "org": "Samodzielny Publiczny Centralny Szpital Kliniczny"
+   },
+   {
+    "matched": [
+     "Wiener Krankenanstaltenverbund — Generaldirektion — Shared Service Center Einkauf (SSC-Einkauf)"
+    ],
+    "org": "Wiener Krankenanstaltenverbund – Generaldirektion - Geschäftsbereich Strategischer Einkauf"
+   },
+   {
+    "matched": [
+     "The Common Services Agency (more commonly known as NHS National Services Scotland) (‘NSS’)",
+     "The Common Services Agency (more commonly known as NHS National Services Scotland) (\"the Authority\")",
+     "The Common Services Agency (more commonly referred to as NHS National Services Scotland (hereinafter referred to as the \"Authority\")"
+    ],
+    "org": "Common Services Agency (NHS National Services Scotland)"
+   },
+   {
+    "matched": [
+     "105 Kresowy Szpital Wojskowy z Przychodnią Samodzielny Publiczny Zakład Opieki Zdrowotnej",
+     "105 Kresowy Szpital Wojskowy z Przychodnią Samodzielny Publiczny Zakład Opieki Zdrowotnej w Żarach",
+     "107 Szpital  Wojskowy z Przychodnią"
+    ],
+    "org": "108 Szpital Wojskowy z Przychodnią SP ZOZ"
+   },
+   {
+    "matched": [
+     "Bethanien Krankenhaus Chemnitz gemeinnützige GmbH"
+    ],
+    "org": "Bethanien Krankenhaus Chemnitz gGmbH"
+   },
+   {
+    "matched": [
+     "Mazowiecki Szpital Wojewódzki im. św. Jana Pawła II w Siedlcach Spółka z ograniczoną odpowiedzialnością"
+    ],
+    "org": "Mazowiecki Szpital Wojewódzki w Siedlcach Spółka z ograniczoną odpowiedzialnością"
+   },
+   {
+    "matched": [
+     "L'université de technologie de Belfort-Montbéliard",
+     "univ de techno de belfort montbeliard",
+     "Univ. de technologie de Belfort-Montbéliard"
+    ],
+    "org": "CH de Belfort-Montbéliard"
+   },
+   {
+    "matched": [
+     "Białostockie Centrum Onkologii im. Marii Skłodowskiej-Curie w Białymstoku",
+     "Narodowy Instytut Onkologii im. Marii Skłodowskiej-Curie Narodowy Instytut Badawczy",
+     "Narodowy Instytut Onkologii im. Marii Skłodowskiej-Curie Państwowego Instytutu Badawczego Oddział w Gliwicach"
+    ],
+    "org": "Centrum Onkologii – Instytut im. Marii Skłodowskiej-Curie Oddział w Gliwicach"
+   }
+  ],
+  "not_found_examples": [
+   "„Медицински център - клиника Нова“ ЕООД",
+   "XV. ker. Gazdasági Működtetési Központ",
+   "UKC Ljubljana",
+   "Azienda U.L.S.S. n. 13",
+   "Vilniaus universiteto Onkologijos institutas",
+   "Estav Centro",
+   "Intercommunale Vivalia",
+   "Szpital Kliniczny Dzieciątka Jezus",
+   "Städtisches Klinikum Wolfenbüttel gGmbH",
+   "Jordbruksverket",
+   "The City University",
+   "Université Joseph Fourier",
+   "Rikiskaup (The State Trading Centre)",
+   "Landstinget i Östergötland",
+   "Fyzikálny ústav SAV"
+  ],
+  "not_found_in_corpus": 152,
+  "organisations": 1261,
+  "resolved": 1109
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 195,
+   "hit_ci": [
+    0.344,
+    0.4285
+   ],
+   "hit_rate": 0.3854,
+   "lift_random_days": {
+    "hi": 0.9,
+    "lift": 0.78,
+    "lo": 0.68
+   },
+   "median_lead_days": 136.0,
+   "predictions": 506
+  },
+  "before": {
+   "came_true": 547,
+   "hit_ci": [
+    0.4326,
+    0.4893
+   ],
+   "hit_rate": 0.4608,
+   "lift_random_days": {
+    "hi": 1.27,
+    "lift": 1.14,
+    "lo": 1.03
+   },
+   "median_lead_days": 147.0,
+   "predictions": 1187
+  },
+  "cut_date": "2023-10-25",
+  "holds": false,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a buyer's TED award notice shows it bought X-ray and ultrasound devices, expect its call for the same class (same first five CPV digits) within one year either side of the 8th anniversary of that award.",
+ "signal_file": "lab/signals/w4-asset-age-ted-award-clock-xray-ultrasound-8y.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": 0,
+  "first": "2021-01-02",
+  "in_file": 1913,
+  "last": "2024-07-01",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every TED award notice with a winner, supplies or works, main CPV in 33111, 33112, whose 8-year anniversary falls between 2022-01-01 and 2025-11-27; one event per buyer, class and award year",
+  "scoreable": 1693,
+  "usable": 1913
+ },
+ "source": {
+  "date_late_by_days": 0,
+  "how_dated": "event date = the day the alert is issued, one year before the anniversary of the award; the award notice itself (date in the event text) was public years earlier, so this date is a safe upper bound",
+  "name": "TED contract award notices 2006-2023 (Commission TED CSV open data) ",
+  "url": "https://data.europa.eu/data/datasets/ted-csv"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "33111",
+   "33112"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": 5,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Asset age from the buyer's own past award: X-ray and ultrasound devices, 8 years on",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 623,
+    "hit_ci": [
+     0.3453,
+     0.3912
+    ],
+    "hit_rate": 0.368,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.28,
+     "lift": 1.16,
+     "lo": 1.06
+    },
+    "lift_random_days": {
+     "hi": 1.11,
+     "lift": 1.02,
+     "lo": 0.93
+    },
+    "median_lead_days": 108.0,
+    "org_level": {
+     "matched_org_rate": 0.32,
+     "n": 1693,
+     "random_day_rate": 0.3625,
+     "signal_rate": 0.368
+    },
+    "predictions": 1693,
+    "share_of_tenders_caught": 0.3077,
+    "tenders_caught": 1990,
+    "tenders_in_scope": 6467,
+    "value": 90,
+    "window_days": [
+     -365,
+     90
+    ]
+   },
+   {
+    "came_true": 673,
+    "hit_ci": [
+     0.3745,
+     0.421
+    ],
+    "hit_rate": 0.3975,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.21,
+     "lift": 1.11,
+     "lo": 1.02
+    },
+    "lift_random_days": {
+     "hi": 1.11,
+     "lift": 1.02,
+     "lo": 0.94
+    },
+    "median_lead_days": 124.0,
+    "org_level": {
+     "matched_org_rate": 0.3613,
+     "n": 1693,
+     "random_day_rate": 0.3887,
+     "signal_rate": 0.3975
+    },
+    "predictions": 1693,
+    "share_of_tenders_caught": 0.3669,
+    "tenders_caught": 2373,
+    "tenders_in_scope": 6467,
+    "value": 180,
+    "window_days": [
+     -365,
+     180
+    ]
+   },
+   {
+    "came_true": 715,
+    "hit_ci": [
+     0.399,
+     0.446
+    ],
+    "hit_rate": 0.4223,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.15,
+     "lift": 1.06,
+     "lo": 0.98
+    },
+    "lift_random_days": {
+     "hi": 1.11,
+     "lift": 1.02,
+     "lo": 0.94
+    },
+    "median_lead_days": 138.0,
+    "org_level": {
+     "matched_org_rate": 0.4016,
+     "n": 1674,
+     "random_day_rate": 0.4122,
+     "signal_rate": 0.4217
+    },
+    "predictions": 1693,
+    "share_of_tenders_caught": 0.4245,
+    "tenders_caught": 2745,
+    "tenders_in_scope": 6467,
+    "value": 272,
+    "window_days": [
+     -365,
+     272
+    ]
+   },
+   {
+    "came_true": 742,
+    "hit_ci": [
+     0.4148,
+     0.462
+    ],
+    "hit_rate": 0.4383,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.1,
+     "lift": 1.02,
+     "lo": 0.94
+    },
+    "lift_random_days": {
+     "hi": 1.09,
+     "lift": 1.0,
+     "lo": 0.92
+    },
+    "median_lead_days": 144.5,
+    "org_level": {
+     "matched_org_rate": 0.435,
+     "n": 1446,
+     "random_day_rate": 0.4427,
+     "signal_rate": 0.4433
+    },
+    "predictions": 1693,
+    "share_of_tenders_caught": 0.4633,
+    "tenders_caught": 2996,
+    "tenders_in_scope": 6467,
+    "value": 365,
+    "window_days": [
+     -365,
+     365
+    ]
+   },
+   {
+    "came_true": 597,
+    "hit_ci": [
+     0.4522,
+     0.5077
+    ],
+    "hit_rate": 0.4799,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.06,
+     "lift": 0.98,
+     "lo": 0.9
+    },
+    "lift_random_days": {
+     "hi": 1.38,
+     "lift": 1.18,
+     "lo": 1.01
+    },
+    "median_lead_days": 155.0,
+    "org_level": {
+     "matched_org_rate": 0.4962,
+     "n": 356,
+     "random_day_rate": 0.432,
+     "signal_rate": 0.5084
+    },
+    "predictions": 1244,
+    "share_of_tenders_caught": 0.5489,
+    "tenders_caught": 3550,
+    "tenders_in_scope": 6467,
+    "value": 548,
+    "window_days": [
+     -365,
+     548
+    ]
+   },
+   {
+    "came_true": 610,
+    "hit_ci": [
+     0.4748,
+     0.531
+    ],
+    "hit_rate": 0.5029,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 0.97,
+     "lift": 0.9,
+     "lo": 0.84
+    },
+    "lift_random_days": null,
+    "median_lead_days": 178.0,
+    "org_level": {
+     "matched_org_rate": 0.5631,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 1213,
+    "share_of_tenders_caught": 0.5834,
+    "tenders_caught": 3773,
+    "tenders_in_scope": 6467,
+    "value": 730,
+    "window_days": [
+     -365,
+     730
+    ]
+   },
+   {
+    "came_true": 455,
+    "hit_ci": [
+     0.5168,
+     0.5845
+    ],
+    "hit_rate": 0.5508,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 0.9,
+     "lift": 0.84,
+     "lo": 0.77
+    },
+    "lift_random_days": null,
+    "median_lead_days": 228.0,
+    "org_level": {
+     "matched_org_rate": 0.6667,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 826,
+    "share_of_tenders_caught": 0.6287,
+    "tenders_caught": 4066,
+    "tenders_in_scope": 6467,
+    "value": 1095,
+    "window_days": [
+     -365,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 673,
+    "hit_ci": [
+     0.3745,
+     0.421
+    ],
+    "hit_rate": 0.3975,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.21,
+     "lift": 1.11,
+     "lo": 1.02
+    },
+    "lift_random_days": {
+     "hi": 1.11,
+     "lift": 1.02,
+     "lo": 0.94
+    },
+    "median_lead_days": 124.0,
+    "org_level": {
+     "matched_org_rate": 0.3613,
+     "n": 1693,
+     "random_day_rate": 0.3887,
+     "signal_rate": 0.3975
+    },
+    "predictions": 1693,
+    "share_of_tenders_caught": 0.3669,
+    "tenders_caught": 2373,
+    "tenders_in_scope": 6467,
+    "value": 180,
+    "window_days": [
+     -365,
+     180
+    ]
+   },
+   {
+    "came_true": 742,
+    "hit_ci": [
+     0.4148,
+     0.462
+    ],
+    "hit_rate": 0.4383,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.1,
+     "lift": 1.02,
+     "lo": 0.94
+    },
+    "lift_random_days": {
+     "hi": 1.09,
+     "lift": 1.0,
+     "lo": 0.92
+    },
+    "median_lead_days": 144.5,
+    "org_level": {
+     "matched_org_rate": 0.435,
+     "n": 1446,
+     "random_day_rate": 0.4427,
+     "signal_rate": 0.4433
+    },
+    "predictions": 1693,
+    "share_of_tenders_caught": 0.4633,
+    "tenders_caught": 2996,
+    "tenders_in_scope": 6467,
+    "value": 365,
+    "window_days": [
+     -365,
+     365
+    ]
+   },
+   {
+    "came_true": 610,
+    "hit_ci": [
+     0.4748,
+     0.531
+    ],
+    "hit_rate": 0.5029,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 0.97,
+     "lift": 0.9,
+     "lo": 0.84
+    },
+    "lift_random_days": null,
+    "median_lead_days": 178.0,
+    "org_level": {
+     "matched_org_rate": 0.5631,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 1213,
+    "share_of_tenders_caught": 0.5834,
+    "tenders_caught": 3773,
+    "tenders_in_scope": 6467,
+    "value": 730,
+    "window_days": [
+     -365,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how far after the anniversary we still wait"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 1.00, interval 0.92 to 1.09, a lift of 1.5 is ruled out"
+ ],
+ "window_days": [
+  -365,
+  365
+ ]
+}

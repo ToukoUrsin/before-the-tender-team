@@ -1,0 +1,744 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": null,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.25,
+   "lift": 1.0,
+   "lo": 0.8
+  },
+  "lift_vs_random_days": null,
+  "matched_orgs_same_days": 1.0,
+  "matched_orgs_used": 13,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": null,
+  "same_orgs_window_before": null,
+  "signals_compared": 0
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "9 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "89%, 95% interval 56% to 98% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "0 of 8 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: no baseline could be computed (organisations not found in the corpus, no complete tender list, or a window so long that no random day lies outside the signal's own window)",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 177.5 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-01-03: before 89% (8 of 9), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": {
+  "baseline": null,
+  "hit_rate": 0.889,
+  "median_lead_days": 694,
+  "n_signals": 9,
+  "text": "8 of 9 universities; 397 pairs",
+  "verdict": "PROVEN",
+  "where": "signals/proof/w3-codes-wide.md, Bulgaria route D"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 44533,
+  "extra": {
+   "added": 0,
+   "already_in_corpus": 5418,
+   "complete": true,
+   "file": "lab/corpus_extra/w4ca-bg.jsonl",
+   "from": null,
+   "tenders": 5418,
+   "to": null
+  },
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 355,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 1588,
+  "period": [
+   "2023-01-03",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "BGR"
+   ]
+  },
+  "share_caught": 0.1827,
+  "tenders_in_scope": 1943
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2023-01-03",
+   "happened": "no matching tender in the corpus by 2026-01-02",
+   "identifier": "BG-RRP-2.004-0001",
+   "organisation": "Research university named in the notice",
+   "url": "https://www.fni.bg/?q=node/1527",
+   "what": "Research-university programme contract BG-RRP-2.004-0001"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825499-2026",
+   "tender": "Доставка на Система за роботизирана спинална декомпресия за нуждите на Медицински университет – Варна",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825499-2026"
+  },
+  {
+   "date": "2026-11-25",
+   "notice": "ted:818217-2026",
+   "tender": "Извънгаранционно обслужване на комбинирана лазерна система за оперативно лечение за нуждите на Медицински университет – Варна",
+   "url": "https://ted.europa.eu/en/notice/-/detail/818217-2026"
+  },
+  {
+   "date": "2026-11-24",
+   "notice": "ted:815598-2026",
+   "tender": "„Доставка, монтаж и въвеждане в експлоатация на медицинска апаратура и оборудване“",
+   "url": "https://ted.europa.eu/en/notice/-/detail/815598-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "СОФИЙСКИ УНИВЕРСИТЕТ \"СВ.КЛИМЕНТ ОХРИДСКИ\"",
+    "date": "2023-06-22",
+    "days_after_signal": 170,
+    "in_viran_dataset": false,
+    "notice": "ted:374459-2023",
+    "tender": "Доставка, инсталиране и въвеждането в експлоатация на Анализатор на пори и специфична повърхност за нуждите на проект BG-RRP-2.004-0008-С01 (SUMMIT)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/374459-2023"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a university is in the National Science Fund notice of signed research-university contracts (BG-RRP-2.004, 3 Jan 2023), expect its TED tenders quoting the contract number within 1,095 days. Window closes 2026-01-02.",
+   "saw": {
+    "date": "2023-01-03",
+    "identifier": "BG-RRP-2.004-0008",
+    "organisation": "СОФИЙСКИ УНИВЕРСИТЕТ \"СВ.КЛИМЕНТ ОХРИДСКИ\"",
+    "url": "https://www.fni.bg/?q=node/1527",
+    "what": "Research-university programme contract BG-RRP-2.004-0008"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "ХИМИКОТЕХНОЛОГИЧЕН И МЕТАЛУРГИЧЕН УНИВЕРСИТЕТ (ХТМУ)",
+    "date": "2023-04-11",
+    "days_after_signal": 98,
+    "in_viran_dataset": false,
+    "notice": "ted:218693-2023",
+    "tender": "ДОСТАВКА, МОНТАЖ И ВЪВЕЖДАНЕ В ЕКСПЛОАТАЦИЯ НА спектрофотометър за изследователски цели, Флаш хроматограф и Ротационен вакуум изпарител",
+    "url": "https://ted.europa.eu/en/notice/-/detail/218693-2023"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a university is in the National Science Fund notice of signed research-university contracts (BG-RRP-2.004, 3 Jan 2023), expect its TED tenders quoting the contract number within 1,095 days. Window closes 2026-01-02.",
+   "saw": {
+    "date": "2023-01-03",
+    "identifier": "BG-RRP-2.004-0002",
+    "organisation": "ХИМИКОТЕХНОЛОГИЧЕН И МЕТАЛУРГИЧЕН УНИВЕРСИТЕТ (ХТМУ)",
+    "url": "https://www.fni.bg/?q=node/1527",
+    "what": "Research-university programme contract BG-RRP-2.004-0002"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "МЕДИЦИНСКИ УНИВЕРСИТЕТ",
+    "date": "2023-07-10",
+    "days_after_signal": 188,
+    "in_viran_dataset": false,
+    "notice": "ted:413842-2023",
+    "tender": "Доставка, монтаж, въвеждане в експлоатация и обучение на персонал на медицинска апаратура, за нуждите на Медицински Университет- Плевен по обособени позиции,по Проект BG-RRP-2.004-0003-C02 „Изследов",
+    "url": "https://ted.europa.eu/en/notice/-/detail/413842-2023"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a university is in the National Science Fund notice of signed research-university contracts (BG-RRP-2.004, 3 Jan 2023), expect its TED tenders quoting the contract number within 1,095 days. Window closes 2026-01-02.",
+   "saw": {
+    "date": "2023-01-03",
+    "identifier": "BG-RRP-2.004-0003",
+    "organisation": "МЕДИЦИНСКИ УНИВЕРСИТЕТ",
+    "url": "https://www.fni.bg/?q=node/1527",
+    "what": "Research-university programme contract BG-RRP-2.004-0003"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "МЕДИЦИНСКИ УНИВЕРСИТЕТ - ПЛОВДИВ",
+    "date": "2023-04-07",
+    "days_after_signal": 94,
+    "in_viran_dataset": false,
+    "notice": "ted:215134-2023",
+    "tender": "„Провеждане на количествено-социологическо проучване относно здравния статус и благополучието на населението и средата/условията на живот в пет български града“",
+    "url": "https://ted.europa.eu/en/notice/-/detail/215134-2023"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a university is in the National Science Fund notice of signed research-university contracts (BG-RRP-2.004, 3 Jan 2023), expect its TED tenders quoting the contract number within 1,095 days. Window closes 2026-01-02.",
+   "saw": {
+    "date": "2023-01-03",
+    "identifier": "BG-RRP-2.004-0007",
+    "organisation": "МЕДИЦИНСКИ УНИВЕРСИТЕТ - ПЛОВДИВ",
+    "url": "https://www.fni.bg/?q=node/1527",
+    "what": "Research-university programme contract BG-RRP-2.004-0007"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "МЕДИЦИНСКИ УНИВЕРСИТЕТ-ВАРНА \"ПРОФ. Д-Р ПАРАСКЕВ ИВ.СТОЯНОВ\"",
+    "date": "2023-11-20",
+    "days_after_signal": 321,
+    "in_viran_dataset": false,
+    "notice": "ted:702080-2023",
+    "tender": "„Доставка на апаратура и оборудване по седем обособени позиции за научна група 3.1.3. „Хранене и невроразвитие“, по договор №BG-RRP-2.004-0009-C02, финансиран от ЕС – NextGenerationEU, чрез НПВУ“",
+    "url": "https://ted.europa.eu/en/notice/-/detail/702080-2023"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a university is in the National Science Fund notice of signed research-university contracts (BG-RRP-2.004, 3 Jan 2023), expect its TED tenders quoting the contract number within 1,095 days. Window closes 2026-01-02.",
+   "saw": {
+    "date": "2023-01-03",
+    "identifier": "BG-RRP-2.004-0009",
+    "organisation": "МЕДИЦИНСКИ УНИВЕРСИТЕТ-ВАРНА \"ПРОФ. Д-Р ПАРАСКЕВ ИВ.СТОЯНОВ\"",
+    "url": "https://www.fni.bg/?q=node/1527",
+    "what": "Research-university programme contract BG-RRP-2.004-0009"
+   }
+  }
+ ],
+ "family": "w3-codes-wide",
+ "hit_rate": {
+  "came_true": 8,
+  "ci95": [
+   0.565,
+   0.9801
+  ],
+  "of": 9,
+  "rate": 0.8889
+ },
+ "id": "codes-bg-nsf",
+ "idea": "The science fund announces the signed research-university contracts with their numbers; the universities then buy equipment for years and quote the number.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 4,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 3,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 1,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 177.5,
+  "n": 8,
+  "p10": 96.8,
+  "p25": 152.0,
+  "p75": 221.2,
+  "p90": 338.4,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "identifier_in_a_call_on_or_before_signal": 0,
+  "identifier_in_a_notice_on_or_before_signal": 0,
+  "identifier_only_in_awards_or_prior_notices": 0,
+  "identifier_seen_in_a_call": 8,
+  "identifier_seen_in_any_notice": 8,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 0,
+   "rate": null,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 8,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 8,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "Research university named in the notice"
+  ],
+  "not_found_in_corpus": 1,
+  "organisations": 9,
+  "resolved": 8
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    null,
+    null
+   ],
+   "hit_rate": null,
+   "lift_random_days": null,
+   "median_lead_days": null,
+   "predictions": 0
+  },
+  "before": {
+   "came_true": 8,
+   "hit_ci": [
+    0.565,
+    0.9801
+   ],
+   "hit_rate": 0.8889,
+   "lift_random_days": null,
+   "median_lead_days": 177.5,
+   "predictions": 9
+  },
+  "cut_date": "2023-01-03",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a university is in the National Science Fund notice of signed research-university contracts (BG-RRP-2.004, 3 Jan 2023), expect its TED tenders quoting the contract number within 1,095 days.",
+ "signal_file": "lab/signals/codes-bg-nsf.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2023-01-03",
+  "in_file": 9,
+  "last": "2023-01-03",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 9 contracts named in the notice; organisation = the buyer of the first TED notice quoting the number where there is one",
+  "scoreable": 9,
+  "usable": 9
+ },
+ "source": {
+  "how_dated": "date of the notice in the Fund news list (3 Jan 2023)",
+  "name": "National Science Fund (Фонд „Научни изследвания“), notice of signed contracts",
+  "url": "https://www.fni.bg/?q=node/1527"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Bulgaria: National Science Fund notice of signed research-university contracts (BG-RRP-2.004)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.4526,
+     0.9368
+    ],
+    "hit_rate": 0.7778,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.31,
+     "lift": 1.02,
+     "lo": 0.8
+    },
+    "lift_random_days": {
+     "hi": 1.25,
+     "lift": 1.0,
+     "lo": 0.8
+    },
+    "median_lead_days": 170.0,
+    "org_level": {
+     "matched_org_rate": 0.975,
+     "n": 8,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.051,
+    "tenders_caught": 99,
+    "tenders_in_scope": 1943,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.565,
+     0.9801
+    ],
+    "hit_rate": 0.8889,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.25,
+     "lift": 1.0,
+     "lo": 0.8
+    },
+    "lift_random_days": null,
+    "median_lead_days": 177.5,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.1086,
+    "tenders_caught": 211,
+    "tenders_in_scope": 1943,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.565,
+     0.9801
+    ],
+    "hit_rate": 0.8889,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.25,
+     "lift": 1.0,
+     "lo": 0.8
+    },
+    "lift_random_days": null,
+    "median_lead_days": 177.5,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.1441,
+    "tenders_caught": 280,
+    "tenders_in_scope": 1943,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.565,
+     0.9801
+    ],
+    "hit_rate": 0.8889,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.25,
+     "lift": 1.0,
+     "lo": 0.8
+    },
+    "lift_random_days": null,
+    "median_lead_days": 177.5,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.1827,
+    "tenders_caught": 355,
+    "tenders_in_scope": 1943,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.565,
+     0.9801
+    ],
+    "hit_rate": 0.8889,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.25,
+     "lift": 1.0,
+     "lo": 0.8
+    },
+    "lift_random_days": null,
+    "median_lead_days": 177.5,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.2043,
+    "tenders_caught": 397,
+    "tenders_in_scope": 1943,
+    "value": 1248,
+    "window_days": [
+     0,
+     1248
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.565,
+     0.9801
+    ],
+    "hit_rate": 0.8889,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.25,
+     "lift": 1.0,
+     "lo": 0.8
+    },
+    "lift_random_days": null,
+    "median_lead_days": 177.5,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.2043,
+    "tenders_caught": 397,
+    "tenders_in_scope": 1943,
+    "value": 1400,
+    "window_days": [
+     0,
+     1400
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.2043,
+    "tenders_caught": 397,
+    "tenders_in_scope": 1943,
+    "value": 2100,
+    "window_days": [
+     0,
+     2100
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.565,
+     0.9801
+    ],
+    "hit_rate": 0.8889,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.25,
+     "lift": 1.0,
+     "lo": 0.8
+    },
+    "lift_random_days": null,
+    "median_lead_days": 177.5,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.1086,
+    "tenders_caught": 211,
+    "tenders_in_scope": 1943,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.565,
+     0.9801
+    ],
+    "hit_rate": 0.8889,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.25,
+     "lift": 1.0,
+     "lo": 0.8
+    },
+    "lift_random_days": null,
+    "median_lead_days": 177.5,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.1827,
+    "tenders_caught": 355,
+    "tenders_in_scope": 1943,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.565,
+     0.9801
+    ],
+    "hit_rate": 0.8889,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.25,
+     "lift": 1.0,
+     "lo": 0.8
+    },
+    "lift_random_days": null,
+    "median_lead_days": 177.5,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.2043,
+    "tenders_caught": 397,
+    "tenders_in_scope": 1943,
+    "value": 1400,
+    "window_days": [
+     0,
+     1400
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (9 scoreable signals (need 30))",
+  "fails: holds after the cut date (cut 2023-01-03: before 89% (8 of 9), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  1095
+ ]
+}

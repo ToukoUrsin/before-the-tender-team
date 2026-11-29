@@ -1,0 +1,800 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.5,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 175.87,
+   "lift": 11.0,
+   "lo": 0.69
+  },
+  "lift_vs_random_days": {
+   "hi": 17.18,
+   "lift": 3.55,
+   "lo": 0.74
+  },
+  "matched_orgs_same_days": 0.0,
+  "matched_orgs_used": 18,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.1048,
+  "same_orgs_window_before": 0.2222,
+  "signals_compared": 10
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "10 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "50%, 95% interval 24% to 76% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 3.55 (95% interval 0.74 to 17.18) over a baseline of 10%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 11.00 (95% interval 0.69 to 175.87) over a baseline of 0%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 89.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-02-27: before 57% (4 of 7), after 33% (1 of 3); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 79277,
+  "extra": {
+   "added": 39805,
+   "already_in_corpus": 588,
+   "complete": true,
+   "file": "lab/corpus_extra/w4-exhaust-portal-no-doffin-all-competitions.jsonl",
+   "from": "2023-01-02",
+   "tenders": 40393,
+   "to": "2026-11-28"
+  },
+  "from": "2023-01-02",
+  "notices": 4720359,
+  "to": "2026-11-28"
+ },
+ "coverage": {
+  "caught": 10,
+  "in_viran_dataset": {
+   "caught": 1,
+   "tenders_in_scope": 177
+  },
+  "missed": 6556,
+  "period": [
+   "2023-08-18",
+   "2026-11-28"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "NOR"
+   ]
+  },
+  "share_caught": 0.0015,
+  "tenders_in_scope": 6566
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2023-08-18",
+   "happened": "no matching tender in the corpus by 2024-08-17",
+   "identifier": "2023-314469",
+   "organisation": "Øvre Romerike Innkjøpssamarbeid",
+   "url": "https://doffin.no/notices/2023-314469",
+   "what": "Leasing av LPG gasstank"
+  },
+  {
+   "date": "2024-12-13",
+   "happened": "no matching tender in the corpus by 2025-12-13",
+   "identifier": "2024-117807",
+   "organisation": "Nordland fylkeskommune",
+   "url": "https://doffin.no/notices/2024-117807",
+   "what": "Ber om informasjon (RFI) - Treningsdukke - Hjerte- lungeredning"
+  },
+  {
+   "date": "2025-02-13",
+   "happened": "no matching tender in the corpus by 2026-02-13",
+   "identifier": "2025-102069",
+   "organisation": "Sandnes kommune",
+   "url": "https://doffin.no/notices/2025-102069",
+   "what": "Nærvarmeanlegg - driftsmodeller"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-28",
+   "notice": "doffin:2026-118467",
+   "tender": "Garasjeporter vaskehall ved Hadsel videregående skole, Melbu",
+   "url": "https://doffin.no/notices/2026-118467"
+  },
+  {
+   "date": "2026-11-28",
+   "notice": "doffin:2026-118473",
+   "tender": "Rv. 36 Hønså bru",
+   "url": "https://doffin.no/notices/2026-118473"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825348-2026",
+   "tender": "55-2027-01 Troms",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825348-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Forsvarsbygg",
+    "date": "2025-05-22",
+    "days_after_signal": 351,
+    "in_viran_dataset": false,
+    "notice": "doffin:2025-108065",
+    "tender": "Biofyringsolje i bulk - prekvalifisering - fire selvstendige delkontrakter (R01339, R01712, R01713 og R01714)",
+    "url": "https://doffin.no/notices/2025-108065"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Norwegian buyer publishes an advisory notice on Doffin that is not sent to TED, expect its call for competition whose title or description contains the two rarest words of the notice title, on Doffin or TED within 365 days. Window closes 2025-06-05.",
+   "saw": {
+    "date": "2024-06-05",
+    "identifier": "2024-108394",
+    "organisation": "Forsvarsbygg",
+    "url": "https://doffin.no/notices/2024-108394",
+    "what": "R01339 - Invitasjon til markedsdialog - biofyringsolje i bulk"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Norges vassdrags- og energidirektorat (NVE)",
+    "date": "2025-05-10",
+    "days_after_signal": 329,
+    "in_viran_dataset": false,
+    "notice": "doffin:2025-107219",
+    "tender": "Åknes dreneringsprosjekt - Geofysiske undersøkelser",
+    "url": "https://doffin.no/notices/2025-107219"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Norwegian buyer publishes an advisory notice on Doffin that is not sent to TED, expect its call for competition whose title or description contains the two rarest words of the notice title, on Doffin or TED within 365 days. Window closes 2025-06-15.",
+   "saw": {
+    "date": "2024-06-15",
+    "identifier": "2024-109057",
+    "organisation": "Norges vassdrags- og energidirektorat (NVE)",
+    "url": "https://doffin.no/notices/2024-109057",
+    "what": "RFI -  Forprosjekt Åknes drenering"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Politiets fellestjenester",
+    "date": "2025-03-03",
+    "days_after_signal": 51,
+    "in_viran_dataset": false,
+    "notice": "doffin:2025-103213",
+    "tender": "Lading elbil",
+    "url": "https://doffin.no/notices/2025-103213"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Norwegian buyer publishes an advisory notice on Doffin that is not sent to TED, expect its call for competition whose title or description contains the two rarest words of the notice title, on Doffin or TED within 365 days. Window closes 2026-01-11.",
+   "saw": {
+    "date": "2025-01-11",
+    "identifier": "2025-100365",
+    "organisation": "Politiets fellestjenester",
+    "url": "https://doffin.no/notices/2025-100365",
+    "what": "Lading elbil"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Anskaffelser i Akershus, Buskerud og Østfold KO",
+    "date": "2025-05-27",
+    "days_after_signal": 89,
+    "in_viran_dataset": false,
+    "notice": "doffin:2025-108288",
+    "tender": "Rammeavtale for biofyringsolje, flis og trepellets til fyringsanlegg",
+    "url": "https://doffin.no/notices/2025-108288"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Norwegian buyer publishes an advisory notice on Doffin that is not sent to TED, expect its call for competition whose title or description contains the two rarest words of the notice title, on Doffin or TED within 365 days. Window closes 2026-02-27.",
+   "saw": {
+    "date": "2025-02-27",
+    "identifier": "2025-102912",
+    "organisation": "Anskaffelser i Akershus, Buskerud og Østfold KO",
+    "url": "https://doffin.no/notices/2025-102912",
+    "what": "Biofyringsolje, flis og trepellets"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Tromsø kommune",
+    "date": "2025-11-28",
+    "days_after_signal": 72,
+    "in_viran_dataset": true,
+    "notice": "v:doffin:NO:2025-118504",
+    "tender": "Rammeavtale på drivstoff",
+    "url": "https://doffin.no/en/Notice/Details/2025-118504"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Norwegian buyer publishes an advisory notice on Doffin that is not sent to TED, expect its call for competition whose title or description contains the two rarest words of the notice title, on Doffin or TED within 365 days. Window closes 2026-09-17.",
+   "saw": {
+    "date": "2025-09-17",
+    "identifier": "2025-113325",
+    "organisation": "Tromsø kommune",
+    "url": "https://doffin.no/notices/2025-113325",
+    "what": "Høring - rammeavtale på drivstoff"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 5,
+  "ci95": [
+   0.2366,
+   0.7634
+  ],
+  "of": 10,
+  "rate": 0.5
+ },
+ "id": "w4-exhaust-portal-no-doffin-national-advisory-same-object-energy",
+ "idea": "A Norwegian buyer posts an advisory notice (market dialogue, request for information, draft for comment) on Doffin only; the call for the same thing follows.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 3,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 2,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 89.0,
+  "n": 5,
+  "p10": 59.4,
+  "p25": 72.0,
+  "p75": 329.0,
+  "p90": 342.2,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 0.4
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 9,
+   "rate": 0.2222,
+   "with_matching_tender": 2
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 6,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 5,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 5,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 10,
+  "resolved": 10
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 1,
+   "hit_ci": [
+    0.0615,
+    0.7923
+   ],
+   "hit_rate": 0.3333,
+   "lift_random_days": {
+    "hi": 53.71,
+    "lift": 3.0,
+    "lo": 0.17
+   },
+   "median_lead_days": 72.0,
+   "predictions": 3
+  },
+  "before": {
+   "came_true": 4,
+   "hit_ci": [
+    0.2505,
+    0.8418
+   ],
+   "hit_rate": 0.5714,
+   "lift_random_days": {
+    "hi": 13.58,
+    "lift": 2.91,
+    "lo": 0.62
+   },
+   "median_lead_days": 209.0,
+   "predictions": 7
+  },
+  "cut_date": "2025-02-27",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Norwegian buyer publishes an advisory notice on Doffin that is not sent to TED, expect its call for competition whose title or description contains the two rarest words of the notice title, on Doffin or TED within 365 days.",
+ "signal_file": "lab/signals/w4-exhaust-portal-no-doffin-national-advisory-same-object-energy.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2023-08-18",
+  "in_file": 13,
+  "last": "2026-10-02",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "sector energy by CPV division of the notice's first CPV code (medical 33, lab 38, construction 45+71, it 48+72, transport 34+60, energy 09+65, other = the rest or no code): 13 of the 1454 national-only planning notices; all 1454 planning notices published on Doffin 2023-01-01..2026-11-28 with sentToTed=false; 1144 of 1454 titles give two words; tender list = all 40393 Doffin calls 2023-01-01..2026-11-28 (national-only and sent to TED; the ones sent to TED are also in the TED corpus, mostly with English text)",
+  "scoreable": 10,
+  "usable": 13
+ },
+ "source": {
+  "how_dated": "publication date on Doffin",
+  "name": "Doffin (Norway) public notice API, planning notices",
+  "url": "https://doffin.no/search?type=PLANNING"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Norway: advisory notices on Doffin not sent to TED, same object (energy)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.0975,
+     0.5657
+    ],
+    "hit_rate": 0.2727,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 121.4,
+     "lift": 7.0,
+     "lo": 0.4
+    },
+    "lift_random_days": {
+     "hi": 20.99,
+     "lift": 3.01,
+     "lo": 0.43
+    },
+    "median_lead_days": 72.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 11,
+     "random_day_rate": 0.0601,
+     "signal_rate": 0.2727
+    },
+    "predictions": 11,
+    "share_of_tenders_caught": 0.0006,
+    "tenders_caught": 4,
+    "tenders_in_scope": 6566,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.0975,
+     0.5657
+    ],
+    "hit_rate": 0.2727,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 121.4,
+     "lift": 7.0,
+     "lo": 0.4
+    },
+    "lift_random_days": {
+     "hi": 10.27,
+     "lift": 2.01,
+     "lo": 0.39
+    },
+    "median_lead_days": 72.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 11,
+     "random_day_rate": 0.1129,
+     "signal_rate": 0.2727
+    },
+    "predictions": 11,
+    "share_of_tenders_caught": 0.0006,
+    "tenders_caught": 4,
+    "tenders_in_scope": 6566,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.1078,
+     0.6032
+    ],
+    "hit_rate": 0.3,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 120.16,
+     "lift": 7.0,
+     "lo": 0.41
+    },
+    "lift_random_days": {
+     "hi": 13.46,
+     "lift": 2.38,
+     "lo": 0.42
+    },
+    "median_lead_days": 72.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 10,
+     "random_day_rate": 0.0973,
+     "signal_rate": 0.3
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.0006,
+    "tenders_caught": 4,
+    "tenders_in_scope": 6566,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.2366,
+     0.7634
+    ],
+    "hit_rate": 0.5,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 175.87,
+     "lift": 11.0,
+     "lo": 0.69
+    },
+    "lift_random_days": {
+     "hi": 17.18,
+     "lift": 3.55,
+     "lo": 0.74
+    },
+    "median_lead_days": 89.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 10,
+     "random_day_rate": 0.1048,
+     "signal_rate": 0.5
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.0015,
+    "tenders_caught": 10,
+    "tenders_in_scope": 6566,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.2152,
+     0.7848
+    ],
+    "hit_rate": 0.5,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 143.89,
+     "lift": 9.0,
+     "lo": 0.56
+    },
+    "lift_random_days": {
+     "hi": 6.77,
+     "lift": 1.67,
+     "lo": 0.41
+    },
+    "median_lead_days": 209.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 7,
+     "random_day_rate": 0.2286,
+     "signal_rate": 0.4286
+    },
+    "predictions": 8,
+    "share_of_tenders_caught": 0.0015,
+    "tenders_caught": 10,
+    "tenders_in_scope": 6566,
+    "value": 452,
+    "window_days": [
+     0,
+     452
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.2505,
+     0.8418
+    ],
+    "hit_rate": 0.5714,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 141.14,
+     "lift": 9.0,
+     "lo": 0.57
+    },
+    "lift_random_days": {
+     "hi": 27.24,
+     "lift": 3.0,
+     "lo": 0.33
+    },
+    "median_lead_days": 209.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 5,
+     "random_day_rate": 0.0667,
+     "signal_rate": 0.4
+    },
+    "predictions": 7,
+    "share_of_tenders_caught": 0.0015,
+    "tenders_caught": 10,
+    "tenders_in_scope": 6566,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.2077,
+     0.9385
+    ],
+    "hit_rate": 0.6667,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 74.52,
+     "lift": 5.0,
+     "lo": 0.34
+    },
+    "lift_random_days": null,
+    "median_lead_days": 340.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.0015,
+    "tenders_caught": 10,
+    "tenders_in_scope": 6566,
+    "value": 810,
+    "window_days": [
+     0,
+     810
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.0975,
+     0.5657
+    ],
+    "hit_rate": 0.2727,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 121.4,
+     "lift": 7.0,
+     "lo": 0.4
+    },
+    "lift_random_days": {
+     "hi": 10.27,
+     "lift": 2.01,
+     "lo": 0.39
+    },
+    "median_lead_days": 72.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 11,
+     "random_day_rate": 0.1129,
+     "signal_rate": 0.2727
+    },
+    "predictions": 11,
+    "share_of_tenders_caught": 0.0006,
+    "tenders_caught": 4,
+    "tenders_in_scope": 6566,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.2366,
+     0.7634
+    ],
+    "hit_rate": 0.5,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 175.87,
+     "lift": 11.0,
+     "lo": 0.69
+    },
+    "lift_random_days": {
+     "hi": 17.18,
+     "lift": 3.55,
+     "lo": 0.74
+    },
+    "median_lead_days": 89.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 10,
+     "random_day_rate": 0.1048,
+     "signal_rate": 0.5
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.0015,
+    "tenders_caught": 10,
+    "tenders_in_scope": 6566,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.2505,
+     0.8418
+    ],
+    "hit_rate": 0.5714,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 141.14,
+     "lift": 9.0,
+     "lo": 0.57
+    },
+    "lift_random_days": {
+     "hi": 27.24,
+     "lift": 3.0,
+     "lo": 0.33
+    },
+    "median_lead_days": 209.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 5,
+     "random_day_rate": 0.0667,
+     "signal_rate": 0.4
+    },
+    "predictions": 7,
+    "share_of_tenders_caught": 0.0015,
+    "tenders_caught": 10,
+    "tenders_in_scope": 6566,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the call"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (10 scoreable signals (need 30))",
+  "fails: beats the same organisations on random days (lift 3.55 (95% interval 0.74 to 17.18) over a baseline of 10%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 11.00 (95% interval 0.69 to 175.87) over a baseline of 0%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2025-02-27: before 57% (4 of 7), after 33% (1 of 3); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

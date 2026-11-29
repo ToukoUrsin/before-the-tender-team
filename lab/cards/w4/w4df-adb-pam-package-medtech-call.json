@@ -1,0 +1,758 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.8276,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 2.95,
+   "lift": 1.86,
+   "lo": 1.17
+  },
+  "lift_vs_random_days": {
+   "hi": 8.42,
+   "lift": 4.05,
+   "lo": 1.95
+  },
+  "matched_orgs_same_days": 0.4296,
+  "matched_orgs_used": 62,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.1913,
+  "same_orgs_window_before": 0.2273,
+  "signals_compared": 29
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "43 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "4.7%, 95% interval 1.3% to 15% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "0 of 4 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 4.05 (95% interval 1.95 to 8.42) over a baseline of 19%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "53 of 68 dates are estimates; scored 30 days later, the latest day they can have become public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 772.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-01-21: before 3.0% (1 of 33), after 10% (1 of 10)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 2906,
+  "extra": {
+   "added": 3786,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4df-adb-package-notices.jsonl",
+   "from": "2017-01-06",
+   "tenders": 3786,
+   "to": "2026-11-27"
+  },
+  "from": "2017-01-06",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 0,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 0,
+  "period": [
+   "2018-11-30",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": []
+  },
+  "share_caught": null,
+  "tenders_in_scope": 0
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2020-01-09",
+   "happened": "no matching tender in the corpus by 2023-01-08",
+   "identifier": "40354-017/G8",
+   "organisation": "ADB project 40354-017",
+   "url": "https://www.adb.org/sites/default/files/project-documents/40354/40354-017-pam-en.pdf",
+   "what": "goods package G8: Procurement of Medical Equipment CHS for HMU | estimate 246,783 $ | method OCB | planned advertisement Q4 2019"
+  },
+  {
+   "date": "2022-01-22",
+   "happened": "no matching tender in the corpus by 2025-01-21",
+   "identifier": "51384-001/G-WH-02",
+   "organisation": "ADB project 51384-001",
+   "url": "https://www.adb.org/sites/default/files/project-documents/51384/51384-001-pam-en.pdf",
+   "what": "goods package G-WH-02: Pinggui Worker's Hospital medical equipment (Lot 1) | estimate 8,170,000.00 $ | method OCB | planned advertisement None"
+  },
+  {
+   "date": "2023-01-22",
+   "happened": "no matching tender in the corpus by 2026-01-21",
+   "identifier": "54118-001/GY-CG5",
+   "organisation": "ADB project 54118-001",
+   "url": "https://www.adb.org/sites/default/files/project-documents/54118/54118-001-pam-en.pdf",
+   "what": "goods package GY-CG5: Medical equipment procurement contract 3- including operating room ICU first-aid equipment (anesthesia machine, multi-parameter monitoring equipment, etc.) | estimate 5,467,406.00 $ | method OCB | planned advertisement Q3 / 2023"
+  }
+ ],
+ "example_tenders_without_signal": [],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "ADB project 51010-002",
+    "date": "2021-03-10",
+    "days_after_signal": 770,
+    "in_viran_dataset": false,
+    "notice": "adb:683951",
+    "tender": "51010-002: 0627-TAJ: Maternal and Child Health Integrated Care Project (MCHICP)",
+    "url": "https://www.adb.org/sites/default/files/tenders/taj-0627-ifb-g04-final.pdf"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If an ADB project administration manual lists a medical or laboratory equipment package still planned ahead, expect an invitation for bids filed under the same project number in the ADB tender list (adb.org/projects/tenders) whose list title or notice PDF quotes that package number, within 1,095 days. Window closes 2022-01-29.",
+   "saw": {
+    "date": "2019-01-30",
+    "identifier": "51010-002/G04",
+    "organisation": "ADB project 51010-002",
+    "url": "https://www.adb.org/sites/default/files/project-documents/51010/51010-002-pam-en.pdf",
+    "what": "goods package G04: Medical Bags for General Practitioners and Nurses | estimate 450,900.00 $ | method OCB | planned advertisement Q1 / 2021"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "ADB project 54118-001",
+    "date": "2025-03-06",
+    "days_after_signal": 774,
+    "in_viran_dataset": false,
+    "notice": "adb:1042326",
+    "tender": "54118-001: Strengthening Public Health Institutions Building Project",
+    "url": "https://www.adb.org/sites/default/files/tenders/prc4224-ya-p22-g053-ifb.pdf"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If an ADB project administration manual lists a medical or laboratory equipment package still planned ahead, expect an invitation for bids filed under the same project number in the ADB tender list (adb.org/projects/tenders) whose list title or notice PDF quotes that package number, within 1,095 days. Window closes 2026-01-21.",
+   "saw": {
+    "date": "2023-01-22",
+    "identifier": "54118-001/YA-P2.2-G03",
+    "organisation": "ADB project 54118-001",
+    "url": "https://www.adb.org/sites/default/files/project-documents/54118/54118-001-pam-en.pdf",
+    "what": "goods package YA-P2.2-G03: Original hospital site: Medical Equipment Upgrades | estimate 5,000,000.00 $ | method OCB | planned advertisement Q2 / 2023"
+   }
+  }
+ ],
+ "family": "devbank-plans",
+ "hit_rate": {
+  "came_true": 2,
+  "ci95": [
+   0.0128,
+   0.1546
+  ],
+  "of": 43,
+  "rate": 0.0465
+ },
+ "id": "w4df-adb-pam-package-medtech-call",
+ "idea": "As w4df-adb-pam-package-call, only goods packages whose description names medical or laboratory equipment (imaging, laboratory, sterilisation, intensive care, cold chain, medical gas, medical furniture and supplies); read per object: vehicles and ambulances, vaccines, IT platforms, communication gear, waste plant and training simulators are left out.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 2,
+    "to": null
+   }
+  ],
+  "median": 772.0,
+  "n": 2,
+  "p10": 770.4,
+  "p25": 771.0,
+  "p75": 773.0,
+  "p90": 773.6,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "identifier_in_a_call_on_or_before_signal": 0,
+  "identifier_in_a_notice_on_or_before_signal": 0,
+  "identifier_only_in_awards_or_prior_notices": 0,
+  "identifier_seen_in_a_call": 4,
+  "identifier_seen_in_any_notice": 4,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 22,
+   "rate": 0.2273,
+   "with_matching_tender": 5
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 53,
+  "signals_with_any_linked_tender": 4,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 13,
+  "by_key_words": 4,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "ADB project 49450-036",
+     "ADB project 49455-002",
+     "ADB project 53045-002"
+    ],
+    "org": "ADB project 50282-001"
+   },
+   {
+    "matched": [
+     "ADB project 54045-001",
+     "ADB project 52031-003",
+     "ADB project 59231-001"
+    ],
+    "org": "ADB project 53084-001"
+   },
+   {
+    "matched": [
+     "ADB project 49450-030",
+     "ADB project 58335-001",
+     "ADB project 49453-002"
+    ],
+    "org": "ADB project 55180-001"
+   },
+   {
+    "matched": [
+     "ADB project 57267-001",
+     "ADB project 53389-001",
+     "ADB project 53291-001"
+    ],
+    "org": "ADB project 58008-001"
+   }
+  ],
+  "not_found_examples": [
+   "ADB project 40354-017",
+   "ADB project 50391-001",
+   "ADB project 51010-004",
+   "ADB project 51384-001",
+   "ADB project 52245-001",
+   "ADB project 55013-001",
+   "ADB project 53077-001"
+  ],
+  "not_found_in_corpus": 7,
+  "organisations": 24,
+  "resolved": 17
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 1,
+   "hit_ci": [
+    0.0179,
+    0.4042
+   ],
+   "hit_rate": 0.1,
+   "lift_random_days": {
+    "hi": 315.99,
+    "lift": 21.0,
+    "lo": 1.4
+   },
+   "median_lead_days": 774.0,
+   "predictions": 10
+  },
+  "before": {
+   "came_true": 1,
+   "hit_ci": [
+    0.0054,
+    0.1532
+   ],
+   "hit_rate": 0.0303,
+   "lift_random_days": {
+    "hi": 4.92,
+    "lift": 2.4,
+    "lo": 1.17
+   },
+   "median_lead_days": 770.0,
+   "predictions": 33
+  },
+  "cut_date": "2023-01-21",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If an ADB project administration manual lists a medical or laboratory equipment package still planned ahead, expect an invitation for bids filed under the same project number in the ADB tender list (adb.org/projects/tenders) whose list title or notice PDF quotes that package number, within 1,095 days.",
+ "signal_file": "lab/signals/w4df-adb-pam-package-medtech-call.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 53,
+  "estimated_dates_scored_days_later": 30,
+  "first": "2018-11-30",
+  "in_file": 68,
+  "last": "2026-08-10",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "ADB health projects approved 2018 on (all 66) plus a fixed random sample of 60 other investment projects (seed 20261128): 126 projects, 78 with a manual or plan on file holding package tables; planned-ahead goods packages whose description names medical or laboratory equipment: 68 of 768",
+  "scoreable": 43,
+  "usable": 68
+ },
+ "source": {
+  "date_late_by_days": 30,
+  "how_dated": "the later of the approval day (the manual is disclosed on approval), the month printed on the cover and, for files put on adb.org after February 2023, the Last-Modified day of the file; estimated dates are scored 30 days late",
+  "name": "ADB project administration manual (or procurement plan where no manual is on file), procurement plan tables",
+  "url": "https://www.adb.org/projects/documents"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "ADB: a medical or laboratory equipment package named in the project administration manual, then the invitation quoting that package number",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.0611
+    ],
+    "hit_rate": 0.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 6.97,
+     "lift": 3.2,
+     "lo": 1.47
+    },
+    "lift_random_days": {
+     "hi": 5.16,
+     "lift": 2.72,
+     "lo": 1.43
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.1647,
+     "n": 38,
+     "random_day_rate": 0.2145,
+     "signal_rate": 0.6053
+    },
+    "predictions": 59,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.0653
+    ],
+    "hit_rate": 0.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 3.75,
+     "lift": 2.25,
+     "lo": 1.35
+    },
+    "lift_random_days": {
+     "hi": 10.46,
+     "lift": 4.9,
+     "lo": 2.29
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.3467,
+     "n": 34,
+     "random_day_rate": 0.1565,
+     "signal_rate": 0.8235
+    },
+    "predictions": 55,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0117,
+     0.1425
+    ],
+    "hit_rate": 0.0426,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.91,
+     "lift": 1.87,
+     "lo": 1.2
+    },
+    "lift_random_days": {
+     "hi": 9.8,
+     "lift": 4.69,
+     "lo": 2.25
+    },
+    "median_lead_days": 772.0,
+    "org_level": {
+     "matched_org_rate": 0.4345,
+     "n": 33,
+     "random_day_rate": 0.1688,
+     "signal_rate": 0.8485
+    },
+    "predictions": 47,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0128,
+     0.1546
+    ],
+    "hit_rate": 0.0465,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.95,
+     "lift": 1.86,
+     "lo": 1.17
+    },
+    "lift_random_days": {
+     "hi": 8.42,
+     "lift": 4.05,
+     "lo": 1.95
+    },
+    "median_lead_days": 772.0,
+    "org_level": {
+     "matched_org_rate": 0.4296,
+     "n": 29,
+     "random_day_rate": 0.1913,
+     "signal_rate": 0.8276
+    },
+    "predictions": 43,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0132,
+     0.1579
+    ],
+    "hit_rate": 0.0476,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.5,
+     "lift": 2.26,
+     "lo": 1.47
+    },
+    "lift_random_days": {
+     "hi": 18.52,
+     "lift": 7.0,
+     "lo": 2.65
+    },
+    "median_lead_days": 772.0,
+    "org_level": {
+     "matched_org_rate": 0.4308,
+     "n": 24,
+     "random_day_rate": 0.125,
+     "signal_rate": 1.0
+    },
+    "predictions": 42,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1278,
+    "window_days": [
+     0,
+     1278
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0071,
+     0.1954
+    ],
+    "hit_rate": 0.04,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.13,
+     "lift": 1.78,
+     "lo": 1.01
+    },
+    "lift_random_days": {
+     "hi": 66.02,
+     "lift": 5.0,
+     "lo": 0.38
+    },
+    "median_lead_days": 770.0,
+    "org_level": {
+     "matched_org_rate": 0.54,
+     "n": 2,
+     "random_day_rate": 0.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 25,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1460,
+    "window_days": [
+     0,
+     1460
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0111,
+     0.2833
+    ],
+    "hit_rate": 0.0625,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.66,
+     "lift": 1.55,
+     "lo": 0.9
+    },
+    "lift_random_days": null,
+    "median_lead_days": 770.0,
+    "org_level": {
+     "matched_org_rate": 0.625,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 16,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 2190,
+    "window_days": [
+     0,
+     2190
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.0653
+    ],
+    "hit_rate": 0.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 3.75,
+     "lift": 2.25,
+     "lo": 1.35
+    },
+    "lift_random_days": {
+     "hi": 10.46,
+     "lift": 4.9,
+     "lo": 2.29
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.3467,
+     "n": 34,
+     "random_day_rate": 0.1565,
+     "signal_rate": 0.8235
+    },
+    "predictions": 55,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0128,
+     0.1546
+    ],
+    "hit_rate": 0.0465,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.95,
+     "lift": 1.86,
+     "lo": 1.17
+    },
+    "lift_random_days": {
+     "hi": 8.42,
+     "lift": 4.05,
+     "lo": 1.95
+    },
+    "median_lead_days": 772.0,
+    "org_level": {
+     "matched_org_rate": 0.4296,
+     "n": 29,
+     "random_day_rate": 0.1913,
+     "signal_rate": 0.8276
+    },
+    "predictions": 43,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0071,
+     0.1954
+    ],
+    "hit_rate": 0.04,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.13,
+     "lift": 1.78,
+     "lo": 1.01
+    },
+    "lift_random_days": {
+     "hi": 66.02,
+     "lift": 5.0,
+     "lo": 0.38
+    },
+    "median_lead_days": 770.0,
+    "org_level": {
+     "matched_org_rate": 0.54,
+     "n": 2,
+     "random_day_rate": 0.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 25,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1460,
+    "window_days": [
+     0,
+     1460
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the notice"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: hit rate (4.7%, 95% interval 1.3% to 15% (lower end must reach 10%))"
+ ],
+ "window_days": [
+  0,
+  1095
+ ]
+}

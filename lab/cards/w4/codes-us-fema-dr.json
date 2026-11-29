@@ -1,0 +1,802 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 6.11,
+   "lift": 5.06,
+   "lo": 4.19
+  },
+  "lift_vs_random_days": {
+   "hi": 1.0,
+   "lift": 1.0,
+   "lo": 1.0
+  },
+  "matched_orgs_same_days": 0.1968,
+  "matched_orgs_used": 5,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 1.0,
+  "same_orgs_window_before": 1.0,
+  "signals_compared": 435
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "435 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "15%, 95% interval 12% to 19% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "1 of 71 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.00 (95% interval 1.00 to 1.00) over a baseline of 100%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "1.4% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 16.0 days (need 30)",
+   "ok": false
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-08-21: before 17% (51 of 304), after 12% (16 of 131)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 230,
+  "extra": {
+   "added": 425,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4ca-us-fema-dr.jsonl",
+   "from": "2020-10-05",
+   "tenders": 425,
+   "to": "2026-11-18"
+  },
+  "from": "2020-10-05",
+  "notices": 4720359,
+  "to": "2026-11-18"
+ },
+ "coverage": {
+  "caught": 155,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 74,
+  "period": [
+   "2020-10-02",
+   "2026-11-18"
+  ],
+  "scope": {
+   "buyers": "all",
+   "countries": [
+    "USA"
+   ]
+  },
+  "share_caught": 0.6769,
+  "tenders_in_scope": 229
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2020-10-08",
+   "happened": "no matching tender in the corpus by 2021-04-06",
+   "identifier": "EM-3547",
+   "organisation": "Federal Emergency Management Agency",
+   "url": "https://www.fema.gov/disaster/3547",
+   "what": "EM-3547-LA Hurricane Delta, Louisiana (emergency declaration; incident type Hurricane)"
+  },
+  {
+   "date": "2022-10-01",
+   "happened": "no matching tender in the corpus by 2023-03-30",
+   "identifier": "DR-4675",
+   "organisation": "Federal Emergency Management Agency",
+   "url": "https://www.fema.gov/disaster/4675",
+   "what": "DR-4675-FL Hurricane Ian - Seminole Tribe Of Florida, Florida (major disaster declaration; incident type Hurricane)"
+  },
+  {
+   "date": "2024-08-07",
+   "happened": "no matching tender in the corpus by 2025-02-03",
+   "identifier": "EM-3608",
+   "organisation": "Federal Emergency Management Agency",
+   "url": "https://www.fema.gov/disaster/3608",
+   "what": "EM-3608-NC Tropical Storm Debby, North Carolina (emergency declaration; incident type Tropical Storm)"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-18",
+   "notice": "sam:6a4f4e775cc846acb6ec299db0477c9c",
+   "tender": "Request For Quote- Rental Copier Services -DR4673 Florida",
+   "url": "https://sam.gov/opp/6a4f4e775cc846acb6ec299db0477c9c/view"
+  },
+  {
+   "date": "2026-10-28",
+   "notice": "ted:747055-2026",
+   "tender": "Insurance Brokerage Services for the EU Delegation to the USA",
+   "url": "https://ted.europa.eu/en/notice/-/detail/747055-2026"
+  },
+  {
+   "date": "2026-10-28",
+   "notice": "ted:748376-2026",
+   "tender": "Policy Dialogue and Public Diplomacy Facility for the United States",
+   "url": "https://ted.europa.eu/en/notice/-/detail/748376-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "FEDERAL EMERGENCY MANAGEMENT AGENCY",
+    "date": "2022-10-01",
+    "days_after_signal": 9,
+    "in_viran_dataset": false,
+    "notice": "sam:606bcd7154c740df8052e099e9328f36",
+    "tender": "W--OPTION - Lease Box trucks to support DR4671-PR",
+    "url": "https://sam.gov/opp/606bcd7154c740df8052e099e9328f36/view"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If FEMA issues a major disaster or emergency declaration number, expect a SAM.gov solicitation quoting that number within 365 days. Window closes 2023-03-21.",
+   "saw": {
+    "date": "2022-09-22",
+    "identifier": "DR-4671",
+    "organisation": "Federal Emergency Management Agency",
+    "url": "https://www.fema.gov/disaster/4671",
+    "what": "DR-4671-PR Hurricane Fiona, Puerto Rico (major disaster declaration; incident type Hurricane)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "FEDERAL EMERGENCY MANAGEMENT AGENCY",
+    "date": "2023-08-17",
+    "days_after_signal": 5,
+    "in_viran_dataset": false,
+    "notice": "sam:fffe63d79e22453eb3e51c1268aa1bac",
+    "tender": "70FBR423Q00000174 Sign Language/Cart Services - DR4727-MS",
+    "url": "https://sam.gov/opp/fffe63d79e22453eb3e51c1268aa1bac/view"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If FEMA issues a major disaster or emergency declaration number, expect a SAM.gov solicitation quoting that number within 365 days. Window closes 2024-02-08.",
+   "saw": {
+    "date": "2023-08-12",
+    "identifier": "DR-4727",
+    "organisation": "Federal Emergency Management Agency",
+    "url": "https://www.fema.gov/disaster/4727",
+    "what": "DR-4727-MS Severe Storms, Straight-Line Winds, And Tornadoes., Mississippi (major disaster declaration; incident type Severe Storm)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "FEDERAL EMERGENCY MANAGEMENT AGENCY",
+    "date": "2024-05-17",
+    "days_after_signal": 16,
+    "in_viran_dataset": false,
+    "notice": "sam:904744dd87cd40ca9c193e0fb36e9857",
+    "tender": "Janitorial Services DR-4776-OK",
+    "url": "https://sam.gov/opp/904744dd87cd40ca9c193e0fb36e9857/view"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If FEMA issues a major disaster or emergency declaration number, expect a SAM.gov solicitation quoting that number within 365 days. Window closes 2024-10-28.",
+   "saw": {
+    "date": "2024-05-01",
+    "identifier": "DR-4776",
+    "organisation": "Federal Emergency Management Agency",
+    "url": "https://www.fema.gov/disaster/4776",
+    "what": "DR-4776-OK Severe Storms, Straight-Line Winds, Tornadoes, And Flooding, Oklahoma (major disaster declaration; incident type Tornado)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "FEDERAL EMERGENCY MANAGEMENT AGENCY",
+    "date": "2025-06-30",
+    "days_after_signal": 38,
+    "in_viran_dataset": false,
+    "notice": "sam:9bc8ecc92a8e4d52876bc8a4f6d8f975",
+    "tender": "70FBR425Q00000159 Copier Rental - DR4874-MS",
+    "url": "https://sam.gov/opp/9bc8ecc92a8e4d52876bc8a4f6d8f975/view"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If FEMA issues a major disaster or emergency declaration number, expect a SAM.gov solicitation quoting that number within 365 days. Window closes 2025-11-19.",
+   "saw": {
+    "date": "2025-05-23",
+    "identifier": "DR-4874",
+    "organisation": "Federal Emergency Management Agency",
+    "url": "https://www.fema.gov/disaster/4874",
+    "what": "DR-4874-MS Severe Storms, Straight-Line Winds, Tornadoes, And Flooding, Mississippi (major disaster declaration; incident type Severe Storm)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "FEDERAL EMERGENCY MANAGEMENT AGENCY",
+    "date": "2026-04-14",
+    "days_after_signal": 67,
+    "in_viran_dataset": false,
+    "notice": "sam:4a94ef24a7164f46a28dfbafa3d84869",
+    "tender": "Level II Armed Security Guard Service",
+    "url": "https://sam.gov/opp/4a94ef24a7164f46a28dfbafa3d84869/view"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If FEMA issues a major disaster or emergency declaration number, expect a SAM.gov solicitation quoting that number within 365 days. Window closes 2026-08-05.",
+   "saw": {
+    "date": "2026-02-06",
+    "identifier": "DR-4898",
+    "organisation": "Federal Emergency Management Agency",
+    "url": "https://www.fema.gov/disaster/4898",
+    "what": "DR-4898-TN Severe Winter Storm, Tennessee (major disaster declaration; incident type Winter Storm)"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 67,
+  "ci95": [
+   0.1231,
+   0.191
+  ],
+  "of": 435,
+  "rate": 0.154
+ },
+ "id": "codes-us-fema-dr",
+ "idea": "Every presidential disaster or emergency declaration gets a number (DR-4673-FL); FEMA quotes it in the solicitations it posts for that disaster (portable toilets, guards, housing leases, generators).",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 14,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 31,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 19,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 3,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 16.0,
+  "n": 67,
+  "p10": 5.0,
+  "p25": 9.0,
+  "p75": 40.5,
+  "p90": 71.8,
+  "share_30_days_or_more": 0.328,
+  "share_90_days_or_more": 0.045
+ },
+ "leakage": {
+  "hits_within_7_days": 11,
+  "identifier_in_a_call_on_or_before_signal": 1,
+  "identifier_in_a_notice_on_or_before_signal": 3,
+  "identifier_only_in_awards_or_prior_notices": 19,
+  "identifier_seen_in_a_call": 71,
+  "identifier_seen_in_any_notice": 90,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 400,
+   "rate": 1.0,
+   "with_matching_tender": 400
+  },
+  "share_hits_within_7_days": 0.164,
+  "share_not_ahead": 0.014,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 71,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 1,
+  "tender_on_or_before_signal_only": 1
+ },
+ "organisations": {
+  "by_exact_name": 1,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 1,
+  "resolved": 1
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 16,
+   "hit_ci": [
+    0.0766,
+    0.1892
+   ],
+   "hit_rate": 0.1221,
+   "lift_random_days": {
+    "hi": 1.01,
+    "lift": 1.0,
+    "lo": 0.99
+   },
+   "median_lead_days": 24.5,
+   "predictions": 131
+  },
+  "before": {
+   "came_true": 51,
+   "hit_ci": [
+    0.13,
+    0.2139
+   ],
+   "hit_rate": 0.1678,
+   "lift_random_days": {
+    "hi": 1.01,
+    "lift": 1.0,
+    "lo": 0.99
+   },
+   "median_lead_days": 15.0,
+   "predictions": 304
+  },
+  "cut_date": "2024-08-21",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If FEMA issues a major disaster or emergency declaration number, expect a SAM.gov solicitation quoting that number within 365 days.",
+ "signal_file": "lab/signals/codes-us-fema-dr.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": 0,
+  "first": "2020-10-02",
+  "in_file": 501,
+  "last": "2026-11-27",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 501 major disaster (DR) and emergency (EM) declarations with a public date from 1 Oct 2020 to 26 Nov 2026; fire management declarations are left out (FEMA does not buy for them).",
+  "scoreable": 435,
+  "usable": 501
+ },
+ "source": {
+  "date_late_by_days": 0,
+  "how_dated": "the later of the declaration date and the day the record entered the FEMA system (entryDate)",
+  "name": "OpenFEMA: FEMA Web Disaster Declarations",
+  "url": "https://www.fema.gov/api/open/v1/FemaWebDisasterDeclarations"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "United States: FEMA disaster declaration number, then the FEMA notice on SAM.gov quoting it",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 46,
+    "hit_ci": [
+     0.0707,
+     0.1222
+    ],
+    "hit_rate": 0.0933,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 23.92,
+     "lift": 16.19,
+     "lo": 10.96
+    },
+    "lift_random_days": {
+     "hi": 1.1,
+     "lift": 1.03,
+     "lo": 0.97
+    },
+    "median_lead_days": 10.5,
+    "org_level": {
+     "matched_org_rate": 0.0483,
+     "n": 493,
+     "random_day_rate": 0.7731,
+     "signal_rate": 0.7972
+    },
+    "predictions": 493,
+    "share_of_tenders_caught": 0.3406,
+    "tenders_caught": 78,
+    "tenders_in_scope": 229,
+    "value": 30,
+    "window_days": [
+     0,
+     30
+    ]
+   },
+   {
+    "came_true": 58,
+    "hit_ci": [
+     0.0952,
+     0.154
+    ],
+    "hit_rate": 0.1216,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 15.48,
+     "lift": 11.46,
+     "lo": 8.49
+    },
+    "lift_random_days": {
+     "hi": 1.07,
+     "lift": 1.03,
+     "lo": 0.99
+    },
+    "median_lead_days": 13.5,
+    "org_level": {
+     "matched_org_rate": 0.0813,
+     "n": 477,
+     "random_day_rate": 0.9169,
+     "signal_rate": 0.9434
+    },
+    "predictions": 477,
+    "share_of_tenders_caught": 0.5153,
+    "tenders_caught": 118,
+    "tenders_in_scope": 229,
+    "value": 60,
+    "window_days": [
+     0,
+     60
+    ]
+   },
+   {
+    "came_true": 65,
+    "hit_ci": [
+     0.1134,
+     0.1776
+    ],
+    "hit_rate": 0.1425,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 8.23,
+     "lift": 6.6,
+     "lo": 5.29
+    },
+    "lift_random_days": {
+     "hi": 1.02,
+     "lift": 1.0,
+     "lo": 0.98
+    },
+    "median_lead_days": 15.0,
+    "org_level": {
+     "matched_org_rate": 0.1469,
+     "n": 456,
+     "random_day_rate": 0.9795,
+     "signal_rate": 0.9759
+    },
+    "predictions": 456,
+    "share_of_tenders_caught": 0.6332,
+    "tenders_caught": 145,
+    "tenders_in_scope": 229,
+    "value": 120,
+    "window_days": [
+     0,
+     120
+    ]
+   },
+   {
+    "came_true": 67,
+    "hit_ci": [
+     0.1231,
+     0.191
+    ],
+    "hit_rate": 0.154,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 6.11,
+     "lift": 5.06,
+     "lo": 4.19
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 16.0,
+    "org_level": {
+     "matched_org_rate": 0.1968,
+     "n": 435,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 435,
+    "share_of_tenders_caught": 0.6769,
+    "tenders_caught": 155,
+    "tenders_in_scope": 229,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 67,
+    "hit_ci": [
+     0.127,
+     0.1967
+    ],
+    "hit_rate": 0.1588,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.94,
+     "lift": 3.4,
+     "lo": 2.93
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 16.0,
+    "org_level": {
+     "matched_org_rate": 0.2934,
+     "n": 422,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 422,
+    "share_of_tenders_caught": 0.6987,
+    "tenders_caught": 160,
+    "tenders_in_scope": 229,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 65,
+    "hit_ci": [
+     0.1283,
+     0.1999
+    ],
+    "hit_rate": 0.1609,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.36,
+     "lift": 2.93,
+     "lo": 2.56
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 16.0,
+    "org_level": {
+     "matched_org_rate": 0.3401,
+     "n": 404,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 404,
+    "share_of_tenders_caught": 0.7031,
+    "tenders_caught": 161,
+    "tenders_in_scope": 229,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 62,
+    "hit_ci": [
+     0.1322,
+     0.2079
+    ],
+    "hit_rate": 0.1667,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.58,
+     "lift": 2.3,
+     "lo": 2.04
+    },
+    "lift_random_days": {
+     "hi": 1.01,
+     "lift": 1.0,
+     "lo": 0.99
+    },
+    "median_lead_days": 15.5,
+    "org_level": {
+     "matched_org_rate": 0.4349,
+     "n": 371,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 372,
+    "share_of_tenders_caught": 0.7336,
+    "tenders_caught": 168,
+    "tenders_in_scope": 229,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 58,
+    "hit_ci": [
+     0.0952,
+     0.154
+    ],
+    "hit_rate": 0.1216,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 15.48,
+     "lift": 11.46,
+     "lo": 8.49
+    },
+    "lift_random_days": {
+     "hi": 1.07,
+     "lift": 1.03,
+     "lo": 0.99
+    },
+    "median_lead_days": 13.5,
+    "org_level": {
+     "matched_org_rate": 0.0813,
+     "n": 477,
+     "random_day_rate": 0.9169,
+     "signal_rate": 0.9434
+    },
+    "predictions": 477,
+    "share_of_tenders_caught": 0.5153,
+    "tenders_caught": 118,
+    "tenders_in_scope": 229,
+    "value": 60,
+    "window_days": [
+     0,
+     60
+    ]
+   },
+   {
+    "came_true": 67,
+    "hit_ci": [
+     0.1231,
+     0.191
+    ],
+    "hit_rate": 0.154,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 6.11,
+     "lift": 5.06,
+     "lo": 4.19
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 16.0,
+    "org_level": {
+     "matched_org_rate": 0.1968,
+     "n": 435,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 435,
+    "share_of_tenders_caught": 0.6769,
+    "tenders_caught": 155,
+    "tenders_in_scope": 229,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 65,
+    "hit_ci": [
+     0.1283,
+     0.1999
+    ],
+    "hit_rate": 0.1609,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.36,
+     "lift": 2.93,
+     "lo": 2.56
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 16.0,
+    "org_level": {
+     "matched_org_rate": 0.3401,
+     "n": 404,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 404,
+    "share_of_tenders_caught": 0.7031,
+    "tenders_caught": 161,
+    "tenders_in_scope": 229,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: lead time (median 16.0 days (need 30))"
+ ],
+ "window_days": [
+  0,
+  180
+ ]
+}

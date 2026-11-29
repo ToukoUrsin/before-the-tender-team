@@ -1,0 +1,786 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.6071,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 6.66,
+   "lift": 3.93,
+   "lo": 2.32
+  },
+  "lift_vs_random_days": {
+   "hi": 2.08,
+   "lift": 1.52,
+   "lo": 1.11
+  },
+  "matched_orgs_same_days": 0.15,
+  "matched_orgs_used": 6,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.3974,
+  "same_orgs_window_before": null,
+  "signals_compared": 84
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "84 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "61%, 95% interval 50% to 70% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.52 (95% interval 1.11 to 2.08) over a baseline of 40%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 3.93 (95% interval 2.32 to 6.66) over a baseline of 15%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 371.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2021-06-30: before 61% (51 of 84), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 39286,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 56,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 280
+  },
+  "missed": 6532,
+  "period": [
+   "2021-06-30",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FIN"
+   ]
+  },
+  "share_caught": 0.0085,
+  "tenders_in_scope": 6588
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-06-30",
+   "happened": "no matching tender in the corpus by 2022-12-31",
+   "identifier": null,
+   "organisation": "Kymenlaakson hyvinvointialue",
+   "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616",
+   "what": "New public body founded by law: expect its call for insurance"
+  },
+  {
+   "date": "2021-06-30",
+   "happened": "no matching tender in the corpus by 2022-12-31",
+   "identifier": null,
+   "organisation": "Pohjois-Pohjanmaan hyvinvointialue",
+   "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616",
+   "what": "New public body founded by law: expect its call for banking"
+  },
+  {
+   "date": "2021-06-30",
+   "happened": "no matching tender in the corpus by 2022-12-31",
+   "identifier": null,
+   "organisation": "Vantaan ja Keravan hyvinvointialue",
+   "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616",
+   "what": "New public body founded by law: expect its call for audit"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824677-2026",
+   "tender": "Avannetarvikkeet",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824677-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824930-2026",
+   "tender": "Pääkaupunkiseudun kansalaisopistojen toiminnanohjauksen kokonaisratkaisu",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824930-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825213-2026",
+   "tender": "Pelastuslaitosten virkavaatteet",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825213-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Satakunnan hyvinvointialue",
+    "date": "2022-07-06",
+    "days_after_signal": 371,
+    "in_viran_dataset": false,
+    "notice": "ted:364710-2022",
+    "tender": "Pankkipalvelut Satakunnan hyvinvointialueelle",
+    "url": "https://ted.europa.eu/en/notice/-/detail/364710-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law founds a new public body, expect its call for insurance, banking, audit and occupational health, each within 549 days of the law's publication. Window closes 2022-12-31.",
+   "saw": {
+    "date": "2021-06-30",
+    "identifier": null,
+    "organisation": "Satakunnan hyvinvointialue",
+    "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616",
+    "what": "New public body founded by law: expect its call for banking"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Kanta-Hämeen hyvinvointialue",
+    "date": "2022-06-17",
+    "days_after_signal": 352,
+    "in_viran_dataset": false,
+    "notice": "ted:325950-2022",
+    "tender": "Kanta-Hämeen hyvinvointialue - Vakuutusturvan hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/325950-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law founds a new public body, expect its call for insurance, banking, audit and occupational health, each within 549 days of the law's publication. Window closes 2022-12-31.",
+   "saw": {
+    "date": "2021-06-30",
+    "identifier": null,
+    "organisation": "Etelä-Karjalan hyvinvointialue",
+    "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616",
+    "what": "New public body founded by law: expect its call for insurance"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Itä-Uudenmaan hyvinvointialue",
+    "date": "2022-09-19",
+    "days_after_signal": 446,
+    "in_viran_dataset": false,
+    "notice": "ted:509610-2022",
+    "tender": "Vakuutusten hankinta - Itä-Uudenmaan hyvinvointialue",
+    "url": "https://ted.europa.eu/en/notice/-/detail/509610-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law founds a new public body, expect its call for insurance, banking, audit and occupational health, each within 549 days of the law's publication. Window closes 2022-12-31.",
+   "saw": {
+    "date": "2021-06-30",
+    "identifier": null,
+    "organisation": "Itä-Uudenmaan hyvinvointialue",
+    "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616",
+    "what": "New public body founded by law: expect its call for insurance"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Etelä-Savon hyvinvointialue",
+    "date": "2022-04-22",
+    "days_after_signal": 296,
+    "in_viran_dataset": false,
+    "notice": "ted:212643-2022",
+    "tender": "Etelä-Savon hyvinvointialueen tilintarkastuspalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/212643-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law founds a new public body, expect its call for insurance, banking, audit and occupational health, each within 549 days of the law's publication. Window closes 2022-12-31.",
+   "saw": {
+    "date": "2021-06-30",
+    "identifier": null,
+    "organisation": "Etelä-Savon hyvinvointialue",
+    "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616",
+    "what": "New public body founded by law: expect its call for audit"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Etelä-Pohjanmaan hyvinvointialue",
+    "date": "2022-10-28",
+    "days_after_signal": 485,
+    "in_viran_dataset": false,
+    "notice": "ted:596744-2022",
+    "tender": "Etelä-Pohjanmaan hyvinvointialueen tilintarkastuspalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/596744-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law founds a new public body, expect its call for insurance, banking, audit and occupational health, each within 549 days of the law's publication. Window closes 2022-12-31.",
+   "saw": {
+    "date": "2021-06-30",
+    "identifier": null,
+    "organisation": "Etelä-Pohjanmaan hyvinvointialue",
+    "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616",
+    "what": "New public body founded by law: expect its call for audit"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 51,
+  "ci95": [
+   0.5002,
+   0.7047
+  ],
+  "of": 84,
+  "rate": 0.6071
+ },
+ "id": "orgchg-fi-newbody-setup-kit",
+ "idea": "A body that did not exist cannot inherit its insurance, its bank, its auditor or its occupational health contract: it must tender each of them before it starts.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 2,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 18,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 31,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 371.0,
+  "n": 51,
+  "p10": 296.0,
+  "p25": 352.0,
+  "p75": 448.0,
+  "p90": 485.0,
+  "share_30_days_or_more": 0.961,
+  "share_90_days_or_more": 0.961
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 0,
+   "rate": null,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 64,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 11,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 10,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 21,
+  "resolved": 21
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    null,
+    null
+   ],
+   "hit_rate": null,
+   "lift_random_days": null,
+   "median_lead_days": null,
+   "predictions": 0
+  },
+  "before": {
+   "came_true": 51,
+   "hit_ci": [
+    0.5002,
+    0.7047
+   ],
+   "hit_rate": 0.6071,
+   "lift_random_days": {
+    "hi": 2.08,
+    "lift": 1.52,
+    "lo": 1.11
+   },
+   "median_lead_days": 371.0,
+   "predictions": 84
+  },
+  "cut_date": "2021-06-30",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a law founds a new public body, expect its call for insurance, banking, audit and occupational health, each within 549 days of the law's publication.",
+ "signal_file": "lab/signals/w4/orgchg-fi-newbody-setup-kit.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-06-30",
+  "in_file": 84,
+  "last": "2021-06-30",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "21 wellbeing counties x 4 set-up purchases = 84 predictions, every one kept",
+  "scoreable": 84,
+  "usable": 84
+ },
+ "source": {
+  "how_dated": "datePublished of the statute in Finlex open data (30 June 2021); the act was issued 29 June 2021 and founded the counties on 1 July 2021",
+  "name": "Finlex statute book: act 616/2021 (implementation act of the health, social and rescue reform), sections 5 and 7",
+  "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Finland: a law founds a new public body -> it tenders its set-up kit (insurance, bank, audit, occupational health)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0066,
+     0.0827
+    ],
+    "hit_rate": 0.0238,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.39,
+     "lift": 0.53,
+     "lo": 0.12
+    },
+    "lift_random_days": {
+     "hi": 0.5,
+     "lift": 0.14,
+     "lo": 0.04
+    },
+    "median_lead_days": 13.0,
+    "org_level": {
+     "matched_org_rate": 0.05,
+     "n": 84,
+     "random_day_rate": 0.2108,
+     "signal_rate": 0.0238
+    },
+    "predictions": 84,
+    "share_of_tenders_caught": 0.0002,
+    "tenders_caught": 1,
+    "tenders_in_scope": 6588,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 20,
+    "hit_ci": [
+     0.1597,
+     0.3394
+    ],
+    "hit_rate": 0.2381,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 4.77,
+     "lift": 2.3,
+     "lo": 1.11
+    },
+    "lift_random_days": {
+     "hi": 1.29,
+     "lift": 0.79,
+     "lo": 0.48
+    },
+    "median_lead_days": 338.5,
+    "org_level": {
+     "matched_org_rate": 0.1,
+     "n": 84,
+     "random_day_rate": 0.3037,
+     "signal_rate": 0.2381
+    },
+    "predictions": 84,
+    "share_of_tenders_caught": 0.003,
+    "tenders_caught": 20,
+    "tenders_in_scope": 6588,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 40,
+    "hit_ci": [
+     0.3728,
+     0.5817
+    ],
+    "hit_rate": 0.4762,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 5.34,
+     "lift": 3.09,
+     "lo": 1.79
+    },
+    "lift_random_days": {
+     "hi": 2.01,
+     "lift": 1.39,
+     "lo": 0.96
+    },
+    "median_lead_days": 364.5,
+    "org_level": {
+     "matched_org_rate": 0.15,
+     "n": 84,
+     "random_day_rate": 0.3413,
+     "signal_rate": 0.4762
+    },
+    "predictions": 84,
+    "share_of_tenders_caught": 0.0064,
+    "tenders_caught": 42,
+    "tenders_in_scope": 6588,
+    "value": 457,
+    "window_days": [
+     0,
+     457
+    ]
+   },
+   {
+    "came_true": 51,
+    "hit_ci": [
+     0.5002,
+     0.7047
+    ],
+    "hit_rate": 0.6071,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 6.66,
+     "lift": 3.93,
+     "lo": 2.32
+    },
+    "lift_random_days": {
+     "hi": 2.08,
+     "lift": 1.52,
+     "lo": 1.11
+    },
+    "median_lead_days": 371.0,
+    "org_level": {
+     "matched_org_rate": 0.15,
+     "n": 84,
+     "random_day_rate": 0.3974,
+     "signal_rate": 0.6071
+    },
+    "predictions": 84,
+    "share_of_tenders_caught": 0.0085,
+    "tenders_caught": 56,
+    "tenders_in_scope": 6588,
+    "value": 549,
+    "window_days": [
+     0,
+     549
+    ]
+   },
+   {
+    "came_true": 52,
+    "hit_ci": [
+     0.5122,
+     0.7155
+    ],
+    "hit_rate": 0.619,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 4.91,
+     "lift": 3.11,
+     "lo": 1.96
+    },
+    "lift_random_days": {
+     "hi": 1.9,
+     "lift": 1.41,
+     "lo": 1.05
+    },
+    "median_lead_days": 371.0,
+    "org_level": {
+     "matched_org_rate": 0.1952,
+     "n": 84,
+     "random_day_rate": 0.4363,
+     "signal_rate": 0.619
+    },
+    "predictions": 84,
+    "share_of_tenders_caught": 0.0088,
+    "tenders_caught": 58,
+    "tenders_in_scope": 6588,
+    "value": 640,
+    "window_days": [
+     0,
+     640
+    ]
+   },
+   {
+    "came_true": 54,
+    "hit_ci": [
+     0.5362,
+     0.737
+    ],
+    "hit_rate": 0.6429,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 5.09,
+     "lift": 3.22,
+     "lo": 2.05
+    },
+    "lift_random_days": {
+     "hi": 1.73,
+     "lift": 1.32,
+     "lo": 1.01
+    },
+    "median_lead_days": 373.5,
+    "org_level": {
+     "matched_org_rate": 0.1952,
+     "n": 84,
+     "random_day_rate": 0.4858,
+     "signal_rate": 0.6429
+    },
+    "predictions": 84,
+    "share_of_tenders_caught": 0.0097,
+    "tenders_caught": 64,
+    "tenders_in_scope": 6588,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 64,
+    "hit_ci": [
+     0.6606,
+     0.8403
+    ],
+    "hit_rate": 0.7619,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.68,
+     "lift": 2.59,
+     "lo": 1.82
+    },
+    "lift_random_days": null,
+    "median_lead_days": 421.0,
+    "org_level": {
+     "matched_org_rate": 0.2905,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 84,
+    "share_of_tenders_caught": 0.0146,
+    "tenders_caught": 96,
+    "tenders_in_scope": 6588,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 20,
+    "hit_ci": [
+     0.1597,
+     0.3394
+    ],
+    "hit_rate": 0.2381,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 4.77,
+     "lift": 2.3,
+     "lo": 1.11
+    },
+    "lift_random_days": {
+     "hi": 1.29,
+     "lift": 0.79,
+     "lo": 0.48
+    },
+    "median_lead_days": 338.5,
+    "org_level": {
+     "matched_org_rate": 0.1,
+     "n": 84,
+     "random_day_rate": 0.3037,
+     "signal_rate": 0.2381
+    },
+    "predictions": 84,
+    "share_of_tenders_caught": 0.003,
+    "tenders_caught": 20,
+    "tenders_in_scope": 6588,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 51,
+    "hit_ci": [
+     0.5002,
+     0.7047
+    ],
+    "hit_rate": 0.6071,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 6.66,
+     "lift": 3.93,
+     "lo": 2.32
+    },
+    "lift_random_days": {
+     "hi": 2.08,
+     "lift": 1.52,
+     "lo": 1.11
+    },
+    "median_lead_days": 371.0,
+    "org_level": {
+     "matched_org_rate": 0.15,
+     "n": 84,
+     "random_day_rate": 0.3974,
+     "signal_rate": 0.6071
+    },
+    "predictions": 84,
+    "share_of_tenders_caught": 0.0085,
+    "tenders_caught": 56,
+    "tenders_in_scope": 6588,
+    "value": 549,
+    "window_days": [
+     0,
+     549
+    ]
+   },
+   {
+    "came_true": 54,
+    "hit_ci": [
+     0.5362,
+     0.737
+    ],
+    "hit_rate": 0.6429,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 5.09,
+     "lift": 3.22,
+     "lo": 2.05
+    },
+    "lift_random_days": {
+     "hi": 1.73,
+     "lift": 1.32,
+     "lo": 1.01
+    },
+    "median_lead_days": 373.5,
+    "org_level": {
+     "matched_org_rate": 0.1952,
+     "n": 84,
+     "random_day_rate": 0.4858,
+     "signal_rate": 0.6429
+    },
+    "predictions": 84,
+    "share_of_tenders_caught": 0.0097,
+    "tenders_caught": 64,
+    "tenders_in_scope": 6588,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long after the law we wait"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: beats the same organisations on random days (lift 1.52 (95% interval 1.11 to 2.08) over a baseline of 40%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2021-06-30: before 61% (51 of 84), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  549
+ ]
+}

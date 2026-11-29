@@ -1,0 +1,763 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": null,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.29,
+   "lift": 1.23,
+   "lo": 1.18
+  },
+  "lift_vs_random_days": null,
+  "matched_orgs_same_days": 0.7937,
+  "matched_orgs_used": 335,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": null,
+  "same_orgs_window_before": null,
+  "signals_compared": 0
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "480 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "60%, 95% interval 56% to 64% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "25 of 630 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: no baseline could be computed (organisations not found in the corpus, no complete tender list, or a window so long that no random day lies outside the signal's own window)",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "4.0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 48.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-09-02: before 59% (201 of 338), after 62% (88 of 142)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 26801,
+  "extra": {
+   "added": 77378,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4-exhaust-mkt-uk-fts.jsonl",
+   "from": "2025-02-24",
+   "tenders": 77378,
+   "to": "2026-11-26"
+  },
+  "from": "2025-02-24",
+  "notices": 4720359,
+  "to": "2026-11-26"
+ },
+ "coverage": {
+  "caught": 591,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 46
+  },
+  "missed": 9630,
+  "period": [
+   "2025-02-24",
+   "2026-11-26"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "GBR"
+   ]
+  },
+  "share_caught": 0.0578,
+  "tenders_in_scope": 10221
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2025-02-25",
+   "happened": "no matching tender in the corpus by 2026-02-25",
+   "identifier": "OCDS-H6VHTK-04E7D6",
+   "organisation": "Nottingham University Hospital NHS Trust",
+   "url": "https://www.find-tender.service.gov.uk/Notice/007179-2025",
+   "what": "Servicing and Maintenance of Medical Gas Pipeline Systems | CPV 50712000 71334000"
+  },
+  {
+   "date": "2025-05-20",
+   "happened": "no matching tender in the corpus by 2026-05-20",
+   "identifier": "OCDS-H6VHTK-051879",
+   "organisation": "Sovereign Network Group",
+   "url": "https://www.find-tender.service.gov.uk/Notice/023149-2025",
+   "what": "FoH Reception Services | CPV 79992000"
+  },
+  {
+   "date": "2025-08-06",
+   "happened": "no matching tender in the corpus by 2026-08-06",
+   "identifier": "OCDS-H6VHTK-0582BD",
+   "organisation": "Solihull MBC",
+   "url": "https://www.find-tender.service.gov.uk/Notice/046637-2025",
+   "what": "SOL Healthy Active Lives 2026 | CPV 85323000"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-26",
+   "notice": "FTS-112244-2026",
+   "tender": "Provision of Advocacy Services for Adults and Children",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112244-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "FTS-112126-2026",
+   "tender": "Supply and Maintenance of Urban Traffic Management and Control Systems",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112126-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "FTS-111913-2026",
+   "tender": "Highway Maintenance Gangs and Other Operatives",
+   "url": "https://www.find-tender.service.gov.uk/Notice/111913-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Ministry of Defence",
+    "date": "2025-10-09",
+    "days_after_signal": 146,
+    "in_viran_dataset": false,
+    "notice": "FTS-063673-2025",
+    "tender": "PROVISION OF CADAVERIC FACILITIES AND RESOURCES IN SUPPORT OF THE DEFENCE MEDICAL ACADEMY",
+    "url": "https://www.find-tender.service.gov.uk/Notice/063673-2025"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a UK buyer publishes a planned procurement notice (UK3), expect a Find a Tender tender notice (UK4) with the same procurement identifier within 365 days. Window closes 2026-05-16.",
+   "saw": {
+    "date": "2025-05-16",
+    "identifier": "OCDS-H6VHTK-0515B0",
+    "organisation": "Ministry of Defence",
+    "url": "https://www.find-tender.service.gov.uk/Notice/022166-2025",
+    "what": "PROVISION OF CADAVERIC FACILITIES AND RESOURCES IN SUPPORT OF THE DEFENCE MEDICAL ACADEMY | CPV 98390000"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "NHS England",
+    "date": "2025-07-09",
+    "days_after_signal": 21,
+    "in_viran_dataset": false,
+    "notice": "FTS-038653-2025",
+    "tender": "Choices College - BSL Communication Support - South Tyneside - 2025/26 AY",
+    "url": "https://www.find-tender.service.gov.uk/Notice/038653-2025"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a UK buyer publishes a planned procurement notice (UK3), expect a Find a Tender tender notice (UK4) with the same procurement identifier within 365 days. Window closes 2026-06-18.",
+   "saw": {
+    "date": "2025-06-18",
+    "identifier": "OCDS-H6VHTK-054F69",
+    "organisation": "NHS England",
+    "url": "https://www.find-tender.service.gov.uk/Notice/033483-2025",
+    "what": "Choices College - BSL Communication Support - South Tyneside - 2025/26 AY | CPV 80000000"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "London Borough of Merton",
+    "date": "2025-08-27",
+    "days_after_signal": 8,
+    "in_viran_dataset": false,
+    "notice": "FTS-051585-2025",
+    "tender": "Grounds Maintenance 2026",
+    "url": "https://www.find-tender.service.gov.uk/Notice/051585-2025"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a UK buyer publishes a planned procurement notice (UK3), expect a Find a Tender tender notice (UK4) with the same procurement identifier within 365 days. Window closes 2026-08-19.",
+   "saw": {
+    "date": "2025-08-19",
+    "identifier": "OCDS-H6VHTK-051411",
+    "organisation": "London Borough of Merton",
+    "url": "https://www.find-tender.service.gov.uk/Notice/049911-2025",
+    "what": "Grounds Maintenance 2026 | CPV 77314000"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "HEART ACADEMIES TRUST",
+    "date": "2025-12-01",
+    "days_after_signal": 48,
+    "in_viran_dataset": false,
+    "notice": "FTS-078592-2025",
+    "tender": "IT Neutral Vendor",
+    "url": "https://www.find-tender.service.gov.uk/Notice/078592-2025"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a UK buyer publishes a planned procurement notice (UK3), expect a Find a Tender tender notice (UK4) with the same procurement identifier within 365 days. Window closes 2026-10-14.",
+   "saw": {
+    "date": "2025-10-14",
+    "identifier": "OCDS-H6VHTK-05CC2A",
+    "organisation": "HEART ACADEMIES TRUST",
+    "url": "https://www.find-tender.service.gov.uk/Notice/065123-2025",
+    "what": "IT Neutral Vendor | CPV 30000000 31000000 32000000 42960000 48000000 50300000"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Outwood Grange Academies Trust",
+    "date": "2026-02-02",
+    "days_after_signal": 82,
+    "in_viran_dataset": false,
+    "notice": "FTS-008716-2026",
+    "tender": "The Provision of Audio-Visual Equipment, Installation and Support",
+    "url": "https://www.find-tender.service.gov.uk/Notice/008716-2026"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a UK buyer publishes a planned procurement notice (UK3), expect a Find a Tender tender notice (UK4) with the same procurement identifier within 365 days. Window closes 2026-11-12.",
+   "saw": {
+    "date": "2025-11-12",
+    "identifier": "OCDS-H6VHTK-05DF22",
+    "organisation": "Outwood Grange Academies Trust",
+    "url": "https://www.find-tender.service.gov.uk/Notice/072998-2025",
+    "what": "The Provision of Audio-Visual Equipment, Installation and Support | CPV 32321200"
+   }
+  }
+ ],
+ "family": "ted-prior-notices",
+ "hit_rate": {
+  "came_true": 289,
+  "ci95": [
+   0.5577,
+   0.6449
+  ],
+  "of": 480,
+  "rate": 0.6021
+ },
+ "id": "w4-exhaust-mkt-uk3-ocid-other",
+ "idea": "A UK buyer may publish a planned procurement notice to shorten the later tender period; the tender notice later appears under the same procurement identifier.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 24,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 76,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 128,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 44,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 17,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 48.0,
+  "n": 289,
+  "p10": 8.0,
+  "p25": 21.0,
+  "p75": 82.0,
+  "p90": 146.4,
+  "share_30_days_or_more": 0.657,
+  "share_90_days_or_more": 0.218
+ },
+ "leakage": {
+  "hits_within_7_days": 20,
+  "identifier_in_a_call_on_or_before_signal": 25,
+  "identifier_in_a_notice_on_or_before_signal": 339,
+  "identifier_only_in_awards_or_prior_notices": 147,
+  "identifier_seen_in_a_call": 630,
+  "identifier_seen_in_any_notice": 777,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 0,
+   "rate": null,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.069,
+  "share_not_ahead": 0.04,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 630,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 25,
+  "tender_on_or_before_signal_only": 25
+ },
+ "organisations": {
+  "by_exact_name": 428,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [
+   ""
+  ],
+  "not_found_in_corpus": 1,
+  "organisations": 429,
+  "resolved": 428
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 88,
+   "hit_ci": [
+    0.5377,
+    0.6954
+   ],
+   "hit_rate": 0.6197,
+   "lift_random_days": null,
+   "median_lead_days": 45.5,
+   "predictions": 142
+  },
+  "before": {
+   "came_true": 201,
+   "hit_ci": [
+    0.5416,
+    0.6457
+   ],
+   "hit_rate": 0.5947,
+   "lift_random_days": null,
+   "median_lead_days": 49.0,
+   "predictions": 338
+  },
+  "cut_date": "2025-09-02",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a UK buyer publishes a planned procurement notice (UK3), expect a Find a Tender tender notice (UK4) with the same procurement identifier within 365 days.",
+ "signal_file": "lab/signals/w4-exhaust-mkt-uk3-ocid-other.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2025-02-24",
+  "in_file": 1027,
+  "last": "2026-11-26",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "FILTERED VARIANT of the full list: sector other: 1027 of 1697 signals. Sector by CPV division of the first CPV code (medical 33, lab 38, construction 45+71, it 48+72, transport 34+60, energy 09+65, other = the rest or no code). All sectors. One event per procurement (OCID) that has a UK3 notice, hits and non-hits, 2025-02-24 to 2026-11-26. Fields as in the UK2 file.",
+  "scoreable": 480,
+  "usable": 1027
+ },
+ "source": {
+  "how_dated": "datePublished of the first notice of that type for the procurement (OCID)",
+  "name": "Find a Tender, OCDS bulk files of the Open Contracting Data Registry (publication 41); the same data is in the Find a Tender OCDS API (no key, Open Government Licence v3.0)",
+  "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "UK: planned procurement notices (Find a Tender UK3), same procurement (other only)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 453,
+    "hit_ci": [
+     0.4643,
+     0.5291
+    ],
+    "hit_rate": 0.4967,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.35,
+     "lift": 1.28,
+     "lo": 1.22
+    },
+    "lift_random_days": {
+     "hi": 1.21,
+     "lift": 1.16,
+     "lo": 1.11
+    },
+    "median_lead_days": 36.0,
+    "org_level": {
+     "matched_org_rate": 0.7058,
+     "n": 907,
+     "random_day_rate": 0.781,
+     "signal_rate": 0.9063
+    },
+    "predictions": 912,
+    "share_of_tenders_caught": 0.0475,
+    "tenders_caught": 486,
+    "tenders_in_scope": 10221,
+    "value": 90,
+    "window_days": [
+     1,
+     90
+    ]
+   },
+   {
+    "came_true": 453,
+    "hit_ci": [
+     0.5473,
+     0.6164
+    ],
+    "hit_rate": 0.5823,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.3,
+     "lift": 1.25,
+     "lo": 1.2
+    },
+    "lift_random_days": {
+     "hi": 1.13,
+     "lift": 1.09,
+     "lo": 1.06
+    },
+    "median_lead_days": 43.0,
+    "org_level": {
+     "matched_org_rate": 0.7671,
+     "n": 768,
+     "random_day_rate": 0.875,
+     "signal_rate": 0.957
+    },
+    "predictions": 778,
+    "share_of_tenders_caught": 0.0557,
+    "tenders_caught": 569,
+    "tenders_in_scope": 10221,
+    "value": 180,
+    "window_days": [
+     1,
+     180
+    ]
+   },
+   {
+    "came_true": 382,
+    "hit_ci": [
+     0.5658,
+     0.6418
+    ],
+    "hit_rate": 0.6044,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.3,
+     "lift": 1.25,
+     "lo": 1.19
+    },
+    "lift_random_days": {
+     "hi": 1.19,
+     "lift": 1.12,
+     "lo": 1.06
+    },
+    "median_lead_days": 45.5,
+    "org_level": {
+     "matched_org_rate": 0.7799,
+     "n": 215,
+     "random_day_rate": 0.8698,
+     "signal_rate": 0.9767
+    },
+    "predictions": 632,
+    "share_of_tenders_caught": 0.0575,
+    "tenders_caught": 588,
+    "tenders_in_scope": 10221,
+    "value": 272,
+    "window_days": [
+     1,
+     272
+    ]
+   },
+   {
+    "came_true": 289,
+    "hit_ci": [
+     0.5577,
+     0.6449
+    ],
+    "hit_rate": 0.6021,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.29,
+     "lift": 1.23,
+     "lo": 1.18
+    },
+    "lift_random_days": null,
+    "median_lead_days": 48.0,
+    "org_level": {
+     "matched_org_rate": 0.7937,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 480,
+    "share_of_tenders_caught": 0.0578,
+    "tenders_caught": 591,
+    "tenders_in_scope": 10221,
+    "value": 365,
+    "window_days": [
+     1,
+     365
+    ]
+   },
+   {
+    "came_true": 200,
+    "hit_ci": [
+     0.5454,
+     0.65
+    ],
+    "hit_rate": 0.5988,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.3,
+     "lift": 1.23,
+     "lo": 1.16
+    },
+    "lift_random_days": null,
+    "median_lead_days": 49.0,
+    "org_level": {
+     "matched_org_rate": 0.803,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 334,
+    "share_of_tenders_caught": 0.058,
+    "tenders_caught": 593,
+    "tenders_in_scope": 10221,
+    "value": 452,
+    "window_days": [
+     1,
+     452
+    ]
+   },
+   {
+    "came_true": 101,
+    "hit_ci": [
+     0.4795,
+     0.6222
+    ],
+    "hit_rate": 0.5519,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.3,
+     "lift": 1.21,
+     "lo": 1.12
+    },
+    "lift_random_days": null,
+    "median_lead_days": 51.0,
+    "org_level": {
+     "matched_org_rate": 0.8191,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 183,
+    "share_of_tenders_caught": 0.0581,
+    "tenders_caught": 594,
+    "tenders_in_scope": 10221,
+    "value": 540,
+    "window_days": [
+     1,
+     540
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.0581,
+    "tenders_caught": 594,
+    "tenders_in_scope": 10221,
+    "value": 810,
+    "window_days": [
+     1,
+     810
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 453,
+    "hit_ci": [
+     0.5473,
+     0.6164
+    ],
+    "hit_rate": 0.5823,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.3,
+     "lift": 1.25,
+     "lo": 1.2
+    },
+    "lift_random_days": {
+     "hi": 1.13,
+     "lift": 1.09,
+     "lo": 1.06
+    },
+    "median_lead_days": 43.0,
+    "org_level": {
+     "matched_org_rate": 0.7671,
+     "n": 768,
+     "random_day_rate": 0.875,
+     "signal_rate": 0.957
+    },
+    "predictions": 778,
+    "share_of_tenders_caught": 0.0557,
+    "tenders_caught": 569,
+    "tenders_in_scope": 10221,
+    "value": 180,
+    "window_days": [
+     1,
+     180
+    ]
+   },
+   {
+    "came_true": 289,
+    "hit_ci": [
+     0.5577,
+     0.6449
+    ],
+    "hit_rate": 0.6021,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.29,
+     "lift": 1.23,
+     "lo": 1.18
+    },
+    "lift_random_days": null,
+    "median_lead_days": 48.0,
+    "org_level": {
+     "matched_org_rate": 0.7937,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 480,
+    "share_of_tenders_caught": 0.0578,
+    "tenders_caught": 591,
+    "tenders_in_scope": 10221,
+    "value": 365,
+    "window_days": [
+     1,
+     365
+    ]
+   },
+   {
+    "came_true": 101,
+    "hit_ci": [
+     0.4795,
+     0.6222
+    ],
+    "hit_rate": 0.5519,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.3,
+     "lift": 1.21,
+     "lo": 1.12
+    },
+    "lift_random_days": null,
+    "median_lead_days": 51.0,
+    "org_level": {
+     "matched_org_rate": 0.8191,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 183,
+    "share_of_tenders_caught": 0.0581,
+    "tenders_caught": 594,
+    "tenders_in_scope": 10221,
+    "value": 540,
+    "window_days": [
+     1,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender notice"
+  }
+ },
+ "verdict": "PROVEN",
+ "warnings": [],
+ "why": [
+  "passes every fixed threshold"
+ ],
+ "window_days": [
+  1,
+  365
+ ]
+}

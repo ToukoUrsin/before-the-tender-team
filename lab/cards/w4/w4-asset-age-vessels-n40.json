@@ -1,0 +1,892 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 0.2609,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.52,
+   "lift": 0.67,
+   "lo": 0.3
+  },
+  "lift_vs_random_days": {
+   "hi": 2.19,
+   "lift": 0.89,
+   "lo": 0.37
+  },
+  "matched_orgs_same_days": 0.4,
+  "matched_orgs_used": 116,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.294,
+  "same_orgs_window_before": 0.3333,
+  "signals_compared": 23
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "23 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "26%, 95% interval 13% to 46% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 0.89 (95% interval 0.37 to 2.19) over a baseline of 29%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 0.67 (95% interval 0.30 to 1.52) over a baseline of 40%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 781.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2017-01-01: before 26% (5 of 19), after 25% (1 of 4); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 1617,
+  "extra": {
+   "added": 13714,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4-asset-age-rail-sea-ted.jsonl",
+   "from": "2016-11-29",
+   "tenders": 13714,
+   "to": "2026-11-27"
+  },
+  "from": "2016-11-29",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 19,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 91,
+  "period": [
+   "2004-02-29",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "AUT",
+    "BEL",
+    "CZE",
+    "DEU",
+    "DNK",
+    "ESP",
+    "EST",
+    "FIN",
+    "FRA",
+    "GRC",
+    "HRV",
+    "HUN",
+    "IRL",
+    "ISL",
+    "ITA",
+    "NOR",
+    "POL",
+    "PRT",
+    "ROU",
+    "SWE"
+   ]
+  },
+  "share_caught": 0.1727,
+  "tenders_in_scope": 110
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2017-01-01",
+   "happened": "no matching tender in the corpus by 2021-12-31",
+   "identifier": "Q2234910-Q1805141-40",
+   "organisation": "Schifffahrt der Inselgemeinde Langeoog",
+   "url": "https://de.wikipedia.org/w/index.php?title=Langeoog_IV&oldid=159920074",
+   "what": "Ferry Langeoog IV (ship), in service since 1979, operator Schifffahrt der Inselgemeinde Langeoog. Reaches age 40 on 2019-01-01."
+  },
+  {
+   "date": "2017-01-01",
+   "happened": "no matching tender in the corpus by 2020-01-01",
+   "identifier": "Q2348997-Q883560-40",
+   "organisation": "Stiftung Hamburg Maritim",
+   "url": "https://de.wikipedia.org/w/index.php?title=Bleichen_(Schiff)&oldid=160839198",
+   "what": "Bleichen (ship), in service since 1958, operator Stiftung Hamburg Maritim. Reaches age 40 on 1998-01-01."
+  },
+  {
+   "date": "2019-01-01",
+   "happened": "no matching tender in the corpus by 2021-12-31",
+   "identifier": "Q83824-Q28549013-40",
+   "organisation": "DSB",
+   "url": "https://de.wikipedia.org/w/index.php?title=Dronning_Margrethe_II&oldid=169766578",
+   "what": "Dronning Margrethe II (ferry, train ferry), in service since 1973, operator DSB. Reaches age 40 on 2013-01-01; same cohort: Prins Henrik (1974)."
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-09-25",
+   "notice": "tedapi:662995-2026",
+   "tender": "Sweden – Boats – Mindre arbetsbåt till Fyrbjörn",
+   "url": "https://ted.europa.eu/en/notice/-/detail/662995-2026"
+  },
+  {
+   "date": "2026-09-15",
+   "notice": "tedapi:634009-2026",
+   "tender": "Sweden – Boats – Mindre arbetsbåt till Fyrbjörn",
+   "url": "https://ted.europa.eu/en/notice/-/detail/634009-2026"
+  },
+  {
+   "date": "2026-07-08",
+   "notice": "tedapi:471908-2026",
+   "tender": "Sweden – Boats – Aluminiumbåt (Farledsdrift)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/471908-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Jadrolinija",
+    "date": "2018-01-10",
+    "days_after_signal": 374,
+    "in_viran_dataset": false,
+    "notice": "tedapi:8827-2018",
+    "tender": "Croatia-Rijeka: Ships and similar vessels for the transport of persons or goods",
+    "url": "https://ted.europa.eu/en/notice/-/detail/8827-2018"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If vessels of a public operator reach age 40 (or are already older, up to 60, when first seen), expect the operator's call for the purchase of new vessels (TED, main CPV a vehicle class at 8 digits, supplies only) within 36 months of that day. Window closes 2020-01-01.",
+   "saw": {
+    "date": "2017-01-01",
+    "identifier": "Q652564-Q3831856-40",
+    "organisation": "Jadranska Linijska Plovidba",
+    "url": "https://hr.wikipedia.org/w/index.php?title=M/T_Liburnija&oldid=4575910",
+    "what": "MF Liburnija (ferry), in service since 1965, operator Jadranska Linijska Plovidba. Reaches age 40 on 2005-01-01; same cohort: MF Lastovo (1970), MS Marko Polo (1973), MS Sis (1974)."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Rete Ferroviaria Italiana SpA — Società con Socio Unico Soggetta alla Direzione e coordinamento di Ferrovie dello Stato SpA Direzione Acquisti",
+    "date": "2017-11-25",
+    "days_after_signal": 328,
+    "in_viran_dataset": false,
+    "notice": "tedapi:473781-2017",
+    "tender": "Italy-Rome: Car carriers",
+    "url": "https://ted.europa.eu/en/notice/-/detail/473781-2017"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If vessels of a public operator reach age 40 (or are already older, up to 60, when first seen), expect the operator's call for the purchase of new vessels (TED, main CPV a vehicle class at 8 digits, supplies only) within 36 months of that day. Window closes 2020-01-01.",
+   "saw": {
+    "date": "2017-01-01",
+    "identifier": "Q83823-Q3792210-40",
+    "organisation": "Ferrovie dello Stato Italiane",
+    "url": "https://it.wikipedia.org/w/index.php?title=Iginia_(traghetto)&oldid=82630084",
+    "what": "Iginia (ferry, train ferry), in service since 1969, operator Ferrovie dello Stato Italiane. Reaches age 40 on 2009-01-01."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Kustbevakningen",
+    "date": "2020-04-03",
+    "days_after_signal": 1188,
+    "in_viran_dataset": false,
+    "notice": "tedapi:158846-2020",
+    "tender": "Sweden-Karlskrona: Pollution-control vessels",
+    "url": "https://ted.europa.eu/en/notice/-/detail/158846-2020"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If vessels of a public operator reach age 40 (or are already older, up to 60, when first seen), expect the operator's call for the purchase of new vessels (TED, main CPV a vehicle class at 8 digits, supplies only) within 36 months of that day. Window closes 2022-12-31.",
+   "saw": {
+    "date": "2017-01-01",
+    "identifier": "Q3266836-Q10542211-40",
+    "organisation": "KBV",
+    "url": "https://sv.wikipedia.org/w/index.php?title=KBV_282&oldid=30019861",
+    "what": "KBV 282 (ship), in service since 1980, operator KBV. Reaches age 40 on 2020-01-01."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Jadrolinija",
+    "date": "2021-04-12",
+    "days_after_signal": 1562,
+    "in_viran_dataset": false,
+    "notice": "tedapi:177849-2021",
+    "tender": "Croatia-Rijeka: Ships and similar vessels for the transport of persons or goods",
+    "url": "https://ted.europa.eu/en/notice/-/detail/177849-2021"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If vessels of a public operator reach age 40 (or are already older, up to 60, when first seen), expect the operator's call for the purchase of new vessels (TED, main CPV a vehicle class at 8 digits, supplies only) within 36 months of that day. Window closes 2021-12-31.",
+   "saw": {
+    "date": "2017-01-01",
+    "identifier": "Q652564-Q3715788-40",
+    "organisation": "Jadranska Linijska Plovidba",
+    "url": "https://hr.wikipedia.org/w/index.php?title=M/T_Dubrovnik&oldid=4569005",
+    "what": "Q3715788 (ferry), in service since 1979, operator Jadranska Linijska Plovidba. Reaches age 40 on 2019-01-01."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Jadrolinija",
+    "date": "2021-04-12",
+    "days_after_signal": 101,
+    "in_viran_dataset": false,
+    "notice": "tedapi:177849-2021",
+    "tender": "Croatia-Rijeka: Ships and similar vessels for the transport of persons or goods",
+    "url": "https://ted.europa.eu/en/notice/-/detail/177849-2021"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If vessels of a public operator reach age 40 (or are already older, up to 60, when first seen), expect the operator's call for the purchase of new vessels (TED, main CPV a vehicle class at 8 digits, supplies only) within 36 months of that day. Window closes 2024-01-01.",
+   "saw": {
+    "date": "2021-01-01",
+    "identifier": "Q652564-Q83645466-40",
+    "organisation": "Jadranska Linijska Plovidba",
+    "url": "https://hr.wikipedia.org/w/index.php?title=M/B_Postira&oldid=5547384",
+    "what": "Postira (ship), in service since 1963, operator Jadranska Linijska Plovidba. Reaches age 40 on 2003-01-01."
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 6,
+  "ci95": [
+   0.1255,
+   0.4647
+  ],
+  "of": 23,
+  "rate": 0.2609
+ },
+ "id": "w4-asset-age-vessels-n40",
+ "idea": "A public operator's vessels turn 40 years old (or are already older when we first see them): expect its purchase tender for new ones.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 1,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 1,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 1,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 3,
+    "to": null
+   }
+  ],
+  "median": 781.0,
+  "n": 6,
+  "p10": 214.5,
+  "p25": 339.5,
+  "p75": 1468.5,
+  "p90": 1665.5,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 3,
+   "rate": 0.3333,
+   "with_matching_tender": 1
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 320,
+  "signals_with_any_linked_tender": 10,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 39,
+  "by_key_words": 6,
+  "by_name_inside_name": 11,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "Deutscher Marinebund e.V.",
+     "Deutsches Schifffahrtsmuseum/Leibnitz-Institut für Marine Geschichte",
+     "Stiftung Deutsches Marinemuseum"
+    ],
+    "org": "Marine"
+   },
+   {
+    "matched": [
+     "European Commission, Directorate-General for Communication (COMM), Representation in Croatia, COMM.DGA1.C.ZA - Zagreb"
+    ],
+    "org": "HRM"
+   },
+   {
+    "matched": [
+     "FRANCE ENERGIES MARINES"
+    ],
+    "org": "Marine royale"
+   },
+   {
+    "matched": [
+     "Gode Wind 1 Offshore Wind Farm GmbH & Co. oHG",
+     "Gode Wind 2 Offshore Wind Farm P/S GmbH & Co. oHG",
+     "Offshore Qualific AS"
+    ],
+    "org": "DOF Group"
+   },
+   {
+    "matched": [
+     "Estonia Spa Hotels AS",
+     "European Commission, Directorate-General for Communication (COMM), Representation in Estonia, COMM.DGA1.C.TA – Tallinn",
+     "osaühing Rail Baltic Estonia"
+    ],
+    "org": "Merevägi"
+   },
+   {
+    "matched": [
+     "C.U.C. tra i Comuni di Lago – Aiello Calabro - Serra d’Aiello – Grimaldi - San Pietro in Amantea",
+     "Centrale Unica di Committenza di Lago, Aiello Calabro, Serra d’Aiello, Grimaldi e San Pietro In Amantea per conto del Comune di San Pietro in Amantea (CS).",
+     "Centrale Unica di Committenza Lago, Aiello Calabro, Serra d’Aiello, Grimaldi, San Pietro in Amantea."
+    ],
+    "org": "Grimaldi Group"
+   },
+   {
+    "matched": [
+     "C.U.C. tra i Comuni di Lago – Aiello Calabro - Serra d’Aiello – Grimaldi - San Pietro in Amantea",
+     "Centrale Unica di Committenza di Lago, Aiello Calabro, Serra d’Aiello, Grimaldi e San Pietro In Amantea per conto del Comune di San Pietro in Amantea (CS).",
+     "Centrale Unica di Committenza Lago, Aiello Calabro, Serra d’Aiello, Grimaldi, San Pietro in Amantea."
+    ],
+    "org": "Grimaldi Group"
+   },
+   {
+    "matched": [
+     "C.U.C. tra i Comuni di Lago – Aiello Calabro - Serra d’Aiello – Grimaldi - San Pietro in Amantea",
+     "Centrale Unica di Committenza di Lago, Aiello Calabro, Serra d’Aiello, Grimaldi e San Pietro In Amantea per conto del Comune di San Pietro in Amantea (CS).",
+     "Centrale Unica di Committenza Lago, Aiello Calabro, Serra d’Aiello, Grimaldi, San Pietro in Amantea."
+    ],
+    "org": "Grimaldi Group"
+   }
+  ],
+  "not_found_examples": [
+   "ΧΕΛΛΕΝΙΚ ΣΗΓΟΥΕΪΣ ΜΟΝΟΠΡΟΣΩΠΗ ΑΝΩΝΥΜΗ ΝΑΥΤΙΛΙΑΚΗ ΕΤΑΙΡΕΙΑ",
+   "BornholmerFærgen",
+   "AG EMS",
+   "Reederei Warrings",
+   "Eckerö Line",
+   "Neue Pellwormer Dampfschiffahrtsgesellschaft",
+   "Costa Asia",
+   "Sjøforsvaret",
+   "Ελληνικό Πολεμικό Ναυτικό",
+   "A-ROSA Flussschiff GmbH",
+   "Adler Schiffe",
+   "BW Gas",
+   "Det danske søværn",
+   "Sea France",
+   "DFDS Seaways"
+  ],
+  "not_found_in_corpus": 137,
+  "organisations": 193,
+  "resolved": 56
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 1,
+   "hit_ci": [
+    0.0456,
+    0.6994
+   ],
+   "hit_rate": 0.25,
+   "lift_random_days": {
+    "hi": 6.64,
+    "lift": 1.0,
+    "lo": 0.15
+   },
+   "median_lead_days": 101.0,
+   "predictions": 4
+  },
+  "before": {
+   "came_true": 5,
+   "hit_ci": [
+    0.1181,
+    0.4879
+   ],
+   "hit_rate": 0.2632,
+   "lift_random_days": {
+    "hi": 2.3,
+    "lift": 0.88,
+    "lo": 0.34
+   },
+   "median_lead_days": 1188.0,
+   "predictions": 19
+  },
+  "cut_date": "2017-01-01",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If vessels of a public operator reach age 40 (or are already older, up to 60, when first seen), expect the operator's call for the purchase of new vessels (TED, main CPV a vehicle class at 8 digits, supplies only) within 36 months of that day.",
+ "signal_file": "lab/signals/w4-asset-age-vessels-n40.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2004-02-29",
+  "in_file": 334,
+  "last": "2025-01-31",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Every vessels (ferries, patrol, research, rescue and work boats) item in Wikidata with an operator or owner in a European country that publishes on TED, a year (service entry P729, else inception P571) and a Wikipedia article whose dated revision shows that year; one event per operator and cohort (assets reaching age 40 in the same year; assets already older when first seen form one 'overdue' cohort). Left out and counted: older than 60 years when first seen (heritage): 70; no dated Wikipedia revision showing the year: 1495; country not on TED 2017-2026 (UK, CH, former states): 269; retired or left the operator before the signal date: 20. Private operators are included; the bench scores only those it can resolve to a tender buyer.",
+  "scoreable": 23,
+  "usable": 334
+ },
+ "source": {
+  "how_dated": "the Wikipedia revision current on 2017-01-01 (date 2017-01-01, basis archive_capture: the page was public before that day) or, for younger articles, the first revision that shows the year (its timestamp). The Wikidata statements themselves were read on 2026-11-28.",
+  "name": "Wikidata (asset, operator, year of service entry or inception) dated by the Wikipedia revision of the asset's article that already showed that year",
+  "url": "https://query.wikidata.org/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "3451",
+   "34520000",
+   "34521"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": "railsea-class: new-vehicle (ship|boat)"
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Fleet age: vessels reach age 40 at a public operator (Wikidata + dated Wikipedia revision)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.057,
+     0.3149
+    ],
+    "hit_rate": 0.1429,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.32,
+     "lift": 0.76,
+     "lo": 0.25
+    },
+    "lift_random_days": {
+     "hi": 3.04,
+     "lift": 0.94,
+     "lo": 0.29
+    },
+    "median_lead_days": 758.0,
+    "org_level": {
+     "matched_org_rate": 0.1929,
+     "n": 28,
+     "random_day_rate": 0.1539,
+     "signal_rate": 0.1429
+    },
+    "predictions": 28,
+    "share_of_tenders_caught": 0.0455,
+    "tenders_caught": 5,
+    "tenders_in_scope": 110,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.115,
+     0.4343
+    ],
+    "hit_rate": 0.24,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.87,
+     "lift": 0.78,
+     "lo": 0.33
+    },
+    "lift_random_days": {
+     "hi": 2.47,
+     "lift": 0.97,
+     "lo": 0.38
+    },
+    "median_lead_days": 781.0,
+    "org_level": {
+     "matched_org_rate": 0.312,
+     "n": 25,
+     "random_day_rate": 0.2472,
+     "signal_rate": 0.24
+    },
+    "predictions": 25,
+    "share_of_tenders_caught": 0.1091,
+    "tenders_caught": 12,
+    "tenders_in_scope": 110,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.1428,
+     0.4758
+    ],
+    "hit_rate": 0.28,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.0,
+     "lift": 0.88,
+     "lo": 0.39
+    },
+    "lift_random_days": {
+     "hi": 2.33,
+     "lift": 0.99,
+     "lo": 0.42
+    },
+    "median_lead_days": 1188.0,
+    "org_level": {
+     "matched_org_rate": 0.32,
+     "n": 25,
+     "random_day_rate": 0.2823,
+     "signal_rate": 0.28
+    },
+    "predictions": 25,
+    "share_of_tenders_caught": 0.1545,
+    "tenders_caught": 17,
+    "tenders_in_scope": 110,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.1255,
+     0.4647
+    ],
+    "hit_rate": 0.2609,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.52,
+     "lift": 0.67,
+     "lo": 0.3
+    },
+    "lift_random_days": {
+     "hi": 2.19,
+     "lift": 0.89,
+     "lo": 0.37
+    },
+    "median_lead_days": 781.0,
+    "org_level": {
+     "matched_org_rate": 0.4,
+     "n": 23,
+     "random_day_rate": 0.294,
+     "signal_rate": 0.2609
+    },
+    "predictions": 23,
+    "share_of_tenders_caught": 0.1727,
+    "tenders_caught": 19,
+    "tenders_in_scope": 110,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.156,
+     0.5087
+    ],
+    "hit_rate": 0.3043,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.51,
+     "lift": 0.71,
+     "lo": 0.34
+    },
+    "lift_random_days": {
+     "hi": 3.8,
+     "lift": 1.2,
+     "lo": 0.38
+    },
+    "median_lead_days": 1188.0,
+    "org_level": {
+     "matched_org_rate": 0.4348,
+     "n": 13,
+     "random_day_rate": 0.25,
+     "signal_rate": 0.3077
+    },
+    "predictions": 23,
+    "share_of_tenders_caught": 0.2818,
+    "tenders_caught": 31,
+    "tenders_in_scope": 110,
+    "value": 1460,
+    "window_days": [
+     0,
+     1460
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.1973,
+     0.5705
+    ],
+    "hit_rate": 0.3636,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.33,
+     "lift": 0.69,
+     "lo": 0.36
+    },
+    "lift_random_days": null,
+    "median_lead_days": 1307.0,
+    "org_level": {
+     "matched_org_rate": 0.5364,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 22,
+    "share_of_tenders_caught": 0.3727,
+    "tenders_caught": 41,
+    "tenders_in_scope": 110,
+    "value": 1825,
+    "window_days": [
+     0,
+     1825
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.1982,
+     0.6425
+    ],
+    "hit_rate": 0.4,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.23,
+     "lift": 0.62,
+     "lo": 0.31
+    },
+    "lift_random_days": null,
+    "median_lead_days": 1494.0,
+    "org_level": {
+     "matched_org_rate": 0.6667,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 15,
+    "share_of_tenders_caught": 0.4273,
+    "tenders_caught": 47,
+    "tenders_in_scope": 110,
+    "value": 2738,
+    "window_days": [
+     0,
+     2738
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.115,
+     0.4343
+    ],
+    "hit_rate": 0.24,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.87,
+     "lift": 0.78,
+     "lo": 0.33
+    },
+    "lift_random_days": {
+     "hi": 2.47,
+     "lift": 0.97,
+     "lo": 0.38
+    },
+    "median_lead_days": 781.0,
+    "org_level": {
+     "matched_org_rate": 0.312,
+     "n": 25,
+     "random_day_rate": 0.2472,
+     "signal_rate": 0.24
+    },
+    "predictions": 25,
+    "share_of_tenders_caught": 0.1091,
+    "tenders_caught": 12,
+    "tenders_in_scope": 110,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.1255,
+     0.4647
+    ],
+    "hit_rate": 0.2609,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.52,
+     "lift": 0.67,
+     "lo": 0.3
+    },
+    "lift_random_days": {
+     "hi": 2.19,
+     "lift": 0.89,
+     "lo": 0.37
+    },
+    "median_lead_days": 781.0,
+    "org_level": {
+     "matched_org_rate": 0.4,
+     "n": 23,
+     "random_day_rate": 0.294,
+     "signal_rate": 0.2609
+    },
+    "predictions": 23,
+    "share_of_tenders_caught": 0.1727,
+    "tenders_caught": 19,
+    "tenders_in_scope": 110,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.1973,
+     0.5705
+    ],
+    "hit_rate": 0.3636,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.33,
+     "lift": 0.69,
+     "lo": 0.36
+    },
+    "lift_random_days": null,
+    "median_lead_days": 1307.0,
+    "org_level": {
+     "matched_org_rate": 0.5364,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 22,
+    "share_of_tenders_caught": 0.3727,
+    "tenders_caught": 41,
+    "tenders_in_scope": 110,
+    "value": 1825,
+    "window_days": [
+     0,
+     1825
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long after the age is reached we wait"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (23 scoreable signals (need 30))",
+  "fails: beats the same organisations on random days (lift 0.89 (95% interval 0.37 to 2.19) over a baseline of 29%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 0.67 (95% interval 0.30 to 1.52) over a baseline of 40%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2017-01-01: before 26% (5 of 19), after 25% (1 of 4); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  1095
+ ]
+}

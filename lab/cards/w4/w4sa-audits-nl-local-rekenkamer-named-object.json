@@ -1,0 +1,722 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.6667,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 39.24,
+   "lift": 3.57,
+   "lo": 0.33
+  },
+  "lift_vs_random_days": {
+   "hi": 7.29,
+   "lift": 1.67,
+   "lo": 0.38
+  },
+  "matched_orgs_same_days": 0.04,
+  "matched_orgs_used": 45,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.3333,
+  "same_orgs_window_before": 0.0,
+  "signals_compared": 3
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "5 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "40%, 95% interval 12% to 77% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.67 (95% interval 0.38 to 7.29) over a baseline of 33%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 3.57 (95% interval 0.33 to 39.24) over a baseline of 4.0%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 253.5 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-04-05: before 33% (1 of 3), after 50% (1 of 2); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 60582,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 3,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 2
+  },
+  "missed": 633,
+  "period": [
+   "2021-10-21",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "NLD"
+   ]
+  },
+  "share_caught": 0.0047,
+  "tenders_in_scope": 636
+ },
+ "demand": "replacement",
+ "example_signals_without_tender": [
+  {
+   "date": "2023-04-05",
+   "happened": "no matching tender in the corpus by 2025-04-04",
+   "identifier": "NLL-KAPELLE",
+   "organisation": "Gemeente Kapelle",
+   "url": "https://www.rekenkamers.nl/rapport/evaluatie-aanbesteding-sportcentrum/",
+   "what": "Sports centre Kapelle (evaluation of its tender) | Evaluatie aanbesteding sportcentrum"
+  },
+  {
+   "date": "2024-08-26",
+   "happened": "no matching tender in the corpus by 2026-08-26",
+   "identifier": "NLL-DENBOSCH",
+   "organisation": "Gemeente 's-Hertogenbosch",
+   "url": "https://www.rekenkamers.nl/rapport/theater-aan-de-parade-lessen-voor-de-buhne/",
+   "what": "New Theater aan de Parade | Theater aan de Parade – Lessen voor de bühne?"
+  },
+  {
+   "date": "2022-12-20",
+   "happened": "no matching tender in the corpus by 2024-12-19",
+   "identifier": "NLL-SON",
+   "organisation": "Gemeente Son en Breugel",
+   "url": "https://www.rekenkamers.nl/rapport/het-centrum-maatschappelijke-deelname-ontrafeld/",
+   "what": "Centrum Maatschappelijke Deelname (social centre) | Het Centrum Maatschappelijke Deelname ontrafeld?"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:827410-2026",
+   "tender": "Onderhoud E&W-installaties gemeentelijk vastgoed, gemeente Valkenswaard",
+   "url": "https://ted.europa.eu/en/notice/-/detail/827410-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "ted:824339-2026",
+   "tender": "EOA Inhuur van uitzendkrachten t/m schaal 8",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824339-2026"
+  },
+  {
+   "date": "2026-11-20",
+   "notice": "ted:810303-2026",
+   "tender": "Tijdelijke huisvesting",
+   "url": "https://ted.europa.eu/en/notice/-/detail/810303-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Gemeente Coevorden",
+    "date": "2022-10-31",
+    "days_after_signal": 375,
+    "in_viran_dataset": false,
+    "notice": "ted:603282-2022",
+    "tender": "Architecten dienstverlening en Installatieadvies",
+    "url": "https://ted.europa.eu/en/notice/-/detail/603282-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Dutch local audit office (rekenkamer of a municipality or province) publishes a report about a named building or facility of its municipality that is to be built, replaced or renovated, that municipality publishes a tender naming the same object within 730 days. Window closes 2023-10-21.",
+   "saw": {
+    "date": "2021-10-21",
+    "identifier": "NLL-COEVORDEN",
+    "organisation": "Gemeente Coevorden",
+    "url": "https://www.rekenkamers.nl/rapport/rekenkamerbrief-nieuwbouw-renovatie-van-scholengemeenschap-de-nieuwe-veste-te-coevorden-en-grote-projecten/",
+    "what": "New build or renovation of the secondary school De Nieuwe Veste | Rekenkamerbrief nieuwbouw/renovatie van scholengemeenschap De Nieuwe Veste te Coevorden en grote projecten"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Gemeente Oldambt",
+    "date": "2024-02-07",
+    "days_after_signal": 132,
+    "in_viran_dataset": false,
+    "notice": "ted:81237-2024",
+    "tender": "Europees niet-openbare aanbesteding - Bouw gemeentehuis Oldambt inclusief installaties",
+    "url": "https://ted.europa.eu/en/notice/-/detail/81237-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Dutch local audit office (rekenkamer of a municipality or province) publishes a report about a named building or facility of its municipality that is to be built, replaced or renovated, that municipality publishes a tender naming the same object within 730 days. Window closes 2025-09-27.",
+   "saw": {
+    "date": "2023-09-28",
+    "identifier": "NLL-OLDAMBT",
+    "organisation": "Gemeente Oldambt",
+    "url": "https://www.rekenkamers.nl/rapport/rapport-nieuwbouw-gemeentehuis-oldambt/",
+    "what": "New town hall Oldambt (Poort van Winschoten) | Rapport nieuwbouw gemeentehuis Oldambt"
+   }
+  }
+ ],
+ "family": "audit-office",
+ "hit_rate": {
+  "came_true": 2,
+  "ci95": [
+   0.1176,
+   0.7693
+  ],
+  "of": 5,
+  "rate": 0.4
+ },
+ "id": "w4sa-audits-nl-local-rekenkamer-named-object",
+ "idea": "Dutch municipalities and provinces each have an audit office (rekenkamer). When it reports on a named building project, the municipality should tender that building.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 1,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 1,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 253.5,
+  "n": 2,
+  "p10": 156.3,
+  "p25": 192.8,
+  "p75": 314.2,
+  "p90": 350.7,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 3,
+   "rate": 0.0,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 2,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 9,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 9,
+  "resolved": 9
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 1,
+   "hit_ci": [
+    0.0945,
+    0.9055
+   ],
+   "hit_rate": 0.5,
+   "lift_random_days": {
+    "hi": 4.95,
+    "lift": 1.0,
+    "lo": 0.2
+   },
+   "median_lead_days": 132.0,
+   "predictions": 2
+  },
+  "before": {
+   "came_true": 1,
+   "hit_ci": [
+    0.0615,
+    0.7923
+   ],
+   "hit_rate": 0.3333,
+   "lift_random_days": {
+    "hi": 37.67,
+    "lift": 3.0,
+    "lo": 0.24
+   },
+   "median_lead_days": 375.0,
+   "predictions": 3
+  },
+  "cut_date": "2023-04-05",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Dutch local audit office (rekenkamer of a municipality or province) publishes a report about a named building or facility of its municipality that is to be built, replaced or renovated, that municipality publishes a tender naming the same object within 730 days.",
+ "signal_file": "lab/signals/w4sa-audits-nl-local-rekenkamer-named-object.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-10-21",
+  "in_file": 9,
+  "last": "2025-06-26",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "All 1,442 report titles 2021-2026 were classified. 9 name a specific building or facility (the events). 97 are about an asset class or project control without a named object (municipal property, school housing, bridges and sewers upkeep, IT security, \"grip on large projects\"). 1336 name nothing to buy (social care, youth care, participation, finance, housing policy). Limit: audit offices upload to the library themselves, so it is not every local report in the country; classification is by title.",
+  "scoreable": 5,
+  "usable": 9
+ },
+ "source": {
+  "how_dated": "\"Datum van publicatie\" given for the report in the library",
+  "name": "Library of the association of Dutch audit offices (rekenkamers.nl): all 1,442 local audit reports with a publication date from 2021-01-01 to 2026-11-26 (2,776 in the library in all), read through the site's public interface",
+  "url": "https://www.rekenkamers.nl/rapporten/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition",
+   "planning",
+   "consultation"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Netherlands: local audit office report about a named municipal building to be built, replaced or renovated",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0199,
+     0.435
+    ],
+    "hit_rate": 0.1111,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 65.16,
+     "lift": 3.0,
+     "lo": 0.14
+    },
+    "lift_random_days": {
+     "hi": 12.63,
+     "lift": 1.31,
+     "lo": 0.14
+    },
+    "median_lead_days": 132.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 9,
+     "random_day_rate": 0.0719,
+     "signal_rate": 0.1111
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.0031,
+    "tenders_caught": 2,
+    "tenders_in_scope": 636,
+    "value": 182,
+    "window_days": [
+     1,
+     182
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0199,
+     0.435
+    ],
+    "hit_rate": 0.1111,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 65.16,
+     "lift": 3.0,
+     "lo": 0.14
+    },
+    "lift_random_days": {
+     "hi": 8.37,
+     "lift": 1.02,
+     "lo": 0.13
+    },
+    "median_lead_days": 132.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 9,
+     "random_day_rate": 0.1073,
+     "signal_rate": 0.1111
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.0031,
+    "tenders_caught": 2,
+    "tenders_in_scope": 636,
+    "value": 365,
+    "window_days": [
+     1,
+     365
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0822,
+     0.6411
+    ],
+    "hit_rate": 0.2857,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 41.91,
+     "lift": 3.57,
+     "lo": 0.3
+    },
+    "lift_random_days": {
+     "hi": 9.21,
+     "lift": 1.61,
+     "lo": 0.28
+    },
+    "median_lead_days": 253.5,
+    "org_level": {
+     "matched_org_rate": 0.0286,
+     "n": 7,
+     "random_day_rate": 0.1507,
+     "signal_rate": 0.2857
+    },
+    "predictions": 7,
+    "share_of_tenders_caught": 0.0047,
+    "tenders_caught": 3,
+    "tenders_in_scope": 636,
+    "value": 548,
+    "window_days": [
+     1,
+     548
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.1176,
+     0.7693
+    ],
+    "hit_rate": 0.4,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 39.24,
+     "lift": 3.57,
+     "lo": 0.33
+    },
+    "lift_random_days": {
+     "hi": 7.29,
+     "lift": 1.67,
+     "lo": 0.38
+    },
+    "median_lead_days": 253.5,
+    "org_level": {
+     "matched_org_rate": 0.04,
+     "n": 3,
+     "random_day_rate": 0.3333,
+     "signal_rate": 0.6667
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.0047,
+    "tenders_caught": 3,
+    "tenders_in_scope": 636,
+    "value": 730,
+    "window_days": [
+     1,
+     730
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.15,
+     0.85
+    ],
+    "hit_rate": 0.5,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 37.17,
+     "lift": 3.57,
+     "lo": 0.34
+    },
+    "lift_random_days": null,
+    "median_lead_days": 253.5,
+    "org_level": {
+     "matched_org_rate": 0.05,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.0047,
+    "tenders_caught": 3,
+    "tenders_in_scope": 636,
+    "value": 912,
+    "window_days": [
+     1,
+     912
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.15,
+     0.85
+    ],
+    "hit_rate": 0.5,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 37.17,
+     "lift": 3.57,
+     "lo": 0.34
+    },
+    "lift_random_days": null,
+    "median_lead_days": 253.5,
+    "org_level": {
+     "matched_org_rate": 0.05,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.0047,
+    "tenders_caught": 3,
+    "tenders_in_scope": 636,
+    "value": 1095,
+    "window_days": [
+     1,
+     1095
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.2065,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 37.67,
+     "lift": 3.0,
+     "lo": 0.24
+    },
+    "lift_random_days": null,
+    "median_lead_days": 375.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 1,
+    "share_of_tenders_caught": 0.0047,
+    "tenders_caught": 3,
+    "tenders_in_scope": 636,
+    "value": 1642,
+    "window_days": [
+     1,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0199,
+     0.435
+    ],
+    "hit_rate": 0.1111,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 65.16,
+     "lift": 3.0,
+     "lo": 0.14
+    },
+    "lift_random_days": {
+     "hi": 8.37,
+     "lift": 1.02,
+     "lo": 0.13
+    },
+    "median_lead_days": 132.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 9,
+     "random_day_rate": 0.1073,
+     "signal_rate": 0.1111
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.0031,
+    "tenders_caught": 2,
+    "tenders_in_scope": 636,
+    "value": 365,
+    "window_days": [
+     1,
+     365
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.1176,
+     0.7693
+    ],
+    "hit_rate": 0.4,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 39.24,
+     "lift": 3.57,
+     "lo": 0.33
+    },
+    "lift_random_days": {
+     "hi": 7.29,
+     "lift": 1.67,
+     "lo": 0.38
+    },
+    "median_lead_days": 253.5,
+    "org_level": {
+     "matched_org_rate": 0.04,
+     "n": 3,
+     "random_day_rate": 0.3333,
+     "signal_rate": 0.6667
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.0047,
+    "tenders_caught": 3,
+    "tenders_in_scope": 636,
+    "value": 730,
+    "window_days": [
+     1,
+     730
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.15,
+     0.85
+    ],
+    "hit_rate": 0.5,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 37.17,
+     "lift": 3.57,
+     "lo": 0.34
+    },
+    "lift_random_days": null,
+    "median_lead_days": 253.5,
+    "org_level": {
+     "matched_org_rate": 0.05,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.0047,
+    "tenders_caught": 3,
+    "tenders_in_scope": 636,
+    "value": 1095,
+    "window_days": [
+     1,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (5 scoreable signals (need 30))",
+  "fails: beats the same organisations on random days (lift 1.67 (95% interval 0.38 to 7.29) over a baseline of 33%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 3.57 (95% interval 0.33 to 39.24) over a baseline of 4.0%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2023-04-05: before 33% (1 of 3), after 50% (1 of 2); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  1,
+  730
+ ]
+}

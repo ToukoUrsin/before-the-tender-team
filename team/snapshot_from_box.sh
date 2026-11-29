@@ -14,8 +14,11 @@ cp "$SRC"/deck/{NOTES.md,QA.md,deck.pdf} "$DST/deck/"
 r "$SRC/film/assets/fonts/" "$DST/film/assets/fonts/"
 # the lab: code, signal files, cards, notes. Not the tender index (lab/corpus, lab/corpus_extra: release download), not scratch.
 # signals/team and signals/tested belong to this repo, so --delete must not touch them.
-r --exclude='corpus' --exclude='corpus_extra' --exclude='tmp' --exclude='shots' --exclude='shotwork' --exclude='__pycache__' --exclude='BENCH_READY' \
-  --filter='P signals/team/' --filter='P signals/tested/' --filter='P signals/candidates/' --filter='P candidates/' --filter='P cards/' --filter='P tmp/' "$SRC/lab/" "$DST/lab/"
+# lab/signals is a symlink on the box (the data lives on the bulk disk), so it is copied in its own step below.
+r --exclude='corpus' --exclude='corpus_extra' --exclude='/signals' --exclude='tmp' --exclude='shots' --exclude='shotwork' --exclude='__pycache__' --exclude='BENCH_READY' \
+  --filter='P signals/' --filter='P candidates/' --filter='P cards/' --filter='P tmp/' "$SRC/lab/" "$DST/lab/"
+# signals/w4 (the fourth wave, 19 GB of raw extracts) is too big for git and stays on the box.
+r --exclude='__pycache__' --exclude='/w4' --filter='P team/' --filter='P tested/' --filter='P candidates/' "$SRC/lab/signals/" "$DST/lab/signals/"
 mkdir -p "$DST/lab/tmp" "$DST/lab/signals/team"
 # team copy: drop the notes about the box and other projects from the brief; organisations only, so no e-mail addresses in the text files
 sed -i '/^## What we already have that fits/,$d' "$DST/BRIEF.md"

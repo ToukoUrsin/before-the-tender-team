@@ -1,0 +1,802 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.3333,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 406.94,
+   "lift": 25.0,
+   "lo": 1.54
+  },
+  "lift_vs_random_days": {
+   "hi": 4.15,
+   "lift": 1.84,
+   "lo": 0.81
+  },
+  "matched_orgs_same_days": 0.0,
+  "matched_orgs_used": 4,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.1752,
+  "same_orgs_window_before": 0.3611,
+  "signals_compared": 36
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "36 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "33%, 95% interval 20% to 50% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.84 (95% interval 0.81 to 4.15) over a baseline of 18%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 25.00 (95% interval 1.54 to 406.94) over a baseline of 0%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 235.5 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-06-30: before 35% (7 of 20), after 31% (5 of 16)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 703,
+  "extra": {
+   "added": 703,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4us-de-state-bid-portal-districts.jsonl",
+   "from": "2017-10-17",
+   "tenders": 703,
+   "to": "2026-11-12"
+  },
+  "from": "2017-10-17",
+  "notices": 4720359,
+  "to": "2026-11-12"
+ },
+ "coverage": {
+  "caught": 23,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 640,
+  "period": [
+   "2020-06-30",
+   "2026-11-12"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "USA"
+   ]
+  },
+  "share_caught": 0.0347,
+  "tenders_in_scope": 663
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2020-06-30",
+   "happened": "no matching tender in the corpus by 2021-12-29",
+   "identifier": "FY2021|CSD|COUNTY COMMUNITY",
+   "organisation": "Capital School District",
+   "url": "https://legis.delaware.gov/SessionLaws/Chapter/GetPdfDocument?fileAttachmentId=353525",
+   "what": "Delaware Bond and Capital Improvements Act for fiscal year 2021, school project line: Capital, Construct Kent County Community School Classrooms, 2,864,200 dollars."
+  },
+  {
+   "date": "2021-07-01",
+   "happened": "no matching tender in the corpus by 2022-12-30",
+   "identifier": "FY2022|BSD|BUSH",
+   "organisation": "Brandywine School District",
+   "url": "https://legis.delaware.gov/json/BillDetail/GetPdfDocument?fileAttachmentId=401994",
+   "what": "Delaware Bond and Capital Improvements Act for fiscal year 2022, school project line: Brandywine, Bush School, 25,000,000 dollars."
+  },
+  {
+   "date": "2024-07-01",
+   "happened": "no matching tender in the corpus by 2025-12-30",
+   "identifier": "FY2025|RCCD|JOHNSON",
+   "organisation": "Red Clay Consolidated School District",
+   "url": "https://legis.delaware.gov/json/BillDetail/GetPdfDocument?fileAttachmentId=644284",
+   "what": "Delaware Bond and Capital Improvements Act for fiscal year 2025, school project line: Red Clay, Johnson ES Renovations, 309,447 dollars."
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-12",
+   "notice": "de-bid:9399",
+   "tender": "[DE-BID] Indoor Access Point Purchase & Installation",
+   "url": "https://mmp.delaware.gov/Bids/Details/9399"
+  },
+  {
+   "date": "2026-11-12",
+   "notice": "de-bid:9400",
+   "tender": "[DE-BID] Outdoor Access Point Purchase & Installation",
+   "url": "https://mmp.delaware.gov/Bids/Details/9400"
+  },
+  {
+   "date": "2026-11-12",
+   "notice": "de-bid:9401",
+   "tender": "[DE-BID] UPS Purchase",
+   "url": "https://mmp.delaware.gov/Bids/Details/9401"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Christina School District",
+    "date": "2021-03-23",
+    "days_after_signal": 266,
+    "in_viran_dataset": false,
+    "notice": "de-contract:5128",
+    "tender": "[DE-CONTRACT] May B Leasure Elementary School - Roof Replacement",
+    "url": "https://mmp.delaware.gov/Contracts/Details/5128"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Delaware school is named for the first time in the school project lines of the yearly Bond and Capital Improvements Act, expect a bid from that school district naming the school on the state bid portal within 547 days. Window closes 2021-12-29.",
+   "saw": {
+    "date": "2020-06-30",
+    "identifier": "FY2021|CHR|LEASURE",
+    "organisation": "Christina School District",
+    "url": "https://legis.delaware.gov/SessionLaws/Chapter/GetPdfDocument?fileAttachmentId=353525",
+    "what": "Delaware Bond and Capital Improvements Act for fiscal year 2021, school project line: Christina, Leasure ES HVAC Renovation, 2,264,600 dollars."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Smyrna School District",
+    "date": "2020-09-24",
+    "days_after_signal": 86,
+    "in_viran_dataset": false,
+    "notice": "de-contract:6511",
+    "tender": "[DE-CONTRACT] Architectural / Engineering Services – North Smyrna Elementary School",
+    "url": "https://mmp.delaware.gov/Contracts/Details/6511"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Delaware school is named for the first time in the school project lines of the yearly Bond and Capital Improvements Act, expect a bid from that school district naming the school on the state bid portal within 547 days. Window closes 2021-12-29.",
+   "saw": {
+    "date": "2020-06-30",
+    "identifier": "FY2021|SSD|NORTH SMYRNA",
+    "organisation": "Smyrna School District",
+    "url": "https://legis.delaware.gov/SessionLaws/Chapter/GetPdfDocument?fileAttachmentId=353525",
+    "what": "Delaware Bond and Capital Improvements Act for fiscal year 2021, school project line: Smyrna, North Smyrna ES Roof & Mechanical Renovation, 2,234,100 dollars."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Appoquinimink School District",
+    "date": "2023-01-09",
+    "days_after_signal": 193,
+    "in_viran_dataset": false,
+    "notice": "de-contract:6247",
+    "tender": "[DE-CONTRACT] New Louis L. Redding Middle School MEP Equipment Pre-Purchase",
+    "url": "https://mmp.delaware.gov/Contracts/Details/6247"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Delaware school is named for the first time in the school project lines of the yearly Bond and Capital Improvements Act, expect a bid from that school district naming the school on the state bid portal within 547 days. Window closes 2023-12-29.",
+   "saw": {
+    "date": "2022-06-30",
+    "identifier": "FY2023|ASD|LOUIS REDDING",
+    "organisation": "Appoquinimink School District",
+    "url": "https://legis.delaware.gov/SessionLaws/Chapter/GetPdfDocument?fileAttachmentId=573032",
+    "what": "Delaware Bond and Capital Improvements Act for fiscal year 2023, school project line: Appoquinimink, Louis L. Redding Reconstruction/Addition, 12,636,800 dollars."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Christina School District",
+    "date": "2023-10-19",
+    "days_after_signal": 476,
+    "in_viran_dataset": false,
+    "notice": "de-contract:6611",
+    "tender": "[DE-CONTRACT] Brennen School Purple Pod Renovations",
+    "url": "https://mmp.delaware.gov/Contracts/Details/6611"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Delaware school is named for the first time in the school project lines of the yearly Bond and Capital Improvements Act, expect a bid from that school district naming the school on the state bid portal within 547 days. Window closes 2023-12-29.",
+   "saw": {
+    "date": "2022-06-30",
+    "identifier": "FY2023|CHR|BRENNEN",
+    "organisation": "Christina School District",
+    "url": "https://legis.delaware.gov/SessionLaws/Chapter/GetPdfDocument?fileAttachmentId=573032",
+    "what": "Delaware Bond and Capital Improvements Act for fiscal year 2023, school project line: Christina, Brennen Renovations, 3,476,800 dollars."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Red Clay Consolidated School District",
+    "date": "2025-02-03",
+    "days_after_signal": 217,
+    "in_viran_dataset": false,
+    "notice": "de-contract:7015",
+    "tender": "[DE-CONTRACT] Anna P. Mote Elementary School Pavement Rehabilitation",
+    "url": "https://mmp.delaware.gov/Contracts/Details/7015"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Delaware school is named for the first time in the school project lines of the yearly Bond and Capital Improvements Act, expect a bid from that school district naming the school on the state bid portal within 547 days. Window closes 2025-12-30.",
+   "saw": {
+    "date": "2024-07-01",
+    "identifier": "FY2025|RCCD|MOTE",
+    "organisation": "Red Clay Consolidated School District",
+    "url": "https://legis.delaware.gov/json/BillDetail/GetPdfDocument?fileAttachmentId=644284",
+    "what": "Delaware Bond and Capital Improvements Act for fiscal year 2025, school project line: Red Clay, Mote ES Renovations, 622,760 dollars."
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 12,
+  "ci95": [
+   0.2021,
+   0.4967
+  ],
+  "of": 36,
+  "rate": 0.3333
+ },
+ "id": "w4us-de-bond-bill-school-bid",
+ "idea": "Delaware pays 60 to 80 percent of school construction through the yearly Bond and Capital Improvements Act. Its project schedule lists each school project by district and school with the dollars for the year. School districts must advertise public works on the state bid portal. Third state for the same pattern as Massachusetts and Connecticut: a state funding list names the school, the local buyer then advertises.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 1,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 1,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 7,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 3,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 235.5,
+  "n": 12,
+  "p10": 96.7,
+  "p25": 197.5,
+  "p75": 318.5,
+  "p90": 532.7,
+  "share_30_days_or_more": 0.917,
+  "share_90_days_or_more": 0.833
+ },
+ "leakage": {
+  "hits_within_7_days": 1,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 36,
+   "rate": 0.3611,
+   "with_matching_tender": 13
+  },
+  "share_hits_within_7_days": 0.083,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 26,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 15,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 15,
+  "resolved": 15
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 5,
+   "hit_ci": [
+    0.1416,
+    0.556
+   ],
+   "hit_rate": 0.3125,
+   "lift_random_days": {
+    "hi": 4.78,
+    "lift": 1.52,
+    "lo": 0.48
+   },
+   "median_lead_days": 262.0,
+   "predictions": 16
+  },
+  "before": {
+   "came_true": 7,
+   "hit_ci": [
+    0.1812,
+    0.5671
+   ],
+   "hit_rate": 0.35,
+   "lift_random_days": {
+    "hi": 6.04,
+    "lift": 2.03,
+    "lo": 0.68
+   },
+   "median_lead_days": 199.0,
+   "predictions": 20
+  },
+  "cut_date": "2023-06-30",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Delaware school is named for the first time in the school project lines of the yearly Bond and Capital Improvements Act, expect a bid from that school district naming the school on the state bid portal within 547 days.",
+ "signal_file": "lab/signals/w4us-de-bond-bill-school-bid.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": 7,
+  "first": "2020-06-30",
+  "in_file": 45,
+  "last": "2025-07-01",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Every school project line (district, project, state and local share, dollars) in the education part of the capital project schedule of the seven acts for fiscal years 2020 to 2026: 128 lines. One event per school the first time it is named; fiscal year 2020 is used only to know what was already listed. Left out by fixed rules: lines that name no school (new schools described only by size, land purchases, market pressure money), and repeats of a school in later years or lines. 45 events.",
+  "scoreable": 36,
+  "usable": 45
+ },
+ "source": {
+  "date_late_by_days": 7,
+  "how_dated": "The signal carries the day the Governor approved the act (printed on the session law). The bill text with the same schedule is released about a week earlier, so the lead is understated if anything. For fiscal years 2022 and 2025 the bill text was read and 1 July, the first day of the fiscal year, is used; that is on or after the signing.",
+  "name": "Delaware General Assembly, Bond and Capital Improvements Acts for fiscal years 2020 to 2026, Section 1 Addendum (capital project schedule)",
+  "url": "https://legis.delaware.gov/Offices/ControllerGeneral/AppropriationBills"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": "DE-(CONTRACT|BID)\\]"
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Delaware: a school is named in the yearly bond act, then the district advertises work at that school on the state bid portal",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0123,
+     0.1483
+    ],
+    "hit_rate": 0.0444,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 101.31,
+     "lift": 5.0,
+     "lo": 0.25
+    },
+    "lift_random_days": {
+     "hi": 2.49,
+     "lift": 0.56,
+     "lo": 0.13
+    },
+    "median_lead_days": 43.5,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 45,
+     "random_day_rate": 0.0881,
+     "signal_rate": 0.0444
+    },
+    "predictions": 45,
+    "share_of_tenders_caught": 0.003,
+    "tenders_caught": 2,
+    "tenders_in_scope": 663,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.109,
+     0.3382
+    ],
+    "hit_rate": 0.2,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 316.96,
+     "lift": 19.0,
+     "lo": 1.14
+    },
+    "lift_random_days": {
+     "hi": 3.22,
+     "lift": 1.33,
+     "lo": 0.55
+    },
+    "median_lead_days": 217.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 45,
+     "random_day_rate": 0.1471,
+     "signal_rate": 0.2
+    },
+    "predictions": 45,
+    "share_of_tenders_caught": 0.0181,
+    "tenders_caught": 12,
+    "tenders_in_scope": 663,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.109,
+     0.3382
+    ],
+    "hit_rate": 0.2,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 316.96,
+     "lift": 19.0,
+     "lo": 1.14
+    },
+    "lift_random_days": {
+     "hi": 3.43,
+     "lift": 1.4,
+     "lo": 0.57
+    },
+    "median_lead_days": 217.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 45,
+     "random_day_rate": 0.1397,
+     "signal_rate": 0.2
+    },
+    "predictions": 45,
+    "share_of_tenders_caught": 0.0226,
+    "tenders_caught": 15,
+    "tenders_in_scope": 663,
+    "value": 456,
+    "window_days": [
+     0,
+     456
+    ]
+   },
+   {
+    "came_true": 12,
+    "hit_ci": [
+     0.2021,
+     0.4967
+    ],
+    "hit_rate": 0.3333,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 406.94,
+     "lift": 25.0,
+     "lo": 1.54
+    },
+    "lift_random_days": {
+     "hi": 4.15,
+     "lift": 1.84,
+     "lo": 0.81
+    },
+    "median_lead_days": 235.5,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 36,
+     "random_day_rate": 0.1752,
+     "signal_rate": 0.3333
+    },
+    "predictions": 36,
+    "share_of_tenders_caught": 0.0347,
+    "tenders_caught": 23,
+    "tenders_in_scope": 663,
+    "value": 547,
+    "window_days": [
+     0,
+     547
+    ]
+   },
+   {
+    "came_true": 20,
+    "hit_ci": [
+     0.3958,
+     0.7046
+    ],
+    "hit_rate": 0.5556,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 261.61,
+     "lift": 27.33,
+     "lo": 2.86
+    },
+    "lift_random_days": {
+     "hi": 6.43,
+     "lift": 3.06,
+     "lo": 1.45
+    },
+    "median_lead_days": 507.5,
+    "org_level": {
+     "matched_org_rate": 0.0069,
+     "n": 36,
+     "random_day_rate": 0.1725,
+     "signal_rate": 0.5556
+    },
+    "predictions": 36,
+    "share_of_tenders_caught": 0.0573,
+    "tenders_caught": 38,
+    "tenders_in_scope": 663,
+    "value": 638,
+    "window_days": [
+     0,
+     638
+    ]
+   },
+   {
+    "came_true": 22,
+    "hit_ci": [
+     0.4486,
+     0.7522
+    ],
+    "hit_rate": 0.6111,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 286.07,
+     "lift": 30.0,
+     "lo": 3.15
+    },
+    "lift_random_days": {
+     "hi": 6.32,
+     "lift": 3.12,
+     "lo": 1.54
+    },
+    "median_lead_days": 543.0,
+    "org_level": {
+     "matched_org_rate": 0.0069,
+     "n": 36,
+     "random_day_rate": 0.1863,
+     "signal_rate": 0.6111
+    },
+    "predictions": 36,
+    "share_of_tenders_caught": 0.0724,
+    "tenders_caught": 48,
+    "tenders_in_scope": 663,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 12,
+    "hit_ci": [
+     0.3866,
+     0.7812
+    ],
+    "hit_rate": 0.6,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 158.17,
+     "lift": 16.67,
+     "lo": 1.76
+    },
+    "lift_random_days": {
+     "hi": 4.72,
+     "lift": 1.83,
+     "lo": 0.71
+    },
+    "median_lead_days": 371.0,
+    "org_level": {
+     "matched_org_rate": 0.0125,
+     "n": 13,
+     "random_day_rate": 0.2769,
+     "signal_rate": 0.5385
+    },
+    "predictions": 20,
+    "share_of_tenders_caught": 0.095,
+    "tenders_caught": 63,
+    "tenders_in_scope": 663,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.109,
+     0.3382
+    ],
+    "hit_rate": 0.2,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 316.96,
+     "lift": 19.0,
+     "lo": 1.14
+    },
+    "lift_random_days": {
+     "hi": 3.22,
+     "lift": 1.33,
+     "lo": 0.55
+    },
+    "median_lead_days": 217.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 45,
+     "random_day_rate": 0.1471,
+     "signal_rate": 0.2
+    },
+    "predictions": 45,
+    "share_of_tenders_caught": 0.0181,
+    "tenders_caught": 12,
+    "tenders_in_scope": 663,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 12,
+    "hit_ci": [
+     0.2021,
+     0.4967
+    ],
+    "hit_rate": 0.3333,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 406.94,
+     "lift": 25.0,
+     "lo": 1.54
+    },
+    "lift_random_days": {
+     "hi": 4.15,
+     "lift": 1.84,
+     "lo": 0.81
+    },
+    "median_lead_days": 235.5,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 36,
+     "random_day_rate": 0.1752,
+     "signal_rate": 0.3333
+    },
+    "predictions": 36,
+    "share_of_tenders_caught": 0.0347,
+    "tenders_caught": 23,
+    "tenders_in_scope": 663,
+    "value": 547,
+    "window_days": [
+     0,
+     547
+    ]
+   },
+   {
+    "came_true": 22,
+    "hit_ci": [
+     0.4486,
+     0.7522
+    ],
+    "hit_rate": 0.6111,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 286.07,
+     "lift": 30.0,
+     "lo": 3.15
+    },
+    "lift_random_days": {
+     "hi": 6.32,
+     "lift": 3.12,
+     "lo": 1.54
+    },
+    "median_lead_days": 543.0,
+    "org_level": {
+     "matched_org_rate": 0.0069,
+     "n": 36,
+     "random_day_rate": 0.1863,
+     "signal_rate": 0.6111
+    },
+    "predictions": 36,
+    "share_of_tenders_caught": 0.0724,
+    "tenders_caught": 48,
+    "tenders_in_scope": 663,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the bid"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: beats the same organisations on random days (lift 1.84 (95% interval 0.81 to 4.15) over a baseline of 18%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  0,
+  547
+ ]
+}

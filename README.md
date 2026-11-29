@@ -3,11 +3,12 @@
 Private copy of our Viran project (PromptHack 05, team Armchair Strategists) for the three of us.
 Please keep it inside the team until the hackathon is over.
 
-It is a snapshot of the working folder, taken 28 Nov 2026 18:31 UTC (the time is also in `team/SNAPSHOT`). The work goes on, so numbers here can be a few hours behind the deck. If two numbers disagree, `deck/NOTES.md` and `deck/QA.md` in the newest snapshot win.
+It is a snapshot of the working folder, taken 29 Nov 2026 10:30 UTC (the time is also in `team/SNAPSHOT`). The work goes on, so numbers here can be a few hours behind the deck. If two numbers disagree, `deck/NOTES.md` and `deck/QA.md` in the newest snapshot win.
 
 - The deck we present: https://before-the-tender.fly.dev/
 - Every idea with its test card: https://before-the-tender.fly.dev/lab/
 - Every idea in one table: [RESULTS.md](RESULTS.md)
+- The film: [60 seconds](film/before-the-tender-60s.mp4) and [the full 4 minutes](film/before-the-tender-full.mp4)
 - Things to pick up if you have time: [TASKS.md](TASKS.md)
 - Two short guides (PDF, 10 minutes each): [where the signals come from](team/guides/Before%20the%20tender%201%20-%20Where%20the%20signals%20come%20from.pdf) and [how we test a signal](team/guides/Before%20the%20tender%202%20-%20How%20we%20test%20a%20signal.pdf)
 

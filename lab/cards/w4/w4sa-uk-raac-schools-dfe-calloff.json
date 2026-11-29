@@ -1,0 +1,835 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 5.46,
+   "lift": 0.26,
+   "lo": 0.01
+  },
+  "lift_vs_random_days": {
+   "hi": 7.55,
+   "lift": 0.33,
+   "lo": 0.01
+  },
+  "matched_orgs_same_days": 0.1,
+  "matched_orgs_used": 15,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.0714,
+  "same_orgs_window_before": 0.0714,
+  "signals_compared": 14
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "240 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "7.5%, 95% interval 4.8% to 12% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "2 of 35 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 0.33 (95% interval 0.01 to 7.55) over a baseline of 7.1%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "5.7% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 505.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-09-19: before 8.5% (15 of 176), after 4.7% (3 of 64)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 1922,
+  "extra": {
+   "added": 4280,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4sa-uk-dfe-notices.jsonl",
+   "from": "2021-01-04",
+   "tenders": 4280,
+   "to": "2026-11-26"
+  },
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-26"
+ },
+ "coverage": {
+  "caught": 23,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 9
+  },
+  "missed": 465,
+  "period": [
+   "2023-09-06",
+   "2026-11-26"
+  ],
+  "scope": {
+   "buyers": "all",
+   "countries": [
+    "GBR"
+   ]
+  },
+  "share_caught": 0.0471,
+  "tenders_in_scope": 488
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-02-08",
+   "happened": "no matching tender in the corpus by 2026-02-07",
+   "identifier": "URN130424",
+   "organisation": "Barking and Dagenham College",
+   "url": "https://www.gov.uk/government/publications/reinforced-autoclaved-aerated-concrete-raac-management-information",
+   "what": "Barking and Dagenham College (Barking and Dagenham, 16 plus; list of 8 Feb 2024 (final list, with removal routes)); confirmed RAAC; removal route named on 8 Feb 2024: Grant"
+  },
+  {
+   "date": "2023-09-19",
+   "happened": "no matching tender in the corpus by 2025-09-18",
+   "identifier": "URN143205",
+   "organisation": "Merrylands Primary School",
+   "url": "https://www.gov.uk/government/publications/reinforced-autoclaved-aerated-concrete-raac-management-information",
+   "what": "Merrylands Primary School (Essex, Primary; list of 19 Sep 2023 (confirmed by 14 Sep 2023)); confirmed RAAC; removal route named on 8 Feb 2024: School Rebuilding Programme"
+  },
+  {
+   "date": "2023-09-06",
+   "happened": "no matching tender in the corpus by 2025-09-05",
+   "identifier": "URN131757",
+   "organisation": "Park View School",
+   "url": "https://www.gov.uk/government/publications/reinforced-autoclaved-aerated-concrete-raac-management-information",
+   "what": "Park View School (Haringey, Secondary; list of 6 Sep 2023 (settings confirmed by 30 Aug 2023)); confirmed RAAC; removal route named on 8 Feb 2024: Grant"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-25",
+   "notice": "fts:ocds-h6vhtk-07c375",
+   "tender": "St Bernard's Roman Catholic Primary School",
+   "url": "https://www.find-tender.service.gov.uk/Notice/111595-2026"
+  },
+  {
+   "date": "2026-11-25",
+   "notice": "fts:ocds-h6vhtk-07c414",
+   "tender": "Budmouth Academy",
+   "url": "https://www.find-tender.service.gov.uk/Notice/111870-2026"
+  },
+  {
+   "date": "2026-11-24",
+   "notice": "v:public_contracts_scotland:GB:NOV569437",
+   "tender": "Replacement Flatwork Ironer Line (Feeder, Ironer and Folder/Stacker System)",
+   "url": null
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Department For Education",
+    "date": "2024-10-30",
+    "days_after_signal": 420,
+    "in_viran_dataset": false,
+    "notice": "cf:ocds-b5fd17-2b18525e-0156-4179-b10e-397535afb5d2",
+    "tender": "Katherines Primary Academy - Main Works (con_26064)",
+    "url": "https://www.contractsfinder.service.gov.uk/Published/OCDS/Record/ocds-b5fd17-2b18525e-0156-4179-b10e-397535afb5d2"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a school is named on the DfE list of settings with confirmed RAAC, expect a Department for Education award notice (pre-construction services, main works, temporary works) that names the school within 730 days. Window closes 2025-09-05.",
+   "saw": {
+    "date": "2023-09-06",
+    "identifier": "URN144823",
+    "organisation": "Katherines Primary Academy and Nursery",
+    "url": "https://www.gov.uk/government/publications/reinforced-autoclaved-aerated-concrete-raac-management-information",
+    "what": "Katherines Primary Academy and Nursery (Essex, Primary; list of 6 Sep 2023 (settings confirmed by 30 Aug 2023)); confirmed RAAC; removal route named on 8 Feb 2024: School Rebuilding Programme"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Department For Education",
+    "date": "2024-09-13",
+    "days_after_signal": 373,
+    "in_viran_dataset": false,
+    "notice": "cf:ocds-b5fd17-8f8f3b1b-cff1-42c8-8b57-dd0aef23864f",
+    "tender": "Bromfords School - Main Works (con_25946)",
+    "url": "https://www.contractsfinder.service.gov.uk/Published/OCDS/Record/ocds-b5fd17-8f8f3b1b-cff1-42c8-8b57-dd0aef23864f"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a school is named on the DfE list of settings with confirmed RAAC, expect a Department for Education award notice (pre-construction services, main works, temporary works) that names the school within 730 days. Window closes 2025-09-05.",
+   "saw": {
+    "date": "2023-09-06",
+    "identifier": "URN139181",
+    "organisation": "The Bromfords School",
+    "url": "https://www.gov.uk/government/publications/reinforced-autoclaved-aerated-concrete-raac-management-information",
+    "what": "The Bromfords School (Essex, Secondary; list of 6 Sep 2023 (settings confirmed by 30 Aug 2023)); confirmed RAAC; removal route named on 8 Feb 2024: School Rebuilding Programme"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Department For Education",
+    "date": "2024-08-14",
+    "days_after_signal": 343,
+    "in_viran_dataset": false,
+    "notice": "cf:ocds-b5fd17-e6e53584-210c-4e7f-96dc-a88bf33d81b9",
+    "tender": "Parks Primary School - Main Works (con_25807)",
+    "url": "https://www.contractsfinder.service.gov.uk/Published/OCDS/Record/ocds-b5fd17-e6e53584-210c-4e7f-96dc-a88bf33d81b9"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a school is named on the DfE list of settings with confirmed RAAC, expect a Department for Education award notice (pre-construction services, main works, temporary works) that names the school within 730 days. Window closes 2025-09-05.",
+   "saw": {
+    "date": "2023-09-06",
+    "identifier": "URN120088",
+    "organisation": "Parks Primary School",
+    "url": "https://www.gov.uk/government/publications/reinforced-autoclaved-aerated-concrete-raac-management-information",
+    "what": "Parks Primary School (Leicester, Primary; list of 6 Sep 2023 (settings confirmed by 30 Aug 2023)); confirmed RAAC; removal route named on 8 Feb 2024: School Rebuilding Programme"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Department for Education",
+    "date": "2025-07-10",
+    "days_after_signal": 673,
+    "in_viran_dataset": false,
+    "notice": "cf:ocds-b5fd17-40edc36c-1044-46b2-834a-0d3d83e7e90d",
+    "tender": "Anglo European School - PCSA (con_27712)",
+    "url": "https://www.contractsfinder.service.gov.uk/Published/OCDS/Record/ocds-b5fd17-40edc36c-1044-46b2-834a-0d3d83e7e90d"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a school is named on the DfE list of settings with confirmed RAAC, expect a Department for Education award notice (pre-construction services, main works, temporary works) that names the school within 730 days. Window closes 2025-09-05.",
+   "saw": {
+    "date": "2023-09-06",
+    "identifier": "URN137727",
+    "organisation": "Anglo European School",
+    "url": "https://www.gov.uk/government/publications/reinforced-autoclaved-aerated-concrete-raac-management-information",
+    "what": "Anglo European School (Essex, Secondary; list of 6 Sep 2023 (settings confirmed by 30 Aug 2023)); confirmed RAAC; removal route named on 8 Feb 2024: School Rebuilding Programme"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Department for Education",
+    "date": "2025-08-22",
+    "days_after_signal": 625,
+    "in_viran_dataset": false,
+    "notice": "cf:ocds-b5fd17-5b0766bb-6893-4082-8467-522022d9d827",
+    "tender": "Bramhall High School - PCSA (con_28302)",
+    "url": "https://www.contractsfinder.service.gov.uk/Published/OCDS/Record/ocds-b5fd17-5b0766bb-6893-4082-8467-522022d9d827"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a school is named on the DfE list of settings with confirmed RAAC, expect a Department for Education award notice (pre-construction services, main works, temporary works) that names the school within 730 days. Window closes 2025-12-05.",
+   "saw": {
+    "date": "2023-12-06",
+    "identifier": "URN106139",
+    "organisation": "Bramhall High School",
+    "url": "https://www.gov.uk/government/publications/reinforced-autoclaved-aerated-concrete-raac-management-information",
+    "what": "Bramhall High School (Stockport, Secondary; list of 6 Dec 2023 (confirmed by 27 Nov 2023)); confirmed RAAC; removal route named on 8 Feb 2024: School Rebuilding Programme"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 18,
+  "ci95": [
+   0.048,
+   0.1154
+  ],
+  "of": 240,
+  "rate": 0.075
+ },
+ "id": "w4sa-uk-raac-schools-dfe-calloff",
+ "idea": "When the Department for Education lists a school as having confirmed RAAC, the department later awards pre-construction and main works call-offs for that school from its construction framework and publishes each award on Contracts Finder with the school name in the title.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 1,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 3,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 14,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 505.0,
+  "n": 18,
+  "p10": 345.1,
+  "p25": 374.8,
+  "p75": 628.8,
+  "p90": 673.0,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "identifier_in_a_call_on_or_before_signal": 2,
+  "identifier_in_a_notice_on_or_before_signal": 2,
+  "identifier_only_in_awards_or_prior_notices": 0,
+  "identifier_seen_in_a_call": 35,
+  "identifier_seen_in_any_notice": 35,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 14,
+   "rate": 0.0714,
+   "with_matching_tender": 1
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.057,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 35,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 2,
+  "tender_on_or_before_signal_only": 2
+ },
+ "organisations": {
+  "by_exact_name": 6,
+  "by_key_words": 5,
+  "by_name_inside_name": 3,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "London Borough of Barking and Dagenham",
+     "NHS North East London CCG  On behalf of Barking and Dagenham, Havering and Redbridge (BHR) ICP and Tower Hamlets, Newham and Waltham Forest (TNW) ICP  (Integrated Care Partnership)"
+    ],
+    "org": "Barking and Dagenham College"
+   },
+   {
+    "matched": [
+     "NHS Bury CCG, NHS Heywood Middleton and Rochdale CCG, NHS Manchester CCG, NHS Oldham CCG, NHS Salford CCG, NHS Stockport CCG, NHS Tameside and Glossop CCG, NHS Trafford CCG"
+    ],
+    "org": "Marple Sixth Form College (part of Trafford College Group)"
+   },
+   {
+    "matched": [
+     "Denbighshire County Council"
+    ],
+    "org": "Denbigh School"
+   },
+   {
+    "matched": [
+     "Our Lady Immaculate Catholic Academies Trust (OLICAT)",
+     "The Ascension Catholic Academy Trust for St Ignatius Catholic Primary School and Our Lady of the Rosary Catholic Primary School",
+     "The Roman Catholic Federation of Holy Name and Our Lady’s"
+    ],
+    "org": "Our Lady's Catholic High School"
+   },
+   {
+    "matched": [
+     "The Ascension Catholic Academy Trust for St Ignatius Catholic Primary School and Our Lady of the Rosary Catholic Primary School"
+    ],
+    "org": "St Ignatius College"
+   }
+  ],
+  "not_found_examples": [
+   "The College of Richard Collyer in Horsham",
+   "Thornleigh Salesian College",
+   "Abingdon and Witney College",
+   "Barnet and Southgate College",
+   "Bramhall High School",
+   "Cheadle Hulme High School",
+   "Fairfields School",
+   "Featherstone High School",
+   "Glade Academy",
+   "Haslingden St James Church of England Primary School",
+   "Pewley Down Infant School",
+   "Royal School, Manchester",
+   "Shadwell Primary School",
+   "St James Academy",
+   "St John Fisher Catholic Primary School"
+  ],
+  "not_found_in_corpus": 224,
+  "organisations": 238,
+  "resolved": 14
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 3,
+   "hit_ci": [
+    0.0161,
+    0.129
+   ],
+   "hit_rate": 0.0469,
+   "lift_random_days": {
+    "hi": 42.65,
+    "lift": 1.0,
+    "lo": 0.02
+   },
+   "median_lead_days": 630.0,
+   "predictions": 64
+  },
+  "before": {
+   "came_true": 15,
+   "hit_ci": [
+    0.0523,
+    0.1358
+   ],
+   "hit_rate": 0.0852,
+   "lift_random_days": {
+    "hi": 7.24,
+    "lift": 0.33,
+    "lo": 0.02
+   },
+   "median_lead_days": 393.0,
+   "predictions": 176
+  },
+  "cut_date": "2023-09-19",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a school is named on the DfE list of settings with confirmed RAAC, expect a Department for Education award notice (pre-construction services, main works, temporary works) that names the school within 730 days.",
+ "signal_file": "lab/signals/w4sa-uk-raac-schools-dfe-calloff.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2023-09-06",
+  "in_file": 240,
+  "last": "2024-02-08",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "All 240 settings ever on the list: the 238 of the final list of 8 Feb 2024 plus 2 that were on the September 2023 editions and later removed. Hits and non-hits. Dated by the edition that first named the setting.",
+  "scoreable": 240,
+  "usable": 240
+ },
+ "source": {
+  "how_dated": "day the list edition that first names the setting was published on gov.uk (change history of the page; the final spreadsheet has a column Publication Group that says on which edition each setting first appeared)",
+  "name": "Department for Education: list of education settings with confirmed RAAC (gov.uk, five dated editions 6 Sep 2023 to 8 Feb 2024)",
+  "url": "https://www.gov.uk/government/publications/reinforced-autoclaved-aerated-concrete-raac-management-information"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "result"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": "pcsa|pcsi|main works|temp(orary)? works|early works|\\bewa\\b|pre-?construction|intermediate works|design (and|&) build|school rebuilding|construction|refurbish|rebuild|\\bworks\\b"
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "UK: school on the DfE confirmed-RAAC list, then a DfE construction call-off award naming the school",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0007,
+     0.0232
+    ],
+    "hit_rate": 0.0042,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 5.46,
+     "lift": 0.26,
+     "lo": 0.01
+    },
+    "lift_random_days": {
+     "hi": 25.88,
+     "lift": 0.73,
+     "lo": 0.02
+    },
+    "median_lead_days": 91.0,
+    "org_level": {
+     "matched_org_rate": 0.1,
+     "n": 14,
+     "random_day_rate": 0.0134,
+     "signal_rate": 0.0
+    },
+    "predictions": 240,
+    "share_of_tenders_caught": 0.002,
+    "tenders_caught": 1,
+    "tenders_in_scope": 488,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.0065,
+     0.0421
+    ],
+    "hit_rate": 0.0167,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 5.46,
+     "lift": 0.26,
+     "lo": 0.01
+    },
+    "lift_random_days": {
+     "hi": 16.82,
+     "lift": 0.57,
+     "lo": 0.02
+    },
+    "median_lead_days": 344.5,
+    "org_level": {
+     "matched_org_rate": 0.1,
+     "n": 14,
+     "random_day_rate": 0.0275,
+     "signal_rate": 0.0
+    },
+    "predictions": 240,
+    "share_of_tenders_caught": 0.0102,
+    "tenders_caught": 5,
+    "tenders_in_scope": 488,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.0199,
+     0.0697
+    ],
+    "hit_rate": 0.0375,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 5.46,
+     "lift": 0.26,
+     "lo": 0.01
+    },
+    "lift_random_days": {
+     "hi": 9.27,
+     "lift": 0.38,
+     "lo": 0.02
+    },
+    "median_lead_days": 373.0,
+    "org_level": {
+     "matched_org_rate": 0.1,
+     "n": 14,
+     "random_day_rate": 0.0571,
+     "signal_rate": 0.0
+    },
+    "predictions": 240,
+    "share_of_tenders_caught": 0.0246,
+    "tenders_caught": 12,
+    "tenders_in_scope": 488,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 18,
+    "hit_ci": [
+     0.048,
+     0.1154
+    ],
+    "hit_rate": 0.075,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 5.46,
+     "lift": 0.26,
+     "lo": 0.01
+    },
+    "lift_random_days": {
+     "hi": 7.55,
+     "lift": 0.33,
+     "lo": 0.01
+    },
+    "median_lead_days": 505.0,
+    "org_level": {
+     "matched_org_rate": 0.1,
+     "n": 14,
+     "random_day_rate": 0.0714,
+     "signal_rate": 0.0
+    },
+    "predictions": 240,
+    "share_of_tenders_caught": 0.0471,
+    "tenders_caught": 23,
+    "tenders_in_scope": 488,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 25,
+    "hit_ci": [
+     0.0716,
+     0.1492
+    ],
+    "hit_rate": 0.1042,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 5.46,
+     "lift": 0.26,
+     "lo": 0.01
+    },
+    "lift_random_days": {
+     "hi": 45.64,
+     "lift": 1.0,
+     "lo": 0.02
+    },
+    "median_lead_days": 625.0,
+    "org_level": {
+     "matched_org_rate": 0.1,
+     "n": 9,
+     "random_day_rate": 0.0,
+     "signal_rate": 0.0
+    },
+    "predictions": 240,
+    "share_of_tenders_caught": 0.0656,
+    "tenders_caught": 32,
+    "tenders_in_scope": 488,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 31,
+    "hit_ci": [
+     0.1015,
+     0.1939
+    ],
+    "hit_rate": 0.1416,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 6.26,
+     "lift": 0.29,
+     "lo": 0.01
+    },
+    "lift_random_days": null,
+    "median_lead_days": 673.0,
+    "org_level": {
+     "matched_org_rate": 0.1,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 219,
+    "share_of_tenders_caught": 0.0861,
+    "tenders_caught": 42,
+    "tenders_in_scope": 488,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.0902,
+    "tenders_caught": 44,
+    "tenders_in_scope": 488,
+    "value": 1642,
+    "window_days": [
+     0,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.0065,
+     0.0421
+    ],
+    "hit_rate": 0.0167,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 5.46,
+     "lift": 0.26,
+     "lo": 0.01
+    },
+    "lift_random_days": {
+     "hi": 16.82,
+     "lift": 0.57,
+     "lo": 0.02
+    },
+    "median_lead_days": 344.5,
+    "org_level": {
+     "matched_org_rate": 0.1,
+     "n": 14,
+     "random_day_rate": 0.0275,
+     "signal_rate": 0.0
+    },
+    "predictions": 240,
+    "share_of_tenders_caught": 0.0102,
+    "tenders_caught": 5,
+    "tenders_in_scope": 488,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 18,
+    "hit_ci": [
+     0.048,
+     0.1154
+    ],
+    "hit_rate": 0.075,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 5.46,
+     "lift": 0.26,
+     "lo": 0.01
+    },
+    "lift_random_days": {
+     "hi": 7.55,
+     "lift": 0.33,
+     "lo": 0.01
+    },
+    "median_lead_days": 505.0,
+    "org_level": {
+     "matched_org_rate": 0.1,
+     "n": 14,
+     "random_day_rate": 0.0714,
+     "signal_rate": 0.0
+    },
+    "predictions": 240,
+    "share_of_tenders_caught": 0.0471,
+    "tenders_caught": 23,
+    "tenders_in_scope": 488,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 31,
+    "hit_ci": [
+     0.1015,
+     0.1939
+    ],
+    "hit_rate": 0.1416,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 6.26,
+     "lift": 0.29,
+     "lo": 0.01
+    },
+    "lift_random_days": null,
+    "median_lead_days": 673.0,
+    "org_level": {
+     "matched_org_rate": 0.1,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 219,
+    "share_of_tenders_caught": 0.0861,
+    "tenders_caught": 42,
+    "tenders_in_scope": 488,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the notice that names the school"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: hit rate (7.5%, 95% interval 4.8% to 12% (lower end must reach 10%))"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

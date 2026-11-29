@@ -1,0 +1,865 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.1379,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 0.74,
+   "lift": 0.54,
+   "lo": 0.39
+  },
+  "lift_vs_random_days": {
+   "hi": 2.05,
+   "lift": 1.37,
+   "lo": 0.91
+  },
+  "matched_orgs_same_days": 0.2567,
+  "matched_orgs_used": 120,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.1006,
+  "same_orgs_window_before": 0.075,
+  "signals_compared": 348
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "349 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "14%, 95% interval 11% to 18% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.37 (95% interval 0.91 to 2.05) over a baseline of 10%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 0.54 (95% interval 0.39 to 0.74) over a baseline of 26%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "698 of 698 dates are estimates; scored 30 days later, the latest day they can have become public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 172.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-01-31: before 13% (35 of 262), after 15% (13 of 87)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 10142,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 152,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 2
+  },
+  "missed": 278,
+  "period": [
+   "2021-01-31",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FRA"
+   ]
+  },
+  "share_caught": 0.3535,
+  "tenders_in_scope": 430
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-07-25",
+   "happened": "no matching tender in the corpus by 2026-01-25",
+   "identifier": "102659158",
+   "organisation": "OFFICE DE TOURISME DE CILAOS",
+   "url": "https://recherche-entreprises.api.gouv.fr/search?q=102659158&minimal=true",
+   "what": "New public legal unit in SIRENE, legal category 4140 (regie locale EPIC)"
+  },
+  {
+   "date": "2022-03-03",
+   "happened": "no matching tender in the corpus by 2023-09-03",
+   "identifier": "200097434",
+   "organisation": "SYNDICAT MIXTE MOSELLE AMONT",
+   "url": "https://recherche-entreprises.api.gouv.fr/search?q=200097434&minimal=true",
+   "what": "New public legal unit in SIRENE, legal category 7354 (syndicat mixte ferme)"
+  },
+  {
+   "date": "2023-01-31",
+   "happened": "no matching tender in the corpus by 2024-08-02",
+   "identifier": "922754361",
+   "organisation": "OFFICE DE TOURISME DE PERIGUEUX",
+   "url": "https://recherche-entreprises.api.gouv.fr/search?q=922754361&minimal=true",
+   "what": "New public legal unit in SIRENE, legal category 4140 (regie locale EPIC)"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-24",
+   "notice": "ted:815222-2026",
+   "tender": "Acquisition d'un atelier modulaire pédagogique de production mécanique pour l'IUT de Saint-Etienne de l'Université Jean Monnet",
+   "url": "https://ted.europa.eu/en/notice/-/detail/815222-2026"
+  },
+  {
+   "date": "2026-11-23",
+   "notice": "ted:812240-2026",
+   "tender": "SERVICE - ORGANISATION D'EVENEMENT - NOUVEAU FESTIVAL 2027-2030 (9 LOTS)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/812240-2026"
+  },
+  {
+   "date": "2026-11-11",
+   "notice": "ted:785286-2026",
+   "tender": "CONSTRUCTION DU BATIMENT O POUR L'OBSERVATOIRE MIDI-PYRENEES (OMP) - UNIVERSITE DE TOULOUSE",
+   "url": "https://ted.europa.eu/en/notice/-/detail/785286-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "universite de lille",
+    "date": "2022-04-08",
+    "days_after_signal": 168,
+    "in_viran_dataset": false,
+    "notice": "ted:184990-2022",
+    "tender": "prestations de traiteurs pour les différents sites de l'université de Lille",
+    "url": "https://ted.europa.eu/en/notice/-/detail/184990-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a new French public body in a buying category is created in the SIRENE register, expect a call for tenders from it for office furniture (CPV 39.1) or catering services (CPV 55.5) within 730 days of creation. Window closes 2023-04-24.",
+   "saw": {
+    "date": "2021-10-22",
+    "identifier": "130029754",
+    "organisation": "UNIVERSITE DE LILLE",
+    "url": "https://recherche-entreprises.api.gouv.fr/search?q=130029754&minimal=true",
+    "what": "New public legal unit in SIRENE, legal category 7383 (EP national scientifique)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Ville d'Oullins-Pierre-Bénite",
+    "date": "2025-04-02",
+    "days_after_signal": 427,
+    "in_viran_dataset": false,
+    "notice": "ted:212045-2025",
+    "tender": "Achats de fournitures scolaires, matériel pédagogique pour les écoles élémentaires, maternelles, les activités périscolaires et extrascolaires et les crèches",
+    "url": "https://ted.europa.eu/en/notice/-/detail/212045-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a new French public body in a buying category is created in the SIRENE register, expect a call for tenders from it for office furniture (CPV 39.1) or catering services (CPV 55.5) within 730 days of creation. Window closes 2025-08-02.",
+   "saw": {
+    "date": "2024-01-31",
+    "identifier": "200102747",
+    "organisation": "COMMUNE D'OULLINS-PIERRE-BENITE",
+    "url": "https://recherche-entreprises.api.gouv.fr/search?q=200102747&minimal=true",
+    "what": "New public legal unit in SIRENE, legal category 7210 (commune (incl. commune nouvelle))"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Université de Montpellier",
+    "date": "2025-06-25",
+    "days_after_signal": 312,
+    "in_viran_dataset": false,
+    "notice": "ted:410617-2025",
+    "tender": "Conception et réalisation du stand de l'Université de Montpellier pour le salon de l'Enseignement supérieur de Montpellier",
+    "url": "https://ted.europa.eu/en/notice/-/detail/410617-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a new French public body in a buying category is created in the SIRENE register, expect a call for tenders from it for office furniture (CPV 39.1) or catering services (CPV 55.5) within 730 days of creation. Window closes 2026-02-17.",
+   "saw": {
+    "date": "2024-08-17",
+    "identifier": "932490899",
+    "organisation": "UNIVERSITE DE MONTPELLIER PAUL-VALERY",
+    "url": "https://recherche-entreprises.api.gouv.fr/search?q=932490899&minimal=true",
+    "what": "New public legal unit in SIRENE, legal category 7383 (EP national scientifique)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "UNIVERSITE BOURGOGNE EUROPE",
+    "date": "2025-02-18",
+    "days_after_signal": 44,
+    "in_viran_dataset": false,
+    "notice": "ted:109198-2025",
+    "tender": "Mobilier de conservation pour les collections paléontologiques de l'UBE",
+    "url": "https://ted.europa.eu/en/notice/-/detail/109198-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a new French public body in a buying category is created in the SIRENE register, expect a call for tenders from it for office furniture (CPV 39.1) or catering services (CPV 55.5) within 730 days of creation. Window closes 2026-07-08.",
+   "saw": {
+    "date": "2025-01-05",
+    "identifier": "938230612",
+    "organisation": "UNIVERSITE BOURGOGNE EUROPE",
+    "url": "https://recherche-entreprises.api.gouv.fr/search?q=938230612&minimal=true",
+    "what": "New public legal unit in SIRENE, legal category 7383 (EP national scientifique)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "UNIVERSITÉ DE TOULOUSE (EX UNIVERSITÉ PAUL SABATIER)",
+    "date": "2025-01-15",
+    "days_after_signal": 10,
+    "in_viran_dataset": false,
+    "notice": "ted:27528-2025",
+    "tender": "Prestations d'impression, de création graphique, de fourniture d'objets promotionnels, de fabrication de supports et de vidéos de communication pour l'Université Toulouse-III Paul Sabatier",
+    "url": "https://ted.europa.eu/en/notice/-/detail/27528-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a new French public body in a buying category is created in the SIRENE register, expect a call for tenders from it for office furniture (CPV 39.1) or catering services (CPV 55.5) within 730 days of creation. Window closes 2026-07-08.",
+   "saw": {
+    "date": "2025-01-05",
+    "identifier": "938271392",
+    "organisation": "UNIVERSITE DE TOULOUSE",
+    "url": "https://recherche-entreprises.api.gouv.fr/search?q=938271392&minimal=true",
+    "what": "New public legal unit in SIRENE, legal category 7383 (EP national scientifique)"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 48,
+  "ci95": [
+   0.1053,
+   0.1776
+  ],
+  "of": 349,
+  "rate": 0.1375
+ },
+ "id": "orgchg-fra-newbody-setup-kit",
+ "idea": "A legally new body has to buy its set-up kit. In France only two kit categories come more often from new bodies than from existing bodies of the same legal category: office furniture (CPV 39.1) and canteen and catering services (CPV 55.5). Insurance, banking, audit, IT, vehicles, telecom, cleaning and energy supply come less often than from existing bodies.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 3,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 5,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 8,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 9,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 14,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 9,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 172.0,
+  "n": 48,
+  "p10": 13.5,
+  "p25": 46.2,
+  "p75": 312.2,
+  "p90": 431.8,
+  "share_30_days_or_more": 0.833,
+  "share_90_days_or_more": 0.667
+ },
+ "leakage": {
+  "hits_within_7_days": 3,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 200,
+   "rate": 0.075,
+   "with_matching_tender": 15
+  },
+  "share_hits_within_7_days": 0.062,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 698,
+  "signals_with_any_linked_tender": 54,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 25,
+  "by_key_words": 41,
+  "by_name_inside_name": 195,
+  "by_national_id": 136,
+  "key_word_examples": [
+   {
+    "matched": [
+     "SIVU de production et distribution d'eau potable La Ferté Bernard et Cherré-Au",
+     "Syndicat Mixte de Production et Distribution d'Eau Potable de la Région de Caen"
+    ],
+    "org": "SI DE DISTRIBUTION D'EAU POTABLE LA GARTEMPE"
+   },
+   {
+    "matched": [
+     "gip limedia"
+    ],
+    "org": "LIMEDIA"
+   },
+   {
+    "matched": [
+     "GIP Cuisine Centrale Le Thor"
+    ],
+    "org": "GIP CUISINE CENTRALE MENDE"
+   },
+   {
+    "matched": [
+     "Agence de Développement Touristique et d'Attractivité de la Sarthe dénommée « Sarthe Tourisme »"
+    ],
+    "org": "AGENCE D'ATTRACTIVITE ET DE DEVELOPPEMENT TOURISTIQUE DU LEVEZOU"
+   },
+   {
+    "matched": [
+     "etablissement Médico-Social Public",
+     "Etablissement Médico-Social Public Les Galoubies",
+     "ETABLISSEMENT PUBLIC MEDICO SOCIAL BELNA"
+    ],
+    "org": "ETABLISSEMENT PUBLIC SOCIAL ET MEDICO-SOCIAL BIEVRE SUD (EPMS)"
+   },
+   {
+    "matched": [
+     "Centre Intercommunal d'Action Sociale de Thiers Dore et Montagne"
+    ],
+    "org": "CENTRE SOCIAL INTERCOMMUNAL DE THIERS DORE ET MONTAGNE"
+   },
+   {
+    "matched": [
+     "cc ardeche rhone coiron",
+     "CDC Ardèche Rhône Coiron",
+     "Communauté de communes Ardèche Rhône Coiron"
+    ],
+    "org": "SM DU COIRON AU RHONE"
+   },
+   {
+    "matched": [
+     "SIVU de production et distribution d'eau potable La Ferté Bernard et Cherré-Au",
+     "Syndicat Mixte de Production et Distribution d'Eau Potable de la Région de Caen"
+    ],
+    "org": "SI DE DISTRIBUTION D'EAU POTABLE DU VAL SAINT-CYR"
+   }
+  ],
+  "not_found_examples": [
+   "SIAEP DE L'ANDELLE ET SES PLATEAUX",
+   "B.B.F.L. INNOVATION ET INDUSTRIE",
+   "SI ESPACE VIDEO-COMMUNICATION  2000",
+   "REGIE DEPARTEMENTALE DU TRAMWAY DU MONT-BLANC",
+   "BASE DE NAUTISME ET DE PLEIN AIR CHORGES SERRE-PONCON",
+   "SYNDICAT EDUCATIF MIXTE FERME DE LA VALLEE DU DOUCTOUYRE",
+   "PISCINE DE VILLERS-BOCAGE",
+   "ESPACE PATRIMONIAL DES FORGES",
+   "SERVICE INTEGRE D'ACCUEIL ET D'ORIENTATION DE LOIR-ET-CHER",
+   "SI DES EAUX DE RIBEMONT",
+   "EPAGE SOURCES DORDOGNE-RHUE",
+   "SIVU DES FONTAINES",
+   "SM DE LA THUR",
+   "GIP SERVICE SANTE AU TRAVAIL INTER-FONCTIONS PUBLIQUES DE L'AIN",
+   "ETABLISSEMENT PUBLIC DU PORT DE COMMERCE DE MAYOTTE"
+  ],
+  "not_found_in_corpus": 301,
+  "organisations": 698,
+  "resolved": 397
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 13,
+   "hit_ci": [
+    0.0895,
+    0.239
+   ],
+   "hit_rate": 0.1494,
+   "lift_random_days": {
+    "hi": 4.03,
+    "lift": 1.75,
+    "lo": 0.76
+   },
+   "median_lead_days": 176.0,
+   "predictions": 87
+  },
+  "before": {
+   "came_true": 35,
+   "hit_ci": [
+    0.0976,
+    0.1801
+   ],
+   "hit_rate": 0.1336,
+   "lift_random_days": {
+    "hi": 1.99,
+    "lift": 1.25,
+    "lo": 0.79
+   },
+   "median_lead_days": 168.0,
+   "predictions": 262
+  },
+  "cut_date": "2024-01-31",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a new French public body in a buying category is created in the SIRENE register, expect a call for tenders from it for office furniture (CPV 39.1) or catering services (CPV 55.5) within 730 days of creation.",
+ "signal_file": "lab/signals/orgchg-fra-newbody-setup-kit.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 698,
+  "estimated_dates_scored_days_later": 30,
+  "first": "2021-01-31",
+  "in_file": 698,
+  "last": "2026-12-01",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 698 legal units created 2021-01-01 or later in legal categories 7210, 7220, 7346, 7348, 7354, 7355, 7364, 7366, 7379, 7381, 7383, 7410, 4110, 4140, 4150, hits and misses alike. Kit categories kept in the rule are the two that beat the same-category baseline on TED by SIREN match (furniture 16 of 593 against 1.1 percent, catering 10 of 593 against 0.7 percent within 549 days); they were chosen after looking at the data.",
+  "scoreable": 349,
+  "usable": 698
+ },
+ "source": {
+  "date_late_by_days": 30,
+  "how_dated": "dateCreationUniteLegale = legal creation date of the unit; the register entry can be made some days later",
+  "name": "SIRENE stock file of legal units (INSEE, data.gouv.fr, Licence Ouverte 2.0), 1 Nov 2026 edition",
+  "url": "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "391",
+   "555"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "France: new public body in a buying category (SIRENE) -> set-up kit calls (office furniture, catering) within 24 months",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 27,
+    "hit_ci": [
+     0.0479,
+     0.0986
+    ],
+    "hit_rate": 0.0691,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 0.96,
+     "lift": 0.61,
+     "lo": 0.39
+    },
+    "lift_random_days": {
+     "hi": 2.18,
+     "lift": 1.26,
+     "lo": 0.73
+    },
+    "median_lead_days": 47.0,
+    "org_level": {
+     "matched_org_rate": 0.1141,
+     "n": 391,
+     "random_day_rate": 0.0544,
+     "signal_rate": 0.0691
+    },
+    "predictions": 391,
+    "share_of_tenders_caught": 0.107,
+    "tenders_caught": 46,
+    "tenders_in_scope": 430,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 40,
+    "hit_ci": [
+     0.0824,
+     0.1474
+    ],
+    "hit_rate": 0.1108,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 0.95,
+     "lift": 0.66,
+     "lo": 0.45
+    },
+    "lift_random_days": {
+     "hi": 2.02,
+     "lift": 1.3,
+     "lo": 0.83
+    },
+    "median_lead_days": 120.0,
+    "org_level": {
+     "matched_org_rate": 0.1695,
+     "n": 361,
+     "random_day_rate": 0.0851,
+     "signal_rate": 0.1108
+    },
+    "predictions": 361,
+    "share_of_tenders_caught": 0.2186,
+    "tenders_caught": 94,
+    "tenders_in_scope": 430,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 44,
+    "hit_ci": [
+     0.0939,
+     0.1627
+    ],
+    "hit_rate": 0.1243,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 0.78,
+     "lift": 0.56,
+     "lo": 0.4
+    },
+    "lift_random_days": {
+     "hi": 2.03,
+     "lift": 1.33,
+     "lo": 0.87
+    },
+    "median_lead_days": 164.0,
+    "org_level": {
+     "matched_org_rate": 0.2237,
+     "n": 353,
+     "random_day_rate": 0.0933,
+     "signal_rate": 0.1246
+    },
+    "predictions": 354,
+    "share_of_tenders_caught": 0.2698,
+    "tenders_caught": 116,
+    "tenders_in_scope": 430,
+    "value": 457,
+    "window_days": [
+     0,
+     457
+    ]
+   },
+   {
+    "came_true": 48,
+    "hit_ci": [
+     0.1053,
+     0.1776
+    ],
+    "hit_rate": 0.1375,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 0.74,
+     "lift": 0.54,
+     "lo": 0.39
+    },
+    "lift_random_days": {
+     "hi": 2.05,
+     "lift": 1.37,
+     "lo": 0.91
+    },
+    "median_lead_days": 172.0,
+    "org_level": {
+     "matched_org_rate": 0.2567,
+     "n": 348,
+     "random_day_rate": 0.1006,
+     "signal_rate": 0.1379
+    },
+    "predictions": 349,
+    "share_of_tenders_caught": 0.3535,
+    "tenders_caught": 152,
+    "tenders_in_scope": 430,
+    "value": 549,
+    "window_days": [
+     0,
+     549
+    ]
+   },
+   {
+    "came_true": 47,
+    "hit_ci": [
+     0.1065,
+     0.1805
+    ],
+    "hit_rate": 0.1395,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 0.66,
+     "lift": 0.49,
+     "lo": 0.36
+    },
+    "lift_random_days": {
+     "hi": 1.97,
+     "lift": 1.3,
+     "lo": 0.86
+    },
+    "median_lead_days": 168.0,
+    "org_level": {
+     "matched_org_rate": 0.289,
+     "n": 331,
+     "random_day_rate": 0.1041,
+     "signal_rate": 0.136
+    },
+    "predictions": 337,
+    "share_of_tenders_caught": 0.393,
+    "tenders_caught": 169,
+    "tenders_in_scope": 430,
+    "value": 640,
+    "window_days": [
+     0,
+     640
+    ]
+   },
+   {
+    "came_true": 39,
+    "hit_ci": [
+     0.0989,
+     0.1768
+    ],
+    "hit_rate": 0.1331,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 0.64,
+     "lift": 0.46,
+     "lo": 0.33
+    },
+    "lift_random_days": {
+     "hi": 1.72,
+     "lift": 1.09,
+     "lo": 0.69
+    },
+    "median_lead_days": 189.0,
+    "org_level": {
+     "matched_org_rate": 0.2922,
+     "n": 251,
+     "random_day_rate": 0.1205,
+     "signal_rate": 0.1315
+    },
+    "predictions": 293,
+    "share_of_tenders_caught": 0.4302,
+    "tenders_caught": 185,
+    "tenders_in_scope": 430,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 33,
+    "hit_ci": [
+     0.105,
+     0.1963
+    ],
+    "hit_rate": 0.1447,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 0.5,
+     "lift": 0.36,
+     "lo": 0.25
+    },
+    "lift_random_days": null,
+    "median_lead_days": 194.0,
+    "org_level": {
+     "matched_org_rate": 0.4105,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 228,
+    "share_of_tenders_caught": 0.5674,
+    "tenders_caught": 244,
+    "tenders_in_scope": 430,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 40,
+    "hit_ci": [
+     0.0824,
+     0.1474
+    ],
+    "hit_rate": 0.1108,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 0.95,
+     "lift": 0.66,
+     "lo": 0.45
+    },
+    "lift_random_days": {
+     "hi": 2.02,
+     "lift": 1.3,
+     "lo": 0.83
+    },
+    "median_lead_days": 120.0,
+    "org_level": {
+     "matched_org_rate": 0.1695,
+     "n": 361,
+     "random_day_rate": 0.0851,
+     "signal_rate": 0.1108
+    },
+    "predictions": 361,
+    "share_of_tenders_caught": 0.2186,
+    "tenders_caught": 94,
+    "tenders_in_scope": 430,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 48,
+    "hit_ci": [
+     0.1053,
+     0.1776
+    ],
+    "hit_rate": 0.1375,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 0.74,
+     "lift": 0.54,
+     "lo": 0.39
+    },
+    "lift_random_days": {
+     "hi": 2.05,
+     "lift": 1.37,
+     "lo": 0.91
+    },
+    "median_lead_days": 172.0,
+    "org_level": {
+     "matched_org_rate": 0.2567,
+     "n": 348,
+     "random_day_rate": 0.1006,
+     "signal_rate": 0.1379
+    },
+    "predictions": 349,
+    "share_of_tenders_caught": 0.3535,
+    "tenders_caught": 152,
+    "tenders_in_scope": 430,
+    "value": 549,
+    "window_days": [
+     0,
+     549
+    ]
+   },
+   {
+    "came_true": 39,
+    "hit_ci": [
+     0.0989,
+     0.1768
+    ],
+    "hit_rate": 0.1331,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 0.64,
+     "lift": 0.46,
+     "lo": 0.33
+    },
+    "lift_random_days": {
+     "hi": 1.72,
+     "lift": 1.09,
+     "lo": 0.69
+    },
+    "median_lead_days": 189.0,
+    "org_level": {
+     "matched_org_rate": 0.2922,
+     "n": 251,
+     "random_day_rate": 0.1205,
+     "signal_rate": 0.1315
+    },
+    "predictions": 293,
+    "share_of_tenders_caught": 0.4302,
+    "tenders_caught": 185,
+    "tenders_in_scope": 430,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the new body's set-up kit call"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: beats the same organisations on random days (lift 1.37 (95% interval 0.91 to 2.05) over a baseline of 10%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 0.54 (95% interval 0.39 to 0.74) over a baseline of 26%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  0,
+  549
+ ]
+}

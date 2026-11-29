@@ -1,0 +1,806 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.3878,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 8.82,
+   "lift": 3.33,
+   "lo": 1.26
+  },
+  "lift_vs_random_days": {
+   "hi": 2.22,
+   "lift": 1.29,
+   "lo": 0.75
+  },
+  "matched_orgs_same_days": 0.1041,
+  "matched_orgs_used": 33,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.2993,
+  "same_orgs_window_before": 0.2245,
+  "signals_compared": 49
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "81 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "14%, 95% interval 7.8% to 23% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "0 of 27 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.29 (95% interval 0.75 to 2.22) over a baseline of 30%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 179.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2021-10-21: before 14% (8 of 57), after 12% (3 of 24)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 367,
+  "extra": {
+   "added": 396,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4df-idb-medlab-notices.jsonl",
+   "from": "2010-08-23",
+   "tenders": 396,
+   "to": "2026-11-05"
+  },
+  "from": "2010-08-23",
+  "notices": 4720359,
+  "to": "2026-11-05"
+ },
+ "coverage": {
+  "caught": 0,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 0,
+  "period": [
+   "2012-02-08",
+   "2026-11-05"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": []
+  },
+  "share_caught": null,
+  "tenders_in_scope": 0
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2013-11-26",
+   "happened": "no matching tender in the corpus by 2014-11-26",
+   "identifier": "AR-L1252",
+   "organisation": "MINISTERIO DE CIENCIA TECNOLOGIA E INNOVACION",
+   "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2216145%22%7D",
+   "what": "General procurement notice, no works or goods call yet: Technological Innovation Program V"
+  },
+  {
+   "date": "2014-05-27",
+   "happened": "no matching tender in the corpus by 2015-05-27",
+   "identifier": "HO-L1090",
+   "organisation": "SECRETARIA DE ESTADO EN EL DESPACHO DE SALUD",
+   "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2210100%22%7D",
+   "what": "General procurement notice, no works or goods call yet: Program for Improved Accessibility and Quality of Health Services and Networks"
+  },
+  {
+   "date": "2015-11-13",
+   "happened": "no matching tender in the corpus by 2016-11-12",
+   "identifier": "RG-T2530",
+   "organisation": "IDB project RG-T2530 (Regional)",
+   "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%227092%22%7D",
+   "what": "General procurement notice, no works or goods call yet: Regional Cooperation for the Management of High-cost Medications"
+  }
+ ],
+ "example_tenders_without_signal": [],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "SECRETARIA DE SALUD",
+    "date": "2012-11-15",
+    "days_after_signal": 48,
+    "in_viran_dataset": false,
+    "notice": "idb:24390",
+    "tender": "Adquisición de equipamiento para clínicas beneficiadas con el Proyecto Salud Mesoamérica 2015",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2224390%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If an IDB-financed Health or Science and Technology project publishes its first general procurement notice and no works or goods notice quoting the project number exists yet, expect a goods notice for medical or laboratory equipment quoting the project number within 365 days. Window closes 2013-09-28.",
+   "saw": {
+    "date": "2012-09-28",
+    "identifier": "HO-G1001",
+    "organisation": "SECRETARIA DE SALUD",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2224389%22%7D",
+    "what": "General procurement notice, no works or goods call yet: Iniciativa Salud Mesoamerica 2015 - Honduras"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "MINISTERIO DE SALUD",
+    "date": "2013-09-12",
+    "days_after_signal": 100,
+    "in_viran_dataset": false,
+    "notice": "idb:16470",
+    "tender": "Provisión de Central de Gases Medicinales para el Hospital El Alto Norte",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2216470%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If an IDB-financed Health or Science and Technology project publishes its first general procurement notice and no works or goods notice quoting the project number exists yet, expect a goods notice for medical or laboratory equipment quoting the project number within 365 days. Window closes 2014-06-04.",
+   "saw": {
+    "date": "2013-06-04",
+    "identifier": "BO-L1078",
+    "organisation": "MINISTERIO DE SALUD",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2216986%22%7D",
+    "what": "General procurement notice, no works or goods call yet: Improved access to health services in Bolivia"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "MINISTERIO DE SALUD PUBLICA Y ASISTENCIA SOCIAL",
+    "date": "2017-11-10",
+    "days_after_signal": 220,
+    "in_viran_dataset": false,
+    "notice": "idb:3338",
+    "tender": "Adquisición de Equipo Médico e Insumos para Atención de Emergencias Obstétricas, Neonatales y Pruebas Rápidas; Atención Infantil y Prenatal, El Parto, CAPs; En Huehuetenango, San Marcos, El Quiche y Sololá ",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%223338%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If an IDB-financed Health or Science and Technology project publishes its first general procurement notice and no works or goods notice quoting the project number exists yet, expect a goods notice for medical or laboratory equipment quoting the project number within 365 days. Window closes 2018-04-04.",
+   "saw": {
+    "date": "2017-04-04",
+    "identifier": "GU-G1002",
+    "organisation": "MINISTERIO DE SALUD PUBLICA Y ASISTENCIA SOCIAL",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%224332%22%7D",
+    "what": "General procurement notice, no works or goods call yet: Mesoamerican Health Facility 2015 - Guatemala Second Individual Operation"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "MINISTERIO DE SALUD",
+    "date": "2019-06-25",
+    "days_after_signal": 285,
+    "in_viran_dataset": false,
+    "notice": "idb:909",
+    "tender": "ADQUISICIÓN DE SUMINISTRO E INSTALACIÓN DE EQUIPOS ODONTOLÓGICOS PARA ESTABLECIMIENTOS DE SALUD BENEFICIADOS CON PRIDES II",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%22909%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If an IDB-financed Health or Science and Technology project publishes its first general procurement notice and no works or goods notice quoting the project number exists yet, expect a goods notice for medical or laboratory equipment quoting the project number within 365 days. Window closes 2019-09-13.",
+   "saw": {
+    "date": "2018-09-13",
+    "identifier": "ES-L1095",
+    "organisation": "MINISTERIO DE SALUD",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%222039%22%7D",
+    "what": "General procurement notice, no works or goods call yet: Integrated Health Program II"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "MINISTERIO DE SALUD",
+    "date": "2021-03-26",
+    "days_after_signal": 179,
+    "in_viran_dataset": false,
+    "notice": "idb:26042",
+    "tender": "Adquisición Kit PCR SARS - CoV-2",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2226042%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If an IDB-financed Health or Science and Technology project publishes its first general procurement notice and no works or goods notice quoting the project number exists yet, expect a goods notice for medical or laboratory equipment quoting the project number within 365 days. Window closes 2021-09-28.",
+   "saw": {
+    "date": "2020-09-28",
+    "identifier": "AR-L1326",
+    "organisation": "MINISTERIO DE SALUD",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2221525%22%7D",
+    "what": "General procurement notice, no works or goods call yet: Immediate Public Health Response Project en the context of the COVID-19 Pandemic to contain, control and mitigate its effect in health service provision in Argentina"
+   }
+  }
+ ],
+ "family": "devbank-plans",
+ "hit_rate": {
+  "came_true": 11,
+  "ci95": [
+   0.0776,
+   0.227
+  ],
+  "of": 81,
+  "rate": 0.1358
+ },
+ "id": "idb-gpn-health-science-first-medlab-goods",
+ "idea": "A health or science project publishes its general procurement notice before any works or goods tender; the first goods tender for medical or laboratory equipment quoting the project number follows within a year.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 1,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 1,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 4,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 5,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 179.0,
+  "n": 11,
+  "p10": 48.0,
+  "p25": 104.0,
+  "p75": 240.5,
+  "p90": 285.0,
+  "share_30_days_or_more": 0.909,
+  "share_90_days_or_more": 0.818
+ },
+ "leakage": {
+  "hits_within_7_days": 1,
+  "identifier_in_a_call_on_or_before_signal": 0,
+  "identifier_in_a_notice_on_or_before_signal": 0,
+  "identifier_only_in_awards_or_prior_notices": 0,
+  "identifier_seen_in_a_call": 27,
+  "identifier_seen_in_any_notice": 27,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 49,
+   "rate": 0.2245,
+   "with_matching_tender": 11
+  },
+  "share_hits_within_7_days": 0.091,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 27,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 23,
+  "by_key_words": 1,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "SECRETARIA DE SAUDE DO ESTADO DO CEARA"
+    ],
+    "org": "SECRETARIA DA SAUDE DO ESTADO DA BAHIA"
+   }
+  ],
+  "not_found_examples": [
+   "INSTITUTO DE TELECOMUNICACIONES Y CORREOS",
+   "CONSEJO NACIONAL DE CIENCIA Y TECNOLOGIA",
+   "IDB project BR-L1378 (Brazil)",
+   "MINISTERIO DE SALUD",
+   "ESCUELA SUPERIOR POLITECNICA DEL LITORAL ESPOL",
+   "MINISTRY OF HEALTH",
+   "INTER-AMERICAN DEVELOPMENT BANK",
+   "IDB project CO-G1031 (Colombia)",
+   "IDB project ES-G1008 (El Salvador)",
+   "HOSPITAL INFANTIL DE MÉXICO FEDERICO GÓMEZ",
+   "UNIVERSIDAD INDUSTRIAL DE SANTANDER",
+   "CARIBBEAN PUBLIC HEALTH AGENCY",
+   "THE UNIVERSITY OF THE WEST INDIES",
+   "IDB project CO-T1620 (Colombia)",
+   "UNIVERSIDAD JAVERIANA"
+  ],
+  "not_found_in_corpus": 33,
+  "organisations": 57,
+  "resolved": 24
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 3,
+   "hit_ci": [
+    0.0434,
+    0.31
+   ],
+   "hit_rate": 0.125,
+   "lift_random_days": {
+    "hi": 9.35,
+    "lift": 2.02,
+    "lo": 0.44
+   },
+   "median_lead_days": 204.0,
+   "predictions": 24
+  },
+  "before": {
+   "came_true": 8,
+   "hit_ci": [
+    0.0729,
+    0.2532
+   ],
+   "hit_rate": 0.1404,
+   "lift_random_days": {
+    "hi": 2.1,
+    "lift": 1.18,
+    "lo": 0.67
+   },
+   "median_lead_days": 143.5,
+   "predictions": 57
+  },
+  "cut_date": "2021-10-21",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If an IDB-financed Health or Science and Technology project publishes its first general procurement notice and no works or goods notice quoting the project number exists yet, expect a goods notice for medical or laboratory equipment quoting the project number within 365 days.",
+ "signal_file": "lab/signals/idb-gpn-health-science-first-medlab-goods.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2012-02-08",
+  "in_file": 84,
+  "last": "2026-10-05",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "the first general procurement notice (from 2012-01-01) of every IDB operation in the sectors Health and Science and Technology that had no specific or award notice for works or goods on or before that day; 84 events",
+  "scoreable": 81,
+  "usable": 84
+ },
+ "source": {
+  "how_dated": "publicationdate of the general procurement notice",
+  "name": "IDB procurement notices dataset (IDB open data, CC BY 4.0), notices of type GENERAL",
+  "url": "https://data.iadb.org/dataset/project-procurement-bidding-notices-and-notification-of-contract-awards"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "33",
+   "38"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "goods_call"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "IDB: general procurement notice of a health or science project with no tender yet, then the first tender for medical or laboratory equipment",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0067,
+     0.0846
+    ],
+    "hit_rate": 0.0244,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 7.44,
+     "lift": 1.92,
+     "lo": 0.49
+    },
+    "lift_random_days": {
+     "hi": 2.71,
+     "lift": 0.99,
+     "lo": 0.36
+    },
+    "median_lead_days": 27.0,
+    "org_level": {
+     "matched_org_rate": 0.064,
+     "n": 49,
+     "random_day_rate": 0.1243,
+     "signal_rate": 0.1224
+    },
+    "predictions": 82,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.0344,
+     0.1523
+    ],
+    "hit_rate": 0.0741,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 10.8,
+     "lift": 3.47,
+     "lo": 1.11
+    },
+    "lift_random_days": {
+     "hi": 2.97,
+     "lift": 1.47,
+     "lo": 0.72
+    },
+    "median_lead_days": 104.0,
+    "org_level": {
+     "matched_org_rate": 0.0761,
+     "n": 49,
+     "random_day_rate": 0.1916,
+     "signal_rate": 0.2857
+    },
+    "predictions": 81,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.0596,
+     0.1979
+    ],
+    "hit_rate": 0.1111,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 9.04,
+     "lift": 3.29,
+     "lo": 1.2
+    },
+    "lift_random_days": {
+     "hi": 2.28,
+     "lift": 1.24,
+     "lo": 0.68
+    },
+    "median_lead_days": 159.0,
+    "org_level": {
+     "matched_org_rate": 0.0973,
+     "n": 49,
+     "random_day_rate": 0.261,
+     "signal_rate": 0.3265
+    },
+    "predictions": 81,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 11,
+    "hit_ci": [
+     0.0776,
+     0.227
+    ],
+    "hit_rate": 0.1358,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 8.82,
+     "lift": 3.33,
+     "lo": 1.26
+    },
+    "lift_random_days": {
+     "hi": 2.22,
+     "lift": 1.29,
+     "lo": 0.75
+    },
+    "median_lead_days": 179.0,
+    "org_level": {
+     "matched_org_rate": 0.1041,
+     "n": 49,
+     "random_day_rate": 0.2993,
+     "signal_rate": 0.3878
+    },
+    "predictions": 81,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 12,
+    "hit_ci": [
+     0.0903,
+     0.2499
+    ],
+    "hit_rate": 0.1538,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 4.13,
+     "lift": 1.99,
+     "lo": 0.96
+    },
+    "lift_random_days": {
+     "hi": 1.72,
+     "lift": 1.07,
+     "lo": 0.66
+    },
+    "median_lead_days": 199.5,
+    "org_level": {
+     "matched_org_rate": 0.2023,
+     "n": 48,
+     "random_day_rate": 0.3902,
+     "signal_rate": 0.4167
+    },
+    "predictions": 78,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 13,
+    "hit_ci": [
+     0.1071,
+     0.2812
+    ],
+    "hit_rate": 0.1781,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.55,
+     "lift": 1.83,
+     "lo": 0.94
+    },
+    "lift_random_days": {
+     "hi": 1.66,
+     "lift": 1.06,
+     "lo": 0.68
+    },
+    "median_lead_days": 261.0,
+    "org_level": {
+     "matched_org_rate": 0.2505,
+     "n": 45,
+     "random_day_rate": 0.4402,
+     "signal_rate": 0.4667
+    },
+    "predictions": 73,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 21,
+    "hit_ci": [
+     0.2085,
+     0.4208
+    ],
+    "hit_rate": 0.3043,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.0,
+     "lift": 1.8,
+     "lo": 1.08
+    },
+    "lift_random_days": {
+     "hi": 1.93,
+     "lift": 1.36,
+     "lo": 0.96
+    },
+    "median_lead_days": 491.0,
+    "org_level": {
+     "matched_org_rate": 0.352,
+     "n": 45,
+     "random_day_rate": 0.5034,
+     "signal_rate": 0.6889
+    },
+    "predictions": 69,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.0344,
+     0.1523
+    ],
+    "hit_rate": 0.0741,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 10.8,
+     "lift": 3.47,
+     "lo": 1.11
+    },
+    "lift_random_days": {
+     "hi": 2.97,
+     "lift": 1.47,
+     "lo": 0.72
+    },
+    "median_lead_days": 104.0,
+    "org_level": {
+     "matched_org_rate": 0.0761,
+     "n": 49,
+     "random_day_rate": 0.1916,
+     "signal_rate": 0.2857
+    },
+    "predictions": 81,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 11,
+    "hit_ci": [
+     0.0776,
+     0.227
+    ],
+    "hit_rate": 0.1358,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 8.82,
+     "lift": 3.33,
+     "lo": 1.26
+    },
+    "lift_random_days": {
+     "hi": 2.22,
+     "lift": 1.29,
+     "lo": 0.75
+    },
+    "median_lead_days": 179.0,
+    "org_level": {
+     "matched_org_rate": 0.1041,
+     "n": 49,
+     "random_day_rate": 0.2993,
+     "signal_rate": 0.3878
+    },
+    "predictions": 81,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 13,
+    "hit_ci": [
+     0.1071,
+     0.2812
+    ],
+    "hit_rate": 0.1781,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.55,
+     "lift": 1.83,
+     "lo": 0.94
+    },
+    "lift_random_days": {
+     "hi": 1.66,
+     "lift": 1.06,
+     "lo": 0.68
+    },
+    "median_lead_days": 261.0,
+    "org_level": {
+     "matched_org_rate": 0.2505,
+     "n": 45,
+     "random_day_rate": 0.4402,
+     "signal_rate": 0.4667
+    },
+    "predictions": 73,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the first medical or laboratory equipment tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: hit rate (14%, 95% interval 7.8% to 23% (lower end must reach 10%))"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

@@ -1,0 +1,786 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.2274,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.53,
+   "lift": 1.15,
+   "lo": 0.86
+  },
+  "lift_vs_random_days": {
+   "hi": 2.66,
+   "lift": 1.92,
+   "lo": 1.38
+  },
+  "matched_orgs_same_days": 0.1951,
+  "matched_orgs_used": 160,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.1178,
+  "same_orgs_window_before": 0.1029,
+  "signals_compared": 387
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "390 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "15%, 95% interval 11% to 18% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "0 of 93 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.92 (95% interval 1.38 to 2.66) over a baseline of 12%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 278.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2020-04-28: before 14% (39 of 273), after 15% (18 of 117)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 2463,
+  "extra": {
+   "added": 29624,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4df-idb-notices.jsonl",
+   "from": "2010-02-26",
+   "tenders": 29624,
+   "to": "2026-11-26"
+  },
+  "from": "2010-02-26",
+  "notices": 4720359,
+  "to": "2026-11-26"
+ },
+ "coverage": {
+  "caught": 0,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 0,
+  "period": [
+   "2012-01-04",
+   "2026-11-26"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": []
+  },
+  "share_caught": null,
+  "tenders_in_scope": 0
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2015-09-19",
+   "happened": "no matching tender in the corpus by 2017-09-18",
+   "identifier": "ME-X1011",
+   "organisation": "INSTITUTO NACIONAL DE ELECTRICIDAD Y ENERGIAS LIMPIAS",
+   "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%227435%22%7D",
+   "what": "Consulting notice for design or studies, no works call yet: Servicios de Consultoría en el Diseño, Manufactura y Certificación de Aspas pa"
+  },
+  {
+   "date": "2012-05-21",
+   "happened": "no matching tender in the corpus by 2014-05-21",
+   "identifier": "HO-L1059",
+   "organisation": "SECRETARIA DE SALUD",
+   "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2224387%22%7D",
+   "what": "Consulting notice for design or studies, no works call yet: Diseño de una metodologia prospectiva de costo estandar y diseño de mecanismos de pago para el primer y segundo nivel de atencion de salud"
+  },
+  {
+   "date": "2017-05-19",
+   "happened": "no matching tender in the corpus by 2019-05-19",
+   "identifier": "ES-T1247",
+   "organisation": "IDB project ES-T1247 (El Salvador)",
+   "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%224096%22%7D",
+   "what": "Consulting notice for design or studies, no works call yet: Formulación del Plan Maestro para la Gestión Sustentable de las Aguas Lluvias del Área Metropolitana de San Salvador (PM-GESALAMSS). "
+  }
+ ],
+ "example_tenders_without_signal": [],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "BARBADOS WATER AUTHORITY",
+    "date": "2013-12-16",
+    "days_after_signal": 465,
+    "in_viran_dataset": false,
+    "notice": "idb:22390",
+    "tender": "The Replacement of approximately 37 Kilometres of Water Mains",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2222390%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If an IDB-financed project publishes its first consulting notice for design, feasibility or engineering studies and no works notice quoting the project number exists yet, expect a specific procurement notice for works quoting the project number within 730 days. Window closes 2014-09-07.",
+   "saw": {
+    "date": "2012-09-07",
+    "identifier": "BA-L1015",
+    "organisation": "BARBADOS WATER AUTHORITY",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2222377%22%7D",
+    "what": "Consulting notice for design or studies, no works call yet: Design/ Build of Seventy- five (75) “Non-Moving” Parts Production Meter Installations"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "SECRETARIA DE ESTADO EN EL DESPACHO DE SEGURIDAD",
+    "date": "2014-08-15",
+    "days_after_signal": 527,
+    "in_viran_dataset": false,
+    "notice": "idb:9599",
+    "tender": "Contratación de Obras de Construcción y Remodelación de las Instalaciones del",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%229599%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If an IDB-financed project publishes its first consulting notice for design, feasibility or engineering studies and no works notice quoting the project number exists yet, expect a specific procurement notice for works quoting the project number within 730 days. Window closes 2015-03-06.",
+   "saw": {
+    "date": "2013-03-06",
+    "identifier": "HO-L1063",
+    "organisation": "SECRETARIA DE ESTADO EN EL DESPACHO DE SEGURIDAD",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2224483%22%7D",
+    "what": "Consulting notice for design or studies, no works call yet: Elaboración de diseños de las instalaciones del Instituto Tecnológico Policial (ITP)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "ADMINISTRADORA BOLIVIANA DE CARRETERAS",
+    "date": "2015-03-09",
+    "days_after_signal": 91,
+    "in_viran_dataset": false,
+    "notice": "idb:8560",
+    "tender": "Construcción Carretera Nazacara – Hito IV, Tramo II:San Andrés de Machaca – Sa",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%228560%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If an IDB-financed project publishes its first consulting notice for design, feasibility or engineering studies and no works notice quoting the project number exists yet, expect a specific procurement notice for works quoting the project number within 730 days. Window closes 2016-12-07.",
+   "saw": {
+    "date": "2014-12-08",
+    "identifier": "BO-L1095",
+    "organisation": "ADMINISTRADORA BOLIVIANA DE CARRETERAS",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%228917%22%7D",
+    "what": "Consulting notice for design or studies, no works call yet: REVISIÓN, COMPLEMENTACIÓN Y VALIDACIÓN DEL DISEÑO FINAL Y SUPERVISIÓN TÉCNICA"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "MINISTERIO DE VIVIENDA, CIUDAD Y TERRITORIO",
+    "date": "2022-08-22",
+    "days_after_signal": 175,
+    "in_viran_dataset": false,
+    "notice": "idb:29212",
+    "tender": "CONTRATO DE OBRA PARA LA AMPLIACIÓN Y OPTIMIZACIÓN DE LOS SISTEMAS DE AGUA POTABLE DE FONSECA",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2229212%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If an IDB-financed project publishes its first consulting notice for design, feasibility or engineering studies and no works notice quoting the project number exists yet, expect a specific procurement notice for works quoting the project number within 730 days. Window closes 2024-02-28.",
+   "saw": {
+    "date": "2022-02-28",
+    "identifier": "CO-L1242",
+    "organisation": "MINISTERIO DE VIVIENDA, CIUDAD Y TERRITORIO",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2228123%22%7D",
+    "what": "Consulting notice for design or studies, no works call yet: REALIZAR LA INTERVENTORÍA TÉCNICA, JURÍDICA, FINANCIERA, AMBIENTAL, SOCIAL Y ADMINISTRATIVA DEL PROYECTO: DISEÑOS DE INGENIERÍA DE DETALLE Y LA CONSTRUCCIÓN DE LAS OBRAS CONTEMPLADAS EN EL PLAN DE CHOQUE (FASE III) DEL P"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "SECRETARIA DESARROLLO COMUNITARIO AGUA Y SANAMIENTO",
+    "date": "2025-01-16",
+    "days_after_signal": 278,
+    "in_viran_dataset": false,
+    "notice": "idb:34684",
+    "tender": "Solicitud de Ofertas (SDO) para la contratación de la Obra de la Línea de Impulsión SANAA Barrios. ",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2234684%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If an IDB-financed project publishes its first consulting notice for design, feasibility or engineering studies and no works notice quoting the project number exists yet, expect a specific procurement notice for works quoting the project number within 730 days. Window closes 2026-04-13.",
+   "saw": {
+    "date": "2024-04-13",
+    "identifier": "HO-L1213",
+    "organisation": "SECRETARIA DESARROLLO COMUNITARIO AGUA Y SANAMIENTO",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2232776%22%7D",
+    "what": "Consulting notice for design or studies, no works call yet: Diseño de obras nuevas y mejoras de los sistemas de agua potable de Cayo Bonacca, más nueve comunidades y de los sistemas de saneamiento en Cayo Bonacca más dos comunidades, del Municipio de Guanaja, Departamento de Isla"
+   }
+  }
+ ],
+ "family": "devbank-plans",
+ "hit_rate": {
+  "came_true": 57,
+  "ci95": [
+   0.1145,
+   0.1847
+  ],
+  "of": 390,
+  "rate": 0.1462
+ },
+ "id": "idb-design-consultant-first-works",
+ "idea": "When an IDB-financed project advertises a consulting assignment for design, feasibility or engineering studies and has not tendered works yet, the first works tender quoting the project number follows within two years.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 4,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 1,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 10,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 19,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 23,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 278.0,
+  "n": 57,
+  "p10": 98.8,
+  "p25": 175.0,
+  "p75": 465.0,
+  "p90": 534.6,
+  "share_30_days_or_more": 0.93,
+  "share_90_days_or_more": 0.912
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "identifier_in_a_call_on_or_before_signal": 0,
+  "identifier_in_a_notice_on_or_before_signal": 293,
+  "identifier_only_in_awards_or_prior_notices": 297,
+  "identifier_seen_in_a_call": 93,
+  "identifier_seen_in_any_notice": 390,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 379,
+   "rate": 0.1029,
+   "with_matching_tender": 39
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 93,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 344,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "MINISTRY OF LOCAL GOVERMENT AND REGIONALDEVELOPMENT",
+   "CORTE SUPREMA DE JUSTICIA",
+   "IDB project ES0100 (ES0100)"
+  ],
+  "not_found_in_corpus": 3,
+  "organisations": 347,
+  "resolved": 344
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 18,
+   "hit_ci": [
+    0.0996,
+    0.2301
+   ],
+   "hit_rate": 0.1538,
+   "lift_random_days": {
+    "hi": 3.61,
+    "lift": 2.01,
+    "lo": 1.12
+   },
+   "median_lead_days": 215.5,
+   "predictions": 117
+  },
+  "before": {
+   "came_true": 39,
+   "hit_ci": [
+    0.1063,
+    0.1893
+   ],
+   "hit_rate": 0.1429,
+   "lift_random_days": {
+    "hi": 2.76,
+    "lift": 1.87,
+    "lo": 1.26
+   },
+   "median_lead_days": 341.0,
+   "predictions": 273
+  },
+  "cut_date": "2020-04-28",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If an IDB-financed project publishes its first consulting notice for design, feasibility or engineering studies and no works notice quoting the project number exists yet, expect a specific procurement notice for works quoting the project number within 730 days.",
+ "signal_file": "lab/signals/idb-design-consultant-first-works.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2012-01-04",
+  "in_file": 427,
+  "last": "2026-07-22",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "the first consulting notice (specific notice or request for expressions of interest, from 2012-01-01) whose title names design, feasibility or engineering studies, of every IDB operation that had no works notice or works award on or before that day; title match by fixed key words in ES, PT, EN, FR; 427 events",
+  "scoreable": 390,
+  "usable": 427
+ },
+ "source": {
+  "how_dated": "publicationdate of the consulting notice",
+  "name": "IDB procurement notices dataset (IDB open data, CC BY 4.0), consulting notices",
+  "url": "https://data.iadb.org/dataset/project-procurement-bidding-notices-and-notification-of-contract-awards"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "45"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "works_call"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "IDB: the project hires a design or studies consultant, then the first works tender of the project",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 21,
+    "hit_ci": [
+     0.0326,
+     0.0745
+    ],
+    "hit_rate": 0.0495,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.63,
+     "lift": 0.99,
+     "lo": 0.6
+    },
+    "lift_random_days": {
+     "hi": 2.04,
+     "lift": 1.25,
+     "lo": 0.77
+    },
+    "median_lead_days": 104.0,
+    "org_level": {
+     "matched_org_rate": 0.0732,
+     "n": 421,
+     "random_day_rate": 0.0624,
+     "signal_rate": 0.0784
+    },
+    "predictions": 424,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 38,
+    "hit_ci": [
+     0.0679,
+     0.1241
+    ],
+    "hit_rate": 0.0922,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.53,
+     "lift": 1.05,
+     "lo": 0.72
+    },
+    "lift_random_days": {
+     "hi": 2.07,
+     "lift": 1.4,
+     "lo": 0.95
+    },
+    "median_lead_days": 199.0,
+    "org_level": {
+     "matched_org_rate": 0.1197,
+     "n": 409,
+     "random_day_rate": 0.0923,
+     "signal_rate": 0.1296
+    },
+    "predictions": 412,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 55,
+    "hit_ci": [
+     0.1069,
+     0.1743
+    ],
+    "hit_rate": 0.1372,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.69,
+     "lift": 1.24,
+     "lo": 0.91
+    },
+    "lift_random_days": {
+     "hi": 2.54,
+     "lift": 1.82,
+     "lo": 1.3
+    },
+    "median_lead_days": 269.0,
+    "org_level": {
+     "matched_org_rate": 0.1593,
+     "n": 398,
+     "random_day_rate": 0.1115,
+     "signal_rate": 0.2035
+    },
+    "predictions": 401,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 57,
+    "hit_ci": [
+     0.1145,
+     0.1847
+    ],
+    "hit_rate": 0.1462,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.53,
+     "lift": 1.15,
+     "lo": 0.86
+    },
+    "lift_random_days": {
+     "hi": 2.66,
+     "lift": 1.92,
+     "lo": 1.38
+    },
+    "median_lead_days": 278.0,
+    "org_level": {
+     "matched_org_rate": 0.1951,
+     "n": 387,
+     "random_day_rate": 0.1178,
+     "signal_rate": 0.2274
+    },
+    "predictions": 390,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 67,
+    "hit_ci": [
+     0.1402,
+     0.2162
+    ],
+    "hit_rate": 0.1749,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.5,
+     "lift": 1.15,
+     "lo": 0.88
+    },
+    "lift_random_days": {
+     "hi": 2.78,
+     "lift": 2.04,
+     "lo": 1.49
+    },
+    "median_lead_days": 379.0,
+    "org_level": {
+     "matched_org_rate": 0.2251,
+     "n": 380,
+     "random_day_rate": 0.1273,
+     "signal_rate": 0.2605
+    },
+    "predictions": 383,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 70,
+    "hit_ci": [
+     0.153,
+     0.2328
+    ],
+    "hit_rate": 0.1897,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.44,
+     "lift": 1.12,
+     "lo": 0.87
+    },
+    "lift_random_days": {
+     "hi": 2.78,
+     "lift": 2.05,
+     "lo": 1.51
+    },
+    "median_lead_days": 432.5,
+    "org_level": {
+     "matched_org_rate": 0.247,
+     "n": 366,
+     "random_day_rate": 0.1354,
+     "signal_rate": 0.2787
+    },
+    "predictions": 369,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 68,
+    "hit_ci": [
+     0.1664,
+     0.2537
+    ],
+    "hit_rate": 0.2067,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.12,
+     "lift": 0.89,
+     "lo": 0.7
+    },
+    "lift_random_days": {
+     "hi": 2.53,
+     "lift": 1.88,
+     "lo": 1.39
+    },
+    "median_lead_days": 472.0,
+    "org_level": {
+     "matched_org_rate": 0.3368,
+     "n": 324,
+     "random_day_rate": 0.1589,
+     "signal_rate": 0.2994
+    },
+    "predictions": 329,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1642,
+    "window_days": [
+     0,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 38,
+    "hit_ci": [
+     0.0679,
+     0.1241
+    ],
+    "hit_rate": 0.0922,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.53,
+     "lift": 1.05,
+     "lo": 0.72
+    },
+    "lift_random_days": {
+     "hi": 2.07,
+     "lift": 1.4,
+     "lo": 0.95
+    },
+    "median_lead_days": 199.0,
+    "org_level": {
+     "matched_org_rate": 0.1197,
+     "n": 409,
+     "random_day_rate": 0.0923,
+     "signal_rate": 0.1296
+    },
+    "predictions": 412,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 57,
+    "hit_ci": [
+     0.1145,
+     0.1847
+    ],
+    "hit_rate": 0.1462,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.53,
+     "lift": 1.15,
+     "lo": 0.86
+    },
+    "lift_random_days": {
+     "hi": 2.66,
+     "lift": 1.92,
+     "lo": 1.38
+    },
+    "median_lead_days": 278.0,
+    "org_level": {
+     "matched_org_rate": 0.1951,
+     "n": 387,
+     "random_day_rate": 0.1178,
+     "signal_rate": 0.2274
+    },
+    "predictions": 390,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 70,
+    "hit_ci": [
+     0.153,
+     0.2328
+    ],
+    "hit_rate": 0.1897,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.44,
+     "lift": 1.12,
+     "lo": 0.87
+    },
+    "lift_random_days": {
+     "hi": 2.78,
+     "lift": 2.05,
+     "lo": 1.51
+    },
+    "median_lead_days": 432.5,
+    "org_level": {
+     "matched_org_rate": 0.247,
+     "n": 366,
+     "random_day_rate": 0.1354,
+     "signal_rate": 0.2787
+    },
+    "predictions": 369,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the first works tender"
+  }
+ },
+ "verdict": "PROVEN",
+ "warnings": [],
+ "why": [
+  "passes every fixed threshold"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

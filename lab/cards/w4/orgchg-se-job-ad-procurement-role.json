@@ -1,0 +1,822 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.9333,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.17,
+   "lift": 1.14,
+   "lo": 1.11
+  },
+  "lift_vs_random_days": {
+   "hi": 1.02,
+   "lift": 1.0,
+   "lo": 0.98
+  },
+  "matched_orgs_same_days": 0.8167,
+  "matched_orgs_used": 368,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.936,
+  "same_orgs_window_before": 0.9307,
+  "signals_compared": 1500
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "1500 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "93%, 95% interval 92% to 94% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.00 (95% interval 0.98 to 1.02) over a baseline of 94%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.14 (95% interval 1.11 to 1.17) over a baseline of 82%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 10.0 days (need 30)",
+   "ok": false
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-02-10: before 94% (983 of 1050), after 93% (417 of 450)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 69509,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 24068,
+  "in_viran_dataset": {
+   "caught": 418,
+   "tenders_in_scope": 661
+  },
+  "missed": 16065,
+  "period": [
+   "2021-12-15",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "SWE"
+   ]
+  },
+  "share_caught": 0.5997,
+  "tenders_in_scope": 40133
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2022-01-20",
+   "happened": "no matching tender in the corpus by 2022-07-19",
+   "identifier": "E1D8F7821FF0F37F002A9375C5D4FBF6CE38B2FE",
+   "organisation": "Göteborgs Stift",
+   "url": "https://historical.api.jobtechdev.se/ad/e1d8f7821ff0f37f002a9375c5d4fbf6ce38b2fe",
+   "what": "Job advert: Inköpare"
+  },
+  {
+   "date": "2023-04-06",
+   "happened": "no matching tender in the corpus by 2023-10-03",
+   "identifier": "930ECEC14B360A13FF282CBDF2772757A09A0A6C",
+   "organisation": "Universitets- och Högskolerådet",
+   "url": "https://historical.api.jobtechdev.se/ad/930ecec14b360a13ff282cbdf2772757a09a0a6c",
+   "what": "Job advert: Upphandlare"
+  },
+  {
+   "date": "2025-01-10",
+   "happened": "no matching tender in the corpus by 2025-07-09",
+   "identifier": "26D393C5EF24360454F5EA8023E99F5F8ABB0365",
+   "organisation": "Stockholms kommun",
+   "url": "https://historical.api.jobtechdev.se/ad/26d393c5ef24360454f5ea8023e99f5f8abb0365",
+   "what": "Job advert: Upphandlare till Förskoleförvaltningen"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825650-2026",
+   "tender": "Telefonparkeringstjänster",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825650-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825701-2026",
+   "tender": "Service av hissar, portar och ridåväggar",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825701-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825801-2026",
+   "tender": "Markskötsel, övriga områden",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825801-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Danderyds kommun",
+    "date": "2022-10-04",
+    "days_after_signal": 63,
+    "in_viran_dataset": false,
+    "notice": "ted:541170-2022",
+    "tender": "Tekniska konsulter Brandkonsult",
+    "url": "https://ted.europa.eu/en/notice/-/detail/541170-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Swedish public body advertises a procurement post, expect a call for tenders from the same body within 180 days. Window closes 2023-01-29.",
+   "saw": {
+    "date": "2022-08-02",
+    "identifier": "1CB15081E411A69A789FAFCD3E65EFA406E529BB",
+    "organisation": "Danderyds kommun",
+    "url": "https://historical.api.jobtechdev.se/ad/1cb15081e411a69a789fafcd3e65efa406e529bb",
+    "what": "Job advert: Entreprenadupphandlare till Danderyds kommun"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Lunds kommun",
+    "date": "2022-10-04",
+    "days_after_signal": 4,
+    "in_viran_dataset": false,
+    "notice": "ted:540921-2022",
+    "tender": "Hyrmaskintjänster",
+    "url": "https://ted.europa.eu/en/notice/-/detail/540921-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Swedish public body advertises a procurement post, expect a call for tenders from the same body within 180 days. Window closes 2023-03-29.",
+   "saw": {
+    "date": "2022-09-30",
+    "identifier": "2FD46385B242E8B1D645D1A0455C64B7751B5C62",
+    "organisation": "Lunds kommun",
+    "url": "https://historical.api.jobtechdev.se/ad/2fd46385b242e8b1d645d1a0455c64b7751b5c62",
+    "what": "Job advert: Entreprenadupphandlare"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Region Stockholm - Serviceförvaltningen",
+    "date": "2024-08-23",
+    "days_after_signal": 10,
+    "in_viran_dataset": false,
+    "notice": "ted:507027-2024",
+    "tender": "Husgerådsartiklar 2025, SLL720",
+    "url": "https://ted.europa.eu/en/notice/-/detail/507027-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Swedish public body advertises a procurement post, expect a call for tenders from the same body within 180 days. Window closes 2025-02-09.",
+   "saw": {
+    "date": "2024-08-13",
+    "identifier": "4F45E70A9FB43AB8EEFC6FEF94829C4E498AA8CC",
+    "organisation": "REGION STOCKHOLM",
+    "url": "https://historical.api.jobtechdev.se/ad/4f45e70a9fb43ab8eefc6fef94829c4e498aa8cc",
+    "what": "Job advert: Inköpare till Karolinska Universitetssjukhuset"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Statens institutionsstyrelse",
+    "date": "2025-02-20",
+    "days_after_signal": 28,
+    "in_viran_dataset": false,
+    "notice": "ted:113559-2025",
+    "tender": "Möbler och inredning till skolverksamhet samt möbler och maskiner till slöjd",
+    "url": "https://ted.europa.eu/en/notice/-/detail/113559-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Swedish public body advertises a procurement post, expect a call for tenders from the same body within 180 days. Window closes 2025-07-22.",
+   "saw": {
+    "date": "2025-01-23",
+    "identifier": "EA3833B5A9B330F46493D43C27687D8E0181B92C",
+    "organisation": "Statens Institutionsstyrelse",
+    "url": "https://historical.api.jobtechdev.se/ad/ea3833b5a9b330f46493d43c27687d8e0181b92c",
+    "what": "Job advert: Upphandlingsjurist till Statens institutionsstyrelse"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Hylte kommun",
+    "date": "2026-01-30",
+    "days_after_signal": 1,
+    "in_viran_dataset": false,
+    "notice": "ted:71142-2026",
+    "tender": "Brandbil",
+    "url": "https://ted.europa.eu/en/notice/-/detail/71142-2026"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Swedish public body advertises a procurement post, expect a call for tenders from the same body within 180 days. Window closes 2026-07-28.",
+   "saw": {
+    "date": "2026-01-29",
+    "identifier": "7F7BB7819BBA4A2D586B64A3B312F111B052B515",
+    "organisation": "Falkenbergs kommun",
+    "url": "https://historical.api.jobtechdev.se/ad/7f7bb7819bba4a2d586b64a3b312f111b052b515",
+    "what": "Job advert: Upphandlare"
+   }
+  }
+ ],
+ "family": "job-ads",
+ "hit_rate": {
+  "came_true": 1400,
+  "ci95": [
+   0.9196,
+   0.9449
+  ],
+  "of": 1500,
+  "rate": 0.9333
+ },
+ "id": "orgchg-se-job-ad-procurement-role",
+ "idea": "A body that hires a procurement officer is about to run more tenders.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 611,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 465,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 249,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 75,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 10.0,
+  "n": 1400,
+  "p10": 1.0,
+  "p25": 4.0,
+  "p75": 28.0,
+  "p90": 63.0,
+  "share_30_days_or_more": 0.237,
+  "share_90_days_or_more": 0.056
+ },
+ "leakage": {
+  "hits_within_7_days": 553,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 1500,
+   "rate": 0.9307,
+   "with_matching_tender": 1396
+  },
+  "share_hits_within_7_days": 0.395,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 1552,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 72,
+  "by_key_words": 4,
+  "by_name_inside_name": 1,
+  "by_national_id": 307,
+  "key_word_examples": [
+   {
+    "matched": [
+     "Göteborgsregionens Kommunalförbund"
+    ],
+    "org": "Göteborgs kommun"
+   },
+   {
+    "matched": [
+     "Stiftelsen Göteborgs Sjukhem",
+     "Stiftelsen Länsmuseet i Göteborgs & Bohuslän"
+    ],
+    "org": "Göteborgs Stift"
+   },
+   {
+    "matched": [
+     "Göteborgsregionens Kommunalförbund"
+    ],
+    "org": "GÖTEBORGS KOMMUN"
+   },
+   {
+    "matched": [
+     "Säkerhetspolisen, SÄPO"
+    ],
+    "org": "Säkerhetspolisen"
+   }
+  ],
+  "not_found_examples": [
+   "Hushållningssällskapet Kalmar-Kronoberg-Blekinge"
+  ],
+  "not_found_in_corpus": 1,
+  "organisations": 385,
+  "resolved": 384
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 417,
+   "hit_ci": [
+    0.8988,
+    0.9473
+   ],
+   "hit_rate": 0.9267,
+   "lift_random_days": {
+    "hi": 1.03,
+    "lift": 1.0,
+    "lo": 0.96
+   },
+   "median_lead_days": 8.0,
+   "predictions": 450
+  },
+  "before": {
+   "came_true": 983,
+   "hit_ci": [
+    0.9198,
+    0.9494
+   ],
+   "hit_rate": 0.9362,
+   "lift_random_days": {
+    "hi": 1.02,
+    "lift": 1.0,
+    "lo": 0.98
+   },
+   "median_lead_days": 11.0,
+   "predictions": 1050
+  },
+  "cut_date": "2025-02-10",
+  "holds": false,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Swedish public body advertises a procurement post, expect a call for tenders from the same body within 180 days.",
+ "signal_file": "lab/signals/orgchg-se-job-ad-procurement-role.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-12-15",
+  "in_file": 1606,
+  "last": "2026-09-30",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Every Platsbanken advert June 2021 to Sept 2026 from a public employer (organisation number starting with 2) whose headline names a procurement post; one event per body per 60 days. From 3,834,020 adverts, 791,406 by public employers.",
+  "scoreable": 1500,
+  "usable": 1606
+ },
+ "source": {
+  "how_dated": "publication_date of the advert in the government archive",
+  "name": "Arbetsförmedlingen / JobTech open archive of all Platsbanken job adverts (CC0)",
+  "url": "https://data.jobtechdev.se/annonser/historiska/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Sweden: a public body advertises for a procurement officer",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 1275,
+    "hit_ci": [
+     0.7739,
+     0.8135
+    ],
+    "hit_rate": 0.7944,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.29,
+     "lift": 1.24,
+     "lo": 1.18
+    },
+    "lift_random_days": {
+     "hi": 1.07,
+     "lift": 1.03,
+     "lo": 0.99
+    },
+    "median_lead_days": 7.0,
+    "org_level": {
+     "matched_org_rate": 0.6416,
+     "n": 1605,
+     "random_day_rate": 0.7702,
+     "signal_rate": 0.7944
+    },
+    "predictions": 1605,
+    "share_of_tenders_caught": 0.2247,
+    "tenders_caught": 9016,
+    "tenders_in_scope": 40133,
+    "value": 45,
+    "window_days": [
+     0,
+     45
+    ]
+   },
+   {
+    "came_true": 1387,
+    "hit_ci": [
+     0.866,
+     0.8979
+    ],
+    "hit_rate": 0.8829,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.22,
+     "lift": 1.18,
+     "lo": 1.14
+    },
+    "lift_random_days": {
+     "hi": 1.04,
+     "lift": 1.01,
+     "lo": 0.98
+    },
+    "median_lead_days": 9.0,
+    "org_level": {
+     "matched_org_rate": 0.7461,
+     "n": 1571,
+     "random_day_rate": 0.8735,
+     "signal_rate": 0.8829
+    },
+    "predictions": 1571,
+    "share_of_tenders_caught": 0.4104,
+    "tenders_caught": 16470,
+    "tenders_in_scope": 40133,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 1405,
+    "hit_ci": [
+     0.8991,
+     0.9271
+    ],
+    "hit_rate": 0.9141,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.2,
+     "lift": 1.16,
+     "lo": 1.13
+    },
+    "lift_random_days": {
+     "hi": 1.02,
+     "lift": 1.0,
+     "lo": 0.98
+    },
+    "median_lead_days": 10.0,
+    "org_level": {
+     "matched_org_rate": 0.7863,
+     "n": 1537,
+     "random_day_rate": 0.9166,
+     "signal_rate": 0.9141
+    },
+    "predictions": 1537,
+    "share_of_tenders_caught": 0.5217,
+    "tenders_caught": 20937,
+    "tenders_in_scope": 40133,
+    "value": 135,
+    "window_days": [
+     0,
+     135
+    ]
+   },
+   {
+    "came_true": 1400,
+    "hit_ci": [
+     0.9196,
+     0.9449
+    ],
+    "hit_rate": 0.9333,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.17,
+     "lift": 1.14,
+     "lo": 1.11
+    },
+    "lift_random_days": {
+     "hi": 1.02,
+     "lift": 1.0,
+     "lo": 0.98
+    },
+    "median_lead_days": 10.0,
+    "org_level": {
+     "matched_org_rate": 0.8167,
+     "n": 1500,
+     "random_day_rate": 0.936,
+     "signal_rate": 0.9333
+    },
+    "predictions": 1500,
+    "share_of_tenders_caught": 0.5997,
+    "tenders_caught": 24068,
+    "tenders_in_scope": 40133,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 1345,
+    "hit_ci": [
+     0.9424,
+     0.9643
+    ],
+    "hit_rate": 0.9546,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.15,
+     "lift": 1.12,
+     "lo": 1.09
+    },
+    "lift_random_days": {
+     "hi": 1.01,
+     "lift": 1.0,
+     "lo": 0.98
+    },
+    "median_lead_days": 11.0,
+    "org_level": {
+     "matched_org_rate": 0.8514,
+     "n": 1409,
+     "random_day_rate": 0.9562,
+     "signal_rate": 0.9546
+    },
+    "predictions": 1409,
+    "share_of_tenders_caught": 0.7143,
+    "tenders_caught": 28665,
+    "tenders_in_scope": 40133,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 1275,
+    "hit_ci": [
+     0.9597,
+     0.9782
+    ],
+    "hit_rate": 0.9703,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.14,
+     "lift": 1.11,
+     "lo": 1.09
+    },
+    "lift_random_days": {
+     "hi": 1.02,
+     "lift": 1.0,
+     "lo": 0.99
+    },
+    "median_lead_days": 11.0,
+    "org_level": {
+     "matched_org_rate": 0.8705,
+     "n": 1314,
+     "random_day_rate": 0.9662,
+     "signal_rate": 0.9703
+    },
+    "predictions": 1314,
+    "share_of_tenders_caught": 0.7778,
+    "tenders_caught": 31217,
+    "tenders_in_scope": 40133,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 1136,
+    "hit_ci": [
+     0.9694,
+     0.9861
+    ],
+    "hit_rate": 0.9793,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.09,
+     "lift": 1.07,
+     "lo": 1.05
+    },
+    "lift_random_days": {
+     "hi": 1.02,
+     "lift": 1.0,
+     "lo": 0.99
+    },
+    "median_lead_days": 11.0,
+    "org_level": {
+     "matched_org_rate": 0.9148,
+     "n": 1154,
+     "random_day_rate": 0.9748,
+     "signal_rate": 0.9792
+    },
+    "predictions": 1160,
+    "share_of_tenders_caught": 0.8407,
+    "tenders_caught": 33740,
+    "tenders_in_scope": 40133,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 1387,
+    "hit_ci": [
+     0.866,
+     0.8979
+    ],
+    "hit_rate": 0.8829,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.22,
+     "lift": 1.18,
+     "lo": 1.14
+    },
+    "lift_random_days": {
+     "hi": 1.04,
+     "lift": 1.01,
+     "lo": 0.98
+    },
+    "median_lead_days": 9.0,
+    "org_level": {
+     "matched_org_rate": 0.7461,
+     "n": 1571,
+     "random_day_rate": 0.8735,
+     "signal_rate": 0.8829
+    },
+    "predictions": 1571,
+    "share_of_tenders_caught": 0.4104,
+    "tenders_caught": 16470,
+    "tenders_in_scope": 40133,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 1400,
+    "hit_ci": [
+     0.9196,
+     0.9449
+    ],
+    "hit_rate": 0.9333,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.17,
+     "lift": 1.14,
+     "lo": 1.11
+    },
+    "lift_random_days": {
+     "hi": 1.02,
+     "lift": 1.0,
+     "lo": 0.98
+    },
+    "median_lead_days": 10.0,
+    "org_level": {
+     "matched_org_rate": 0.8167,
+     "n": 1500,
+     "random_day_rate": 0.936,
+     "signal_rate": 0.9333
+    },
+    "predictions": 1500,
+    "share_of_tenders_caught": 0.5997,
+    "tenders_caught": 24068,
+    "tenders_in_scope": 40133,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 1275,
+    "hit_ci": [
+     0.9597,
+     0.9782
+    ],
+    "hit_rate": 0.9703,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.14,
+     "lift": 1.11,
+     "lo": 1.09
+    },
+    "lift_random_days": {
+     "hi": 1.02,
+     "lift": 1.0,
+     "lo": 0.99
+    },
+    "median_lead_days": 11.0,
+    "org_level": {
+     "matched_org_rate": 0.8705,
+     "n": 1314,
+     "random_day_rate": 0.9662,
+     "signal_rate": 0.9703
+    },
+    "predictions": 1314,
+    "share_of_tenders_caught": 0.7778,
+    "tenders_caught": 31217,
+    "tenders_in_scope": 40133,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for a call"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 1.00, interval 0.98 to 1.02, a lift of 1.5 is ruled out",
+  "these organisations publish such a tender anyway: 94% of random days are followed by one inside the window, so the best possible lift is 1.07 and the measured one is 1.00"
+ ],
+ "window_days": [
+  0,
+  180
+ ]
+}

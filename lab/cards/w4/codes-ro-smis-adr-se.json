@@ -1,0 +1,798 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.25,
+   "lift": 1.0,
+   "lo": 0.8
+  },
+  "lift_vs_random_days": {
+   "hi": 1.25,
+   "lift": 1.0,
+   "lo": 0.8
+  },
+  "matched_orgs_same_days": 1.0,
+  "matched_orgs_used": 40,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 1.0,
+  "same_orgs_window_before": 1.0,
+  "signals_compared": 8
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "22 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "27%, 95% interval 13% to 48% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "4 of 15 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.00 (95% interval 0.80 to 1.25) over a baseline of 100%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "20% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": false
+  },
+  {
+   "check": "lead time",
+   "detail": "median 73.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-12-12: before 19% (3 of 16), after 50% (3 of 6); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": {
+  "baseline": null,
+  "hit_rate": 0.167,
+  "median_lead_days": 130,
+  "n_signals": 48,
+  "text": "48 codes, 11 with a competition notice, 8 pairs",
+  "verdict": "PARTIAL",
+  "where": "signals/proof/w3-codes-wide.md, East part 5"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 73002,
+  "extra": {
+   "added": 2949,
+   "already_in_corpus": 6716,
+   "complete": true,
+   "file": "lab/corpus_extra/w4ca-ro-smis.jsonl",
+   "from": "2023-01-03",
+   "tenders": 9665,
+   "to": "2026-11-27"
+  },
+  "from": "2023-01-03",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 37,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 327,
+  "period": [
+   "2024-10-21",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "ROU"
+   ]
+  },
+  "share_caught": 0.1016,
+  "tenders_in_scope": 364
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-10-21",
+   "happened": "no matching tender in the corpus by 2026-04-14",
+   "identifier": "SMIS 322816",
+   "organisation": "Beneficiary named in the list row (South-East region)",
+   "url": "https://www.adrse.ro/Documente/PS_2021/Lista_proiecte_finantate_PS_2021-2027_21.10.2024.pdf",
+   "what": "Health Programme project in the South-East region, cod SMIS 322816"
+  },
+  {
+   "date": "2024-10-21",
+   "happened": "no matching tender in the corpus by 2026-04-14",
+   "identifier": "SMIS 323427",
+   "organisation": "Beneficiary named in the list row (South-East region)",
+   "url": "https://www.adrse.ro/Documente/PS_2021/Lista_proiecte_finantate_PS_2021-2027_21.10.2024.pdf",
+   "what": "Health Programme project in the South-East region, cod SMIS 323427"
+  },
+  {
+   "date": "2024-10-21",
+   "happened": "no matching tender in the corpus by 2026-04-14",
+   "identifier": "SMIS 327317",
+   "organisation": "Beneficiary named in the list row (South-East region)",
+   "url": "https://www.adrse.ro/Documente/PS_2021/Lista_proiecte_finantate_PS_2021-2027_21.10.2024.pdf",
+   "what": "Health Programme project in the South-East region, cod SMIS 327317"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-24",
+   "notice": "ted:816853-2026",
+   "tender": "Furnizare de: materiale sanitare necesare terapiilor de suport  extracorporeal  al pacientilor critici",
+   "url": "https://ted.europa.eu/en/notice/-/detail/816853-2026"
+  },
+  {
+   "date": "2026-11-20",
+   "notice": "ted:809744-2026",
+   "tender": "FURNIZARE  LIFTURI /2 LOTURI",
+   "url": "https://ted.europa.eu/en/notice/-/detail/809744-2026"
+  },
+  {
+   "date": "2026-11-19",
+   "notice": "ted:806149-2026",
+   "tender": "„Servicii de spălare, curățare, igienizare si dezinfecție a 48 toalete publice racordate la rețele de utilități publice, in Municipiul Galați”",
+   "url": "https://ted.europa.eu/en/notice/-/detail/806149-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "MUNICIPIUL MANGALIA",
+    "date": "2024-12-18",
+    "days_after_signal": 58,
+    "in_viran_dataset": false,
+    "notice": "seap:CN1076466",
+    "tender": "Dotare ambulatoriu cu echipamente medicale în cadrul proiectului „Extindere și dotare ambulatoriu, Spital Municipal Mangalia”, Cod SMIS: 323083",
+    "url": "https://www.e-licitatie.ro/pub/notices/c-notice/v2/view/100188104"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a project appears with its SMIS code on the South-East regional agency list of Health Programme projects, expect a tender quoting \"cod SMIS\" plus that number on TED or the national portal SEAP within 540 days. Window closes 2026-04-14.",
+   "saw": {
+    "date": "2024-10-21",
+    "identifier": "SMIS 323083",
+    "organisation": "MUNICIPIUL MANGALIA",
+    "url": "https://www.adrse.ro/Documente/PS_2021/Lista_proiecte_finantate_PS_2021-2027_21.10.2024.pdf",
+    "what": "Health Programme project in the South-East region, cod SMIS 323083"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Consiliul Judetean Buzau",
+    "date": "2024-12-18",
+    "days_after_signal": 58,
+    "in_viran_dataset": false,
+    "notice": "seap:CN1076450",
+    "tender": "Reluarea achiziției publice de dotări în cadrul proiectului \"Dotarea Ambulatoriului de Specialitate Integrat Spitalului Județean de Urgență Buzău\" pentru produsele ramase neatribuite in cadrul Lotului 7 –Diverse aparate și produse medicale, respectiv lot 7.2 si lot 7.3. COD SMIS 322918, proiect etap",
+    "url": "https://www.e-licitatie.ro/pub/notices/c-notice/v2/view/100188082"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a project appears with its SMIS code on the South-East regional agency list of Health Programme projects, expect a tender quoting \"cod SMIS\" plus that number on TED or the national portal SEAP within 540 days. Window closes 2026-04-14.",
+   "saw": {
+    "date": "2024-10-21",
+    "identifier": "SMIS 322918",
+    "organisation": "Consiliul Judetean Buzau",
+    "url": "https://www.adrse.ro/Documente/PS_2021/Lista_proiecte_finantate_PS_2021-2027_21.10.2024.pdf",
+    "what": "Health Programme project in the South-East region, cod SMIS 322918"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "PRIMARIA MUNICIPIULUI RAMNICU SARAT",
+    "date": "2025-01-17",
+    "days_after_signal": 88,
+    "in_viran_dataset": false,
+    "notice": "seap:CN1077127",
+    "tender": "Achiziție echipamente medicale - etapa II pentru proiectul „Dotarea Ambulatoriului Integrat din cadrul Spitalului Municipal Râmnicu Sărat” - Cod SMIS 323240",
+    "url": "https://www.e-licitatie.ro/pub/notices/c-notice/v2/view/100189878"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a project appears with its SMIS code on the South-East regional agency list of Health Programme projects, expect a tender quoting \"cod SMIS\" plus that number on TED or the national portal SEAP within 540 days. Window closes 2026-04-14.",
+   "saw": {
+    "date": "2024-10-21",
+    "identifier": "SMIS 323240",
+    "organisation": "PRIMARIA MUNICIPIULUI RAMNICU SARAT",
+    "url": "https://www.adrse.ro/Documente/PS_2021/Lista_proiecte_finantate_PS_2021-2027_21.10.2024.pdf",
+    "what": "Health Programme project in the South-East region, cod SMIS 323240"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "SPITALUL CLINIC JUDETEAN DE URGENTA SF. APOSTOL ANDREI",
+    "date": "2025-04-25",
+    "days_after_signal": 116,
+    "in_viran_dataset": false,
+    "notice": "ted:267110-2025",
+    "tender": "Contract Furnizare, Instalare si Punere in Functiune  “Sistem de realizare a preparatelor citogenetice convenționale și moleculare”",
+    "url": "https://ted.europa.eu/en/notice/-/detail/267110-2025"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a project appears with its SMIS code on the South-East regional agency list of Health Programme projects, expect a tender quoting \"cod SMIS\" plus that number on TED or the national portal SEAP within 540 days. Window closes 2026-06-23.",
+   "saw": {
+    "date": "2024-12-30",
+    "identifier": "SMIS 327722",
+    "organisation": "SPITALUL CLINIC JUDETEAN DE URGENTA SF. APOSTOL ANDREI",
+    "url": "https://www.adrse.ro/Documente/PS_2021/Lista_proiecte_finantate_PS_2021-2027_30.12.2024.pdf",
+    "what": "Health Programme project in the South-East region, cod SMIS 327722"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Municipiul Galati",
+    "date": "2025-05-02",
+    "days_after_signal": 28,
+    "in_viran_dataset": false,
+    "notice": "seap:CN1080719",
+    "tender": "Achiziția de echipamente medicale în cadrul proiectului „Performanță și calitate prin dotarea compartimentului de microbiologie din cadrul Laboratorului de analize medicale al Spitalului Clinic de Obstetrică Ginecologie ”Buna Vestire” Galați”, SMIS 328337 – 3 loturi",
+    "url": "https://www.e-licitatie.ro/pub/notices/c-notice/v2/view/100195059"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a project appears with its SMIS code on the South-East regional agency list of Health Programme projects, expect a tender quoting \"cod SMIS\" plus that number on TED or the national portal SEAP within 540 days. Window closes 2026-09-26.",
+   "saw": {
+    "date": "2025-04-04",
+    "identifier": "SMIS 328337",
+    "organisation": "Municipiul Galati",
+    "url": "https://www.adrse.ro/Documente/PS_2021/Lista_proiecte_finantate_PS_2021-2027_04.04.2025.pdf",
+    "what": "Health Programme project in the South-East region, cod SMIS 328337"
+   }
+  }
+ ],
+ "family": "w3-codes-wide",
+ "hit_rate": {
+  "came_true": 6,
+  "ci95": [
+   0.1315,
+   0.4815
+  ],
+  "of": 22,
+  "rate": 0.2727
+ },
+ "id": "codes-ro-smis-adr-se",
+ "idea": "The South-East regional agency posts dated PDF lists of its Health Programme projects with SMIS codes; the later tender quotes the code.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 1,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 3,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 2,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 73.0,
+  "n": 6,
+  "p10": 43.0,
+  "p25": 58.0,
+  "p75": 109.0,
+  "p90": 130.0,
+  "share_30_days_or_more": 0.833,
+  "share_90_days_or_more": 0.333
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "identifier_in_a_call_on_or_before_signal": 4,
+  "identifier_in_a_notice_on_or_before_signal": 4,
+  "identifier_only_in_awards_or_prior_notices": 0,
+  "identifier_seen_in_a_call": 15,
+  "identifier_seen_in_any_notice": 15,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 8,
+   "rate": 1.0,
+   "with_matching_tender": 8
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.2,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 15,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 4,
+  "tender_on_or_before_signal_only": 3
+ },
+ "organisations": {
+  "by_exact_name": 8,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "Beneficiary named in the list row (South-East region)"
+  ],
+  "not_found_in_corpus": 1,
+  "organisations": 9,
+  "resolved": 8
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 3,
+   "hit_ci": [
+    0.1876,
+    0.8124
+   ],
+   "hit_rate": 0.5,
+   "lift_random_days": {
+    "hi": 1.69,
+    "lift": 1.0,
+    "lo": 0.59
+   },
+   "median_lead_days": 116.0,
+   "predictions": 6
+  },
+  "before": {
+   "came_true": 3,
+   "hit_ci": [
+    0.0659,
+    0.4301
+   ],
+   "hit_rate": 0.1875,
+   "lift_random_days": {
+    "hi": 1.41,
+    "lift": 1.0,
+    "lo": 0.71
+   },
+   "median_lead_days": 58.0,
+   "predictions": 16
+  },
+  "cut_date": "2024-12-12",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a project appears with its SMIS code on the South-East regional agency list of Health Programme projects, expect a tender quoting \"cod SMIS\" plus that number on TED or the national portal SEAP within 540 days.",
+ "signal_file": "lab/signals/codes-ro-smis-adr-se.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2024-10-21",
+  "in_file": 48,
+  "last": "2026-09-07",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 48 SMIS codes of the 14 lists (2024-10-21 to 2026-08-31)",
+  "scoreable": 22,
+  "usable": 48
+ },
+ "source": {
+  "how_dated": "first PDF that lists the code: later of the date in the file name and the HTTP Last-Modified",
+  "name": "ADR Sud-Est, list of projects financed by the Health Programme 2021-2027 (14 dated PDFs)",
+  "url": "https://www.adrse.ro/PS_2021/Contracte_semnate"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Romania: Health Programme project list of the South-East regional development agency",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 11,
+    "hit_ci": [
+     0.1493,
+     0.4024
+    ],
+    "hit_rate": 0.2558,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.18,
+     "lift": 1.0,
+     "lo": 0.85
+    },
+    "lift_random_days": {
+     "hi": 1.21,
+     "lift": 1.01,
+     "lo": 0.85
+    },
+    "median_lead_days": 112.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 11,
+     "random_day_rate": 0.9893,
+     "signal_rate": 1.0
+    },
+    "predictions": 43,
+    "share_of_tenders_caught": 0.0632,
+    "tenders_caught": 23,
+    "tenders_in_scope": 364,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.147,
+     0.4572
+    ],
+    "hit_rate": 0.2759,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.22,
+     "lift": 1.0,
+     "lo": 0.82
+    },
+    "lift_random_days": {
+     "hi": 1.22,
+     "lift": 1.0,
+     "lo": 0.82
+    },
+    "median_lead_days": 86.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 9,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 29,
+    "share_of_tenders_caught": 0.0907,
+    "tenders_caught": 33,
+    "tenders_in_scope": 364,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.147,
+     0.4572
+    ],
+    "hit_rate": 0.2759,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.22,
+     "lift": 1.0,
+     "lo": 0.82
+    },
+    "lift_random_days": {
+     "hi": 1.22,
+     "lift": 1.0,
+     "lo": 0.82
+    },
+    "median_lead_days": 86.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 9,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 29,
+    "share_of_tenders_caught": 0.0989,
+    "tenders_caught": 36,
+    "tenders_in_scope": 364,
+    "value": 452,
+    "window_days": [
+     0,
+     452
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.1315,
+     0.4815
+    ],
+    "hit_rate": 0.2727,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.25,
+     "lift": 1.0,
+     "lo": 0.8
+    },
+    "lift_random_days": {
+     "hi": 1.25,
+     "lift": 1.0,
+     "lo": 0.8
+    },
+    "median_lead_days": 73.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 8,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 22,
+    "share_of_tenders_caught": 0.1016,
+    "tenders_caught": 37,
+    "tenders_in_scope": 364,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.1181,
+     0.4879
+    ],
+    "hit_rate": 0.2632,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.29,
+     "lift": 1.0,
+     "lo": 0.78
+    },
+    "lift_random_days": {
+     "hi": 2.05,
+     "lift": 1.0,
+     "lo": 0.49
+    },
+    "median_lead_days": 88.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 2,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 19,
+    "share_of_tenders_caught": 0.1126,
+    "tenders_caught": 41,
+    "tenders_in_scope": 364,
+    "value": 635,
+    "window_days": [
+     0,
+     635
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.1172,
+     0.5465
+    ],
+    "hit_rate": 0.2857,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.41,
+     "lift": 1.0,
+     "lo": 0.71
+    },
+    "lift_random_days": null,
+    "median_lead_days": 73.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 14,
+    "share_of_tenders_caught": 0.1236,
+    "tenders_caught": 45,
+    "tenders_in_scope": 364,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.1236,
+    "tenders_caught": 45,
+    "tenders_in_scope": 364,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.147,
+     0.4572
+    ],
+    "hit_rate": 0.2759,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.22,
+     "lift": 1.0,
+     "lo": 0.82
+    },
+    "lift_random_days": {
+     "hi": 1.22,
+     "lift": 1.0,
+     "lo": 0.82
+    },
+    "median_lead_days": 86.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 9,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 29,
+    "share_of_tenders_caught": 0.0907,
+    "tenders_caught": 33,
+    "tenders_in_scope": 364,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.1315,
+     0.4815
+    ],
+    "hit_rate": 0.2727,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.25,
+     "lift": 1.0,
+     "lo": 0.8
+    },
+    "lift_random_days": {
+     "hi": 1.25,
+     "lift": 1.0,
+     "lo": 0.8
+    },
+    "median_lead_days": 73.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 8,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 22,
+    "share_of_tenders_caught": 0.1016,
+    "tenders_caught": 37,
+    "tenders_in_scope": 364,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.1172,
+     0.5465
+    ],
+    "hit_rate": 0.2857,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.41,
+     "lift": 1.0,
+     "lo": 0.71
+    },
+    "lift_random_days": null,
+    "median_lead_days": 73.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 14,
+    "share_of_tenders_caught": 0.1236,
+    "tenders_caught": 45,
+    "tenders_in_scope": 364,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (22 scoreable signals (need 30))",
+  "fails: the code is not in tenders before the signal (4 of 15 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.00 (95% interval 0.80 to 1.25) over a baseline of 100%; need 1.5 with the lower end above 1.2)",
+  "fails: signal really ahead of the tender (20% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%))",
+  "fails: holds after the cut date (cut 2024-12-12: before 19% (3 of 16), after 50% (3 of 6); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  540
+ ]
+}

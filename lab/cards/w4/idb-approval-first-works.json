@@ -1,0 +1,723 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.5453,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 2.73,
+   "lift": 2.28,
+   "lo": 1.91
+  },
+  "lift_vs_random_days": {
+   "hi": 1.8,
+   "lift": 1.56,
+   "lo": 1.35
+  },
+  "matched_orgs_same_days": 0.2426,
+  "matched_orgs_used": 92,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.3493,
+  "same_orgs_window_before": 0.3425,
+  "signals_compared": 497
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "596 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "33%, 95% interval 29% to 37% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "20 of 352 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.56 (95% interval 1.35 to 1.80) over a baseline of 35%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "1420 of 1420 dates are estimates; scored 30 days later, the latest day they can have become public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "2.6% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 522.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2019-10-25: before 35% (146 of 418), after 28% (49 of 178)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 2463,
+  "extra": {
+   "added": 29624,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4df-idb-notices.jsonl",
+   "from": "2010-02-26",
+   "tenders": 29624,
+   "to": "2026-11-26"
+  },
+  "from": "2010-02-26",
+  "notices": 4720359,
+  "to": "2026-11-26"
+ },
+ "coverage": {
+  "caught": 0,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 0,
+  "period": [
+   "2012-02-11",
+   "2026-11-26"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": []
+  },
+  "share_caught": null,
+  "tenders_in_scope": 0
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2015-08-28",
+   "happened": "no matching tender in the corpus by 2018-08-27",
+   "identifier": "AR-G1002",
+   "organisation": "MINISTERIO DE AMBIENTE Y DESARROLLO SOSTENIBLE",
+   "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22AR-G1002%22%7D",
+   "what": "IDB approves investment grants: Energy Efficiency and Renewable Energy in Low-income Housing (Urban Development And Housing, USD 15m)"
+  },
+  {
+   "date": "2019-04-17",
+   "happened": "no matching tender in the corpus by 2022-04-16",
+   "identifier": "CO-G1011",
+   "organisation": "IDB project CO-G1011 (Colombia)",
+   "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22CO-G1011%22%7D",
+   "what": "IDB approves investment grants: Promotion of Innovative Strategies for Sustainable Rural Development and Environmental Conservation (Agriculture And Rural Development, USD 2m)"
+  },
+  {
+   "date": "2018-12-30",
+   "happened": "no matching tender in the corpus by 2021-12-29",
+   "identifier": "HO-G1247",
+   "organisation": "EMPRESA NACIONAL DE ENERGIA ELECTRICA",
+   "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22HO-G1247%22%7D",
+   "what": "IDB approves investment grants: Remote Area Rural Electrification Program (Energy, USD 6m)"
+  }
+ ],
+ "example_tenders_without_signal": [],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "MINISTERIO DE TRANSPORTE E INFRAESTRUCTURA (M.T.I.)",
+    "date": "2017-05-05",
+    "days_after_signal": 133,
+    "in_viran_dataset": false,
+    "notice": "idb:4191",
+    "tender": "Mejoramiento del Camino El Comején – Waslala ",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%224191%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the IDB approves a sovereign investment operation, expect a specific procurement notice for works quoting the project number within 1,095 days. Window closes 2019-12-23.",
+   "saw": {
+    "date": "2016-12-23",
+    "identifier": "NI-L1097",
+    "organisation": "MINISTERIO DE TRANSPORTE E INFRAESTRUCTURA (M.T.I.)",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22NI-L1097%22%7D",
+    "what": "IDB approves loan operation: Road Integration Program II (Transport, USD 87m)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "AUTORIDAD NACIONAL DE ADUANAS",
+    "date": "2020-06-12",
+    "days_after_signal": 749,
+    "in_viran_dataset": false,
+    "notice": "idb:20955",
+    "tender": "Diseño y Construcción del Centro de Control Nacional de Frontera de Paso Canoas",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2220955%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the IDB approves a sovereign investment operation, expect a specific procurement notice for works quoting the project number within 1,095 days. Window closes 2021-05-24.",
+   "saw": {
+    "date": "2018-05-25",
+    "identifier": "PN-L1107",
+    "organisation": "AUTORIDAD NACIONAL DE ADUANAS",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22PN-L1107%22%7D",
+    "what": "IDB approves loan operation: Customs Logistics Integration Program (Transport, USD 75m)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "MINISTERIO DE EDUCACION",
+    "date": "2020-01-13",
+    "days_after_signal": 522,
+    "in_viran_dataset": false,
+    "notice": "idb:20349",
+    "tender": "Construcción y Equipamiento del Instituto de Medicina Tropical de la Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2220349%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the IDB approves a sovereign investment operation, expect a specific procurement notice for works quoting the project number within 1,095 days. Window closes 2021-08-08.",
+   "saw": {
+    "date": "2018-08-09",
+    "identifier": "PE-L1227",
+    "organisation": "MINISTERIO DE EDUCACION",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22PE-L1227%22%7D",
+    "what": "IDB approves loan operation: Program for the Improvement of the Quality and Relevance of University and Technical Higher Education Services at the National Level (Education, USD 75m)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "MINISTERE DE L'ECONOMIE ET DES FINANCES",
+    "date": "2021-05-21",
+    "days_after_signal": 945,
+    "in_viran_dataset": false,
+    "notice": "idb:26455",
+    "tender": "CONSTRUCTEUR-EXPLOITANT POUR LA CONCEPTION, LA CONSTRUCTION, L’EXPLOITATION ET L’ENTRETIEN DU CENTRE DE GESTION INTEGREE DES DECHETS SOLIDES DE MOUCHINETTE ET DE LA STATION DE TRANSFERT DE PETITE ANSE AU CAP-HAÏTIEN",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2226455%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the IDB approves a sovereign investment operation, expect a specific procurement notice for works quoting the project number within 1,095 days. Window closes 2021-10-18.",
+   "saw": {
+    "date": "2018-10-19",
+    "identifier": "HA-L1106",
+    "organisation": "MINISTERE DE L'ECONOMIE ET DES FINANCES",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22HA-L1106%22%7D",
+    "what": "IDB approves grant financing product: Solid Waste Management in Northern Haiti (Water And Sanitation, USD 34m)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "MINISTERIO DE OBRAS PÚBLICAS, SERVICIOS Y VIVIENDA",
+    "date": "2023-09-08",
+    "days_after_signal": 308,
+    "in_viran_dataset": false,
+    "notice": "idb:31446",
+    "tender": "CONSTRUCCION Y AMPLIACIÓN DE LA TERMINAL DE PASAJEROS Y DE CARGA DEL AEROPUERTO DE TARIJA (LADO TIERRA)",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2231446%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the IDB approves a sovereign investment operation, expect a specific procurement notice for works quoting the project number within 1,095 days. Window closes 2025-11-03.",
+   "saw": {
+    "date": "2022-11-04",
+    "identifier": "BO-L1209",
+    "organisation": "MINISTERIO DE OBRAS PÚBLICAS, SERVICIOS Y VIVIENDA",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22BO-L1209%22%7D",
+    "what": "IDB approves loan operation: Air Infrastructure Program – Stage II (Transport, USD 60m)"
+   }
+  }
+ ],
+ "family": "devbank-plans",
+ "hit_rate": {
+  "came_true": 195,
+  "ci95": [
+   0.2907,
+   0.3659
+  ],
+  "of": 596,
+  "rate": 0.3272
+ },
+ "id": "idb-approval-first-works",
+ "idea": "When the Inter-American Development Bank approves an investment loan, the first works tender quoting that project number follows within three years, mostly in transport and water.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 2,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 12,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 11,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 36,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 82,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 52,
+    "to": null
+   }
+  ],
+  "median": 522.0,
+  "n": 195,
+  "p10": 137.8,
+  "p25": 310.0,
+  "p75": 752.0,
+  "p90": 947.4,
+  "share_30_days_or_more": 0.99,
+  "share_90_days_or_more": 0.933
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "identifier_in_a_call_on_or_before_signal": 20,
+  "identifier_in_a_notice_on_or_before_signal": 100,
+  "identifier_only_in_awards_or_prior_notices": 549,
+  "identifier_seen_in_a_call": 352,
+  "identifier_seen_in_any_notice": 901,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 435,
+   "rate": 0.3425,
+   "with_matching_tender": 149
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.026,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 1420,
+  "signals_with_any_linked_tender": 352,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 20,
+  "tender_on_or_before_signal_only": 9
+ },
+ "organisations": {
+  "by_exact_name": 576,
+  "by_key_words": 0,
+  "by_name_inside_name": 1,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "SECRETARÍA DE AMBIENTE Y ORDENAMIENTO TERRITORIAL",
+   "IDB project AR-L1130 (Argentina)",
+   "IDB project AR-L1280 (Argentina)",
+   "IDB project AR-L1281 (Argentina)",
+   "IDB project AR-L1282 (Argentina)",
+   "IDB project AR-L1335 (Argentina)",
+   "IDB project AR-L1340 (Argentina)",
+   "IDB project AR-L1353 (Argentina)",
+   "AGENCIA NACIONAL DE DISCAPACIDAD",
+   "IDB project AR-L1367 (Argentina)",
+   "IDB project AR-L1411 (Argentina)",
+   "IDB project AR-L1416 (Argentina)",
+   "IDB project AR-L1417 (Argentina)",
+   "IDB project AR-L1419 (Argentina)",
+   "IDB project AR-L1420 (Argentina)"
+  ],
+  "not_found_in_corpus": 476,
+  "organisations": 1053,
+  "resolved": 577
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 49,
+   "hit_ci": [
+    0.2149,
+    0.3451
+   ],
+   "hit_rate": 0.2753,
+   "lift_random_days": {
+    "hi": 2.6,
+    "lift": 1.9,
+    "lo": 1.4
+   },
+   "median_lead_days": 669.0,
+   "predictions": 178
+  },
+  "before": {
+   "came_true": 146,
+   "hit_ci": [
+    0.3051,
+    0.3962
+   ],
+   "hit_rate": 0.3493,
+   "lift_random_days": {
+    "hi": 1.72,
+    "lift": 1.46,
+    "lo": 1.24
+   },
+   "median_lead_days": 450.5,
+   "predictions": 418
+  },
+  "cut_date": "2019-10-25",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If the IDB approves a sovereign investment operation, expect a specific procurement notice for works quoting the project number within 1,095 days.",
+ "signal_file": "lab/signals/idb-approval-first-works.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 1420,
+  "estimated_dates_scored_days_later": 30,
+  "first": "2012-02-11",
+  "in_file": 1420,
+  "last": "2026-12-25",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every sovereign-guaranteed investment loan, investment grant and grant-financed investment operation approved by the IDB from 2012-01-01 to 2026-11-27 (policy-based loans, technical cooperation and private-sector operations left out), including cancelled ones; 1420 events",
+  "scoreable": 596,
+  "usable": 1420
+ },
+ "source": {
+  "date_late_by_days": 30,
+  "how_dated": "apprvl_dt = the day the IDB Board approved the operation (field of the open-data file). That the approval was published on that very day is not shown per operation, so every date is marked estimated and scored 30 days later; operations whose approval date is 1 January (a placeholder) are left out",
+  "name": "IDB Projects Dataset (IDB open data, CC BY 4.0)",
+  "url": "https://data.iadb.org/dataset/idb-projects-dataset"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "45"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "works_call"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "IDB: investment loan approved, then the first works tender quoting the project number",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 117,
+    "hit_ci": [
+     0.4682,
+     0.5992
+    ],
+    "hit_rate": 0.5342,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 3.9,
+     "lift": 3.01,
+     "lo": 2.32
+    },
+    "lift_random_days": {
+     "hi": 1.67,
+     "lift": 1.42,
+     "lo": 1.21
+    },
+    "median_lead_days": 441.0,
+    "org_level": {
+     "matched_org_rate": 0.2517,
+     "n": 196,
+     "random_day_rate": 0.5192,
+     "signal_rate": 0.7398
+    },
+    "predictions": 219,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": [
+     "TRANSPORT",
+     "WATER AND SANITATION"
+    ],
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 195,
+    "hit_ci": [
+     0.2907,
+     0.3659
+    ],
+    "hit_rate": 0.3272,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.73,
+     "lift": 2.28,
+     "lo": 1.91
+    },
+    "lift_random_days": {
+     "hi": 1.8,
+     "lift": 1.56,
+     "lo": 1.35
+    },
+    "median_lead_days": 522.0,
+    "org_level": {
+     "matched_org_rate": 0.2426,
+     "n": 497,
+     "random_day_rate": 0.3493,
+     "signal_rate": 0.5453
+    },
+    "predictions": 596,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": [
+     "TRANSPORT",
+     "WATER AND SANITATION",
+     "ENERGY",
+     "EDUCATION",
+     "URBAN DEVELOPMENT AND HOUSING",
+     "HEALTH",
+     "AGRICULTURE AND RURAL DEVELOPMENT",
+     "REGIONAL INTEGRATION",
+     "SUSTAINABLE TOURISM"
+    ],
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 215,
+    "hit_ci": [
+     0.1745,
+     0.2217
+    ],
+    "hit_rate": 0.1971,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.11,
+     "lift": 1.8,
+     "lo": 1.53
+    },
+    "lift_random_days": {
+     "hi": 1.75,
+     "lift": 1.51,
+     "lo": 1.31
+    },
+    "median_lead_days": 543.0,
+    "org_level": {
+     "matched_org_rate": 0.2214,
+     "n": 827,
+     "random_day_rate": 0.2588,
+     "signal_rate": 0.3918
+    },
+    "predictions": 1091,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": [
+     "AGRICULTURE AND RURAL DEVELOPMENT",
+     "EDUCATION",
+     "ENERGY",
+     "ENVIRONMENT AND NATURAL DISASTERS",
+     "FINANCIAL MARKETS",
+     "HEALTH",
+     "NONE",
+     "OTHER",
+     "PRIVATE FIRMS AND SME DEVELOPMENT",
+     "REFORM / MODERNIZATION OF THE STATE",
+     "REGIONAL INTEGRATION",
+     "SCIENCE AND TECHNOLOGY",
+     "SOCIAL INVESTMENT",
+     "SUSTAINABLE TOURISM",
+     "TRADE",
+     "TRANSPORT",
+     "URBAN DEVELOPMENT AND HOUSING",
+     "WATER AND SANITATION"
+    ],
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 117,
+    "hit_ci": [
+     0.4682,
+     0.5992
+    ],
+    "hit_rate": 0.5342,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 3.9,
+     "lift": 3.01,
+     "lo": 2.32
+    },
+    "lift_random_days": {
+     "hi": 1.67,
+     "lift": 1.42,
+     "lo": 1.21
+    },
+    "median_lead_days": 441.0,
+    "org_level": {
+     "matched_org_rate": 0.2517,
+     "n": 196,
+     "random_day_rate": 0.5192,
+     "signal_rate": 0.7398
+    },
+    "predictions": 219,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": [
+     "TRANSPORT",
+     "WATER AND SANITATION"
+    ],
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 195,
+    "hit_ci": [
+     0.2907,
+     0.3659
+    ],
+    "hit_rate": 0.3272,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.73,
+     "lift": 2.28,
+     "lo": 1.91
+    },
+    "lift_random_days": {
+     "hi": 1.8,
+     "lift": 1.56,
+     "lo": 1.35
+    },
+    "median_lead_days": 522.0,
+    "org_level": {
+     "matched_org_rate": 0.2426,
+     "n": 497,
+     "random_day_rate": 0.3493,
+     "signal_rate": 0.5453
+    },
+    "predictions": 596,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": [
+     "TRANSPORT",
+     "WATER AND SANITATION",
+     "ENERGY",
+     "EDUCATION",
+     "URBAN DEVELOPMENT AND HOUSING",
+     "HEALTH",
+     "AGRICULTURE AND RURAL DEVELOPMENT",
+     "REGIONAL INTEGRATION",
+     "SUSTAINABLE TOURISM"
+    ],
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 215,
+    "hit_ci": [
+     0.1745,
+     0.2217
+    ],
+    "hit_rate": 0.1971,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.11,
+     "lift": 1.8,
+     "lo": 1.53
+    },
+    "lift_random_days": {
+     "hi": 1.75,
+     "lift": 1.51,
+     "lo": 1.31
+    },
+    "median_lead_days": 543.0,
+    "org_level": {
+     "matched_org_rate": 0.2214,
+     "n": 827,
+     "random_day_rate": 0.2588,
+     "signal_rate": 0.3918
+    },
+    "predictions": 1091,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": [
+     "AGRICULTURE AND RURAL DEVELOPMENT",
+     "EDUCATION",
+     "ENERGY",
+     "ENVIRONMENT AND NATURAL DISASTERS",
+     "FINANCIAL MARKETS",
+     "HEALTH",
+     "NONE",
+     "OTHER",
+     "PRIVATE FIRMS AND SME DEVELOPMENT",
+     "REFORM / MODERNIZATION OF THE STATE",
+     "REGIONAL INTEGRATION",
+     "SCIENCE AND TECHNOLOGY",
+     "SOCIAL INVESTMENT",
+     "SUSTAINABLE TOURISM",
+     "TRADE",
+     "TRANSPORT",
+     "URBAN DEVELOPMENT AND HOUSING",
+     "WATER AND SANITATION"
+    ],
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "keep only the strictest source",
+   "fewer_misses": "add the looser sources",
+   "knob": "source",
+   "label": "which IDB sectors we follow"
+  }
+ },
+ "verdict": "PROVEN",
+ "warnings": [],
+ "why": [
+  "passes every fixed threshold"
+ ],
+ "window_days": [
+  0,
+  1095
+ ]
+}

@@ -1,0 +1,785 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.9091,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 2.28,
+   "lift": 1.4,
+   "lo": 0.86
+  },
+  "lift_vs_random_days": {
+   "hi": 1.81,
+   "lift": 1.2,
+   "lo": 0.8
+  },
+  "matched_orgs_same_days": 0.6364,
+  "matched_orgs_used": 75,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.7469,
+  "same_orgs_window_before": 0.9091,
+  "signals_compared": 11
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "11 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "91%, 95% interval 62% to 98% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.20 (95% interval 0.80 to 1.81) over a baseline of 75%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.40 (95% interval 0.86 to 2.28) over a baseline of 64%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 45.5 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-10-01: before 100% (8 of 8), after 67% (2 of 3); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 263815,
+  "extra": {
+   "added": 262817,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4oc-uk-calls-r4.jsonl",
+   "from": "2014-12-17",
+   "tenders": 262817,
+   "to": "2026-11-26"
+  },
+  "from": "2014-12-17",
+  "notices": 4720359,
+  "to": "2026-11-26"
+ },
+ "coverage": {
+  "caught": 108,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 1
+  },
+  "missed": 434,
+  "period": [
+   "2021-02-01",
+   "2026-11-26"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "GBR"
+   ]
+  },
+  "share_caught": 0.1993,
+  "tenders_in_scope": 542
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-11-01",
+   "happened": "no matching tender in the corpus by 2025-11-01",
+   "identifier": "ODS-RY9-2024-11-01",
+   "organisation": "Kingston and Richmond NHS Foundation Trust",
+   "url": "https://directory.spineservices.nhs.uk/ORD/2-0-0/organisations/RY9",
+   "what": "NHS trust merger: Hounslow and Richmond into Kingston and Richmond"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-25",
+   "notice": "FTS-111565-2026",
+   "tender": "8027/27 Provision of Water Systems Authorising Engineer",
+   "url": "https://www.find-tender.service.gov.uk/Notice/111565-2026"
+  },
+  {
+   "date": "2026-11-20",
+   "notice": "v:uk_find_a_tender:GB:110032-2026",
+   "tender": "Building Management System (BMS)",
+   "url": null
+  },
+  {
+   "date": "2026-11-20",
+   "notice": "FTS-110032-2026",
+   "tender": "Building Management System (BMS)",
+   "url": "https://www.find-tender.service.gov.uk/Notice/110032-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Guy's and St Thomas' NHS Foundation Trust",
+    "date": "2021-02-02",
+    "days_after_signal": 1,
+    "in_viran_dataset": false,
+    "notice": "CF-24b02bb6-a87a-439e-bf6d-b0402a9ea774",
+    "tender": "ST20-P190 Chiller Replacement at York Road",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/24b02bb6-a87a-439e-bf6d-b0402a9ea774"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If two NHS trusts in England merge, expect an open call in the name of the merged trust (or of one of the merging trusts) within 365 days of the merger day. Window closes 2022-02-01.",
+   "saw": {
+    "date": "2021-02-01",
+    "identifier": "ODS-RT3-2021-02-01",
+    "organisation": "Guy's and St Thomas' NHS Foundation Trust",
+    "url": "https://directory.spineservices.nhs.uk/ORD/2-0-0/organisations/RT3",
+    "what": "NHS trust merger: Royal Brompton and Harefield into Guy's and St Thomas'"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "University Hospitals Sussex NHS Foundation Trust",
+    "date": "2021-04-22",
+    "days_after_signal": 21,
+    "in_viran_dataset": false,
+    "notice": "CF-031cefff-d651-4dde-b439-718227dc8d90",
+    "tender": "BS02945 Provision of Security Officers, Traffic Officers and Mini-Bus Drivers",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/031cefff-d651-4dde-b439-718227dc8d90"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If two NHS trusts in England merge, expect an open call in the name of the merged trust (or of one of the merging trusts) within 365 days of the merger day. Window closes 2022-04-01.",
+   "saw": {
+    "date": "2021-04-01",
+    "identifier": "ODS-RXH-2021-04-01",
+    "organisation": "University Hospitals Sussex NHS Foundation Trust",
+    "url": "https://directory.spineservices.nhs.uk/ORD/2-0-0/organisations/RXH",
+    "what": "NHS trust merger: Brighton and Sussex UH + Western Sussex -> University Hospitals Sussex"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Northern Care Alliance",
+    "date": "2022-02-22",
+    "days_after_signal": 144,
+    "in_viran_dataset": false,
+    "notice": "CF-c3b29a0e-f1c4-47af-92ce-90222d8eddfd",
+    "tender": "Refrigeration, Air Conditioning & Water Chiller Service and Maintenance",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/c3b29a0e-f1c4-47af-92ce-90222d8eddfd"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If two NHS trusts in England merge, expect an open call in the name of the merged trust (or of one of the merging trusts) within 365 days of the merger day. Window closes 2022-10-01.",
+   "saw": {
+    "date": "2021-10-01",
+    "identifier": "ODS-RW6-2021-10-01",
+    "organisation": "Northern Care Alliance NHS Foundation Trust",
+    "url": "https://directory.spineservices.nhs.uk/ORD/2-0-0/organisations/RW6",
+    "what": "NHS trust merger: Pennine Acute into Northern Care Alliance / Manchester University"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Hampshire and Isle of Wight Healthcare NHS Foundation Trust",
+    "date": "2024-10-16",
+    "days_after_signal": 15,
+    "in_viran_dataset": false,
+    "notice": "FTS-ocds-h6vhtk-04af52",
+    "tender": "Nurse Call and panic Alarm Systems",
+    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-04af52"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If two NHS trusts in England merge, expect an open call in the name of the merged trust (or of one of the merging trusts) within 365 days of the merger day. Window closes 2025-10-01.",
+   "saw": {
+    "date": "2024-10-01",
+    "identifier": "ODS-R1C-2024-10-01",
+    "organisation": "Hampshire and Isle of Wight Healthcare NHS Foundation Trust",
+    "url": "https://directory.spineservices.nhs.uk/ORD/2-0-0/organisations/R1C",
+    "what": "NHS trust merger: Solent + Southern Health -> Hampshire and Isle of Wight Healthcare"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Middlesex University",
+    "date": "2025-05-06",
+    "days_after_signal": 125,
+    "in_viran_dataset": false,
+    "notice": "FTS-018999-2025",
+    "tender": "Travel Management Services 2025",
+    "url": "https://www.find-tender.service.gov.uk/Notice/018999-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If two NHS trusts in England merge, expect an open call in the name of the merged trust (or of one of the merging trusts) within 365 days of the merger day. Window closes 2026-01-01.",
+   "saw": {
+    "date": "2025-01-01",
+    "identifier": "ODS-RAP-2025-01-01",
+    "organisation": "Royal Free London NHS Foundation Trust",
+    "url": "https://directory.spineservices.nhs.uk/ORD/2-0-0/organisations/RAP",
+    "what": "NHS trust merger: North Middlesex into Royal Free London"
+   }
+  }
+ ],
+ "family": "org-change",
+ "hit_rate": {
+  "came_true": 10,
+  "ci95": [
+   0.6226,
+   0.9838
+  ],
+  "of": 11,
+  "rate": 0.9091
+ },
+ "id": "orgchg-gbr-nhs-trust-merger",
+ "idea": "A merged hospital trust inherits two sets of contracts and may re-tender them jointly after the merger day.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 2,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 3,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 1,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 4,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 45.5,
+  "n": 10,
+  "p10": 1.9,
+  "p25": 15.8,
+  "p75": 131.8,
+  "p90": 145.5,
+  "share_30_days_or_more": 0.5,
+  "share_90_days_or_more": 0.4
+ },
+ "leakage": {
+  "hits_within_7_days": 2,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 11,
+   "rate": 0.9091,
+   "with_matching_tender": 10
+  },
+  "share_hits_within_7_days": 0.2,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 15,
+  "signals_with_any_linked_tender": 10,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 15,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 15,
+  "resolved": 15
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 2,
+   "hit_ci": [
+    0.2077,
+    0.9385
+   ],
+   "hit_rate": 0.6667,
+   "lift_random_days": {
+    "hi": 2.14,
+    "lift": 0.83,
+    "lo": 0.32
+   },
+   "median_lead_days": 142.0,
+   "predictions": 3
+  },
+  "before": {
+   "came_true": 8,
+   "hit_ci": [
+    0.6756,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 2.18,
+    "lift": 1.37,
+    "lo": 0.86
+   },
+   "median_lead_days": 19.5,
+   "predictions": 8
+  },
+  "cut_date": "2024-10-01",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If two NHS trusts in England merge, expect an open call in the name of the merged trust (or of one of the merging trusts) within 365 days of the merger day.",
+ "signal_file": "lab/signals/orgchg-gbr-nhs-trust-merger.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-02-01",
+  "in_file": 15,
+  "last": "2026-07-01",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "All 15 successor relationships dated 2021 to 2026 among the 544 organisations with ODS role RO197 (list read 28 November 2026). The merger day is the day the dissolved trust ended, not an earlier announcement.",
+  "scoreable": 11,
+  "usable": 15
+ },
+ "source": {
+  "how_dated": "date of the successor relationship in the ODS record of the dissolved trust (the merger day)",
+  "name": "NHS Organisation Data Service (ODS) ORD API, role RO197 NHS trust: successor records of dissolved trusts",
+  "url": "https://directory.spineservices.nhs.uk/ORD/2-0-0/organisations?Roles=RO197"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "England: two NHS trusts merge -> calls of the merged trust in the year after",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.1982,
+     0.6425
+    ],
+    "hit_rate": 0.4,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.41,
+     "lift": 1.03,
+     "lo": 0.44
+    },
+    "lift_random_days": {
+     "hi": 2.2,
+     "lift": 0.96,
+     "lo": 0.42
+    },
+    "median_lead_days": 16.5,
+    "org_level": {
+     "matched_org_rate": 0.3867,
+     "n": 15,
+     "random_day_rate": 0.4158,
+     "signal_rate": 0.4
+    },
+    "predictions": 15,
+    "share_of_tenders_caught": 0.0461,
+    "tenders_caught": 25,
+    "tenders_in_scope": 542,
+    "value": 91,
+    "window_days": [
+     0,
+     91
+    ]
+   },
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.4535,
+     0.8828
+    ],
+    "hit_rate": 0.7143,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.47,
+     "lift": 1.36,
+     "lo": 0.75
+    },
+    "lift_random_days": {
+     "hi": 2.18,
+     "lift": 1.25,
+     "lo": 0.72
+    },
+    "median_lead_days": 45.5,
+    "org_level": {
+     "matched_org_rate": 0.5143,
+     "n": 14,
+     "random_day_rate": 0.5648,
+     "signal_rate": 0.7143
+    },
+    "predictions": 14,
+    "share_of_tenders_caught": 0.1107,
+    "tenders_caught": 60,
+    "tenders_in_scope": 542,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.6226,
+     0.9838
+    ],
+    "hit_rate": 0.9091,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.48,
+     "lift": 1.48,
+     "lo": 0.88
+    },
+    "lift_random_days": {
+     "hi": 1.93,
+     "lift": 1.25,
+     "lo": 0.82
+    },
+    "median_lead_days": 45.5,
+    "org_level": {
+     "matched_org_rate": 0.6,
+     "n": 11,
+     "random_day_rate": 0.7155,
+     "signal_rate": 0.9091
+    },
+    "predictions": 11,
+    "share_of_tenders_caught": 0.1513,
+    "tenders_caught": 82,
+    "tenders_in_scope": 542,
+    "value": 274,
+    "window_days": [
+     0,
+     274
+    ]
+   },
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.6226,
+     0.9838
+    ],
+    "hit_rate": 0.9091,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.28,
+     "lift": 1.4,
+     "lo": 0.86
+    },
+    "lift_random_days": {
+     "hi": 1.81,
+     "lift": 1.2,
+     "lo": 0.8
+    },
+    "median_lead_days": 45.5,
+    "org_level": {
+     "matched_org_rate": 0.6364,
+     "n": 11,
+     "random_day_rate": 0.7469,
+     "signal_rate": 0.9091
+    },
+    "predictions": 11,
+    "share_of_tenders_caught": 0.1993,
+    "tenders_caught": 108,
+    "tenders_in_scope": 542,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.6226,
+     0.9838
+    ],
+    "hit_rate": 0.9091,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.28,
+     "lift": 1.4,
+     "lo": 0.86
+    },
+    "lift_random_days": {
+     "hi": 1.72,
+     "lift": 1.16,
+     "lo": 0.79
+    },
+    "median_lead_days": 45.5,
+    "org_level": {
+     "matched_org_rate": 0.6364,
+     "n": 11,
+     "random_day_rate": 0.7753,
+     "signal_rate": 0.9091
+    },
+    "predictions": 11,
+    "share_of_tenders_caught": 0.3284,
+    "tenders_caught": 178,
+    "tenders_in_scope": 542,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.5958,
+     0.9821
+    ],
+    "hit_rate": 0.9,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.02,
+     "lift": 1.27,
+     "lo": 0.79
+    },
+    "lift_random_days": {
+     "hi": 1.78,
+     "lift": 1.17,
+     "lo": 0.77
+    },
+    "median_lead_days": 21.0,
+    "org_level": {
+     "matched_org_rate": 0.7,
+     "n": 10,
+     "random_day_rate": 0.7639,
+     "signal_rate": 0.9
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.3948,
+    "tenders_caught": 214,
+    "tenders_in_scope": 542,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.6457,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.78,
+     "lift": 1.19,
+     "lo": 0.8
+    },
+    "lift_random_days": {
+     "hi": 2.14,
+     "lift": 1.32,
+     "lo": 0.82
+    },
+    "median_lead_days": 21.0,
+    "org_level": {
+     "matched_org_rate": 0.8286,
+     "n": 7,
+     "random_day_rate": 0.7384,
+     "signal_rate": 1.0
+    },
+    "predictions": 7,
+    "share_of_tenders_caught": 0.5018,
+    "tenders_caught": 272,
+    "tenders_in_scope": 542,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.4535,
+     0.8828
+    ],
+    "hit_rate": 0.7143,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.47,
+     "lift": 1.36,
+     "lo": 0.75
+    },
+    "lift_random_days": {
+     "hi": 2.18,
+     "lift": 1.25,
+     "lo": 0.72
+    },
+    "median_lead_days": 45.5,
+    "org_level": {
+     "matched_org_rate": 0.5143,
+     "n": 14,
+     "random_day_rate": 0.5648,
+     "signal_rate": 0.7143
+    },
+    "predictions": 14,
+    "share_of_tenders_caught": 0.1107,
+    "tenders_caught": 60,
+    "tenders_in_scope": 542,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.6226,
+     0.9838
+    ],
+    "hit_rate": 0.9091,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.28,
+     "lift": 1.4,
+     "lo": 0.86
+    },
+    "lift_random_days": {
+     "hi": 1.81,
+     "lift": 1.2,
+     "lo": 0.8
+    },
+    "median_lead_days": 45.5,
+    "org_level": {
+     "matched_org_rate": 0.6364,
+     "n": 11,
+     "random_day_rate": 0.7469,
+     "signal_rate": 0.9091
+    },
+    "predictions": 11,
+    "share_of_tenders_caught": 0.1993,
+    "tenders_caught": 108,
+    "tenders_in_scope": 542,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.5958,
+     0.9821
+    ],
+    "hit_rate": 0.9,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.02,
+     "lift": 1.27,
+     "lo": 0.79
+    },
+    "lift_random_days": {
+     "hi": 1.78,
+     "lift": 1.17,
+     "lo": 0.77
+    },
+    "median_lead_days": 21.0,
+    "org_level": {
+     "matched_org_rate": 0.7,
+     "n": 10,
+     "random_day_rate": 0.7639,
+     "signal_rate": 0.9
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.3948,
+    "tenders_caught": 214,
+    "tenders_in_scope": 542,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long after the merger day we wait for a call"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "these organisations publish such a tender anyway: 75% of random days are followed by one inside the window, so the best possible lift is 1.34 and the measured one is 1.20"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

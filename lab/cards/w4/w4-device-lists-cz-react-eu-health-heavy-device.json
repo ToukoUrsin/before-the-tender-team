@@ -1,0 +1,794 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.85,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 6.69,
+   "lift": 3.18,
+   "lo": 1.51
+  },
+  "lift_vs_random_days": {
+   "hi": 2.85,
+   "lift": 1.75,
+   "lo": 1.07
+  },
+  "matched_orgs_same_days": 0.25,
+  "matched_orgs_used": 31,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.4749,
+  "same_orgs_window_before": 0.3333,
+  "signals_compared": 20
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "20 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "85%, 95% interval 64% to 95% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.75 (95% interval 1.07 to 2.85) over a baseline of 47%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 3.18 (95% interval 1.51 to 6.69) over a baseline of 25%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 203.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2021-09-15: before 82% (9 of 11), after 89% (8 of 9); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 20687,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 33,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 21
+  },
+  "missed": 8840,
+  "period": [
+   "2021-05-13",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "CZE"
+   ]
+  },
+  "share_caught": 0.0037,
+  "tenders_in_scope": 8873
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-05-13",
+   "happened": "no matching tender in the corpus by 2022-05-13",
+   "identifier": null,
+   "organisation": "Fakultní Thomayerova nemocnice",
+   "url": "https://irop.gov.cz/getmedia/e9d87adb-b19d-44b6-a169-4bbeb09d9f69/11-5-2021-REACT_98vyzva_podane_s-casy.xlsx.aspx?ext=.xlsx",
+   "what": "REACT-EU project CZ.06.6.127/0.0/0.0/21_121/0016291 (IROP call 98) names surgical robot in its project name: Vznik robotického centra, rozvoj zobrazovacích metod a rozšíření možností práce s obrazovými daty pacientů ve Fakultní Thomayerově nemocnici"
+  },
+  {
+   "date": "2021-08-02",
+   "happened": "no matching tender in the corpus by 2022-08-02",
+   "identifier": null,
+   "organisation": "Krajská nemocnice Liberec, a.s.",
+   "url": "https://irop.gov.cz/getmedia/4a982143-d353-411f-8c07-e567df0a4e90/99-vyzva_REACT-EU_30-07-2021_reg-zadosti.pdf.aspx",
+   "what": "REACT-EU project CZ.06.6.127/0.0/0.0/21_122/0016648 (IROP call 99) names PET scanner (PET/CT, PET/MR) in its project name: Rozvoj péče o onkologické pacienty v KNL, a.s. - PET/CT"
+  },
+  {
+   "date": "2021-10-07",
+   "happened": "no matching tender in the corpus by 2022-10-07",
+   "identifier": null,
+   "organisation": "Fakultní nemocnice v Motole",
+   "url": "https://www.dotaceeu.cz/getmedia/11f4e647-003b-4e6d-ab73-0e8ede615b01/2021_10_01_Seznam-operaci_List-of-operations_1.xlsx.aspx?ext=.xlsx",
+   "what": "REACT-EU project CZ.06.6.127/0.0/0.0/21_122/0016667 (IROP call 99) names PET scanner (PET/CT, PET/MR) in its operation summary: FN Motol - Diagnostika onkologických pacientů"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824560-2026",
+   "tender": "LP s obsahem kolistinu 2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824560-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825045-2026",
+   "tender": "Kryosonda jednorázová flexibilní včetně výpůjčky přístroje",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825045-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825074-2026",
+   "tender": "Systém pro přípravu parenterální výživy – OLO – 2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825074-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Nemocnice Vyškov, příspěvková organizace",
+    "date": "2022-02-25",
+    "days_after_signal": 288,
+    "in_viran_dataset": false,
+    "notice": "ted:100988-2022",
+    "tender": "MAGNETICKÁ REZONANCE",
+    "url": "https://ted.europa.eu/en/notice/-/detail/100988-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a hospital's REACT-EU project names a large device (CT, MRI, PET, linear accelerator, angiography, X-ray, SPECT, surgical robot) in its public name or summary, expect the hospital's own call for tenders on TED (CPV 33 or 38) naming that device type within 365 days. Window closes 2022-05-13.",
+   "saw": {
+    "date": "2021-05-13",
+    "identifier": null,
+    "organisation": "Nemocnice Vyškov, příspěvková organizace",
+    "url": "https://irop.gov.cz/getmedia/e9d87adb-b19d-44b6-a169-4bbeb09d9f69/11-5-2021-REACT_98vyzva_podane_s-casy.xlsx.aspx?ext=.xlsx",
+    "what": "REACT-EU project CZ.06.6.127/0.0/0.0/21_121/0016266 (IROP call 98) names MRI scanner in its project name: Nemocnice Vyškov - Magnetická rezonance a stavební úpravy křídla D3"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Nemocnice Na Homolce",
+    "date": "2022-05-16",
+    "days_after_signal": 287,
+    "in_viran_dataset": false,
+    "notice": "ted:258724-2022",
+    "tender": "Pořízení hybridního PET/MR skeneru",
+    "url": "https://ted.europa.eu/en/notice/-/detail/258724-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a hospital's REACT-EU project names a large device (CT, MRI, PET, linear accelerator, angiography, X-ray, SPECT, surgical robot) in its public name or summary, expect the hospital's own call for tenders on TED (CPV 33 or 38) naming that device type within 365 days. Window closes 2022-08-02.",
+   "saw": {
+    "date": "2021-08-02",
+    "identifier": null,
+    "organisation": "Nemocnice Na Homolce",
+    "url": "https://irop.gov.cz/getmedia/4a982143-d353-411f-8c07-e567df0a4e90/99-vyzva_REACT-EU_30-07-2021_reg-zadosti.pdf.aspx",
+    "what": "REACT-EU project CZ.06.6.127/0.0/0.0/21_122/0016670 (IROP call 99) names MRI scanner in its project name: Pořízení hybridního PET/MR skeneru"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Klatovská nemocnice, a.s.",
+    "date": "2022-03-23",
+    "days_after_signal": 203,
+    "in_viran_dataset": false,
+    "notice": "ted:151264-2022",
+    "tender": "Zdravotnické přístroje pro Klatovskou nemocnici, a.s. - Zobrazovací technika",
+    "url": "https://ted.europa.eu/en/notice/-/detail/151264-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a hospital's REACT-EU project names a large device (CT, MRI, PET, linear accelerator, angiography, X-ray, SPECT, surgical robot) in its public name or summary, expect the hospital's own call for tenders on TED (CPV 33 or 38) naming that device type within 365 days. Window closes 2022-09-01.",
+   "saw": {
+    "date": "2021-09-01",
+    "identifier": null,
+    "organisation": "Klatovská nemocnice, a.s.",
+    "url": "https://www.dotaceeu.cz/getmedia/47884143-6367-4ab3-ae32-d4a45b9d5ad5/2021_09_Seznam-operaci-_-List-of-operations.xlsx.aspx?ext=.xlsx",
+    "what": "REACT-EU project CZ.06.6.127/0.0/0.0/21_121/0016251 (IROP call 98) names X-ray system in its operation summary: Klatovská nemocnice - rozvoj a posílení odolnosti a připravenosti zdravotnického zařízení"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Fakultní nemocnice Olomouc",
+    "date": "2022-01-12",
+    "days_after_signal": 97,
+    "in_viran_dataset": false,
+    "notice": "ted:15045-2022",
+    "tender": "Izolátor pro přípravu radiofarmak PET",
+    "url": "https://ted.europa.eu/en/notice/-/detail/15045-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a hospital's REACT-EU project names a large device (CT, MRI, PET, linear accelerator, angiography, X-ray, SPECT, surgical robot) in its public name or summary, expect the hospital's own call for tenders on TED (CPV 33 or 38) naming that device type within 365 days. Window closes 2022-10-07.",
+   "saw": {
+    "date": "2021-10-07",
+    "identifier": null,
+    "organisation": "Fakultní nemocnice Olomouc",
+    "url": "https://www.dotaceeu.cz/getmedia/11f4e647-003b-4e6d-ab73-0e8ede615b01/2021_10_01_Seznam-operaci_List-of-operations_1.xlsx.aspx?ext=.xlsx",
+    "what": "REACT-EU project CZ.06.6.127/0.0/0.0/21_122/0016653 (IROP call 99) names PET scanner (PET/CT, PET/MR) in its operation summary: Rekonstrukce a modernizace Kliniky nukleární medicíny FN Olomouc"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Nemocnice Na Homolce",
+    "date": "2021-11-16",
+    "days_after_signal": 40,
+    "in_viran_dataset": false,
+    "notice": "ted:584600-2021",
+    "tender": "Intervenční kardiologie II",
+    "url": "https://ted.europa.eu/en/notice/-/detail/584600-2021"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a hospital's REACT-EU project names a large device (CT, MRI, PET, linear accelerator, angiography, X-ray, SPECT, surgical robot) in its public name or summary, expect the hospital's own call for tenders on TED (CPV 33 or 38) naming that device type within 365 days. Window closes 2022-10-07.",
+   "saw": {
+    "date": "2021-10-07",
+    "identifier": null,
+    "organisation": "Nemocnice Na Homolce",
+    "url": "https://www.dotaceeu.cz/getmedia/11f4e647-003b-4e6d-ab73-0e8ede615b01/2021_10_01_Seznam-operaci_List-of-operations_1.xlsx.aspx?ext=.xlsx",
+    "what": "REACT-EU project CZ.06.6.127/0.0/0.0/21_122/0016669 (IROP call 99) names angiography system in its operation summary: Obnova přístrojové techniky Komplexního Kardiovaskulárního centra Nemocnice Na Homolce"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 17,
+  "ci95": [
+   0.6396,
+   0.9476
+  ],
+  "of": 20,
+  "rate": 0.85
+ },
+ "id": "w4-device-lists-cz-react-eu-health-heavy-device",
+ "idea": "Some REACT-EU project names and summaries say what will be bought (a CT, a PET/CT, laboratory equipment, operating rooms). The hospital then tenders for exactly that, whether or not the notice quotes the project number.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 1,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 3,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 4,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 9,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 203.0,
+  "n": 17,
+  "p10": 41.8,
+  "p25": 97.0,
+  "p75": 287.0,
+  "p90": 312.4,
+  "share_30_days_or_more": 0.941,
+  "share_90_days_or_more": 0.765
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 3,
+   "rate": 0.3333,
+   "with_matching_tender": 1
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 19,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 3,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 10,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 13,
+  "resolved": 13
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 8,
+   "hit_ci": [
+    0.565,
+    0.9801
+   ],
+   "hit_rate": 0.8889,
+   "lift_random_days": {
+    "hi": 5.1,
+    "lift": 2.22,
+    "lo": 0.97
+   },
+   "median_lead_days": 85.0,
+   "predictions": 9
+  },
+  "before": {
+   "came_true": 9,
+   "hit_ci": [
+    0.523,
+    0.9486
+   ],
+   "hit_rate": 0.8182,
+   "lift_random_days": {
+    "hi": 2.55,
+    "lift": 1.42,
+    "lo": 0.79
+   },
+   "median_lead_days": 287.0,
+   "predictions": 11
+  },
+  "cut_date": "2021-09-15",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a hospital's REACT-EU project names a large device (CT, MRI, PET, linear accelerator, angiography, X-ray, SPECT, surgical robot) in its public name or summary, expect the hospital's own call for tenders on TED (CPV 33 or 38) naming that device type within 365 days.",
+ "signal_file": "lab/signals/w4-device-lists-cz-react-eu-health-heavy-device.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-05-13",
+  "in_file": 20,
+  "last": "2022-01-04",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "the project x device-type pairs of the sister file w4-device-lists-cz-react-eu-health-device restricted to the 8 large device types: 20 pairs. Laboratory, operating-room, ultrasound and endoscopy pairs are left out here because those words are in the hospitals' tenders all year round.",
+  "scoreable": 20,
+  "usable": 20
+ },
+ "source": {
+  "how_dated": "HTTP Last-Modified of the first document that prints the text naming the device: the call 98 list of submitted applications (13 May 2021) or the per-call lists of calls 99, 100, 102 when the project NAME names the device; the first monthly edition of the list of operations that contains the project when only the operation SUMMARY names it",
+  "name": "IROP per-call project lists (irop.gov.cz) and the monthly list of operations 2014-2020 (dotaceeu.cz)",
+  "url": "https://www.dotaceeu.cz/cs/statistiky-a-analyzy/seznamy-prijemcu"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "33",
+   "38"
+  ],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Czech Republic: a REACT-EU hospital project whose public name or summary names a large device (CT, MRI, PET, linear accelerator, angiography, X-ray, SPECT, surgical robot) -> the hospital's own tender naming that device",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.0807,
+     0.416
+    ],
+    "hit_rate": 0.2,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 17.2,
+     "lift": 3.0,
+     "lo": 0.52
+    },
+    "lift_random_days": {
+     "hi": 2.91,
+     "lift": 0.94,
+     "lo": 0.3
+    },
+    "median_lead_days": 41.5,
+    "org_level": {
+     "matched_org_rate": 0.05,
+     "n": 20,
+     "random_day_rate": 0.2154,
+     "signal_rate": 0.2
+    },
+    "predictions": 20,
+    "share_of_tenders_caught": 0.0006,
+    "tenders_caught": 5,
+    "tenders_in_scope": 8873,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.2188,
+     0.6134
+    ],
+    "hit_rate": 0.4,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 10.75,
+     "lift": 3.15,
+     "lo": 0.92
+    },
+    "lift_random_days": {
+     "hi": 2.79,
+     "lift": 1.25,
+     "lo": 0.56
+    },
+    "median_lead_days": 85.0,
+    "org_level": {
+     "matched_org_rate": 0.11,
+     "n": 20,
+     "random_day_rate": 0.3158,
+     "signal_rate": 0.4
+    },
+    "predictions": 20,
+    "share_of_tenders_caught": 0.0017,
+    "tenders_caught": 15,
+    "tenders_in_scope": 8873,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 12,
+    "hit_ci": [
+     0.3866,
+     0.7812
+    ],
+    "hit_rate": 0.6,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 8.39,
+     "lift": 3.21,
+     "lo": 1.22
+    },
+    "lift_random_days": {
+     "hi": 2.68,
+     "lift": 1.44,
+     "lo": 0.78
+    },
+    "median_lead_days": 143.0,
+    "org_level": {
+     "matched_org_rate": 0.17,
+     "n": 20,
+     "random_day_rate": 0.4083,
+     "signal_rate": 0.6
+    },
+    "predictions": 20,
+    "share_of_tenders_caught": 0.003,
+    "tenders_caught": 27,
+    "tenders_in_scope": 8873,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 17,
+    "hit_ci": [
+     0.6396,
+     0.9476
+    ],
+    "hit_rate": 0.85,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 6.69,
+     "lift": 3.18,
+     "lo": 1.51
+    },
+    "lift_random_days": {
+     "hi": 2.85,
+     "lift": 1.75,
+     "lo": 1.07
+    },
+    "median_lead_days": 203.0,
+    "org_level": {
+     "matched_org_rate": 0.25,
+     "n": 20,
+     "random_day_rate": 0.4749,
+     "signal_rate": 0.85
+    },
+    "predictions": 20,
+    "share_of_tenders_caught": 0.0037,
+    "tenders_caught": 33,
+    "tenders_in_scope": 8873,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 19,
+    "hit_ci": [
+     0.7639,
+     0.9911
+    ],
+    "hit_rate": 0.95,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.78,
+     "lift": 2.24,
+     "lo": 1.33
+    },
+    "lift_random_days": {
+     "hi": 2.49,
+     "lift": 1.67,
+     "lo": 1.12
+    },
+    "median_lead_days": 225.0,
+    "org_level": {
+     "matched_org_rate": 0.41,
+     "n": 20,
+     "random_day_rate": 0.5596,
+     "signal_rate": 0.95
+    },
+    "predictions": 20,
+    "share_of_tenders_caught": 0.0044,
+    "tenders_caught": 39,
+    "tenders_in_scope": 8873,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 19,
+    "hit_ci": [
+     0.7639,
+     0.9911
+    ],
+    "hit_rate": 0.95,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.44,
+     "lift": 2.1,
+     "lo": 1.28
+    },
+    "lift_random_days": {
+     "hi": 2.26,
+     "lift": 1.56,
+     "lo": 1.08
+    },
+    "median_lead_days": 225.0,
+    "org_level": {
+     "matched_org_rate": 0.44,
+     "n": 20,
+     "random_day_rate": 0.6,
+     "signal_rate": 0.95
+    },
+    "predictions": 20,
+    "share_of_tenders_caught": 0.005,
+    "tenders_caught": 44,
+    "tenders_in_scope": 8873,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 19,
+    "hit_ci": [
+     0.7639,
+     0.9911
+    ],
+    "hit_rate": 0.95,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.82,
+     "lift": 1.82,
+     "lo": 1.18
+    },
+    "lift_random_days": null,
+    "median_lead_days": 225.0,
+    "org_level": {
+     "matched_org_rate": 0.51,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 20,
+    "share_of_tenders_caught": 0.008,
+    "tenders_caught": 71,
+    "tenders_in_scope": 8873,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.2188,
+     0.6134
+    ],
+    "hit_rate": 0.4,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 10.75,
+     "lift": 3.15,
+     "lo": 0.92
+    },
+    "lift_random_days": {
+     "hi": 2.79,
+     "lift": 1.25,
+     "lo": 0.56
+    },
+    "median_lead_days": 85.0,
+    "org_level": {
+     "matched_org_rate": 0.11,
+     "n": 20,
+     "random_day_rate": 0.3158,
+     "signal_rate": 0.4
+    },
+    "predictions": 20,
+    "share_of_tenders_caught": 0.0017,
+    "tenders_caught": 15,
+    "tenders_in_scope": 8873,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 17,
+    "hit_ci": [
+     0.6396,
+     0.9476
+    ],
+    "hit_rate": 0.85,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 6.69,
+     "lift": 3.18,
+     "lo": 1.51
+    },
+    "lift_random_days": {
+     "hi": 2.85,
+     "lift": 1.75,
+     "lo": 1.07
+    },
+    "median_lead_days": 203.0,
+    "org_level": {
+     "matched_org_rate": 0.25,
+     "n": 20,
+     "random_day_rate": 0.4749,
+     "signal_rate": 0.85
+    },
+    "predictions": 20,
+    "share_of_tenders_caught": 0.0037,
+    "tenders_caught": 33,
+    "tenders_in_scope": 8873,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 19,
+    "hit_ci": [
+     0.7639,
+     0.9911
+    ],
+    "hit_rate": 0.95,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.44,
+     "lift": 2.1,
+     "lo": 1.28
+    },
+    "lift_random_days": {
+     "hi": 2.26,
+     "lift": 1.56,
+     "lo": 1.08
+    },
+    "median_lead_days": 225.0,
+    "org_level": {
+     "matched_org_rate": 0.44,
+     "n": 20,
+     "random_day_rate": 0.6,
+     "signal_rate": 0.95
+    },
+    "predictions": 20,
+    "share_of_tenders_caught": 0.005,
+    "tenders_caught": 44,
+    "tenders_in_scope": 8873,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (20 scoreable signals (need 30))",
+  "fails: beats the same organisations on random days (lift 1.75 (95% interval 1.07 to 2.85) over a baseline of 47%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2021-09-15: before 82% (9 of 11), after 89% (8 of 9); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

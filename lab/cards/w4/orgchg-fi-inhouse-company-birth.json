@@ -1,0 +1,800 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.5833,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 2.36,
+   "lift": 1.15,
+   "lo": 0.56
+  },
+  "lift_vs_random_days": {
+   "hi": 2.38,
+   "lift": 1.16,
+   "lo": 0.57
+  },
+  "matched_orgs_same_days": 0.5,
+  "matched_orgs_used": 65,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.4969,
+  "same_orgs_window_before": 0.0833,
+  "signals_compared": 12
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "12 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "58%, 95% interval 32% to 81% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.16 (95% interval 0.57 to 2.38) over a baseline of 50%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.15 (95% interval 0.56 to 2.36) over a baseline of 50%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 146.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2022-12-23: before 50% (4 of 8), after 75% (3 of 4); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 39286,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 36,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 8
+  },
+  "missed": 238,
+  "period": [
+   "2019-01-29",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FIN"
+   ]
+  },
+  "share_caught": 0.1314,
+  "tenders_in_scope": 274
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2022-09-21",
+   "happened": "no matching tender in the corpus by 2023-09-21",
+   "identifier": "3313879-4",
+   "organisation": "Meri-Lapin kuntapalvelut Oy",
+   "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=3313879-4",
+   "what": "In-house company Meri-Lapin kuntapalvelut Oy entered in the business register (business ID 3313879-4); owned by 3 contracting authorities in the State Treasury in-house contract register"
+  },
+  {
+   "date": "2022-11-10",
+   "happened": "no matching tender in the corpus by 2023-11-10",
+   "identifier": "3324881-1",
+   "organisation": "Hyvinvointialueyhtiö Hyvil Oy",
+   "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=3324881-1",
+   "what": "In-house company Hyvinvointialueyhtiö Hyvil Oy entered in the business register (business ID 3324881-1); owned by 23 contracting authorities in the State Treasury in-house contract register"
+  },
+  {
+   "date": "2022-11-15",
+   "happened": "no matching tender in the corpus by 2023-11-15",
+   "identifier": "3325511-4",
+   "organisation": "Jämsän Ateria- ja Puhtauspalvelut Oy",
+   "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=3325511-4",
+   "what": "In-house company Jämsän Ateria- ja Puhtauspalvelut Oy entered in the business register (business ID 3325511-4); owned by 1 contracting authorities in the State Treasury in-house contract register"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-18",
+   "notice": "ted:800199-2026",
+   "tender": "Talous- ja pakkaustarvikkeet",
+   "url": "https://ted.europa.eu/en/notice/-/detail/800199-2026"
+  },
+  {
+   "date": "2026-11-17",
+   "notice": "ted:800065-2026",
+   "tender": "Talous- ja pakkaustarvikkeet",
+   "url": "https://ted.europa.eu/en/notice/-/detail/800065-2026"
+  },
+  {
+   "date": "2026-10-21",
+   "notice": "ted:728230-2026",
+   "tender": "Sekajätteen keräys ja kuljetus kuntien kiinteistöiltä",
+   "url": "https://ted.europa.eu/en/notice/-/detail/728230-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "PPE-Köökki Oy",
+    "date": "2022-10-21",
+    "days_after_signal": 114,
+    "in_viran_dataset": false,
+    "notice": "ted:580394-2022",
+    "tender": "PPE-Köökki Oy:n ja PPP-Köökki Oy:n vahinkovakuutuspalveluiden hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/580394-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a publicly owned in-house company is entered in the business register on day S, expect its first own call for tenders within 24 months. Window closes 2023-06-29.",
+   "saw": {
+    "date": "2022-06-29",
+    "identifier": "3297457-1",
+    "organisation": "PPP-Köökki Oy",
+    "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=3297457-1",
+    "what": "In-house company PPP-Köökki Oy entered in the business register (business ID 3297457-1); owned by 4 contracting authorities in the State Treasury in-house contract register"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "PPE-Köökki Oy",
+    "date": "2022-10-21",
+    "days_after_signal": 7,
+    "in_viran_dataset": false,
+    "notice": "ted:580394-2022",
+    "tender": "PPE-Köökki Oy:n ja PPP-Köökki Oy:n vahinkovakuutuspalveluiden hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/580394-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a publicly owned in-house company is entered in the business register on day S, expect its first own call for tenders within 24 months. Window closes 2023-10-14.",
+   "saw": {
+    "date": "2022-10-14",
+    "identifier": "3319133-3",
+    "organisation": "PPE-Köökki",
+    "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=3319133-3",
+    "what": "In-house company PPE-Köökki entered in the business register (business ID 3319133-3); owned by 11 contracting authorities in the State Treasury in-house contract register"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Etelä-Pohjanmaan hyvinvointialue",
+    "date": "2023-07-26",
+    "days_after_signal": 238,
+    "in_viran_dataset": false,
+    "notice": "ted:454051-2023",
+    "tender": "Perunoiden hankinta kaudelle 1.10.2023-30.11.2024",
+    "url": "https://ted.europa.eu/en/notice/-/detail/454051-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a publicly owned in-house company is entered in the business register on day S, expect its first own call for tenders within 24 months. Window closes 2023-11-30.",
+   "saw": {
+    "date": "2022-11-30",
+    "identifier": "3329087-6",
+    "organisation": "Kokkaamo Ateriapalvelut Oy",
+    "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=3329087-6",
+    "what": "In-house company Kokkaamo Ateriapalvelut Oy entered in the business register (business ID 3329087-6); owned by 2 contracting authorities in the State Treasury in-house contract register"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Keräämö Oy",
+    "date": "2023-07-05",
+    "days_after_signal": 146,
+    "in_viran_dataset": false,
+    "notice": "ted:403674-2023",
+    "tender": "Biojätteiden käsittely ja hyödyntäminen",
+    "url": "https://ted.europa.eu/en/notice/-/detail/403674-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a publicly owned in-house company is entered in the business register on day S, expect its first own call for tenders within 24 months. Window closes 2024-02-09.",
+   "saw": {
+    "date": "2023-02-09",
+    "identifier": "3344353-7",
+    "organisation": "Keräämö Oy",
+    "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=3344353-7",
+    "what": "In-house company Keräämö Oy entered in the business register (business ID 3344353-7); owned by 6 contracting authorities in the State Treasury in-house contract register"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Tervia Logistiikka Oy",
+    "date": "2024-07-10",
+    "days_after_signal": 224,
+    "in_viran_dataset": false,
+    "notice": "ted:411333-2024",
+    "tender": "Tervia Logistiikka Oy - henkilökuljetusten tilaus- ja välitysjärjestelmän hankinnan markkinakartoitus",
+    "url": "https://ted.europa.eu/en/notice/-/detail/411333-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a publicly owned in-house company is entered in the business register on day S, expect its first own call for tenders within 24 months. Window closes 2024-11-28.",
+   "saw": {
+    "date": "2023-11-29",
+    "identifier": "3409128-9",
+    "organisation": "Tervia Logistiikka Oy",
+    "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=3409128-9",
+    "what": "In-house company Tervia Logistiikka Oy entered in the business register (business ID 3409128-9); owned by 2 contracting authorities in the State Treasury in-house contract register"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 7,
+  "ci95": [
+   0.3195,
+   0.8067
+  ],
+  "of": 12,
+  "rate": 0.5833
+ },
+ "id": "orgchg-fi-inhouse-company-birth",
+ "idea": "A newly registered in-house company has no purchasing history; does a register birth predict a first call, and how soon?",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 1,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 3,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 3,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 146.0,
+  "n": 7,
+  "p10": 71.2,
+  "p25": 126.0,
+  "p75": 231.0,
+  "p90": 260.4,
+  "share_30_days_or_more": 0.857,
+  "share_90_days_or_more": 0.857
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 12,
+   "rate": 0.0833,
+   "with_matching_tender": 1
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 13,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 6,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 11,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "Oulunkaaren Työterveyshuolto Oy",
+   "Wakaus Keski-Savon tilipalvelut Oy",
+   "Stöd Botnia Tuki Ab Oy",
+   "Karstulan Seudun Ravitsemuspalvelut KARSERA Oy",
+   "Kivijärvenhelmi Oy",
+   "HigherEd Hub Finland Oy",
+   "Loimijoen Tilitoimistoplavelut Oy"
+  ],
+  "not_found_in_corpus": 7,
+  "organisations": 24,
+  "resolved": 17
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 3,
+   "hit_ci": [
+    0.3006,
+    0.9544
+   ],
+   "hit_rate": 0.75,
+   "lift_random_days": {
+    "hi": 4.63,
+    "lift": 1.52,
+    "lo": 0.5
+   },
+   "median_lead_days": 146.0,
+   "predictions": 4
+  },
+  "before": {
+   "came_true": 4,
+   "hit_ci": [
+    0.2152,
+    0.7848
+   ],
+   "hit_rate": 0.5,
+   "lift_random_days": {
+    "hi": 2.39,
+    "lift": 0.96,
+    "lo": 0.39
+   },
+   "median_lead_days": 176.0,
+   "predictions": 8
+  },
+  "cut_date": "2022-12-23",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a publicly owned in-house company is entered in the business register on day S, expect its first own call for tenders within 24 months.",
+ "signal_file": "lab/signals/orgchg-fi-inhouse-company-birth.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2019-01-29",
+  "in_file": 24,
+  "last": "2025-08-22",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 24 in-house units in the State Treasury in-house contract register whose business ID was registered on or after 2019-01-01 (of 123 units found in the business register); units that were dissolved before the register started in 2025 are missing",
+  "scoreable": 12,
+  "usable": 24
+ },
+ "source": {
+  "how_dated": "registration date of the business ID in the register record",
+  "name": "PRH business register open data (YTJ) for the in-house units named in the State Treasury in-house contract register",
+  "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Finland: a new publicly owned in-house company is registered -> its first own call",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0149,
+     0.3539
+    ],
+    "hit_rate": 0.0833,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.79,
+     "lift": 0.33,
+     "lo": 0.06
+    },
+    "lift_random_days": {
+     "hi": 2.12,
+     "lift": 0.38,
+     "lo": 0.07
+    },
+    "median_lead_days": 7.0,
+    "org_level": {
+     "matched_org_rate": 0.3333,
+     "n": 12,
+     "random_day_rate": 0.2863,
+     "signal_rate": 0.0833
+    },
+    "predictions": 12,
+    "share_of_tenders_caught": 0.0036,
+    "tenders_caught": 1,
+    "tenders_in_scope": 274,
+    "value": 92,
+    "window_days": [
+     0,
+     92
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.1381,
+     0.6094
+    ],
+    "hit_rate": 0.3333,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.98,
+     "lift": 0.76,
+     "lo": 0.29
+    },
+    "lift_random_days": {
+     "hi": 2.35,
+     "lift": 0.86,
+     "lo": 0.32
+    },
+    "median_lead_days": 126.0,
+    "org_level": {
+     "matched_org_rate": 0.45,
+     "n": 12,
+     "random_day_rate": 0.3926,
+     "signal_rate": 0.3333
+    },
+    "predictions": 12,
+    "share_of_tenders_caught": 0.0547,
+    "tenders_caught": 15,
+    "tenders_in_scope": 274,
+    "value": 183,
+    "window_days": [
+     0,
+     183
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.2538,
+     0.7462
+    ],
+    "hit_rate": 0.5,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.16,
+     "lift": 1.0,
+     "lo": 0.46
+    },
+    "lift_random_days": {
+     "hi": 2.45,
+     "lift": 1.09,
+     "lo": 0.49
+    },
+    "median_lead_days": 142.0,
+    "org_level": {
+     "matched_org_rate": 0.5,
+     "n": 12,
+     "random_day_rate": 0.4532,
+     "signal_rate": 0.5
+    },
+    "predictions": 12,
+    "share_of_tenders_caught": 0.0876,
+    "tenders_caught": 24,
+    "tenders_in_scope": 274,
+    "value": 274,
+    "window_days": [
+     0,
+     274
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.3195,
+     0.8067
+    ],
+    "hit_rate": 0.5833,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.36,
+     "lift": 1.15,
+     "lo": 0.56
+    },
+    "lift_random_days": {
+     "hi": 2.38,
+     "lift": 1.16,
+     "lo": 0.57
+    },
+    "median_lead_days": 146.0,
+    "org_level": {
+     "matched_org_rate": 0.5,
+     "n": 12,
+     "random_day_rate": 0.4969,
+     "signal_rate": 0.5833
+    },
+    "predictions": 12,
+    "share_of_tenders_caught": 0.1314,
+    "tenders_caught": 36,
+    "tenders_in_scope": 274,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.3538,
+     0.8483
+    ],
+    "hit_rate": 0.6364,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.28,
+     "lift": 1.15,
+     "lo": 0.58
+    },
+    "lift_random_days": {
+     "hi": 2.37,
+     "lift": 1.19,
+     "lo": 0.59
+    },
+    "median_lead_days": 146.0,
+    "org_level": {
+     "matched_org_rate": 0.5455,
+     "n": 11,
+     "random_day_rate": 0.5295,
+     "signal_rate": 0.6364
+    },
+    "predictions": 11,
+    "share_of_tenders_caught": 0.1752,
+    "tenders_caught": 48,
+    "tenders_in_scope": 274,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.4343,
+     0.9025
+    ],
+    "hit_rate": 0.7273,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.17,
+     "lift": 1.2,
+     "lo": 0.66
+    },
+    "lift_random_days": {
+     "hi": 11.81,
+     "lift": 3.0,
+     "lo": 0.76
+    },
+    "median_lead_days": 185.0,
+    "org_level": {
+     "matched_org_rate": 0.6,
+     "n": 4,
+     "random_day_rate": 0.25,
+     "signal_rate": 1.0
+    },
+    "predictions": 11,
+    "share_of_tenders_caught": 0.2628,
+    "tenders_caught": 72,
+    "tenders_in_scope": 274,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.7225,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.14,
+     "lift": 1.4,
+     "lo": 0.92
+    },
+    "lift_random_days": null,
+    "median_lead_days": 266.0,
+    "org_level": {
+     "matched_org_rate": 0.7,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.3832,
+    "tenders_caught": 105,
+    "tenders_in_scope": 274,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.1381,
+     0.6094
+    ],
+    "hit_rate": 0.3333,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.98,
+     "lift": 0.76,
+     "lo": 0.29
+    },
+    "lift_random_days": {
+     "hi": 2.35,
+     "lift": 0.86,
+     "lo": 0.32
+    },
+    "median_lead_days": 126.0,
+    "org_level": {
+     "matched_org_rate": 0.45,
+     "n": 12,
+     "random_day_rate": 0.3926,
+     "signal_rate": 0.3333
+    },
+    "predictions": 12,
+    "share_of_tenders_caught": 0.0547,
+    "tenders_caught": 15,
+    "tenders_in_scope": 274,
+    "value": 183,
+    "window_days": [
+     0,
+     183
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.3195,
+     0.8067
+    ],
+    "hit_rate": 0.5833,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.36,
+     "lift": 1.15,
+     "lo": 0.56
+    },
+    "lift_random_days": {
+     "hi": 2.38,
+     "lift": 1.16,
+     "lo": 0.57
+    },
+    "median_lead_days": 146.0,
+    "org_level": {
+     "matched_org_rate": 0.5,
+     "n": 12,
+     "random_day_rate": 0.4969,
+     "signal_rate": 0.5833
+    },
+    "predictions": 12,
+    "share_of_tenders_caught": 0.1314,
+    "tenders_caught": 36,
+    "tenders_in_scope": 274,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.4343,
+     0.9025
+    ],
+    "hit_rate": 0.7273,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.17,
+     "lift": 1.2,
+     "lo": 0.66
+    },
+    "lift_random_days": {
+     "hi": 11.81,
+     "lift": 3.0,
+     "lo": 0.76
+    },
+    "median_lead_days": 185.0,
+    "org_level": {
+     "matched_org_rate": 0.6,
+     "n": 4,
+     "random_day_rate": 0.25,
+     "signal_rate": 1.0
+    },
+    "predictions": 11,
+    "share_of_tenders_caught": 0.2628,
+    "tenders_caught": 72,
+    "tenders_in_scope": 274,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long after registration we wait"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (12 scoreable signals (need 30))",
+  "fails: beats the same organisations on random days (lift 1.16 (95% interval 0.57 to 2.38) over a baseline of 50%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.15 (95% interval 0.56 to 2.36) over a baseline of 50%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2022-12-23: before 50% (4 of 8), after 75% (3 of 4); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

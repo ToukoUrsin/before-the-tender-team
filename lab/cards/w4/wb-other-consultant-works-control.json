@@ -1,0 +1,862 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.3462,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 4.19,
+   "lift": 3.98,
+   "lo": 3.79
+  },
+  "lift_vs_random_days": {
+   "hi": 6.32,
+   "lift": 6.04,
+   "lo": 5.78
+  },
+  "matched_orgs_same_days": 0.0865,
+  "matched_orgs_used": 140,
+  "random_draws_per_signal": 3,
+  "same_orgs_random_days": 0.0573,
+  "same_orgs_window_before": 0.2507,
+  "signals_compared": 35188
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "35272 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "35%, 95% interval 34% to 35% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 6.04 (95% interval 5.78 to 6.32) over a baseline of 5.7%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 3.98 (95% interval 3.79 to 4.19) over a baseline of 8.6%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 118.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-12-04: before 31% (7763 of 24691), after 42% (4455 of 10581)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 16562,
+  "extra": {
+   "added": 46431,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4df-wb-notices.jsonl",
+   "from": "2005-08-30",
+   "tenders": 46431,
+   "to": "2026-11-27"
+  },
+  "from": "2005-08-30",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 0,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 0,
+  "period": [
+   "2017-01-02",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": []
+  },
+  "share_caught": null,
+  "tenders_in_scope": 0
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2025-11-27",
+   "happened": "no matching tender in the corpus by 2026-11-27",
+   "identifier": "P181391",
+   "organisation": "World Bank project P181391 (Zambia)",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00412133",
+   "what": "SELECTION OF CONSULTING SERVICES OF “TO CONDUCT MARKET AND NEEDS ASSESSMENT FOR SUPPORTING WOMEN’S LIVELIHOODS FOR CLIMATE SMART AND PRODUCTIVE INCLUSION (SWL) INTERVENTION IN ZAMBIA” | MCDSS/SWL/CS/008/2025"
+  },
+  {
+   "date": "2023-06-27",
+   "happened": "no matching tender in the corpus by 2024-06-26",
+   "identifier": "P164932",
+   "organisation": "World Bank project P164932 (Liberia)",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00233963",
+   "what": "Technical Assistance for Providing Training for Education Management Information System (EMIS) Staffs in Statics, the Use of Spreadsheets, and Python/R for Data Analyses | LR-MOE-363156-CS-CQS"
+  },
+  {
+   "date": "2021-02-25",
+   "happened": "no matching tender in the corpus by 2022-02-25",
+   "identifier": "P168756",
+   "organisation": "World Bank project P168756 (Congo, Democratic Republic of)",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00118738",
+   "what": "Contractualisation avec les ONG (Acteurs non Etatiques) pour appuyer la planification familiale | ZR-DRC-MSP-212860-CS-QCBS"
+  }
+ ],
+ "example_tenders_without_signal": [],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "World Bank project P145268 (Niger)",
+    "date": "2022-01-14",
+    "days_after_signal": 42,
+    "in_viran_dataset": false,
+    "notice": "OP00162147",
+    "tender": "Travaux de Construction de 2250 ml de chaussées drainantes dans la Ville de Konni Region de Tahoua",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00162147"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a World Bank project publishes a request for expressions of interest that is neither for supervision nor for design, expect an invitation for bids for civil works quoting the same project ID within 365 days. Window closes 2022-12-03.",
+   "saw": {
+    "date": "2021-12-03",
+    "identifier": "P145268",
+    "organisation": "World Bank project P145268 (Niger)",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00156993",
+    "what": "Sélection d'un consultant pour l'Elaboration du Manuel de Procédure de Gestion Administrative, Financière et Passation de Marchés du PIDUREM | NE-PGRC-DU-258865-CS-CQS"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "World Bank project P179550 (Cote d'Ivoire)",
+    "date": "2025-04-01",
+    "days_after_signal": 306,
+    "in_viran_dataset": false,
+    "notice": "OP00349107",
+    "tender": "Travaux de réalisation des FRANCS (Foyers de Renforcement des Activités de Nutrition Communautaires) dans la région du BAFING",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00349107"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a World Bank project publishes a request for expressions of interest that is neither for supervision nor for design, expect an invitation for bids for civil works quoting the same project ID within 365 days. Window closes 2025-05-30.",
+   "saw": {
+    "date": "2024-05-30",
+    "identifier": "P179550",
+    "organisation": "World Bank project P179550 (Cote d'Ivoire)",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00293131",
+    "what": "Recrutement d'un Expert Senior en santé publique  pour la DG CMU (Consultant) | CI-CEP-PSNDPE-417745-CS-INDV"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "World Bank project P174684 (Madagascar)",
+    "date": "2025-09-05",
+    "days_after_signal": 226,
+    "in_viran_dataset": false,
+    "notice": "OP00372111",
+    "tender": "Travaux de réhabilitation du port fluviale de Manangareza Toamasina - Région Atsinanana",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00372111"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a World Bank project publishes a request for expressions of interest that is neither for supervision nor for design, expect an invitation for bids for civil works quoting the same project ID within 365 days. Window closes 2026-01-22.",
+   "saw": {
+    "date": "2025-01-22",
+    "identifier": "P174684",
+    "organisation": "World Bank project P174684 (Madagascar)",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00334855",
+    "what": "Assistant technique Développement Local à Mananara Nord, Région Analanjorofo | C-391-PIC3-GOUV"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "World Bank project P172657 (Mozambique)",
+    "date": "2025-04-23",
+    "days_after_signal": 14,
+    "in_viran_dataset": false,
+    "notice": "OP00345084",
+    "tender": "Construction of 40 pre-primary centers in Zambézia (10), Niassa (20) and Nampula (10) Province.",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00345084"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a World Bank project publishes a request for expressions of interest that is neither for supervision nor for design, expect an invitation for bids for civil works quoting the same project ID within 365 days. Window closes 2026-04-09.",
+   "saw": {
+    "date": "2025-04-09",
+    "identifier": "P172657",
+    "organisation": "World Bank project P172657 (Mozambique)",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00350868",
+    "what": "Analyse and diagnostic of the sector's human resources within the scope of the preparation of the Sector's PDRH | 187/CS/ILEGP/23"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "World Bank project P168847 (Mauritania)",
+    "date": "2026-02-25",
+    "days_after_signal": 118,
+    "in_viran_dataset": false,
+    "notice": "OP00428586",
+    "tender": "Recrutement d'une entreprise pour réaliser les travaux de réhabilitation du CPB-Ext",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00428586"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a World Bank project publishes a request for expressions of interest that is neither for supervision nor for design, expect an invitation for bids for civil works quoting the same project ID within 365 days. Window closes 2026-10-30.",
+   "saw": {
+    "date": "2025-10-30",
+    "identifier": "P179558",
+    "organisation": "World Bank project P179558 (Mauritania)",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00405330",
+    "what": "Recrutement d'un Cabinet pour la mise en place d’un système Gestion Electronique des Documents (GED) et d’un Système d’archivage numérique (SAN/ SAE) du Projet INAYA ELARGI | 36/PI/INAYA ELARGI/2025"
+   }
+  }
+ ],
+ "family": "devbank-plans",
+ "hit_rate": {
+  "came_true": 12218,
+  "ci95": [
+   0.3414,
+   0.3514
+  ],
+  "of": 35272,
+  "rate": 0.3464
+ },
+ "id": "wb-other-consultant-works-control",
+ "idea": "Control for the two consultant rules: consultant calls that are neither supervision nor design.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 739,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 1666,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 2740,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 2890,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 4183,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 118.0,
+  "n": 12218,
+  "p10": 14.0,
+  "p25": 42.0,
+  "p75": 226.0,
+  "p90": 306.0,
+  "share_30_days_or_more": 0.81,
+  "share_90_days_or_more": 0.583
+ },
+ "leakage": {
+  "hits_within_7_days": 625,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 35272,
+   "rate": 0.2507,
+   "with_matching_tender": 8844
+  },
+  "share_hits_within_7_days": 0.051,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 20176,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 2274,
+  "by_key_words": 234,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "World Bank project P175659 (South East Asia)",
+     "World Bank project P508537 (Pacific Islands)"
+    ],
+    "org": "World Bank project P181555 (East Asia and Pacific)"
+   },
+   {
+    "matched": [
+     "World Bank project P168847 (Mauritania)",
+     "World Bank project P179383 (Mauritania)",
+     "World Bank project P169332 (Mauritania)"
+    ],
+    "org": "World Bank project P506443 (Mauritania)"
+   },
+   {
+    "matched": [
+     "World Bank project P515976 (North Macedonia)",
+     "World Bank project P170267 (North Macedonia)",
+     "World Bank project P168014 (North Macedonia)"
+    ],
+    "org": "World Bank project P516200 (North Macedonia)"
+   },
+   {
+    "matched": [
+     "World Bank project P504400 (Ecuador)",
+     "World Bank project P167416 (Ecuador)",
+     "World Bank project P181079 (Ecuador)"
+    ],
+    "org": "World Bank project P180361 (Ecuador)"
+   },
+   {
+    "matched": [
+     "World Bank project P180937 (Bolivia)",
+     "World Bank project P152281 (Bolivia)",
+     "World Bank project P180027 (Bolivia)"
+    ],
+    "org": "World Bank project P516619 (Bolivia)"
+   },
+   {
+    "matched": [
+     "World Bank project P173278 (Vanuatu)",
+     "World Bank project P167382 (Vanuatu)",
+     "World Bank project P156505 (Vanuatu)"
+    ],
+    "org": "World Bank project P513248 (Vanuatu)"
+   },
+   {
+    "matched": [
+     "World Bank project P505964 (Montenegro)",
+     "World Bank project P509405 (Montenegro)",
+     "World Bank project P149743 (Montenegro)"
+    ],
+    "org": "World Bank project P507698 (Montenegro)"
+   },
+   {
+    "matched": [
+     "World Bank project P181952 (Botswana)",
+     "World Bank project P160911 (Botswana)",
+     "World Bank project P102368 (Botswana)"
+    ],
+    "org": "World Bank project P510190 (Botswana)"
+   }
+  ],
+  "not_found_examples": [
+   "World Bank project P180539 (Burkina Faso)",
+   "World Bank project P516122 (Uzbekistan)",
+   "World Bank project P510027 (Eastern and Southern Africa)",
+   "World Bank project P511767 (Nepal)",
+   "World Bank project P181998 (Peru)",
+   "World Bank project P508811 (Indonesia)",
+   "World Bank project P515685 (Western Balkans)",
+   "World Bank project P511206 (Uganda)",
+   "World Bank project P504218 (Kenya)",
+   "World Bank project P510605 (Madagascar)",
+   "World Bank project P181200 (Ukraine)",
+   "World Bank project P515164 (Madagascar)",
+   "World Bank project P507443 (Somalia)",
+   "World Bank project P178077 (Bangladesh)",
+   "World Bank project P179017 (Guinea)"
+  ],
+  "not_found_in_corpus": 501,
+  "organisations": 3009,
+  "resolved": 2508
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 4455,
+   "hit_ci": [
+    0.4117,
+    0.4305
+   ],
+   "hit_rate": 0.421,
+   "lift_random_days": {
+    "hi": 11.55,
+    "lift": 10.49,
+    "lo": 9.53
+   },
+   "median_lead_days": 102.0,
+   "predictions": 10581
+  },
+  "before": {
+   "came_true": 7763,
+   "hit_ci": [
+    0.3086,
+    0.3202
+   ],
+   "hit_rate": 0.3144,
+   "lift_random_days": {
+    "hi": 5.11,
+    "lift": 4.86,
+    "lo": 4.62
+   },
+   "median_lead_days": 126.0,
+   "predictions": 24691
+  },
+  "cut_date": "2023-12-04",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a World Bank project publishes a request for expressions of interest that is neither for supervision nor for design, expect an invitation for bids for civil works quoting the same project ID within 365 days.",
+ "signal_file": "lab/signals/wb-other-consultant-works-control.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2017-01-02",
+  "in_file": 43262,
+  "last": "2026-11-27",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every request for expressions of interest from 2017 on that matches neither word list; 43262 events",
+  "scoreable": 35272,
+  "usable": 43262
+ },
+ "source": {
+  "how_dated": "noticedate of the notice",
+  "name": "World Bank procurement notices API",
+  "url": "https://search.worldbank.org/api/v2/procnotices?format=json&notice_type_exact=Request%20for%20Expression%20of%20Interest"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "CW"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "World Bank control: any other consultant call, then a works tender",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 6110,
+    "hit_ci": [
+     0.1532,
+     0.1605
+    ],
+    "hit_rate": 0.1568,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 5.4,
+     "lift": 4.98,
+     "lo": 4.6
+    },
+    "lift_random_days": {
+     "hi": 4.84,
+     "lift": 4.57,
+     "lo": 4.31
+    },
+    "median_lead_days": 33.0,
+    "org_level": {
+     "matched_org_rate": 0.032,
+     "n": 38962,
+     "random_day_rate": 0.0343,
+     "signal_rate": 0.1568
+    },
+    "predictions": 38962,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 8901,
+    "hit_ci": [
+     0.2316,
+     0.2401
+    ],
+    "hit_rate": 0.2358,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 4.76,
+     "lift": 4.47,
+     "lo": 4.2
+    },
+    "lift_random_days": {
+     "hi": 5.16,
+     "lift": 4.91,
+     "lo": 4.68
+    },
+    "median_lead_days": 62.0,
+    "org_level": {
+     "matched_org_rate": 0.0533,
+     "n": 37737,
+     "random_day_rate": 0.048,
+     "signal_rate": 0.2358
+    },
+    "predictions": 37745,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 10736,
+    "hit_ci": [
+     0.2892,
+     0.2986
+    ],
+    "hit_rate": 0.2939,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 4.45,
+     "lift": 4.22,
+     "lo": 3.99
+    },
+    "lift_random_days": {
+     "hi": 5.62,
+     "lift": 5.37,
+     "lo": 5.13
+    },
+    "median_lead_days": 88.0,
+    "org_level": {
+     "matched_org_rate": 0.0699,
+     "n": 36500,
+     "random_day_rate": 0.0547,
+     "signal_rate": 0.2938
+    },
+    "predictions": 36531,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 12218,
+    "hit_ci": [
+     0.3414,
+     0.3514
+    ],
+    "hit_rate": 0.3464,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 4.19,
+     "lift": 3.98,
+     "lo": 3.79
+    },
+    "lift_random_days": {
+     "hi": 6.32,
+     "lift": 6.04,
+     "lo": 5.78
+    },
+    "median_lead_days": 118.0,
+    "org_level": {
+     "matched_org_rate": 0.0865,
+     "n": 35188,
+     "random_day_rate": 0.0573,
+     "signal_rate": 0.3462
+    },
+    "predictions": 35272,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 13309,
+    "hit_ci": [
+     0.4017,
+     0.4124
+    ],
+    "hit_rate": 0.407,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.59,
+     "lift": 3.44,
+     "lo": 3.29
+    },
+    "lift_random_days": {
+     "hi": 7.53,
+     "lift": 7.19,
+     "lo": 6.86
+    },
+    "median_lead_days": 159.0,
+    "org_level": {
+     "matched_org_rate": 0.1193,
+     "n": 32435,
+     "random_day_rate": 0.0567,
+     "signal_rate": 0.4075
+    },
+    "predictions": 32697,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 13594,
+    "hit_ci": [
+     0.4482,
+     0.4595
+    ],
+    "hit_rate": 0.4538,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.37,
+     "lift": 3.23,
+     "lo": 3.1
+    },
+    "lift_random_days": {
+     "hi": 8.96,
+     "lift": 8.52,
+     "lo": 8.11
+    },
+    "median_lead_days": 201.0,
+    "org_level": {
+     "matched_org_rate": 0.1415,
+     "n": 29422,
+     "random_day_rate": 0.0533,
+     "signal_rate": 0.4541
+    },
+    "predictions": 29953,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 12347,
+    "hit_ci": [
+     0.4951,
+     0.5075
+    ],
+    "hit_rate": 0.5013,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.49,
+     "lift": 2.4,
+     "lo": 2.31
+    },
+    "lift_random_days": {
+     "hi": 11.77,
+     "lift": 11.08,
+     "lo": 10.43
+    },
+    "median_lead_days": 257.0,
+    "org_level": {
+     "matched_org_rate": 0.2107,
+     "n": 23299,
+     "random_day_rate": 0.0454,
+     "signal_rate": 0.5027
+    },
+    "predictions": 24630,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 8901,
+    "hit_ci": [
+     0.2316,
+     0.2401
+    ],
+    "hit_rate": 0.2358,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 4.76,
+     "lift": 4.47,
+     "lo": 4.2
+    },
+    "lift_random_days": {
+     "hi": 5.16,
+     "lift": 4.91,
+     "lo": 4.68
+    },
+    "median_lead_days": 62.0,
+    "org_level": {
+     "matched_org_rate": 0.0533,
+     "n": 37737,
+     "random_day_rate": 0.048,
+     "signal_rate": 0.2358
+    },
+    "predictions": 37745,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 12218,
+    "hit_ci": [
+     0.3414,
+     0.3514
+    ],
+    "hit_rate": 0.3464,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 4.19,
+     "lift": 3.98,
+     "lo": 3.79
+    },
+    "lift_random_days": {
+     "hi": 6.32,
+     "lift": 6.04,
+     "lo": 5.78
+    },
+    "median_lead_days": 118.0,
+    "org_level": {
+     "matched_org_rate": 0.0865,
+     "n": 35188,
+     "random_day_rate": 0.0573,
+     "signal_rate": 0.3462
+    },
+    "predictions": 35272,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 13594,
+    "hit_ci": [
+     0.4482,
+     0.4595
+    ],
+    "hit_rate": 0.4538,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.37,
+     "lift": 3.23,
+     "lo": 3.1
+    },
+    "lift_random_days": {
+     "hi": 8.96,
+     "lift": 8.52,
+     "lo": 8.11
+    },
+    "median_lead_days": 201.0,
+    "org_level": {
+     "matched_org_rate": 0.1415,
+     "n": 29422,
+     "random_day_rate": 0.0533,
+     "signal_rate": 0.4541
+    },
+    "predictions": 29953,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the works tender"
+  }
+ },
+ "verdict": "PROVEN",
+ "warnings": [],
+ "why": [
+  "passes every fixed threshold"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

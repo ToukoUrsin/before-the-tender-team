@@ -1,0 +1,807 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.6782,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.39,
+   "lift": 1.28,
+   "lo": 1.19
+  },
+  "lift_vs_random_days": {
+   "hi": 1.35,
+   "lift": 1.25,
+   "lo": 1.16
+  },
+  "matched_orgs_same_days": 0.5287,
+  "matched_orgs_used": 218,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.5408,
+  "same_orgs_window_before": 0.5938,
+  "signals_compared": 864
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "864 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "68%, 95% interval 65% to 71% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.25 (95% interval 1.16 to 1.35) over a baseline of 54%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.28 (95% interval 1.19 to 1.39) over a baseline of 53%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 49.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-03-20: before 68% (409 of 605), after 68% (177 of 259)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 109574,
+  "extra": {
+   "added": 70288,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/fi-hilma-calls-first-2021.jsonl",
+   "from": "2021-01-01",
+   "tenders": 70288,
+   "to": "2026-11-28"
+  },
+  "from": "2021-01-01",
+  "notices": 4720359,
+  "to": "2026-11-28"
+ },
+ "coverage": {
+  "caught": 2463,
+  "in_viran_dataset": {
+   "caught": 125,
+   "tenders_in_scope": 402
+  },
+  "missed": 10667,
+  "period": [
+   "2024-01-02",
+   "2026-11-28"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FIN"
+   ]
+  },
+  "share_caught": 0.1876,
+  "tenders_in_scope": 13130
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-01-02",
+   "happened": "no matching tender in the corpus by 2025-01-01",
+   "identifier": null,
+   "organisation": "Lahden kaupunki",
+   "url": "https://www.hankintailmoitukset.fi/fi/public/plan/8",
+   "what": "Hilma planned procurement: Verhot"
+  },
+  {
+   "date": "2024-07-01",
+   "happened": "no matching tender in the corpus by 2025-07-01",
+   "identifier": null,
+   "organisation": "Pohjois-Pohjanmaan hyvinvointialue",
+   "url": "https://www.hankintailmoitukset.fi/fi/public/plan/318",
+   "what": "Hilma planned procurement: Kuntosalilaitteiden ja testipolkupyörien huollot"
+  },
+  {
+   "date": "2025-02-28",
+   "happened": "no matching tender in the corpus by 2026-02-28",
+   "identifier": null,
+   "organisation": "Hansel Oy",
+   "url": "https://www.hankintailmoitukset.fi/fi/public/plan/624",
+   "what": "Hilma planned procurement: Liha ja valmisruoka"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824930-2026",
+   "tender": "Pääkaupunkiseudun kansalaisopistojen toiminnanohjauksen kokonaisratkaisu",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824930-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824972-2026",
+   "tender": "Karjalankatu ja Suurmäentie välillä Opistotie – Suurmäentien ramppi sekä siltojen SK-874 ja SK-1146 saneeraus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824972-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825213-2026",
+   "tender": "Pelastuslaitosten virkavaatteet",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825213-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Kansaneläkelaitos",
+    "date": "2024-05-31",
+    "days_after_signal": 102,
+    "in_viran_dataset": false,
+    "notice": "hilma:P7877",
+    "tender": "Sisäilmakonsultointipalvelun hankinta Kelan kiinteistöpalveluihin",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/7877/enotice/10460/"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish buyer publishes a planned-procurement entry on Hilma, expect a call from the same buyer in the same CPV class (first 4 digits) within 365 days. Window closes 2025-02-18.",
+   "saw": {
+    "date": "2024-02-19",
+    "identifier": null,
+    "organisation": "Kansaneläkelaitos",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/plan/111",
+    "what": "Hilma planned procurement: Arkkitehti- ja sisustussuunnittelun puitesopimus"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Kanta-Hämeen hyvinvointialue",
+    "date": "2024-03-24",
+    "days_after_signal": 4,
+    "in_viran_dataset": false,
+    "notice": "hilma:P5826",
+    "tender": "Ahveniston sairaalaan (Assi) hankinta suoradigitaalisesta mammografialaitteesta varustettuna tomosynteesikuvantamisella, biopsiayksiköllä ja varjoainemammografiavalmiudella",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/5826/enotice/7370/"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish buyer publishes a planned-procurement entry on Hilma, expect a call from the same buyer in the same CPV class (first 4 digits) within 365 days. Window closes 2025-03-20.",
+   "saw": {
+    "date": "2024-03-20",
+    "identifier": null,
+    "organisation": "Kanta-Hämeen hyvinvointialue",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/plan/173",
+    "what": "Hilma planned procurement: C-kaaren hankinta Kanta-Hämeen hyvinvointialueen leikkaus-ja toimenpideosastolle"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Terveyden ja hyvinvoinnin laitos",
+    "date": "2024-10-29",
+    "days_after_signal": 200,
+    "in_viran_dataset": false,
+    "notice": "hilma:O103298",
+    "tender": "Oikeuslääkintäyksikön kasettitulostimien muste-ja näytekasetit",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procurement/103298/notice/150463/overview"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish buyer publishes a planned-procurement entry on Hilma, expect a call from the same buyer in the same CPV class (first 4 digits) within 365 days. Window closes 2025-04-12.",
+   "saw": {
+    "date": "2024-04-12",
+    "identifier": null,
+    "organisation": "Terveyden ja hyvinvoinnin laitos",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/plan/183",
+    "what": "Hilma planned procurement: Laboratoriotarvikkeet"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Pohjois-Pohjanmaan hyvinvointialue",
+    "date": "2024-05-08",
+    "days_after_signal": 11,
+    "in_viran_dataset": false,
+    "notice": "ted:272270-2024",
+    "tender": "Hengityksenhoidon tarvikkeet",
+    "url": "https://ted.europa.eu/en/notice/-/detail/272270-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish buyer publishes a planned-procurement entry on Hilma, expect a call from the same buyer in the same CPV class (first 4 digits) within 365 days. Window closes 2025-04-27.",
+   "saw": {
+    "date": "2024-04-27",
+    "identifier": null,
+    "organisation": "Pohjois-Pohjanmaan hyvinvointialue",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/plan/214",
+    "what": "Hilma planned procurement: Ortopedian ja traumatologian tarvikkeet: Selkärangan implantit ja fiksaatiojärjestelmät"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Päijät-Hämeen hyvinvointialue",
+    "date": "2025-12-03",
+    "days_after_signal": 49,
+    "in_viran_dataset": false,
+    "notice": "ted:802092-2025",
+    "tender": "Yhteisöllisen asumisen palvelut ikääntyneille",
+    "url": "https://ted.europa.eu/en/notice/-/detail/802092-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Finnish buyer publishes a planned-procurement entry on Hilma, expect a call from the same buyer in the same CPV class (first 4 digits) within 365 days. Window closes 2026-10-15.",
+   "saw": {
+    "date": "2025-10-15",
+    "identifier": null,
+    "organisation": "Päijät-Hämeen hyvinvointialue",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/plan/884",
+    "what": "Hilma planned procurement: Radiologian lääkärityövoiman vuokraaminen"
+   }
+  }
+ ],
+ "family": "fi-hilma-plan-entries",
+ "hit_rate": {
+  "came_true": 586,
+  "ci95": [
+   0.6464,
+   0.7085
+  ],
+  "of": 864,
+  "rate": 0.6782
+ },
+ "id": "w4f-fi-hilma-plan-entries",
+ "idea": "A Finnish buyer that lists a purchase among its planned procurements on Hilma has decided to buy, so its call follows.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 100,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 132,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 194,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 89,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 71,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 49.0,
+  "n": 586,
+  "p10": 4.0,
+  "p25": 11.0,
+  "p75": 102.0,
+  "p90": 201.0,
+  "share_30_days_or_more": 0.611,
+  "share_90_days_or_more": 0.273
+ },
+ "leakage": {
+  "hits_within_7_days": 81,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 864,
+   "rate": 0.5938,
+   "with_matching_tender": 513
+  },
+  "share_hits_within_7_days": 0.138,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 865,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 36,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 35,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "InterLink Initiative ry",
+   "Pornaisten seurakunta",
+   "AI Finland ry",
+   "Muuramen Skeittaajat MURSKE ry"
+  ],
+  "not_found_in_corpus": 4,
+  "organisations": 75,
+  "resolved": 71
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 177,
+   "hit_ci": [
+    0.6244,
+    0.737
+   ],
+   "hit_rate": 0.6834,
+   "lift_random_days": {
+    "hi": 1.45,
+    "lift": 1.26,
+    "lo": 1.1
+   },
+   "median_lead_days": 49.0,
+   "predictions": 259
+  },
+  "before": {
+   "came_true": 409,
+   "hit_ci": [
+    0.6377,
+    0.7121
+   ],
+   "hit_rate": 0.676,
+   "lift_random_days": {
+    "hi": 1.37,
+    "lift": 1.25,
+    "lo": 1.14
+   },
+   "median_lead_days": 40.0,
+   "predictions": 605
+  },
+  "cut_date": "2025-03-20",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Finnish buyer publishes a planned-procurement entry on Hilma, expect a call from the same buyer in the same CPV class (first 4 digits) within 365 days.",
+ "signal_file": "lab/signals/w4f-fi-hilma-plan-entries.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2024-01-02",
+  "in_file": 1296,
+  "last": "2026-11-27",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Every planned-procurement entry in Hilma's index on 28 Nov 2026 (1296 entries, published 2024-01-02 to 2026-11-27; entry ids run from 3 to 1426, so about 128 ids are missing: entries a buyer deleted are not in the index and cannot be counted). 333 entries were edited by the buyer after publication; the index shows today's text, so 'source' separates them from the 963 entries shown as first published (source knob). The planned notice date is kept for information only and is not used by the rule. Tender side: every Hilma call from January 2021 at its first publication (fi-hilma-calls-first-2021.jsonl).",
+  "scoreable": 864,
+  "usable": 1296
+ },
+ "source": {
+  "how_dated": "publication date of the plan entry on Hilma",
+  "name": "Hilma (hankintailmoitukset.fi): planned procurement entries (Suunnitellut hankinnat), the buyers' own advance list",
+  "url": "https://www.hankintailmoitukset.fi/web/api/public/procurementplan/<id>"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": 4,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Finland: a planned-procurement entry on Hilma, then the buyer's call",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 549,
+    "hit_ci": [
+     0.4523,
+     0.5102
+    ],
+    "hit_rate": 0.4812,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.79,
+     "lift": 1.61,
+     "lo": 1.44
+    },
+    "lift_random_days": {
+     "hi": 1.59,
+     "lift": 1.44,
+     "lo": 1.3
+    },
+    "median_lead_days": 23.0,
+    "org_level": {
+     "matched_org_rate": 0.299,
+     "n": 1141,
+     "random_day_rate": 0.3347,
+     "signal_rate": 0.4812
+    },
+    "predictions": 1141,
+    "share_of_tenders_caught": 0.081,
+    "tenders_caught": 1063,
+    "tenders_in_scope": 13130,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 650,
+    "hit_ci": [
+     0.5574,
+     0.6153
+    ],
+    "hit_rate": 0.5866,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.54,
+     "lift": 1.42,
+     "lo": 1.3
+    },
+    "lift_random_days": {
+     "hi": 1.48,
+     "lift": 1.36,
+     "lo": 1.25
+    },
+    "median_lead_days": 34.5,
+    "org_level": {
+     "matched_org_rate": 0.4143,
+     "n": 1108,
+     "random_day_rate": 0.4308,
+     "signal_rate": 0.5866
+    },
+    "predictions": 1108,
+    "share_of_tenders_caught": 0.1318,
+    "tenders_caught": 1731,
+    "tenders_in_scope": 13130,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 640,
+    "hit_ci": [
+     0.6194,
+     0.6789
+    ],
+    "hit_rate": 0.6497,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.46,
+     "lift": 1.35,
+     "lo": 1.25
+    },
+    "lift_random_days": {
+     "hi": 1.4,
+     "lift": 1.3,
+     "lo": 1.2
+    },
+    "median_lead_days": 44.0,
+    "org_level": {
+     "matched_org_rate": 0.4812,
+     "n": 985,
+     "random_day_rate": 0.5008,
+     "signal_rate": 0.6497
+    },
+    "predictions": 985,
+    "share_of_tenders_caught": 0.1663,
+    "tenders_caught": 2184,
+    "tenders_in_scope": 13130,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 586,
+    "hit_ci": [
+     0.6464,
+     0.7085
+    ],
+    "hit_rate": 0.6782,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.39,
+     "lift": 1.28,
+     "lo": 1.19
+    },
+    "lift_random_days": {
+     "hi": 1.35,
+     "lift": 1.25,
+     "lo": 1.16
+    },
+    "median_lead_days": 49.0,
+    "org_level": {
+     "matched_org_rate": 0.5287,
+     "n": 864,
+     "random_day_rate": 0.5408,
+     "signal_rate": 0.6782
+    },
+    "predictions": 864,
+    "share_of_tenders_caught": 0.1876,
+    "tenders_caught": 2463,
+    "tenders_in_scope": 13130,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 508,
+    "hit_ci": [
+     0.6732,
+     0.7396
+    ],
+    "hit_rate": 0.7075,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.36,
+     "lift": 1.26,
+     "lo": 1.16
+    },
+    "lift_random_days": {
+     "hi": 1.33,
+     "lift": 1.23,
+     "lo": 1.13
+    },
+    "median_lead_days": 47.0,
+    "org_level": {
+     "matched_org_rate": 0.563,
+     "n": 718,
+     "random_day_rate": 0.5767,
+     "signal_rate": 0.7075
+    },
+    "predictions": 718,
+    "share_of_tenders_caught": 0.2311,
+    "tenders_caught": 3034,
+    "tenders_in_scope": 13130,
+    "value": 452,
+    "window_days": [
+     0,
+     452
+    ]
+   },
+   {
+    "came_true": 502,
+    "hit_ci": [
+     0.7385,
+     0.8029
+    ],
+    "hit_rate": 0.7723,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.38,
+     "lift": 1.28,
+     "lo": 1.19
+    },
+    "lift_random_days": {
+     "hi": 1.36,
+     "lift": 1.26,
+     "lo": 1.17
+    },
+    "median_lead_days": 52.0,
+    "org_level": {
+     "matched_org_rate": 0.604,
+     "n": 650,
+     "random_day_rate": 0.6123,
+     "signal_rate": 0.7723
+    },
+    "predictions": 650,
+    "share_of_tenders_caught": 0.2417,
+    "tenders_caught": 3174,
+    "tenders_in_scope": 13130,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 256,
+    "hit_ci": [
+     0.7686,
+     0.8543
+    ],
+    "hit_rate": 0.8153,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.32,
+     "lift": 1.2,
+     "lo": 1.09
+    },
+    "lift_random_days": {
+     "hi": 1.36,
+     "lift": 1.23,
+     "lo": 1.12
+    },
+    "median_lead_days": 53.0,
+    "org_level": {
+     "matched_org_rate": 0.679,
+     "n": 308,
+     "random_day_rate": 0.6585,
+     "signal_rate": 0.8117
+    },
+    "predictions": 314,
+    "share_of_tenders_caught": 0.2682,
+    "tenders_caught": 3521,
+    "tenders_in_scope": 13130,
+    "value": 810,
+    "window_days": [
+     0,
+     810
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 650,
+    "hit_ci": [
+     0.5574,
+     0.6153
+    ],
+    "hit_rate": 0.5866,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.54,
+     "lift": 1.42,
+     "lo": 1.3
+    },
+    "lift_random_days": {
+     "hi": 1.48,
+     "lift": 1.36,
+     "lo": 1.25
+    },
+    "median_lead_days": 34.5,
+    "org_level": {
+     "matched_org_rate": 0.4143,
+     "n": 1108,
+     "random_day_rate": 0.4308,
+     "signal_rate": 0.5866
+    },
+    "predictions": 1108,
+    "share_of_tenders_caught": 0.1318,
+    "tenders_caught": 1731,
+    "tenders_in_scope": 13130,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 586,
+    "hit_ci": [
+     0.6464,
+     0.7085
+    ],
+    "hit_rate": 0.6782,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.39,
+     "lift": 1.28,
+     "lo": 1.19
+    },
+    "lift_random_days": {
+     "hi": 1.35,
+     "lift": 1.25,
+     "lo": 1.16
+    },
+    "median_lead_days": 49.0,
+    "org_level": {
+     "matched_org_rate": 0.5287,
+     "n": 864,
+     "random_day_rate": 0.5408,
+     "signal_rate": 0.6782
+    },
+    "predictions": 864,
+    "share_of_tenders_caught": 0.1876,
+    "tenders_caught": 2463,
+    "tenders_in_scope": 13130,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 502,
+    "hit_ci": [
+     0.7385,
+     0.8029
+    ],
+    "hit_rate": 0.7723,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.38,
+     "lift": 1.28,
+     "lo": 1.19
+    },
+    "lift_random_days": {
+     "hi": 1.36,
+     "lift": 1.26,
+     "lo": 1.17
+    },
+    "median_lead_days": 52.0,
+    "org_level": {
+     "matched_org_rate": 0.604,
+     "n": 650,
+     "random_day_rate": 0.6123,
+     "signal_rate": 0.7723
+    },
+    "predictions": 650,
+    "share_of_tenders_caught": 0.2417,
+    "tenders_caught": 3174,
+    "tenders_in_scope": 13130,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the call"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: beats the same organisations on random days (lift 1.25 (95% interval 1.16 to 1.35) over a baseline of 54%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.28 (95% interval 1.19 to 1.39) over a baseline of 53%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

@@ -1,0 +1,790 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.01,
+   "lift": 1.0,
+   "lo": 0.99
+  },
+  "lift_vs_random_days": {
+   "hi": 1.02,
+   "lift": 1.0,
+   "lo": 0.98
+  },
+  "matched_orgs_same_days": 1.0,
+  "matched_orgs_used": 5,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 1.0,
+  "same_orgs_window_before": 1.0,
+  "signals_compared": 128
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "147 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "36%, 95% interval 29% to 44% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "13 of 81 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.00 (95% interval 0.98 to 1.02) over a baseline of 100%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "15% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": false
+  },
+  {
+   "check": "lead time",
+   "detail": "median 272.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-01-16: before 39% (40 of 103), after 30% (13 of 44)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 152688,
+  "extra": {
+   "added": 16372,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4pi-es-boe-va-infra.jsonl",
+   "from": "2021-01-04",
+   "tenders": 16372,
+   "to": "2026-11-27"
+  },
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 135,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 2
+  },
+  "missed": 1901,
+  "period": [
+   "2021-03-02",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "ESP"
+   ]
+  },
+  "share_caught": 0.0663,
+  "tenders_in_scope": 2036
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-03-10",
+   "happened": "no matching tender in the corpus by 2023-03-10",
+   "identifier": "19-PO-4920",
+   "organisation": "Dirección General de Carreteras",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2021-11795",
+   "what": "Anuncio de la Demarcación de Carreteras del Estado en Galicia por el que se publica la Resolución del Ministerio de Transportes, Movilidad y Agenda Urbana por la que se aprueba el expediente de información pública y definitivamente como Proyecto de Trazado el \"Proyecto de Constru"
+  },
+  {
+   "date": "2023-03-14",
+   "happened": "no matching tender in the corpus by 2025-03-13",
+   "identifier": "33-PO-4910",
+   "organisation": "Dirección General de Carreteras",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2023-7492",
+   "what": "Anuncio de la Demarcación de Carreteras del Estado en Galicia por el que se publica la Resolución del Ministerio de Transportes, Movilidad y Agenda Urbana de la aprobación del expediente de información pública y definitiva del Proyecto de trazado: \"Construcción de glorietas y tra"
+  },
+  {
+   "date": "2024-01-16",
+   "happened": "no matching tender in the corpus by 2026-01-15",
+   "identifier": "33-ZA-3720",
+   "organisation": "Dirección General de Carreteras",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2024-1297",
+   "what": "Anuncio de la Demarcación de Carreteras del Estado en Castilla y León Occidental sobre Resolución Del Ministerio De Transportes y Movilidad Sostenible por la que se aprueba el Expediente de Información Pública y definitivamente el Proyecto de Trazado: \"Remodelación de la intersec"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-26",
+   "notice": "ted:820739-2026",
+   "tender": "OC-P-26003; 54.643/26 Rehabilitación estructural del firme de la autovía A-67, Cantabria-Meseta, entre los pp.kk. 52+700 al 67+520, ambas calzadas. Provincia de Palencia.32-P-3360.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/820739-2026"
+  },
+  {
+   "date": "2026-11-20",
+   "notice": "boe:BOE-B-2026-38158",
+   "tender": "Contrato de provisión de servicios de infraestructuras TIC en la nube Google 2027-2028. Expediente: 26UCN3IN0170.",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-38158"
+  },
+  {
+   "date": "2026-11-18",
+   "notice": "ted:801582-2026",
+   "tender": "Contrato de provisión de servicios de infraestructuras TIC en la nube Google 2027-2028.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/801582-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Dirección General de Carreteras",
+    "date": "2021-07-30",
+    "days_after_signal": 112,
+    "in_viran_dataset": false,
+    "notice": "ted:387435-2021",
+    "tender": "30.339/21-6; AT-MA-4950 — Inspección y control durante la ejecución de las obras en régimen de concesión: 15-MA-4950 — Actuaciones de mejora en los enlaces AP-46 con MA-20 y AP-46 con MA-3404. Provincia de Málaga",
+    "url": "https://ted.europa.eu/en/notice/-/detail/387435-2021"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a BOE section V-B notice publishes the approval of the public-display file and the final approval of a state road project and prints its project key (Clave), expect a tender quoting the same key (the works contract or its supervision contract) within 730 days. Window closes 2023-04-09.",
+   "saw": {
+    "date": "2021-04-09",
+    "identifier": "15-MA-4950",
+    "organisation": "Dirección General de Carreteras",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2021-16965",
+    "what": "Anuncio de la Demarcación de Carreteras del Estado en Andalucía Oriental sobre aprobación del expediente de Información Pública y Oficial y la aprobación definitiva del Proyecto de Trazado \"Actuaciones de Mejora en los Enlaces AP-46 con MA- 20 y AP-46 con MA-3404\" redactado con f"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Dirección General de Carreteras",
+    "date": "2023-04-10",
+    "days_after_signal": 272,
+    "in_viran_dataset": false,
+    "notice": "boe:BOE-B-2023-10292",
+    "tender": "33-CC-3650; 54.111/23. Ejecución de las obras del proyecto: Reordenación de accesos y mejora de la movilidad y accesibilidad peatonal en las carreteras N-5, PP.KK. 253+445 al 254+860, y N-521, PP.KK. 0+000 al 1+650. T.M. de Trujillo. Provincia de Cáceres. Plan de Recuperación, Transformación y Resiliencia, Next Generation EU. Expediente: 254231036500.",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2023-10292"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a BOE section V-B notice publishes the approval of the public-display file and the final approval of a state road project and prints its project key (Clave), expect a tender quoting the same key (the works contract or its supervision contract) within 730 days. Window closes 2024-07-11.",
+   "saw": {
+    "date": "2022-07-12",
+    "identifier": "33-CC-3650",
+    "organisation": "Dirección General de Carreteras",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2022-22719",
+    "what": "Anuncio de la Demarcación de Carreteras del Estado en Extremadura por el que se publica la Resolución del Ministerio de Transportes, Movilidad y Agenda Urbana en la que se aprueba el expediente de Información Pública y Definitiva del Proyecto de Trazado: \"Seguridad vial. Reordena"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Dirección General de Carreteras",
+    "date": "2024-03-13",
+    "days_after_signal": 594,
+    "in_viran_dataset": false,
+    "notice": "ted:153063-2024",
+    "tender": "12-BU-4690; 54.1001/23 Autovía del Duero, A-11. Tramo: Variante de Langa de Duero-Variante de Aranda de Duero. Provincia de Burgos.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/153063-2024"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a BOE section V-B notice publishes the approval of the public-display file and the final approval of a state road project and prints its project key (Clave), expect a tender quoting the same key (the works contract or its supervision contract) within 730 days. Window closes 2024-07-27.",
+   "saw": {
+    "date": "2022-07-28",
+    "identifier": "12-BU-4690",
+    "organisation": "Dirección General de Carreteras",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2022-23888",
+    "what": "Anuncio de la Demarcación de Carreteras del Estado en Castilla y León Oriental sobre Resolución del Ministerio de Transportes, Movilidad y Agenda Urbana por la que se Aprueba el Expediente de Información Pública y Definitivamente el Proyecto de Trazado: \"\"Autovía del Duero, A-11."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Dirección General de Carreteras",
+    "date": "2023-06-13",
+    "days_after_signal": 81,
+    "in_viran_dataset": false,
+    "notice": "ted:352027-2023",
+    "tender": "30.368/22; AC 507/23 Control y vigilancia de las obras 33-BA-4350; 33-BA-4360; 33-BA-4390 y 33-BA-4370. Provincia de Badajoz. Plan de Recuperación, Transformación y Resiliencia, Next Generation EU",
+    "url": "https://ted.europa.eu/en/notice/-/detail/352027-2023"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a BOE section V-B notice publishes the approval of the public-display file and the final approval of a state road project and prints its project key (Clave), expect a tender quoting the same key (the works contract or its supervision contract) within 730 days. Window closes 2025-03-23.",
+   "saw": {
+    "date": "2023-03-24",
+    "identifier": "33-BA-4390",
+    "organisation": "Dirección General de Carreteras",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2023-8419",
+    "what": "Anuncio de la Demarcación de Carreteras del Estado en Extremadura por el que se publica la Resolución de la Dirección General de Carreteras en la que se aprueba el expediente de Información Pública y Definitiva del proyecto de Trazado: \"Mejora de la movilidad y de la seguridad vi"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Dirección General de Carreteras",
+    "date": "2025-12-02",
+    "days_after_signal": 517,
+    "in_viran_dataset": false,
+    "notice": "boe:BOE-B-2025-44631",
+    "tender": "33-SO-3430; 54.944/25 Proyecto de mejora de una intersección en la carretera N-234 de Sagunto a Burgos en el PP.KK. 385,060 T.M. Cabrejas del Pinar. Provincia Soria. Expediente: C54254234300.",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2025-44631"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a BOE section V-B notice publishes the approval of the public-display file and the final approval of a state road project and prints its project key (Clave), expect a tender quoting the same key (the works contract or its supervision contract) within 730 days. Window closes 2026-07-03.",
+   "saw": {
+    "date": "2024-07-03",
+    "identifier": "33-SO-3430",
+    "organisation": "Dirección General de Carreteras",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2024-24930",
+    "what": "Anuncio de la Demarcación de Carreteras del Estado en Castilla y León Oriental por el que se publica la aprobación del expediente de información pública y definitivamente el Proyecto de Trazado: \"Mejora de una intersección en la carretera N-234 de Sagunto a Burgos en el pp.kk. 38"
+   }
+  }
+ ],
+ "family": "w4-permits-infra",
+ "hit_rate": {
+  "came_true": 53,
+  "ci95": [
+   0.2874,
+   0.4408
+  ],
+  "of": 147,
+  "rate": 0.3605
+ },
+ "id": "w4pi-es-boe-road-approval",
+ "idea": "When the road directorate publishes the final approval of a project design in the BOE, the works tender quoting the same project key follows, typically within two years.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 2,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 6,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 13,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 12,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 20,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 272.0,
+  "n": 53,
+  "p10": 81.2,
+  "p25": 112.0,
+  "p75": 517.0,
+  "p90": 596.4,
+  "share_30_days_or_more": 0.981,
+  "share_90_days_or_more": 0.849
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "identifier_in_a_call_on_or_before_signal": 13,
+  "identifier_in_a_notice_on_or_before_signal": 14,
+  "identifier_only_in_awards_or_prior_notices": 3,
+  "identifier_seen_in_a_call": 81,
+  "identifier_seen_in_any_notice": 84,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 93,
+   "rate": 1.0,
+   "with_matching_tender": 93
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.148,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 81,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 13,
+  "tender_on_or_before_signal_only": 12
+ },
+ "organisations": {
+  "by_exact_name": 0,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 21,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 21,
+  "resolved": 21
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 13,
+   "hit_ci": [
+    0.1816,
+    0.4422
+   ],
+   "hit_rate": 0.2955,
+   "lift_random_days": {
+    "hi": 1.04,
+    "lift": 1.0,
+    "lo": 0.96
+   },
+   "median_lead_days": 111.0,
+   "predictions": 44
+  },
+  "before": {
+   "came_true": 40,
+   "hit_ci": [
+    0.2999,
+    0.4849
+   ],
+   "hit_rate": 0.3883,
+   "lift_random_days": {
+    "hi": 1.02,
+    "lift": 1.0,
+    "lo": 0.98
+   },
+   "median_lead_days": 274.5,
+   "predictions": 103
+  },
+  "cut_date": "2024-01-16",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a BOE section V-B notice publishes the approval of the public-display file and the final approval of a state road project and prints its project key (Clave), expect a tender quoting the same key (the works contract or its supervision contract) within 730 days.",
+ "signal_file": "lab/signals/w4pi-es-boe-road-approval.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-03-02",
+  "in_file": 218,
+  "last": "2026-11-17",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Every section V-B notice 2021-01-01..2026-11-28 of this step whose title prints a project key (Clave), one event per key (first notice of the step; later repeats and corrections of the same step dropped). Zoning studies (delimitación de tramo urbano) left out. Keys as printed; a trazado key T<d>-.. is always written in its works form 1<d>-.. (the ministry numbers the works project that way; checked on T2-SO-3220 / 12-SO-3220 and T5-MA-4950 / 15-MA-4950). Notices without a key in the title are not in the file (counts in the report).",
+  "scoreable": 147,
+  "usable": 218
+ },
+ "source": {
+  "how_dated": "publication date of the BOE issue that carries the notice",
+  "name": "Boletín Oficial del Estado, section V-B (open data API, daily summaries)",
+  "url": "https://www.boe.es/datosabiertos/api/boe/sumario/YYYYMMDD"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Spain: state road project finally approved in the official gazette (project key)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 26,
+    "hit_ci": [
+     0.0855,
+     0.1744
+    ],
+    "hit_rate": 0.1232,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.07,
+     "lift": 1.04,
+     "lo": 1.01
+    },
+    "lift_random_days": {
+     "hi": 1.01,
+     "lift": 1.0,
+     "lo": 0.99
+    },
+    "median_lead_days": 94.5,
+    "org_level": {
+     "matched_org_rate": 0.9611,
+     "n": 211,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 211,
+    "share_of_tenders_caught": 0.028,
+    "tenders_caught": 57,
+    "tenders_in_scope": 2036,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 40,
+    "hit_ci": [
+     0.1561,
+     0.2699
+    ],
+    "hit_rate": 0.2073,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.04,
+     "lift": 1.02,
+     "lo": 1.0
+    },
+    "lift_random_days": {
+     "hi": 1.01,
+     "lift": 1.0,
+     "lo": 0.99
+    },
+    "median_lead_days": 133.5,
+    "org_level": {
+     "matched_org_rate": 0.9793,
+     "n": 193,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 193,
+    "share_of_tenders_caught": 0.0432,
+    "tenders_caught": 88,
+    "tenders_in_scope": 2036,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 48,
+    "hit_ci": [
+     0.2174,
+     0.3504
+    ],
+    "hit_rate": 0.2791,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.01,
+     "lift": 1.0,
+     "lo": 0.99
+    },
+    "lift_random_days": {
+     "hi": 1.01,
+     "lift": 1.0,
+     "lo": 0.99
+    },
+    "median_lead_days": 197.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 172,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 172,
+    "share_of_tenders_caught": 0.0545,
+    "tenders_caught": 111,
+    "tenders_in_scope": 2036,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 53,
+    "hit_ci": [
+     0.2874,
+     0.4408
+    ],
+    "hit_rate": 0.3605,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.01,
+     "lift": 1.0,
+     "lo": 0.99
+    },
+    "lift_random_days": {
+     "hi": 1.02,
+     "lift": 1.0,
+     "lo": 0.98
+    },
+    "median_lead_days": 272.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 128,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 147,
+    "share_of_tenders_caught": 0.0663,
+    "tenders_caught": 135,
+    "tenders_in_scope": 2036,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 50,
+    "hit_ci": [
+     0.3054,
+     0.4704
+    ],
+    "hit_rate": 0.3846,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.02,
+     "lift": 1.0,
+     "lo": 0.99
+    },
+    "lift_random_days": {
+     "hi": 1.04,
+     "lift": 1.0,
+     "lo": 0.97
+    },
+    "median_lead_days": 286.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 55,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 130,
+    "share_of_tenders_caught": 0.0712,
+    "tenders_caught": 145,
+    "tenders_in_scope": 2036,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 41,
+    "hit_ci": [
+     0.3404,
+     0.537
+    ],
+    "hit_rate": 0.4362,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.02,
+     "lift": 1.0,
+     "lo": 0.98
+    },
+    "lift_random_days": null,
+    "median_lead_days": 303.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 94,
+    "share_of_tenders_caught": 0.0722,
+    "tenders_caught": 147,
+    "tenders_in_scope": 2036,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 15,
+    "hit_ci": [
+     0.3315,
+     0.6685
+    ],
+    "hit_rate": 0.5,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.07,
+     "lift": 1.0,
+     "lo": 0.94
+    },
+    "lift_random_days": null,
+    "median_lead_days": 383.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.0727,
+    "tenders_caught": 148,
+    "tenders_in_scope": 2036,
+    "value": 1642,
+    "window_days": [
+     0,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 40,
+    "hit_ci": [
+     0.1561,
+     0.2699
+    ],
+    "hit_rate": 0.2073,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.04,
+     "lift": 1.02,
+     "lo": 1.0
+    },
+    "lift_random_days": {
+     "hi": 1.01,
+     "lift": 1.0,
+     "lo": 0.99
+    },
+    "median_lead_days": 133.5,
+    "org_level": {
+     "matched_org_rate": 0.9793,
+     "n": 193,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 193,
+    "share_of_tenders_caught": 0.0432,
+    "tenders_caught": 88,
+    "tenders_in_scope": 2036,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 53,
+    "hit_ci": [
+     0.2874,
+     0.4408
+    ],
+    "hit_rate": 0.3605,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.01,
+     "lift": 1.0,
+     "lo": 0.99
+    },
+    "lift_random_days": {
+     "hi": 1.02,
+     "lift": 1.0,
+     "lo": 0.98
+    },
+    "median_lead_days": 272.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 128,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 147,
+    "share_of_tenders_caught": 0.0663,
+    "tenders_caught": 135,
+    "tenders_in_scope": 2036,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 41,
+    "hit_ci": [
+     0.3404,
+     0.537
+    ],
+    "hit_rate": 0.4362,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.02,
+     "lift": 1.0,
+     "lo": 0.98
+    },
+    "lift_random_days": null,
+    "median_lead_days": 303.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 94,
+    "share_of_tenders_caught": 0.0722,
+    "tenders_caught": 147,
+    "tenders_in_scope": 2036,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: the code is not in tenders before the signal (13 of 81 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.00 (95% interval 0.98 to 1.02) over a baseline of 100%; need 1.5 with the lower end above 1.2)",
+  "fails: signal really ahead of the tender (15% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%))"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

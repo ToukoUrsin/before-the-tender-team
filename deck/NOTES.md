@@ -1,223 +1,283 @@
 # Speaker notes: The Stage
 
-Open the Stage with `?present=1`. Press W for these notes in a second window, or N to see them on top. One press of → or space is one beat. ↵ opens the proof, esc closes it.
+Open the Stage with `?present=1`. Press W for these notes in a second window, or N to see them on top. One press of → or space is one step. ↵ opens the proof, esc closes it.
 
-## Two ways to run the slot
+## The four-minute talk
 
-**Long slot (10 minutes).** Say the opening, press V for the film (4:20), then talk 3:50 on the chapters marked "long". Jump with the digit keys.
+Say the opening, press C for the 60 second film. When it ends the Stage is on chapter 1 "Thirty days". → walks on to chapter 2 "The methods": the methods.
 
-**Short slot (5 minutes).** Say the opening, press C for the 60 second cut (the film stops by itself at 1:01, after the code scene), then walk every chapter: 4:10 of talk.
+On the methods slide, click a method to go into it. → walks its steps; one more → after its last step comes back to the methods. The key M and the button "← The methods" at the top left come back at once.
 
-After the film or the cut the Stage lands on chapter 3, the code. The timer in the corner counts from the first press; T sets it to zero.
+The path: into 4 "Follow the project code", back; into 9 "Construction" then 10 "What goes inside", back; into 8 "Seen from orbit", back; then click "How we tested" for chapter 15 "How we tested" and walk on with → to 16 "Frozen a year ago" and 17 "The forecast".
+
+Every other chapter is one press away: type its number (two digits, or one digit and a short wait), or use ↓ and ↑.
+
+## The long slot
+
+Say the opening, press V for the whole film (4:21), then talk 6:18 on the chapters marked "long", or 2:50 on the ones marked "short".
+
+After the film the Stage lands on chapter 1 "Thirty days". The timer in the corner counts from the first press; T sets it to zero.
 
 | Chapter | Long | Short |
 |---|---|---|
-| 0 The film | 20 s | 10 s |
-| 1 Thirty days | skip | skip |
-| 2 The chain | skip | skip |
-| 3 Route A · the code | 35 s | 30 s |
-| 4 How the codes were found | skip | 15 s |
-| 5 Route B · who must say yes | skip | 15 s |
-| 6 Listen | skip | 20 s |
-| 7 Look | skip | 10 s |
-| 8 The building clock | 30 s | 25 s |
-| 9 The sudden ones | skip | 15 s |
-| 10 Proof and our own audit | 20 s | 15 s |
-| 11 One bench | 40 s | 30 s |
-| 12 Viran's own data | 25 s | 20 s |
-| 13 One country: Finland | 20 s | 10 s |
-| 14 It runs | 20 s | 20 s |
-| 15 Monday | 20 s | 15 s |
-| Talk in total | 3:50 | 4:10 |
+| 0 The film | 10 s | 5 s |
+| 1 Thirty days | 10 s | 9 s |
+| 2 The methods | 15 s | 18 s |
+| 3 Five signals | 30 s | skip |
+| 4 Follow the project code | 25 s | 20 s |
+| 5 How we found the codes | 15 s | skip |
+| 6 Who approves the money | 20 s | skip |
+| 7 What is said in meetings | 25 s | skip |
+| 8 Seen from orbit | 25 s | 20 s |
+| 9 Construction | 30 s | 24 s |
+| 10 What goes inside | 25 s | 14 s |
+| 11 A failed tender comes back | 15 s | skip |
+| 12 Viran's own data | 20 s | skip |
+| 13 Finland, start to finish | 20 s | skip |
+| 14 It runs every morning | 15 s | skip |
+| 15 How we tested | 30 s | 24 s |
+| 16 Frozen a year ago | 18 s | 10 s |
+| 17 The forecast | 30 s | 26 s |
+| Talk in total | 6:18 | 2:50 |
 
 ## 0. The film
 
 On screen: "Before the tender."
 
-Time: long 20 s, short 10 s. Presses: 1.
+Time: long 10 s, short 5 s. Presses: 1.
 
 - Hi, we are Armchair Strategists.
-- A tender is the last step of a purchase. We read the steps before it.
-- Four minutes of film, then I show you the real things.
+- We start with a short film.
 
-Do: V plays the film. C plays the 60 second cut. Both land on Route A.
+Do: Four-minute talk: C plays the 60-second film. Long talk: V plays the full film. When the film ends, the Stage goes to Thirty days.
 
 ## 1. Thirty days
 
 On screen: "A tender gives you thirty days." · 30 days to answer the purchase began years before
 
-Time: long skip, short skip. Presses: 2.
+Time: long 10 s, short 9 s. Presses: 2.
 
-- When a tender comes out you get about thirty days.
-- The buyer has been at it for months, often years.
-- That earlier work is public. Nobody reads it.
+- A tender gives you about thirty days to answer.
+- The buyer started years before. That earlier work is public.
 
-## 2. The chain
+Do: One press: the number.
 
-On screen: "Every step leaves a public trace." · 60 kinds of trace tested they work in 16 countries
+## 2. The methods
 
-Time: long skip, short skip. Presses: 2.
+On screen: "Every purchase leaves signals before the tender." ·  Follow the project code Who approves the money What is said in meetings Seen from orbit A new building A failed tender comes back How we tested
 
-- Someone needs a thing. Someone finds the money. Someone has to say yes. Someone plans it.
-- Each step leaves a trace in public.
-- We tested sixty kinds of trace. They work in sixteen countries.
+Time: long 15 s, short 18 s. Presses: 2.
 
-## 3. Route A · the code
+This slide is a full-screen page (hub/index.html). If the page does not load within 4 seconds the plain slide shows instead, with the same words.
 
-On screen: "Route A. Follow the code." · 239 days before the tender same code, letter for letter
+- Every purchase leaves signals before the tender.
+- These are six methods to find them. I open three.
+- First, the project code. (Tap “Follow the project code”.)
+- Second, construction. (Back on this slide: tap “A new building”.)
+- Third, what a satellite sees. (Back on this slide: tap “Seen from orbit”.)
+- Now, how we tested all of it. (Back on this slide: tap “How we tested”.)
 
-Time: long 35 s, short 30 s. Presses: 4.
+Do: One press: the six methods appear. Four-minute talk: tap them in this order: Follow the project code, A new building, Seen from orbit, How we tested. At the end of each visit → brings you back to this slide (or press M). Long talk: do not tap, press → and the slides run in order.
 
-- This is the one Viran told us they did not know.
-- In Italy every public investment gets a code. Fifteen characters, in an open register.
-- The tender has to quote it.
-- This code was made in February. The tender came in October. 239 days.
-- Both links are live. Open them.
+## 3. Five signals
 
-Do: Last press opens the pair. Click both links.
+On screen: "Five signals that work."
 
-## 4. How the codes were found
+Time: long 30 s, short skip. Presses: 3.
 
-On screen: "A script found codes we never knew." · 9 countries with a register found by the shape of a code
+- These are the signals we would give a supplier first. Each took the same test.
+- A project code in Italy. A failed tender in Spain. The funding list in Poland. A design tender in Finland. And what is said in council meetings.
+- The first number is how often the tender followed. Under each name: how often that happens by chance.
+- On the right: how many days early, the median.
+- Open any signal. Three dated cases, both documents.
 
-Time: long skip, short 15 s. Presses: 2.
+Do: Second press: the signals. Third press opens the first signal: how often it is right, how often by chance, and three dated cases. The tabs are the other signals.
+
+## 4. Follow the project code
+
+On screen: "Every Italian project gets a code." · 239 days from the code to the tender the tender quotes the code, letter for letter
+
+Time: long 25 s, short 20 s. Presses: 3.
+
+- Viran told us they did not know this one.
+- In Italy every public project gets a code, in an open register.
+- The tender must quote the same code.
+- This code is for school furniture. The tender came 239 days after the code.
+
+Do: Two presses: the second headline, then the number. Enter opens both documents. After the number, → goes back to the methods.
+
+## 5. How we found the codes
+
+On screen: "The same kind of code exists in 9 countries." · 9 countries with such a code found by a script that looks for repeating codes in tender notices
+
+Time: long 15 s, short skip. Presses: 2.
 
 - We did not know Italy had this code. A script found it.
-- It reads tender notices and looks for strings that repeat in the same shape.
-- No AI. It knows nothing about any country.
-- It gave us registers in nine countries.
+- It reads tender notices and looks for codes that repeat in the same shape.
+- It uses no AI and knows nothing about any country.
+- The same kind of code exists in 9 countries.
 
-## 5. Route B · who must say yes
+Do: One press: the number.
 
-On screen: "Route B. Who must say yes?" · 47% 26% Czech hospitals that tender within a year of a yes any hospital: 26%
+## 6. Who approves the money
 
-Time: long skip, short 15 s. Presses: 2.
+On screen: "Someone has to approve the money." · 37% 12% of Polish hospitals on the health ministry's funding list tendered within a year hospitals not on the list: 12%
 
-- Where there is no code we ask one question. Who has to say yes before this can be bought?
-- In Czechia a ministry commission has to approve every big scanner. Its opinions are public.
-- After a yes, 47 percent of hospitals tender within a year. For any hospital it is 26.
+Time: long 20 s, short skip. Presses: 2.
 
-## 6. Listen
+- Where there is no code, we ask who has to approve the money.
+- In Poland the health ministry publishes the list of hospitals it will fund.
+- 37 percent of the hospitals on the list tendered the equipment within a year. Of hospitals not on the list, 12 percent.
 
-On screen: "Some traces are only spoken." · 95 days before the tender not in the written minutes
+Do: One press: the number.
 
-Time: long skip, short 20 s. Presses: 3.
+## 7. What is said in meetings
 
-- Some traces are never written down.
-- Finnish county councils stream their meetings. We listened to them.
+On screen: "Councils say it before they tender." · 68% of spoken plans were followed by the tender by chance 0.8% · 267 cases in 8 countries
+
+Time: long 25 s, short skip. Presses: 3.
+
+- Councils talk before they buy. Most of them stream their meetings.
 - Listen to this one.
 - That was 3 November. The tender came 95 days later.
-- The sentence is not in the minutes.
+- We did this in 8 countries and checked 267 cases.
+- In a random sample, 68 percent of the spoken plans were followed by the tender. By chance it is 0.8 percent.
 
-Do: Second press plays the real clip. L plays it again.
+Do: Second press plays the real clip. L plays it again. Third press: the number.
 
-## 7. Look
+## 8. Seen from orbit
 
-On screen: "Some can be seen from orbit." · 28 months before the scanner tenders a watchlist, not a clock
+On screen: "Some can be seen from orbit." · 10 of 11 hospitals: the scanner tender came after we saw the ground broken a median 12 months later
 
-Time: long skip, short 10 s. Presses: 2.
+Time: long 25 s, short 20 s. Presses: 4.
 
-- A satellite photographs every place on Earth every five days. The pictures are free.
-- July 2021, forest. August, bare soil. That is a hospital being started.
-- The scanner tenders came 28 months later.
-- One hospital checked. So it is a watchlist, not a clock.
+This slide is a full-screen page (orbit/index.html). If the page does not load within 4 seconds the plain slide shows instead, with the same words.
 
-## 8. The building clock
+- Satellite pictures are free.
+- Here a forest is cleared and a hospital goes up.
+- At 10 of 11 hospitals the scanner tender came after we saw the ground broken, a median 12 months later.
+- The building tender is the earlier and clearer signal. The satellite confirms that the works started.
 
-On screen: "A new building is a clock." then "The roof is closing. Imaging is next." · 11 of 15 pictures of a frame or a roof: a named tender within a year an untouched plot: 1 of 19
+Do: Three presses: the pictures in date order, the tenders and 10 of 11, the last line. Enter opens the proof. After the last line, → goes back to the methods.
 
-Time: long 30 s, short 25 s. Presses: 4.
+## 9. Construction
 
-- Viran said: try construction. So we did.
-- A new building is a clock. The equipment is bought in a fixed order, and the order follows the building.
-- Helsinki flies over itself every year and publishes the photos, free. A model reads how far each site is.
-- When the photo showed a frame or a roof, a tender naming that building followed within a year, 11 times out of 15. For an untouched plot, 1 in 19.
-- The catch: a photo goes public two to nine months after the flight.
-- And one open call. This is the Laakso hospital site. The roof is closing. No imaging tender yet. So imaging is next.
+On screen: "Construction, your next sector." · 25% of Finnish design tenders were followed by the building tender within two years by chance 8.6% · a median 326 days early
 
-Do: Fourth press: the Laakso site, year by year. It stops on April 2026.
+Time: long 30 s, short 24 s. Presses: 5.
 
-## 9. The sudden ones
+- Viran named construction as the sector that comes after medical.
+- In Finland, 25 percent of design tenders for a named building were followed by the building tender. By chance: 8.6 percent. A median 326 days early.
+- In Italy the project code gives 19 percent, 202 days early.
+- Our forecast holds 163,233 construction tenders. These are the first ones in Finland.
 
-On screen: "The sudden ones, and a dead one." · 28% 4.7% tender again within 90 days of no winner after a normal award: 4.7%
+Do: Four presses: Finland, Italy, the forecast count, the Finnish list. Enter opens the proof. Then → goes on to what goes inside the building.
 
-Time: long skip, short 15 s. Presses: 3.
+## 10. What goes inside
 
-- Some purchases have no long lead. Something breaks.
-- A tender ends with no winner. The need is still there. 28 percent tender again within 90 days.
-- And one that died. A cyber attack looked like a signal.
-- The same bodies tendered just as much the year before. So it is dead, and it stays on the list.
+On screen: "A new building also tells you what goes inside." · 1,720 new buildings due to buy furniture and equipment now of 3,787 new buildings tendered since January 2024
 
-## 10. Proof and our own audit
+Time: long 25 s, short 14 s. Presses: 3.
 
-On screen: "We broke our own numbers first." · 1,897 2,577 pairs pass the strict test of 2,577. The rest are marked, not removed
+- A new building also tells you what goes inside.
+- A German hospital hires its equipment planner 37 months before the first equipment tender.
+- Today 1,720 new buildings are due to buy furniture and equipment.
 
-Time: long 20 s, short 15 s. Presses: 2.
+Do: Second press: the timeline, left to right. Third: the number. Enter opens the proof. After the number, → goes back to the methods.
 
-- Before we sent this in, we set another agent against our own report. Its only job was to break our numbers.
-- It did break some. Italy went from about half to one in three. Spain from 68 to 59 percent. The cyber attack died.
-- We have 2,577 pairs. 1,897 pass a strict test. The rest are marked, not hidden.
+## 11. A failed tender comes back
 
-## 11. One bench
+On screen: "A failed tender comes back." · 29% 9.0% tender the same thing again within 180 days by chance 9.0%
 
-On screen: "Every idea goes through one bench." · 110 ideas, one fixed test against 2,120,847 tender calls
+Time: long 15 s, short skip. Presses: 2.
 
-Time: long 40 s, short 30 s. Presses: 4.
+- Some purchases have no long lead.
+- A tender ends with no winner. The need is still there.
+- 29 percent tender the same thing again within 180 days. By chance it is 9 percent.
 
-- Viran said what they value most is a way to test ideas that they can trust.
-- So every idea goes through one bench. Same test for all. The pass marks are fixed in the code.
-- 110 ideas so far. 9 proven, 76 partial, 25 dead. It is harder than our own report, so fewer pass.
-- This is Viran's own idea, the contract end date. As written it is weak. A call follows 71% of the time, but 60% on a random day too.
-- Tighten it to the same object, with a stated end and no renewal. Now it passes.
-- And here is the knob. This way, fewer false alarms. That way, fewer misses.
-- Their grant idea is dead. 98% against 98%.
-
-Do: Third press opens the bench on Viran's idea. Fourth press jumps to the slider. Left and right arrows turn it. Esc closes. Tab 2 is the cancelled tender.
+Do: One press: the number.
 
 ## 12. Viran's own data
 
-On screen: "Tested on Viran's own tenders." · 607 more tenders seen coming on top of 545 with a prior notice
+On screen: "Tested on Viran's own tenders." · 607 tenders in your data we would have flagged early on top of the 545 the buyer announced itself
 
-Time: long 25 s, short 20 s. Presses: 2.
+Time: long 20 s, short skip. Presses: 2.
 
 - Viran gave every team 8,615 past tenders.
-- 545 of them had a prior notice. Viran already sees those.
-- Our rules flag 607 more, a median 111 days early.
-- Read that with care. 206 come from an outside register, well over a year early. The other 401 are the buyer's own failed tender, about 40 days early.
+- For 545 of them the buyer announced the tender itself. Viran sees those already.
+- Our signals would have flagged 607 more.
+- 206 of them come from an outside register, more than a year early. 401 come from the buyer's own failed tender, about 40 days early.
 
-## 13. One country: Finland
+Do: One press: the number.
 
-On screen: "One country, end to end: Finland." · 194 days of warning, median for 18.1% of Finnish calls. Medical: 37.9%
+## 13. Finland, start to finish
 
-Time: long 20 s, short 10 s. Presses: 3.
+On screen: "Finland, start to finish." · 18.1% of Finnish tenders we see coming a median 194 days early · medical: 37.9%
 
-- Viran said one country is enough. So we took Finland apart.
-- Every call on the national portal, 95,465 of them. Seven kinds of trace, each one measured against chance.
-- Together they announce 18.1% of calls, a median 194 days ahead. For medical it is 37.9%.
-- So most calls still come with no warning. We say that out loud.
+Time: long 20 s, short skip. Presses: 3.
 
-## 14. It runs
+- Viran said one country is enough. So we took Finland from start to finish.
+- All 95,465 tenders on the national portal. Seven kinds of signal.
+- Together we see 18.1 percent of Finnish tenders coming, a median 194 days early. For medical it is 37.9 percent.
+- Most tenders still come with no warning.
 
-On screen: "It runs every morning." · 5,281 open predictions six tender portals checked daily
+Do: Second press: the seven signals, by how early they are. Third: the number.
 
-Time: long 20 s, short 20 s. Presses: 3.
+## 14. It runs every morning
 
-- This is not a report that sits there. It runs.
-- An agent called Tender Watch holds 5,281 open predictions. Every morning it checks six tender portals.
-- Each row names the buyer, the thing, which trace fired, and how often that trace was right.
-- Every rule is one sentence. No black box.
+On screen: "It runs every morning." · 6 tender portals checked every morning a short list first, the long list behind it
 
-Do: Third press opens the agent page.
+Time: long 15 s, short skip. Presses: 3.
 
-## 15. Monday
+- This runs every morning.
+- An agent called Tender Watch checks six tender portals.
+- It shows a short list first. The long list is behind it.
+- Each row names the buyer, the thing, the signal, and how often that signal was right.
 
-On screen: "Monday: Viran can switch it on." then "Read what comes before it." · 64 medical and lab tenders due now counted on 28 November
+Do: Second press: the number. Third press opens the agent page.
 
-Time: long 20 s, short 15 s. Presses: 3.
+## 15. How we tested
 
-- So what can Viran do on Monday?
-- Ask the agent what is due. Today that is 64 medical and lab tenders.
-- Keep only the strong traces. And to add a country, run the code finder on its notices.
+On screen: "Every signal took the same test." · 1,633 signals tested the same way against 2,120,847 tenders
+
+Time: long 30 s, short 24 s. Presses: 4.
+
+This slide is a full-screen page (plot/index.html). If the page does not load within 4 seconds the plain slide shows instead, with the same words.
+
+- Every signal took the same test.
+- We tested 1,633 signals. 382 work. 982 work partly. 269 do not work.
+- These are our main signals.
+- One that failed: after a cyber attack, 13 of 16 bodies tendered. Before it, 14 of 16.
+- Then we opened both documents of every case again. 58,518 of 68,486 passed.
+
+Do: Three presses: all tested signals, the main signals with their names, then the one that failed and the re-check. Enter opens the proof. Then → goes on to the United States and the forecast.
+
+## 16. Frozen a year ago
+
+On screen: "Frozen a year ago, checked today." · 7 of 8 US signals held list frozen on 28 Nov 2025, checked a year later
+
+Time: long 18 s, short 10 s. Presses: 3.
+
+- In the United States we froze a list of signals as it stood on 28 November 2025.
+- A year later, 7 of 8 held.
+
+Do: Second press: the signals, by how early they are. Third: the number. Enter opens the table of the test.
+
+## 17. The forecast
+
+On screen: "Tenders that do not exist yet." · 485,798 tenders flagged the model expects 49,547 to come
+
+Time: long 30 s, short 26 s. Presses: 6.
+
+This slide is a full-screen page (ending/index.html). If the page does not load within 4 seconds the plain slide shows instead, with the same words.
+
+- Last: tenders that do not exist yet.
+- We flag 485,798. The model expects 49,547 of them to come, and our test says the true number is somewhat lower.
+- Construction is the largest group.
+- This is the short list for Finland.
+- The forecast is sealed in one file. Check us in 90 days.
 - The tender is the last thing that happens. Read what comes before it.
 - Thank you.
+
+Do: Five presses: the count, the three sectors, Finland, the sealed file, the last line. Enter opens the lists with their sources.
 

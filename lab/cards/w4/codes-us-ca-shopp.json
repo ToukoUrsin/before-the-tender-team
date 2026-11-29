@@ -1,0 +1,789 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.99,
+   "lift": 1.88,
+   "lo": 1.77
+  },
+  "lift_vs_random_days": {
+   "hi": 1.0,
+   "lift": 1.0,
+   "lo": 1.0
+  },
+  "matched_orgs_same_days": 0.5326,
+  "matched_orgs_used": 5,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 1.0,
+  "same_orgs_window_before": 1.0,
+  "signals_compared": 999
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "1039 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "20%, 95% interval 18% to 23% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "0 of 523 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.00 (95% interval 1.00 to 1.00) over a baseline of 100%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 498.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2022-04-03: before 26% (177 of 689), after 10% (35 of 350)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 706,
+  "extra": {
+   "added": 679,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4ca-us-ca-shopp.jsonl",
+   "from": "2021-06-18",
+   "tenders": 679,
+   "to": "2026-11-23"
+  },
+  "from": "2021-06-18",
+  "notices": 4720359,
+  "to": "2026-11-23"
+ },
+ "coverage": {
+  "caught": 212,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 333,
+  "period": [
+   "2022-04-03",
+   "2026-11-23"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "USA"
+   ]
+  },
+  "share_caught": 0.389,
+  "tenders_in_scope": 545
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2022-04-03",
+   "happened": "no matching tender in the corpus by 2024-04-02",
+   "identifier": "CALTRANS-EA-01-0A111",
+   "organisation": "California Department of Transportation",
+   "url": "https://web.archive.org/web/20220403104759/https://catc.ca.gov/-/media/ctc-media/documents/programs/shopp/2022-shopp-document-final-epost-20220329.pdf#page=148",
+   "what": "Route 101, Humboldt County: In Rio Dell, at Eel River Bridge No. 04 -0016R. Seismic retrofit. R/W Sup: Con Sup: $4,632"
+  },
+  {
+   "date": "2022-04-03",
+   "happened": "no matching tender in the corpus by 2024-04-02",
+   "identifier": "CALTRANS-EA-06-0Y150",
+   "organisation": "California Department of Transportation",
+   "url": "https://web.archive.org/web/20220403104759/https://catc.ca.gov/-/media/ctc-media/documents/programs/shopp/2022-shopp-document-final-epost-20220329.pdf#page=169",
+   "what": "Route 223, Kern County: In and near Arvin, from west of Comanche Drive to St Thomas Street. 2024-25 Rehabilitate pavement and drainage systems, replace sign panels, and Management System (TMS) element"
+  },
+  {
+   "date": "2024-05-25",
+   "happened": "no matching tender in the corpus by 2026-05-25",
+   "identifier": "CALTRANS-EA-02-0J710",
+   "organisation": "California Department of Transportation",
+   "url": "https://web.archive.org/web/20240525121707/https://catc.ca.gov/-/media/ctc-media/documents/programs/shopp/2024/2024-shopp-document-final.pdf#page=379",
+   "what": "Route 299, Shasta County: Near Montgomery Creek, from 0.1 mile west of Woodhill Drive to 1.0 mile 2025-26 west of Big Bend Road. Improve curves, widen shoulders, correct cross"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-23",
+   "notice": "caltrans:10-1Q5204",
+   "tender": "10-1Q5204 Replace pedestrian crosswalk and install flashing beacon system.",
+   "url": "https://cdotprod.service-now.com/des?id=cc_advertisement_details&ad_id=10-1Q5204"
+  },
+  {
+   "date": "2026-11-16",
+   "notice": "caltrans:01-0M1204",
+   "tender": "01-0M1204 Excavate and construct roadway, widen shoulders and install guardrail.",
+   "url": "https://cdotprod.service-now.com/des?id=cc_advertisement_details&ad_id=01-0M1204"
+  },
+  {
+   "date": "2026-11-16",
+   "notice": "caltrans:02-0J5404",
+   "tender": "02-0J5404 Curb ramps, culvert replacement including trenchless, and HMA overlay.",
+   "url": "https://cdotprod.service-now.com/des?id=cc_advertisement_details&ad_id=02-0J5404"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "California Department of Transportation",
+    "date": "2023-08-14",
+    "days_after_signal": 498,
+    "in_viran_dataset": false,
+    "notice": "caltrans:11-430304",
+    "tender": "11-430304 Install rumble strips, upgrade guardrail and facilities.",
+    "url": "https://cdotprod.service-now.com/des?id=cc_advertisement_details&ad_id=11-430304"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a project is printed in the adopted SHOPP with its district and EA, expect the Caltrans advertisement numbered district-EA + \"4\" within 730 days. Window closes 2024-04-02.",
+   "saw": {
+    "date": "2022-04-03",
+    "identifier": "CALTRANS-EA-11-43030",
+    "organisation": "California Department of Transportation",
+    "url": "https://web.archive.org/web/20220403104759/https://catc.ca.gov/-/media/ctc-media/documents/programs/shopp/2022-shopp-document-final-epost-20220329.pdf#page=155",
+    "what": "Route 111, Imperial County: In and near Brawley, from Jasper Road to Niland Creek Bridge; also on Route 78 from 8th Street to Ben Hulse Highway (PM R12.9/15.5). Install upgrade facilities to Americans"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "California Department of Transportation",
+    "date": "2023-06-12",
+    "days_after_signal": 435,
+    "in_viran_dataset": false,
+    "notice": "caltrans:06-1A5404",
+    "tender": "06-1A5404 Install rumble strip, pavement delineation and TMS system.",
+    "url": "https://cdotprod.service-now.com/des?id=cc_advertisement_details&ad_id=06-1A5404"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a project is printed in the adopted SHOPP with its district and EA, expect the Caltrans advertisement numbered district-EA + \"4\" within 730 days. Window closes 2024-04-02.",
+   "saw": {
+    "date": "2022-04-03",
+    "identifier": "CALTRANS-EA-06-1A540",
+    "organisation": "California Department of Transportation",
+    "url": "https://web.archive.org/web/20220403104759/https://catc.ca.gov/-/media/ctc-media/documents/programs/shopp/2022-shopp-document-final-epost-20220329.pdf#page=473",
+    "what": "Route 201, Tulare County: Near Kingsburg, from east of Madsen Avenue to Road 56. Install centerline rumble strips, replace Transportation Management System (TMS) elements markings, and roadside signs."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "California Department of Transportation",
+    "date": "2023-11-27",
+    "days_after_signal": 603,
+    "in_viran_dataset": false,
+    "notice": "caltrans:04-3W5504",
+    "tender": "04-3W5504 Polyester concrete overlay and replace joint seals.",
+    "url": "https://cdotprod.service-now.com/des?id=cc_advertisement_details&ad_id=04-3W5504"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a project is printed in the adopted SHOPP with its district and EA, expect the Caltrans advertisement numbered district-EA + \"4\" within 730 days. Window closes 2024-04-02.",
+   "saw": {
+    "date": "2022-04-03",
+    "identifier": "CALTRANS-EA-04-3W550",
+    "organisation": "California Department of Transportation",
+    "url": "https://web.archive.org/web/20220403104759/https://catc.ca.gov/-/media/ctc-media/documents/programs/shopp/2022-shopp-document-final-epost-20220329.pdf#page=402",
+    "what": "Route 280, San Mateo County: In and near Woodside, South San locations. Apply polyester concrete overlay to bridge decks. (Bridge Deck Preservation)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "California Department of Transportation",
+    "date": "2023-02-13",
+    "days_after_signal": 316,
+    "in_viran_dataset": false,
+    "notice": "caltrans:01-484004",
+    "tender": "01-484004 Trenchless WSP culvert, RSP and CSP.",
+    "url": "https://cdotprod.service-now.com/des?id=cc_advertisement_details&ad_id=01-484004"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a project is printed in the adopted SHOPP with its district and EA, expect the Caltrans advertisement numbered district-EA + \"4\" within 730 days. Window closes 2024-04-02.",
+   "saw": {
+    "date": "2022-04-03",
+    "identifier": "CALTRANS-EA-01-48400",
+    "organisation": "California Department of Transportation",
+    "url": "https://web.archive.org/web/20220403104759/https://catc.ca.gov/-/media/ctc-media/documents/programs/shopp/2022-shopp-document-final-epost-20220329.pdf#page=250",
+    "what": "Route 101, Mendocino County: Near Laytonville, Legget, and Piercy, from 0.8 mile south of Old Sherwood Road to 0.7 mile north of Piercy Separation (Route 271). Replace and"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "California Department of Transportation",
+    "date": "2024-01-16",
+    "days_after_signal": 653,
+    "in_viran_dataset": false,
+    "notice": "caltrans:09-379504",
+    "tender": "09-379504 Construct building and place HMA.",
+    "url": "https://cdotprod.service-now.com/des?id=cc_advertisement_details&ad_id=09-379504"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a project is printed in the adopted SHOPP with its district and EA, expect the Caltrans advertisement numbered district-EA + \"4\" within 730 days. Window closes 2024-04-02.",
+   "saw": {
+    "date": "2022-04-03",
+    "identifier": "CALTRANS-EA-09-37950",
+    "organisation": "California Department of Transportation",
+    "url": "https://web.archive.org/web/20220403104759/https://catc.ca.gov/-/media/ctc-media/documents/programs/shopp/2022-shopp-document-final-epost-20220329.pdf#page=159",
+    "what": "Route 395, Inyo County: Near Independence, at the Independence Maintenance Station 2022-23 (655 North Edwards Street). Construct new equipment canopy, water tank, improvements."
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 212,
+  "ci95": [
+   0.1806,
+   0.2296
+  ],
+  "of": 1039,
+  "rate": 0.204
+ },
+ "id": "codes-us-ca-shopp",
+ "idea": "California prints every programmed highway repair project in the SHOPP book with its district and EA number; the construction contract is advertised under district-EA plus the digit 4.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 1,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 2,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 29,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 180,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 498.0,
+  "n": 212,
+  "p10": 316.1,
+  "p25": 435.0,
+  "p75": 603.0,
+  "p90": 653.0,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 0.995
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "identifier_in_a_call_on_or_before_signal": 0,
+  "identifier_in_a_notice_on_or_before_signal": 0,
+  "identifier_only_in_awards_or_prior_notices": 0,
+  "identifier_seen_in_a_call": 523,
+  "identifier_seen_in_any_notice": 523,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 350,
+   "rate": 1.0,
+   "with_matching_tender": 350
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 1039,
+  "signals_with_any_linked_tender": 523,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 1,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 1,
+  "resolved": 1
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 35,
+   "hit_ci": [
+    0.0728,
+    0.1359
+   ],
+   "hit_rate": 0.1,
+   "lift_random_days": {
+    "hi": 1.01,
+    "lift": 1.0,
+    "lo": 0.99
+   },
+   "median_lead_days": 478.0,
+   "predictions": 350
+  },
+  "before": {
+   "came_true": 177,
+   "hit_ci": [
+    0.2257,
+    0.2908
+   ],
+   "hit_rate": 0.2569,
+   "lift_random_days": {
+    "hi": 1.0,
+    "lift": 1.0,
+    "lo": 1.0
+   },
+   "median_lead_days": 533.0,
+   "predictions": 689
+  },
+  "cut_date": "2022-04-03",
+  "holds": false,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a project is printed in the adopted SHOPP with its district and EA, expect the Caltrans advertisement numbered district-EA + \"4\" within 730 days.",
+ "signal_file": "lab/signals/codes-us-ca-shopp.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2022-04-03",
+  "in_file": 1039,
+  "last": "2024-05-25",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every project printed in the 2022 and 2024 SHOPP books, one event per district-EA in the first book that prints it. Id = district-EA with the prefix CALTRANS-EA-.",
+  "scoreable": 1039,
+  "usable": 1039
+ },
+ "source": {
+  "how_dated": "first Wayback capture of each adopted book (2022-04-03, 2024-05-25)",
+  "name": "California SHOPP documents 2022 and 2024 (California Transportation Commission, PDF)",
+  "url": "https://catc.ca.gov/programs/state-highway-operation-and-protection-program"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "California: SHOPP project EA number, then the Caltrans advertisement under the same contract number",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.001,
+     0.0085
+    ],
+    "hit_rate": 0.0029,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.69,
+     "lift": 2.5,
+     "lo": 2.32
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 149.0,
+    "org_level": {
+     "matched_org_rate": 0.4,
+     "n": 1039,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1039,
+    "share_of_tenders_caught": 0.0055,
+    "tenders_caught": 3,
+    "tenders_in_scope": 545,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 32,
+    "hit_ci": [
+     0.0219,
+     0.0432
+    ],
+    "hit_rate": 0.0308,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.69,
+     "lift": 2.5,
+     "lo": 2.32
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 278.0,
+    "org_level": {
+     "matched_org_rate": 0.4,
+     "n": 1039,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1039,
+    "share_of_tenders_caught": 0.0587,
+    "tenders_caught": 32,
+    "tenders_in_scope": 545,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 130,
+    "hit_ci": [
+     0.1064,
+     0.1466
+    ],
+    "hit_rate": 0.1251,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.69,
+     "lift": 2.5,
+     "lo": 2.32
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 449.0,
+    "org_level": {
+     "matched_org_rate": 0.4,
+     "n": 1039,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1039,
+    "share_of_tenders_caught": 0.2385,
+    "tenders_caught": 130,
+    "tenders_in_scope": 545,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 212,
+    "hit_ci": [
+     0.1806,
+     0.2296
+    ],
+    "hit_rate": 0.204,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.99,
+     "lift": 1.88,
+     "lo": 1.77
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 498.0,
+    "org_level": {
+     "matched_org_rate": 0.5326,
+     "n": 999,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1039,
+    "share_of_tenders_caught": 0.389,
+    "tenders_caught": 212,
+    "tenders_in_scope": 545,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 309,
+    "hit_ci": [
+     0.2704,
+     0.3259
+    ],
+    "hit_rate": 0.2974,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.29,
+     "lift": 1.25,
+     "lo": 1.22
+    },
+    "lift_random_days": {
+     "hi": 1.01,
+     "lift": 1.0,
+     "lo": 0.99
+    },
+    "median_lead_days": 596.0,
+    "org_level": {
+     "matched_org_rate": 0.7979,
+     "n": 295,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1039,
+    "share_of_tenders_caught": 0.567,
+    "tenders_caught": 309,
+    "tenders_in_scope": 545,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 290,
+    "hit_ci": [
+     0.3846,
+     0.4581
+    ],
+    "hit_rate": 0.4209,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "lift_random_days": null,
+    "median_lead_days": 620.5,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 689,
+    "share_of_tenders_caught": 0.6495,
+    "tenders_caught": 354,
+    "tenders_in_scope": 545,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 442,
+    "hit_ci": [
+     0.605,
+     0.6764
+    ],
+    "hit_rate": 0.6415,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "lift_random_days": null,
+    "median_lead_days": 897.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 689,
+    "share_of_tenders_caught": 0.9284,
+    "tenders_caught": 506,
+    "tenders_in_scope": 545,
+    "value": 1642,
+    "window_days": [
+     0,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 32,
+    "hit_ci": [
+     0.0219,
+     0.0432
+    ],
+    "hit_rate": 0.0308,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.69,
+     "lift": 2.5,
+     "lo": 2.32
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 278.0,
+    "org_level": {
+     "matched_org_rate": 0.4,
+     "n": 1039,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1039,
+    "share_of_tenders_caught": 0.0587,
+    "tenders_caught": 32,
+    "tenders_in_scope": 545,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 212,
+    "hit_ci": [
+     0.1806,
+     0.2296
+    ],
+    "hit_rate": 0.204,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.99,
+     "lift": 1.88,
+     "lo": 1.77
+    },
+    "lift_random_days": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "median_lead_days": 498.0,
+    "org_level": {
+     "matched_org_rate": 0.5326,
+     "n": 999,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 1039,
+    "share_of_tenders_caught": 0.389,
+    "tenders_caught": 212,
+    "tenders_in_scope": 545,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 290,
+    "hit_ci": [
+     0.3846,
+     0.4581
+    ],
+    "hit_rate": 0.4209,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.0,
+     "lift": 1.0,
+     "lo": 1.0
+    },
+    "lift_random_days": null,
+    "median_lead_days": 620.5,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 689,
+    "share_of_tenders_caught": 0.6495,
+    "tenders_caught": 354,
+    "tenders_in_scope": 545,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: holds after the cut date (cut 2022-04-03: before 26% (177 of 689), after 10% (35 of 350))"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

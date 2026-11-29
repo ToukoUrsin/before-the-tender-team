@@ -1,0 +1,759 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.27,
+   "lift": 1.02,
+   "lo": 0.82
+  },
+  "lift_vs_random_days": {
+   "hi": 2.0,
+   "lift": 1.32,
+   "lo": 0.87
+  },
+  "matched_orgs_same_days": 0.9778,
+  "matched_orgs_used": 38,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.7435,
+  "same_orgs_window_before": 0.4444,
+  "signals_compared": 9
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "9 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "100%, 95% interval 70% to 100% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.32 (95% interval 0.87 to 2.00) over a baseline of 74%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.02 (95% interval 0.82 to 1.27) over a baseline of 98%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 750.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2022-06-14: before 100% (9 of 9), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 39472,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 324,
+  "in_viran_dataset": {
+   "caught": 13,
+   "tenders_in_scope": 57
+  },
+  "missed": 655,
+  "period": [
+   "2022-06-14",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "NOR"
+   ]
+  },
+  "share_caught": 0.3309,
+  "tenders_in_scope": 979
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826837-2026",
+   "tender": "Framework agreement for the procurement of consumables to the Laboratory.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826837-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "ted:821921-2026",
+   "tender": "Framework agreement for computers and IT user equipment and Teams Rooms units with accompanying meeting room equipment.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/821921-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "ted:822144-2026",
+   "tender": "Brand management and marketing",
+   "url": "https://ted.europa.eu/en/notice/-/detail/822144-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Anskaffelser i Akershus, Buskerud og Østfold KO",
+    "date": "2024-07-03",
+    "days_after_signal": 750,
+    "in_viran_dataset": false,
+    "notice": "ted:395732-2024",
+    "tender": "Fixed mats in maths zones - Framework agreement",
+    "url": "https://ted.europa.eu/en/notice/-/detail/395732-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the Storting decides to split a county or municipality, expect fewer calls from the decision until about half a year after the start date, and the calls of each new body to come back between 180 and 545 days after its start date. Window closes 2025-06-29.",
+   "saw": {
+    "date": "2022-06-14",
+    "identifier": "930580260",
+    "organisation": "Buskerud fylkeskommune",
+    "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/Voteringsoversikt/?p=89668&dnid=1",
+    "what": "Storting decision of 14 June 2022: Viken is split from 1 January 2024; Buskerud fylkeskommune is one of the new bodies"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "FINNMARK FYLKESKOMMUNE",
+    "date": "2024-07-01",
+    "days_after_signal": 748,
+    "in_viran_dataset": false,
+    "notice": "ted:390532-2024",
+    "tender": "Open tender contest - County road 8026 Klokkarøy- Kjerringholmen ferry quays",
+    "url": "https://ted.europa.eu/en/notice/-/detail/390532-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the Storting decides to split a county or municipality, expect fewer calls from the decision until about half a year after the start date, and the calls of each new body to come back between 180 and 545 days after its start date. Window closes 2025-06-29.",
+   "saw": {
+    "date": "2022-06-14",
+    "identifier": "830090282",
+    "organisation": "Finnmark fylkeskommune",
+    "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/Voteringsoversikt/?p=89366&dnid=1",
+    "what": "Storting decision of 14 June 2022: Troms og Finnmark is split from 1 January 2024; Finnmark fylkeskommune is one of the new bodies"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Haram kommune",
+    "date": "2024-07-08",
+    "days_after_signal": 755,
+    "in_viran_dataset": false,
+    "notice": "ted:404046-2024",
+    "tender": "Framework agreement ventilation work",
+    "url": "https://ted.europa.eu/en/notice/-/detail/404046-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the Storting decides to split a county or municipality, expect fewer calls from the decision until about half a year after the start date, and the calls of each new body to come back between 180 and 545 days after its start date. Window closes 2025-06-29.",
+   "saw": {
+    "date": "2022-06-14",
+    "identifier": "829912252",
+    "organisation": "Haram kommune",
+    "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/Voteringsoversikt/?p=89366&dnid=1",
+    "what": "Storting decision of 14 June 2022: Ålesund is split from 1 January 2024; Haram kommune is one of the new bodies"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Troms fylkeskommune",
+    "date": "2024-07-01",
+    "days_after_signal": 748,
+    "in_viran_dataset": false,
+    "notice": "ted:387996-2024",
+    "tender": "Competition for public transport services by bus in Nord-Troms",
+    "url": "https://ted.europa.eu/en/notice/-/detail/387996-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the Storting decides to split a county or municipality, expect fewer calls from the decision until about half a year after the start date, and the calls of each new body to come back between 180 and 545 days after its start date. Window closes 2025-06-29.",
+   "saw": {
+    "date": "2022-06-14",
+    "identifier": "929882385",
+    "organisation": "Vestfold fylkeskommune",
+    "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/Voteringsoversikt/?p=89366&dnid=1",
+    "what": "Storting decision of 14 June 2022: Vestfold og Telemark is split from 1 January 2024; Vestfold fylkeskommune is one of the new bodies"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Vestfold fylkeskommune",
+    "date": "2024-07-09",
+    "days_after_signal": 756,
+    "in_viran_dataset": false,
+    "notice": "ted:410111-2024",
+    "tender": "Library System",
+    "url": "https://ted.europa.eu/en/notice/-/detail/410111-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the Storting decides to split a county or municipality, expect fewer calls from the decision until about half a year after the start date, and the calls of each new body to come back between 180 and 545 days after its start date. Window closes 2025-06-29.",
+   "saw": {
+    "date": "2022-06-14",
+    "identifier": "929882989",
+    "organisation": "Telemark fylkeskommune",
+    "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/Voteringsoversikt/?p=89366&dnid=1",
+    "what": "Storting decision of 14 June 2022: Vestfold og Telemark is split from 1 January 2024; Telemark fylkeskommune is one of the new bodies"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 9,
+  "ci95": [
+   0.7008,
+   1.0
+  ],
+  "of": 9,
+  "rate": 1.0
+ },
+ "id": "orgchg-nor-split-2024",
+ "idea": "When parliament decides to split a county or municipality, the body buys less from the decision until about half a year after the start (on the full Doffin list: index 0.62 in the first half-year after the decision and 0.78 in the first half-year after the start, against counties that were not split). A catch-up in the third and fourth quarter after the start showed in two of the four families (Vestfold og Telemark, Ålesund/Haram), not in Viken, and not in the 2020 merger reform (49 merged bodies).",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 9,
+    "to": null
+   }
+  ],
+  "median": 750.0,
+  "n": 9,
+  "p10": 748.0,
+  "p25": 748.0,
+  "p75": 755.0,
+  "p90": 756.2,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 9,
+   "rate": 0.4444,
+   "with_matching_tender": 4
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 9,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 2,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 7,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 9,
+  "resolved": 9
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    null,
+    null
+   ],
+   "hit_rate": null,
+   "lift_random_days": null,
+   "median_lead_days": null,
+   "predictions": 0
+  },
+  "before": {
+   "came_true": 9,
+   "hit_ci": [
+    0.7008,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 2.0,
+    "lift": 1.32,
+    "lo": 0.87
+   },
+   "median_lead_days": 750.0,
+   "predictions": 9
+  },
+  "cut_date": "2022-06-14",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If the Storting decides to split a county or municipality, expect fewer calls from the decision until about half a year after the start date, and the calls of each new body to come back between 180 and 545 days after its start date.",
+ "signal_file": "lab/signals/orgchg-nor-split-2024.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2022-06-14",
+  "in_file": 9,
+  "last": "2022-06-14",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 9 new bodies created by the splits decided on 14 June 2022 (7 county municipalities, 2 municipalities). The three successors of Viken buy through a joint purchasing sub-unit (organisation number 932593688, registered 2023-12-11 under Buskerud fylkeskommune); its name is an alias of the Buskerud event.",
+  "scoreable": 9,
+  "usable": 9
+ },
+ "source": {
+  "how_dated": "date of the Storting vote (votering_tid 2022-06-14 in https://data.stortinget.no/eksport/voteringer?sakid=89366)",
+  "name": "Stortinget, case 89366 (Prop. 113 LS (2021-2022), Innst. 452 S), decisions 785-788; vote time in the open data API data.stortinget.no",
+  "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Vedtak/Vedtak/Sak/?p=89366"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Norway: county and municipal splits decided by the Storting (June 2022, in force 1 Jan 2024) -> re-tender wave of the new bodies",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.1206,
+     0.6458
+    ],
+    "hit_rate": 0.3333,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 12.77,
+     "lift": 2.33,
+     "lo": 0.43
+    },
+    "lift_random_days": {
+     "hi": 13.56,
+     "lift": 2.41,
+     "lo": 0.43
+    },
+    "median_lead_days": 748.0,
+    "org_level": {
+     "matched_org_rate": 0.1111,
+     "n": 9,
+     "random_day_rate": 0.1056,
+     "signal_rate": 0.3333
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.002,
+    "tenders_caught": 2,
+    "tenders_in_scope": 979,
+    "value": 182,
+    "window_days": [
+     180,
+     182
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.7008,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.27,
+     "lift": 1.02,
+     "lo": 0.82
+    },
+    "lift_random_days": {
+     "hi": 1.97,
+     "lift": 1.31,
+     "lo": 0.87
+    },
+    "median_lead_days": 750.0,
+    "org_level": {
+     "matched_org_rate": 0.9778,
+     "n": 9,
+     "random_day_rate": 0.7488,
+     "signal_rate": 1.0
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.1461,
+    "tenders_caught": 143,
+    "tenders_in_scope": 979,
+    "value": 365,
+    "window_days": [
+     180,
+     365
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.7008,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.27,
+     "lift": 1.02,
+     "lo": 0.82
+    },
+    "lift_random_days": {
+     "hi": 2.16,
+     "lift": 1.39,
+     "lo": 0.89
+    },
+    "median_lead_days": 750.0,
+    "org_level": {
+     "matched_org_rate": 0.9778,
+     "n": 9,
+     "random_day_rate": 0.7056,
+     "signal_rate": 1.0
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.24,
+    "tenders_caught": 235,
+    "tenders_in_scope": 979,
+    "value": 455,
+    "window_days": [
+     180,
+     455
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.7008,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.27,
+     "lift": 1.02,
+     "lo": 0.82
+    },
+    "lift_random_days": {
+     "hi": 2.0,
+     "lift": 1.32,
+     "lo": 0.87
+    },
+    "median_lead_days": 750.0,
+    "org_level": {
+     "matched_org_rate": 0.9778,
+     "n": 9,
+     "random_day_rate": 0.7435,
+     "signal_rate": 1.0
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.3309,
+    "tenders_caught": 324,
+    "tenders_in_scope": 979,
+    "value": 545,
+    "window_days": [
+     180,
+     545
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.7008,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.27,
+     "lift": 1.02,
+     "lo": 0.82
+    },
+    "lift_random_days": {
+     "hi": 2.13,
+     "lift": 1.38,
+     "lo": 0.89
+    },
+    "median_lead_days": 750.0,
+    "org_level": {
+     "matched_org_rate": 0.9778,
+     "n": 9,
+     "random_day_rate": 0.712,
+     "signal_rate": 1.0
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.3841,
+    "tenders_caught": 376,
+    "tenders_in_scope": 979,
+    "value": 638,
+    "window_days": [
+     180,
+     638
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.7008,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.27,
+     "lift": 1.02,
+     "lo": 0.82
+    },
+    "lift_random_days": {
+     "hi": 2.4,
+     "lift": 1.48,
+     "lo": 0.91
+    },
+    "median_lead_days": 750.0,
+    "org_level": {
+     "matched_org_rate": 0.9778,
+     "n": 9,
+     "random_day_rate": 0.6574,
+     "signal_rate": 1.0
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.4372,
+    "tenders_caught": 428,
+    "tenders_in_scope": 979,
+    "value": 730,
+    "window_days": [
+     180,
+     730
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.7028,
+    "tenders_caught": 688,
+    "tenders_in_scope": 979,
+    "value": 1095,
+    "window_days": [
+     180,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.7008,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.27,
+     "lift": 1.02,
+     "lo": 0.82
+    },
+    "lift_random_days": {
+     "hi": 1.97,
+     "lift": 1.31,
+     "lo": 0.87
+    },
+    "median_lead_days": 750.0,
+    "org_level": {
+     "matched_org_rate": 0.9778,
+     "n": 9,
+     "random_day_rate": 0.7488,
+     "signal_rate": 1.0
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.1461,
+    "tenders_caught": 143,
+    "tenders_in_scope": 979,
+    "value": 365,
+    "window_days": [
+     180,
+     365
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.7008,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.27,
+     "lift": 1.02,
+     "lo": 0.82
+    },
+    "lift_random_days": {
+     "hi": 2.0,
+     "lift": 1.32,
+     "lo": 0.87
+    },
+    "median_lead_days": 750.0,
+    "org_level": {
+     "matched_org_rate": 0.9778,
+     "n": 9,
+     "random_day_rate": 0.7435,
+     "signal_rate": 1.0
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.3309,
+    "tenders_caught": 324,
+    "tenders_in_scope": 979,
+    "value": 545,
+    "window_days": [
+     180,
+     545
+    ]
+   },
+   {
+    "came_true": 9,
+    "hit_ci": [
+     0.7008,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.27,
+     "lift": 1.02,
+     "lo": 0.82
+    },
+    "lift_random_days": {
+     "hi": 2.4,
+     "lift": 1.48,
+     "lo": 0.91
+    },
+    "median_lead_days": 750.0,
+    "org_level": {
+     "matched_org_rate": 0.9778,
+     "n": 9,
+     "random_day_rate": 0.6574,
+     "signal_rate": 1.0
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.4372,
+    "tenders_caught": 428,
+    "tenders_in_scope": 979,
+    "value": 730,
+    "window_days": [
+     180,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long after the start date we wait for the re-tender wave"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (9 scoreable signals (need 30))",
+  "fails: beats the same organisations on random days (lift 1.32 (95% interval 0.87 to 2.00) over a baseline of 74%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.02 (95% interval 0.82 to 1.27) over a baseline of 98%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2022-06-14: before 100% (9 of 9), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  180,
+  545
+ ]
+}

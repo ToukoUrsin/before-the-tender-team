@@ -1,0 +1,876 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.1149,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 28.55,
+   "lift": 12.78,
+   "lo": 5.72
+  },
+  "lift_vs_random_days": {
+   "hi": 1.16,
+   "lift": 0.88,
+   "lo": 0.66
+  },
+  "matched_orgs_same_days": 0.0083,
+  "matched_orgs_used": 1043,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.1311,
+  "same_orgs_window_before": 0.3773,
+  "signals_compared": 696
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "696 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "11%, 95% interval 9.3% to 14% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 0.88 (95% interval 0.66 to 1.16) over a baseline of 13%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 12.78 (95% interval 5.72 to 28.55) over a baseline of 0.8%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 110.5 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-08-29: before 12% (59 of 487), after 10% (21 of 209)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 351544,
+  "extra": {
+   "added": 106651,
+   "already_in_corpus": 26231,
+   "complete": true,
+   "file": "lab/corpus_extra/w4frt-fi-no-calls.jsonl",
+   "from": "2021-01-01",
+   "tenders": 132882,
+   "to": "2026-11-28"
+  },
+  "from": "2021-01-01",
+  "notices": 4720359,
+  "to": "2026-11-28"
+ },
+ "coverage": {
+  "caught": 200,
+  "in_viran_dataset": {
+   "caught": 1,
+   "tenders_in_scope": 1074
+  },
+  "missed": 81716,
+  "period": [
+   "2021-01-04",
+   "2026-11-28"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "DNK",
+    "ESP",
+    "FIN",
+    "NOR"
+   ]
+  },
+  "share_caught": 0.0024,
+  "tenders_in_scope": 81916
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2025-02-27",
+   "happened": "no matching tender in the corpus by 2026-02-27",
+   "identifier": "MAO:111/2025",
+   "organisation": "Kurikan kaupunki",
+   "url": "https://www.markkinaoikeus.fi/ratkaisut/ratkaisujen-arkisto/mao111-2025/",
+   "what": "court orders a new evaluation of the same tenders: koulukuljetuspalveluhankinnasta"
+  },
+  {
+   "date": "2022-03-11",
+   "happened": "no matching tender in the corpus by 2023-03-11",
+   "identifier": "TARCJA 165/2022",
+   "organisation": "Ayuntamiento de Albox",
+   "url": "https://www.juntadeandalucia.es/sites/default/files/2022-03/Resolucion_165_22_Recurso_29_22.pdf",
+   "what": "appeal against the award or an exclusion upheld (re-evaluation): Suministro e instalación de 504 butacas móviles y plegables, para Sala multidisciplinar en Espacio Escénico"
+  },
+  {
+   "date": "2024-03-14",
+   "happened": "no matching tender in the corpus by 2025-03-14",
+   "identifier": "TACP MADRID 112/2024",
+   "organisation": "Consejería de Familia, Juventud y Asuntos Sociales",
+   "url": "https://www.comunidad.madrid/tacp/sites/default/files/resolucion_112-2024_recurso_85-2024_web.pdf",
+   "what": "appeal against the award or an exclusion upheld (re-evaluation): Servicios para la Gestión del Centro de Atención a Personas Mayores Dependientes (Residencia y Centro de Día) Parque de los Frailes de Leganés (Madrid)"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-28",
+   "notice": "doffin:2026-118461",
+   "tender": "Rådgiver for arbeidsplasskonsept ved Sandefjord rådhus",
+   "url": "https://www.doffin.no/notices/2026-118461"
+  },
+  {
+   "date": "2026-11-28",
+   "notice": "doffin:2026-118464",
+   "tender": "Fv 26 34-0168 Ormutta bru",
+   "url": "https://www.doffin.no/notices/2026-118464"
+  },
+  {
+   "date": "2026-11-28",
+   "notice": "doffin:2026-118468",
+   "tender": "Inspeksjon, vedlikehold og arbeid på infrastruktur for fergedrift",
+   "url": "https://www.doffin.no/notices/2026-118468"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Asker kommune",
+    "date": "2022-05-08",
+    "days_after_signal": 45,
+    "in_viran_dataset": false,
+    "notice": "doffin:2022-348103",
+    "tender": "Leasing av biler med biladministrasjon",
+    "url": "https://www.doffin.no/notices/2022-348103"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a procurement review body (Finland, Denmark, Norway, Spain) only orders a new evaluation or annuls an award or exclusion, a new call from the same buyer for the same object 30 to 365 days later is not required (control). Window closes 2023-03-24.",
+   "saw": {
+    "date": "2022-03-24",
+    "identifier": "KOFA:2022/169",
+    "organisation": "Asker kommune",
+    "url": "https://www.klagenemndssekretariatet.no/sak/2022-169",
+    "what": "breach found in the evaluation or rejection: inngåelse av rammeavtale om leasing av biler med biladministrasjon"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Laboratori de Referència de Catalunya,SA",
+    "date": "2024-01-29",
+    "days_after_signal": 61,
+    "in_viran_dataset": false,
+    "notice": "ted:56079-2024",
+    "tender": "Acuerdo marco, para la homologación de proveedores para el suministro de equipamiento auxiliar de laboratorio necesario para la actividad diagnóstica de los centros de la red de LRC",
+    "url": "https://ted.europa.eu/en/notice/-/detail/56079-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a procurement review body (Finland, Denmark, Norway, Spain) only orders a new evaluation or annuls an award or exclusion, a new call from the same buyer for the same object 30 to 365 days later is not required (control). Window closes 2024-11-28.",
+   "saw": {
+    "date": "2023-11-29",
+    "identifier": "TCCSP 636/2023",
+    "organisation": "Laboratori de Referència de Catalunya, SA",
+    "url": "https://contractacio.gencat.cat/ca/contacte/tccsp/cercador-resolucions/resolucio/Resolucio-num.-636-2023-de-29-de-novembre",
+    "what": "appeal against the award or an exclusion upheld (re-evaluation): l’homologació de proveïdors per al subministrament d’equipament auxiliar de laboratori necessari per a l’activitat diagnòstica dels centres de la xarxa del Laboratori de Referència de Catalunya"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Agencia Pública Andaluza de Educación",
+    "date": "2025-04-14",
+    "days_after_signal": 105,
+    "in_viran_dataset": false,
+    "notice": "ted:242950-2025",
+    "tender": "SUMINISTRO DE EQUIPAMIENTO PARA AULAS DIGITALES EN EL MARCO DEL PLAN DE RECUPERACIÓN, TRANSFORMACIÓN Y RESILIENCIA, FINANCIADO CON CARGO A FONDOS NEXT GENERATION DE LA UNIÓN EUROPEA (00033/ISE/2025/SC)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/242950-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a procurement review body (Finland, Denmark, Norway, Spain) only orders a new evaluation or annuls an award or exclusion, a new call from the same buyer for the same object 30 to 365 days later is not required (control). Window closes 2025-12-30.",
+   "saw": {
+    "date": "2024-12-30",
+    "identifier": "TARCJA 667/2024",
+    "organisation": "Agencia Pública Andaluza de Educación, agencia administrativa adscrita a la Consejería de Consejería de Desa- rrollo Educativo y Formación Profesional",
+    "url": "https://www.juntadeandalucia.es/sites/default/files/2025-01/Resolucion_667_24_Recurso_604_24.pdf",
+    "what": "appeal against the award or an exclusion upheld (re-evaluation): Suministro de equipa- miento para aulas digitales en el marco del plan de Recuperación, Transformación y Resiliencia financiado con cargo a fondos Next Generation de la Unión Europea"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Fimlab Laboratoriot Oy",
+    "date": "2026-04-09",
+    "days_after_signal": 288,
+    "in_viran_dataset": false,
+    "notice": "ted:240934-2026",
+    "tender": "Asiakaspalautteiden käsittelyn ja asiakastyytyväisyysmittauksen mahdollistava ohjelmisto",
+    "url": "https://ted.europa.eu/en/notice/-/detail/240934-2026"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a procurement review body (Finland, Denmark, Norway, Spain) only orders a new evaluation or annuls an award or exclusion, a new call from the same buyer for the same object 30 to 365 days later is not required (control). Window closes 2026-06-25.",
+   "saw": {
+    "date": "2025-06-25",
+    "identifier": "MAO:339/2025",
+    "organisation": "Fimlab Laboratoriot Oy",
+    "url": "https://www.markkinaoikeus.fi/ratkaisut/ratkaisujen-arkisto/mao339-2025/",
+    "what": "court orders a new evaluation of the same tenders: asiakaskokemusta mittaavan ohjelmiston palveluhankinnasta"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Åsnes kommune",
+    "date": "2026-03-20",
+    "days_after_signal": 213,
+    "in_viran_dataset": false,
+    "notice": "doffin:2026-105440",
+    "tender": "ÅS-26-01 Avtale sommerdrift av veier og plasser",
+    "url": "https://www.doffin.no/notices/2026-105440"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a procurement review body (Finland, Denmark, Norway, Spain) only orders a new evaluation or annuls an award or exclusion, a new call from the same buyer for the same object 30 to 365 days later is not required (control). Window closes 2026-08-19.",
+   "saw": {
+    "date": "2025-08-19",
+    "identifier": "KOFA:2025/0819",
+    "organisation": "Åsnes kommune",
+    "url": "https://www.klagenemndssekretariatet.no/sak/2025-0819",
+    "what": "breach found in the evaluation or rejection: anskaffelse av tjenester relatert til sommervedlikehold av kommunale veier, grøntområder og plasser mm"
+   }
+  }
+ ],
+ "family": "market-court",
+ "hit_rate": {
+  "came_true": 80,
+  "ci95": [
+   0.0933,
+   0.1408
+  ],
+  "of": 696,
+  "rate": 0.1149
+ },
+ "id": "frt-review-reevaluation-ordered",
+ "idea": "Control: the review body found a fault in how tenders were scored or excluded; the buyer re-evaluates the same tenders, no new call is needed.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 35,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 18,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 27,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 110.5,
+  "n": 80,
+  "p10": 47.7,
+  "p25": 62.5,
+  "p75": 213.8,
+  "p90": 290.5,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 0.562
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 591,
+   "rate": 0.3773,
+   "with_matching_tender": 223
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 128,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 125,
+  "by_key_words": 53,
+  "by_name_inside_name": 150,
+  "by_national_id": 298,
+  "key_word_examples": [
+   {
+    "matched": [
+     "Amager Ressourcecenter",
+     "ARC Amager Ressourcecenter",
+     "ARC - I/S Amager Ressourcecenter"
+    ],
+    "org": "I/S Amager Ressource Center"
+   },
+   {
+    "matched": [
+     "Ålesundregionens havnevesen IKS (ÅRH)"
+    ],
+    "org": "Ålesund Havnevesen IKS"
+   },
+   {
+    "matched": [
+     "Ferrocarrils de la Generalitat de Catalunya"
+    ],
+    "org": "FERROCARRILS DE CATALUNYA"
+   },
+   {
+    "matched": [
+     "Pleno de la Diputación Provincial de Málaga",
+     "Presidencia de la Diputación Provincial de Málaga"
+    ],
+    "org": "Diputación Provincial de Málaga, este tribunal, en sesión celebrada el día de la fecha, ha dictado la siguiente RESOLUCIÓN ANTECEDENTES DE HECHO PRIMERO"
+   },
+   {
+    "matched": [
+     "Alcaldia del Ayuntamiento de Palos de la Frontera"
+    ],
+    "org": "Ayuntamiento de Palos de la Frontera (Huelva)"
+   },
+   {
+    "matched": [
+     "Alcaldía del Ayuntamiento de San Roque",
+     "Ilustre Ayuntamiento de San Roque",
+     "Pleno del Ayuntamiento de San Roque"
+    ],
+    "org": "Ayuntamiento de San Roque (Cádiz)"
+   },
+   {
+    "matched": [
+     "Alcaldia del Ayuntamiento de Aguilar de la Frontera",
+     "Pleno del Ayuntamiento de Aguilar de la Frontera"
+    ],
+    "org": "Ayuntamiento de Aguilar de la Frontera, (Córdoba)"
+   },
+   {
+    "matched": [
+     "Alcaldía del Ayuntamiento de Soto del Real",
+     "Pleno del Ayuntamiento de Soto del Real"
+    ],
+    "org": "Ayuntamiento de Soto del Real” número de expediente CP 214"
+   }
+  ],
+  "not_found_examples": [
+   "KuntaPro Oy",
+   "Siggnäsin yksityistien tiekunta",
+   "Visit Kongsvingerregionen AS",
+   "Kunnskapsdepartementet v/Sikt",
+   "Delegación Te- rritorial de Regeneración, Justicia y Administración Local en Sevilla",
+   "Fundación Púbica Andaluza para la Investigación de Málaga en Biomedicina y Salud (FIMABIS)",
+   "Ayuntamiento de Arroyomolinos” número de expediente 8/2020",
+   "AJUNTAMENT DE CABRA DEL CAMP",
+   "Ayuntamiento de Atarfe (Granada)",
+   "Ayuntamiento de Cantillana (Sevilla)",
+   "Ayuntamiento el 14 de julio de 2021",
+   "Ayuntamiento de la Mojonera (Almería)",
+   "Ayuntamiento de Jerez de la Frontera (Cádiz)",
+   "Hospital Universitario Puerta del Mar de Cádiz",
+   "Ayuntamiento de Vélez-Rubio (Almería)"
+  ],
+  "not_found_in_corpus": 85,
+  "organisations": 711,
+  "resolved": 626
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 21,
+   "hit_ci": [
+    0.0667,
+    0.1487
+   ],
+   "hit_rate": 0.1005,
+   "lift_random_days": {
+    "hi": 1.45,
+    "lift": 0.85,
+    "lo": 0.49
+   },
+   "median_lead_days": 159.0,
+   "predictions": 209
+  },
+  "before": {
+   "came_true": 59,
+   "hit_ci": [
+    0.0951,
+    0.1531
+   ],
+   "hit_rate": 0.1211,
+   "lift_random_days": {
+    "hi": 1.23,
+    "lift": 0.89,
+    "lo": 0.64
+   },
+   "median_lead_days": 92.0,
+   "predictions": 487
+  },
+  "cut_date": "2024-08-29",
+  "holds": false,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a procurement review body (Finland, Denmark, Norway, Spain) only orders a new evaluation or annuls an award or exclusion, a new call from the same buyer for the same object 30 to 365 days later is not required (control).",
+ "signal_file": "lab/signals/frt-review-reevaluation-ordered.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-01-04",
+  "in_file": 980,
+  "last": "2026-11-19",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Pooled from the country files (same events, same object_regex): frt-fi-mao-reeval, frt-dk-klfu-annulled, frt-no-kofa-brudd-eval, frt-es-award-annulled. Events by country: {'FIN': 49, 'DNK': 14, 'NOR': 121, 'ESP': 796}. Class is always the review body's own remedy, never our guess about the outcome. Scored on TED plus the complete national call lists of Finland (Hilma) and Norway (Doffin); Denmark and Spain are scored on TED only, so their follow-up calls below the EU thresholds are missed.",
+  "scoreable": 696,
+  "usable": 980
+ },
+ "source": {
+  "how_dated": "date of the ruling or of its publication, per country as in the country files; the rule only counts calls from day 30",
+  "name": "Procurement review bodies of four countries: Market Court (Finland), Klagenaevnet for Udbud (Denmark), KOFA (Norway), regional review tribunals of Spain (TARCJA, TACP Madrid, TCCSP)",
+  "url": "https://www.markkinaoikeus.fi/ratkaisut/ratkaisujen-arkisto/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Review body orders a new evaluation only (four countries pooled, control class)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 37,
+    "hit_ci": [
+     0.0328,
+     0.0613
+    ],
+    "hit_rate": 0.0449,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 34.87,
+     "lift": 11.36,
+     "lo": 3.7
+    },
+    "lift_random_days": {
+     "hi": 2.34,
+     "lift": 1.43,
+     "lo": 0.88
+    },
+    "median_lead_days": 58.0,
+    "org_level": {
+     "matched_org_rate": 0.0034,
+     "n": 824,
+     "random_day_rate": 0.0312,
+     "signal_rate": 0.0449
+    },
+    "predictions": 824,
+    "share_of_tenders_caught": 0.0006,
+    "tenders_caught": 47,
+    "tenders_in_scope": 81916,
+    "value": 90,
+    "window_days": [
+     30,
+     90
+    ]
+   },
+   {
+    "came_true": 59,
+    "hit_ci": [
+     0.0582,
+     0.0949
+    ],
+    "hit_rate": 0.0745,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 34.3,
+     "lift": 13.22,
+     "lo": 5.1
+    },
+    "lift_random_days": {
+     "hi": 1.57,
+     "lift": 1.1,
+     "lo": 0.77
+    },
+    "median_lead_days": 81.0,
+    "org_level": {
+     "matched_org_rate": 0.0051,
+     "n": 792,
+     "random_day_rate": 0.0677,
+     "signal_rate": 0.0745
+    },
+    "predictions": 792,
+    "share_of_tenders_caught": 0.0013,
+    "tenders_caught": 110,
+    "tenders_in_scope": 81916,
+    "value": 180,
+    "window_days": [
+     30,
+     180
+    ]
+   },
+   {
+    "came_true": 72,
+    "hit_ci": [
+     0.0768,
+     0.119
+    ],
+    "hit_rate": 0.0959,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 36.73,
+     "lift": 14.8,
+     "lo": 5.96
+    },
+    "lift_random_days": {
+     "hi": 1.28,
+     "lift": 0.95,
+     "lo": 0.7
+    },
+    "median_lead_days": 94.0,
+    "org_level": {
+     "matched_org_rate": 0.0059,
+     "n": 751,
+     "random_day_rate": 0.1013,
+     "signal_rate": 0.0959
+    },
+    "predictions": 751,
+    "share_of_tenders_caught": 0.0019,
+    "tenders_caught": 158,
+    "tenders_in_scope": 81916,
+    "value": 272,
+    "window_days": [
+     30,
+     272
+    ]
+   },
+   {
+    "came_true": 80,
+    "hit_ci": [
+     0.0933,
+     0.1408
+    ],
+    "hit_rate": 0.1149,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 28.55,
+     "lift": 12.78,
+     "lo": 5.72
+    },
+    "lift_random_days": {
+     "hi": 1.16,
+     "lift": 0.88,
+     "lo": 0.66
+    },
+    "median_lead_days": 110.5,
+    "org_level": {
+     "matched_org_rate": 0.0083,
+     "n": 696,
+     "random_day_rate": 0.1311,
+     "signal_rate": 0.1149
+    },
+    "predictions": 696,
+    "share_of_tenders_caught": 0.0024,
+    "tenders_caught": 200,
+    "tenders_in_scope": 81916,
+    "value": 365,
+    "window_days": [
+     30,
+     365
+    ]
+   },
+   {
+    "came_true": 87,
+    "hit_ci": [
+     0.1102,
+     0.1627
+    ],
+    "hit_rate": 0.1343,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 27.32,
+     "lift": 12.68,
+     "lo": 5.89
+    },
+    "lift_random_days": {
+     "hi": 1.13,
+     "lift": 0.86,
+     "lo": 0.66
+    },
+    "median_lead_days": 135.0,
+    "org_level": {
+     "matched_org_rate": 0.0099,
+     "n": 648,
+     "random_day_rate": 0.1554,
+     "signal_rate": 0.1343
+    },
+    "predictions": 648,
+    "share_of_tenders_caught": 0.0029,
+    "tenders_caught": 239,
+    "tenders_in_scope": 81916,
+    "value": 452,
+    "window_days": [
+     30,
+     452
+    ]
+   },
+   {
+    "came_true": 87,
+    "hit_ci": [
+     0.1152,
+     0.1699
+    ],
+    "hit_rate": 0.1403,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 24.39,
+     "lift": 11.67,
+     "lo": 5.58
+    },
+    "lift_random_days": {
+     "hi": 0.98,
+     "lift": 0.76,
+     "lo": 0.59
+    },
+    "median_lead_days": 147.0,
+    "org_level": {
+     "matched_org_rate": 0.0113,
+     "n": 620,
+     "random_day_rate": 0.1854,
+     "signal_rate": 0.1403
+    },
+    "predictions": 620,
+    "share_of_tenders_caught": 0.0033,
+    "tenders_caught": 274,
+    "tenders_in_scope": 81916,
+    "value": 540,
+    "window_days": [
+     30,
+     540
+    ]
+   },
+   {
+    "came_true": 89,
+    "hit_ci": [
+     0.1497,
+     0.2178
+    ],
+    "hit_rate": 0.1813,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 29.0,
+     "lift": 13.36,
+     "lo": 6.15
+    },
+    "lift_random_days": {
+     "hi": 0.78,
+     "lift": 0.61,
+     "lo": 0.47
+    },
+    "median_lead_days": 204.0,
+    "org_level": {
+     "matched_org_rate": 0.0126,
+     "n": 353,
+     "random_day_rate": 0.3319,
+     "signal_rate": 0.2011
+    },
+    "predictions": 491,
+    "share_of_tenders_caught": 0.0044,
+    "tenders_caught": 358,
+    "tenders_in_scope": 81916,
+    "value": 810,
+    "window_days": [
+     30,
+     810
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 59,
+    "hit_ci": [
+     0.0582,
+     0.0949
+    ],
+    "hit_rate": 0.0745,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 34.3,
+     "lift": 13.22,
+     "lo": 5.1
+    },
+    "lift_random_days": {
+     "hi": 1.57,
+     "lift": 1.1,
+     "lo": 0.77
+    },
+    "median_lead_days": 81.0,
+    "org_level": {
+     "matched_org_rate": 0.0051,
+     "n": 792,
+     "random_day_rate": 0.0677,
+     "signal_rate": 0.0745
+    },
+    "predictions": 792,
+    "share_of_tenders_caught": 0.0013,
+    "tenders_caught": 110,
+    "tenders_in_scope": 81916,
+    "value": 180,
+    "window_days": [
+     30,
+     180
+    ]
+   },
+   {
+    "came_true": 80,
+    "hit_ci": [
+     0.0933,
+     0.1408
+    ],
+    "hit_rate": 0.1149,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 28.55,
+     "lift": 12.78,
+     "lo": 5.72
+    },
+    "lift_random_days": {
+     "hi": 1.16,
+     "lift": 0.88,
+     "lo": 0.66
+    },
+    "median_lead_days": 110.5,
+    "org_level": {
+     "matched_org_rate": 0.0083,
+     "n": 696,
+     "random_day_rate": 0.1311,
+     "signal_rate": 0.1149
+    },
+    "predictions": 696,
+    "share_of_tenders_caught": 0.0024,
+    "tenders_caught": 200,
+    "tenders_in_scope": 81916,
+    "value": 365,
+    "window_days": [
+     30,
+     365
+    ]
+   },
+   {
+    "came_true": 87,
+    "hit_ci": [
+     0.1152,
+     0.1699
+    ],
+    "hit_rate": 0.1403,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 24.39,
+     "lift": 11.67,
+     "lo": 5.58
+    },
+    "lift_random_days": {
+     "hi": 0.98,
+     "lift": 0.76,
+     "lo": 0.59
+    },
+    "median_lead_days": 147.0,
+    "org_level": {
+     "matched_org_rate": 0.0113,
+     "n": 620,
+     "random_day_rate": 0.1854,
+     "signal_rate": 0.1403
+    },
+    "predictions": 620,
+    "share_of_tenders_caught": 0.0033,
+    "tenders_caught": 274,
+    "tenders_in_scope": 81916,
+    "value": 540,
+    "window_days": [
+     30,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the new call"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 0.88, interval 0.66 to 1.16, a lift of 1.5 is ruled out"
+ ],
+ "window_days": [
+  30,
+  365
+ ]
+}

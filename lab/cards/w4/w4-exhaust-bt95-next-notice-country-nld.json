@@ -1,0 +1,793 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 0.2158,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 4.1,
+   "lift": 2.26,
+   "lo": 1.24
+  },
+  "lift_vs_random_days": {
+   "hi": 2.24,
+   "lift": 1.37,
+   "lo": 0.84
+  },
+  "matched_orgs_same_days": 0.0935,
+  "matched_orgs_used": 277,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.1569,
+  "same_orgs_window_before": 0.16,
+  "signals_compared": 139
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "139 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "22%, 95% interval 16% to 29% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.37 (95% interval 0.84 to 2.24) over a baseline of 16%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 2.26 (95% interval 1.24 to 4.10) over a baseline of 9.3%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 1396.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2022-05-16: before 22% (21 of 97), after 21% (9 of 42)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 52604,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 74,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 113
+  },
+  "missed": 12160,
+  "period": [
+   "2021-01-08",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "NLD"
+   ]
+  },
+  "share_caught": 0.006,
+  "tenders_in_scope": 12234
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2023-01-30",
+   "happened": "no matching tender in the corpus by 2026-09-29",
+   "identifier": "59392-2023",
+   "organisation": "Stichting Xtra",
+   "url": "https://ted.europa.eu/en/notice/-/detail/59392-2023",
+   "what": "Stichting Xtra - EA Schoonmaak & Glasbewassing | Estimated timing for further notices: Tussen medio 2026 en 2029, afhankelijk van lichting optiejaren | parsed window 2026-05-01..2026-08-31 (part)"
+  },
+  {
+   "date": "2021-06-15",
+   "happened": "no matching tender in the corpus by 2025-09-30",
+   "identifier": "299099-2021",
+   "organisation": "Ministerie van Defensie",
+   "url": "https://ted.europa.eu/en/notice/-/detail/299099-2021",
+   "what": "Raamovereenkomst Vliegtuigbrandstof CEPS JET A-1 (NATO-code F-35) | Estimated timing for further notices: 2025. | parsed window 2025-01-01..2025-12-31 (year)"
+  },
+  {
+   "date": "2022-02-23",
+   "happened": "no matching tender in the corpus by 2025-09-30",
+   "identifier": "98433-2022",
+   "organisation": "Waterschap Rivierenland",
+   "url": "https://ted.europa.eu/en/notice/-/detail/98433-2022",
+   "what": "Groenonderhoud terreinen Beneden Linge | Estimated timing for further notices: nov 2025 | parsed window 2025-01-01..2025-12-31 (year)"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824576-2026",
+   "tender": "Stedenbouwkundig bureau SchieDistrict",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824576-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824681-2026",
+   "tender": "Raamovereenkomst leaseauto’s Gemeente Oude IJsselstreek",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824681-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824898-2026",
+   "tender": "Reconstructie Rijksweg Noord Sittard",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824898-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Gemeente Rotterdam",
+    "date": "2025-05-23",
+    "days_after_signal": 1389,
+    "in_viran_dataset": false,
+    "notice": "ted:334657-2025",
+    "tender": "Verkiezingsdrukwerk stembiljetten, kandidatenlijsten en stemboxen 1-D-31898-24",
+    "url": "https://ted.europa.eu/en/notice/-/detail/334657-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's notice states when the next call comes, expect a new competition notice from the same buyer with the same 4-digit CPV within 90 days either side of the stated date. Window closes 2025-09-30.",
+   "saw": {
+    "date": "2021-08-03",
+    "identifier": "393477-2021",
+    "organisation": "Gemeente Rotterdam",
+    "url": "https://ted.europa.eu/en/notice/-/detail/393477-2021",
+    "what": "Stempassen | Estimated timing for further notices: 2025 | parsed window 2025-01-01..2025-12-31 (year)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Gemeente Helmond",
+    "date": "2025-12-17",
+    "days_after_signal": 1458,
+    "in_viran_dataset": false,
+    "notice": "ted:840369-2025",
+    "tender": "Raamovereenkomst voor bodemonderzoeken",
+    "url": "https://ted.europa.eu/en/notice/-/detail/840369-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's notice states when the next call comes, expect a new competition notice from the same buyer with the same 4-digit CPV within 90 days either side of the stated date. Window closes 2026-03-16.",
+   "saw": {
+    "date": "2021-12-20",
+    "identifier": "650437-2021",
+    "organisation": "Gemeente Helmond",
+    "url": "https://ted.europa.eu/en/notice/-/detail/650437-2021",
+    "what": "Raamovereenkomst bodemonderzoek | Estimated timing for further notices: december 2025 | parsed window 2025-12-01..2025-12-31 (month)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Gemeente Sittard-Geleen",
+    "date": "2026-03-16",
+    "days_after_signal": 1501,
+    "in_viran_dataset": false,
+    "notice": "ted:179275-2026",
+    "tender": "Raamovereenkomst ICT hard en software",
+    "url": "https://ted.europa.eu/en/notice/-/detail/179275-2026"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's notice states when the next call comes, expect a new competition notice from the same buyer with the same 4-digit CPV within 90 days either side of the stated date. Window closes 2026-04-16.",
+   "saw": {
+    "date": "2022-02-04",
+    "identifier": "60537-2022",
+    "organisation": "Gemeente Sittard-Geleen",
+    "url": "https://ted.europa.eu/en/notice/-/detail/60537-2022",
+    "what": "Aanbesteding Raamovereenkomst levering Hard- en Software | Estimated timing for further notices: Januari 2026 | parsed window 2026-01-01..2026-01-31 (month)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Gemeente Rijssen-Holten",
+    "date": "2025-07-08",
+    "days_after_signal": 1113,
+    "in_viran_dataset": false,
+    "notice": "ted:442054-2025",
+    "tender": "EA NOP Brandverzekering gemeente Rijssen-Holten 2025 ev.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/442054-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's notice states when the next call comes, expect a new competition notice from the same buyer with the same 4-digit CPV within 90 days either side of the stated date. Window closes 2025-09-30.",
+   "saw": {
+    "date": "2022-06-21",
+    "identifier": "333204-2022",
+    "organisation": "Gemeente Rijssen-Holten",
+    "url": "https://ted.europa.eu/en/notice/-/detail/333204-2022",
+    "what": "EA Brandverzekering gemeente Rijssen-Holten 2023 ev | Estimated timing for further notices: In 2025 en aansluitend aan voormelde periode telkens stilzwijgend wordt verlengd voor in beginsel 12 maanden dan wel in overleg met het verzekeringspanel voor telkens een andere overeen te komen perio | parse"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Gemeente Zwolle",
+    "date": "2024-09-23",
+    "days_after_signal": 685,
+    "in_viran_dataset": false,
+    "notice": "ted:570502-2024",
+    "tender": "Groot Onderhoud Asfaltverhardingen",
+    "url": "https://ted.europa.eu/en/notice/-/detail/570502-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's notice states when the next call comes, expect a new competition notice from the same buyer with the same 4-digit CPV within 90 days either side of the stated date. Window closes 2024-12-14.",
+   "saw": {
+    "date": "2022-11-08",
+    "identifier": "616099-2022",
+    "organisation": "Gemeente Zwolle",
+    "url": "https://ted.europa.eu/en/notice/-/detail/616099-2022",
+    "what": "Gemeente Zwolle - Groot Onderhoud Gesloten Verhardingen 2023-2024 | Estimated timing for further notices: September 2024 | parsed window 2024-09-01..2024-09-30 (month)"
+   }
+  }
+ ],
+ "family": "recurrence-field",
+ "hit_rate": {
+  "came_true": 30,
+  "ci95": [
+   0.1556,
+   0.2914
+  ],
+  "of": 139,
+  "rate": 0.2158
+ },
+ "id": "w4-exhaust-bt95-next-notice-country-nld",
+ "idea": "When a buyer writes in its own tender notice when the next call for the same thing will be published, the next call comes then.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 1,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 1,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 1,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 27,
+    "to": null
+   }
+  ],
+  "median": 1396.0,
+  "n": 30,
+  "p10": 994.6,
+  "p25": 1114.8,
+  "p75": 1477.5,
+  "p90": 1503.2,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 0.967
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 100,
+   "rate": 0.16,
+   "with_matching_tender": 16
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 352,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 67,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 81,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 46,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 127,
+  "resolved": 127
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 9,
+   "hit_ci": [
+    0.1171,
+    0.3594
+   ],
+   "hit_rate": 0.2143,
+   "lift_random_days": {
+    "hi": 4.31,
+    "lift": 1.67,
+    "lo": 0.65
+   },
+   "median_lead_days": 1113.0,
+   "predictions": 42
+  },
+  "before": {
+   "came_true": 21,
+   "hit_ci": [
+    0.1462,
+    0.3084
+   ],
+   "hit_rate": 0.2165,
+   "lift_random_days": {
+    "hi": 2.22,
+    "lift": 1.26,
+    "lo": 0.71
+   },
+   "median_lead_days": 1429.0,
+   "predictions": 97
+  },
+  "cut_date": "2022-05-16",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a buyer's notice states when the next call comes, expect a new competition notice from the same buyer with the same 4-digit CPV within 90 days either side of the stated date.",
+ "signal_file": "lab/signals/w4-exhaust-bt95-next-notice-country-nld.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-01-08",
+  "in_file": 352,
+  "last": "2026-11-05",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Every TED competition notice published 2021-01-04 to 2026-11-27 whose next-notice field holds a parseable future date or period: old forms (to early 2024) the field 'Estimated timing for further notices' minus texts that describe the contract term; eForms BT-95 with next-tender wording (same regex as card recurrence-bt95-next-tender-wording). Hits and non-hits alike. This file: buyers in NLD. 352 statements. expected_date = midpoint of the period the regex parser read from the text (start and end are in event.text); event.source = how the buyer stated it (date, month, quarter, half, season, part, year, relative).",
+  "scoreable": 139,
+  "usable": 352
+ },
+ "source": {
+  "how_dated": "TED publication date of the notice that carries the statement",
+  "name": "TED notices 2021 to 2026: the old form field 'Estimated timing for further notices to be published' (recurrent procurement, section VI.1) and its eForms successor BT-95 (RecurringProcurementDescription)",
+  "url": "https://ted.europa.eu/packages/monthly/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": 4,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "TED next-notice field, buyers in NLD",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 25,
+    "hit_ci": [
+     0.1132,
+     0.2301
+    ],
+    "hit_rate": 0.1634,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 5.46,
+     "lift": 2.68,
+     "lo": 1.32
+    },
+    "lift_random_days": {
+     "hi": 2.41,
+     "lift": 1.38,
+     "lo": 0.79
+    },
+    "median_lead_days": 1421.0,
+    "org_level": {
+     "matched_org_rate": 0.0588,
+     "n": 153,
+     "random_day_rate": 0.1171,
+     "signal_rate": 0.1634
+    },
+    "predictions": 153,
+    "share_of_tenders_caught": 0.004,
+    "tenders_caught": 49,
+    "tenders_in_scope": 12234,
+    "value": 15,
+    "window_days": [
+     -90,
+     15
+    ]
+   },
+   {
+    "came_true": 30,
+    "hit_ci": [
+     0.1438,
+     0.2711
+    ],
+    "hit_rate": 0.2,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 5.64,
+     "lift": 2.9,
+     "lo": 1.5
+    },
+    "lift_random_days": {
+     "hi": 2.52,
+     "lift": 1.51,
+     "lo": 0.9
+    },
+    "median_lead_days": 1382.0,
+    "org_level": {
+     "matched_org_rate": 0.0667,
+     "n": 150,
+     "random_day_rate": 0.1315,
+     "signal_rate": 0.2
+    },
+    "predictions": 150,
+    "share_of_tenders_caught": 0.0048,
+    "tenders_caught": 59,
+    "tenders_in_scope": 12234,
+    "value": 30,
+    "window_days": [
+     -90,
+     30
+    ]
+   },
+   {
+    "came_true": 34,
+    "hit_ci": [
+     0.1705,
+     0.3058
+    ],
+    "hit_rate": 0.2313,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 5.62,
+     "lift": 3.0,
+     "lo": 1.6
+    },
+    "lift_random_days": {
+     "hi": 2.44,
+     "lift": 1.52,
+     "lo": 0.94
+    },
+    "median_lead_days": 1421.0,
+    "org_level": {
+     "matched_org_rate": 0.0748,
+     "n": 147,
+     "random_day_rate": 0.1515,
+     "signal_rate": 0.2313
+    },
+    "predictions": 147,
+    "share_of_tenders_caught": 0.0056,
+    "tenders_caught": 69,
+    "tenders_in_scope": 12234,
+    "value": 60,
+    "window_days": [
+     -90,
+     60
+    ]
+   },
+   {
+    "came_true": 30,
+    "hit_ci": [
+     0.1556,
+     0.2914
+    ],
+    "hit_rate": 0.2158,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 4.1,
+     "lift": 2.26,
+     "lo": 1.24
+    },
+    "lift_random_days": {
+     "hi": 2.24,
+     "lift": 1.37,
+     "lo": 0.84
+    },
+    "median_lead_days": 1396.0,
+    "org_level": {
+     "matched_org_rate": 0.0935,
+     "n": 139,
+     "random_day_rate": 0.1569,
+     "signal_rate": 0.2158
+    },
+    "predictions": 139,
+    "share_of_tenders_caught": 0.006,
+    "tenders_caught": 74,
+    "tenders_in_scope": 12234,
+    "value": 90,
+    "window_days": [
+     -90,
+     90
+    ]
+   },
+   {
+    "came_true": 32,
+    "hit_ci": [
+     0.2102,
+     0.3754
+    ],
+    "hit_rate": 0.2857,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.51,
+     "lift": 2.04,
+     "lo": 1.19
+    },
+    "lift_random_days": {
+     "hi": 2.16,
+     "lift": 1.36,
+     "lo": 0.86
+    },
+    "median_lead_days": 1405.0,
+    "org_level": {
+     "matched_org_rate": 0.1375,
+     "n": 112,
+     "random_day_rate": 0.2081,
+     "signal_rate": 0.2857
+    },
+    "predictions": 112,
+    "share_of_tenders_caught": 0.0076,
+    "tenders_caught": 93,
+    "tenders_in_scope": 12234,
+    "value": 180,
+    "window_days": [
+     -90,
+     180
+    ]
+   },
+   {
+    "came_true": 34,
+    "hit_ci": [
+     0.2468,
+     0.4256
+    ],
+    "hit_rate": 0.3301,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.42,
+     "lift": 2.04,
+     "lo": 1.22
+    },
+    "lift_random_days": {
+     "hi": 1.97,
+     "lift": 1.29,
+     "lo": 0.84
+    },
+    "median_lead_days": 1421.0,
+    "org_level": {
+     "matched_org_rate": 0.1592,
+     "n": 103,
+     "random_day_rate": 0.2549,
+     "signal_rate": 0.3301
+    },
+    "predictions": 103,
+    "share_of_tenders_caught": 0.0101,
+    "tenders_caught": 123,
+    "tenders_in_scope": 12234,
+    "value": 270,
+    "window_days": [
+     -90,
+     270
+    ]
+   },
+   {
+    "came_true": 36,
+    "hit_ci": [
+     0.324,
+     0.5296
+    ],
+    "hit_rate": 0.4235,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.87,
+     "lift": 2.32,
+     "lo": 1.4
+    },
+    "lift_random_days": {
+     "hi": 1.93,
+     "lift": 1.31,
+     "lo": 0.88
+    },
+    "median_lead_days": 1439.0,
+    "org_level": {
+     "matched_org_rate": 0.1788,
+     "n": 85,
+     "random_day_rate": 0.3228,
+     "signal_rate": 0.4235
+    },
+    "predictions": 85,
+    "share_of_tenders_caught": 0.0114,
+    "tenders_caught": 140,
+    "tenders_in_scope": 12234,
+    "value": 405,
+    "window_days": [
+     -90,
+     405
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 30,
+    "hit_ci": [
+     0.1438,
+     0.2711
+    ],
+    "hit_rate": 0.2,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 5.64,
+     "lift": 2.9,
+     "lo": 1.5
+    },
+    "lift_random_days": {
+     "hi": 2.52,
+     "lift": 1.51,
+     "lo": 0.9
+    },
+    "median_lead_days": 1382.0,
+    "org_level": {
+     "matched_org_rate": 0.0667,
+     "n": 150,
+     "random_day_rate": 0.1315,
+     "signal_rate": 0.2
+    },
+    "predictions": 150,
+    "share_of_tenders_caught": 0.0048,
+    "tenders_caught": 59,
+    "tenders_in_scope": 12234,
+    "value": 30,
+    "window_days": [
+     -90,
+     30
+    ]
+   },
+   {
+    "came_true": 30,
+    "hit_ci": [
+     0.1556,
+     0.2914
+    ],
+    "hit_rate": 0.2158,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 4.1,
+     "lift": 2.26,
+     "lo": 1.24
+    },
+    "lift_random_days": {
+     "hi": 2.24,
+     "lift": 1.37,
+     "lo": 0.84
+    },
+    "median_lead_days": 1396.0,
+    "org_level": {
+     "matched_org_rate": 0.0935,
+     "n": 139,
+     "random_day_rate": 0.1569,
+     "signal_rate": 0.2158
+    },
+    "predictions": 139,
+    "share_of_tenders_caught": 0.006,
+    "tenders_caught": 74,
+    "tenders_in_scope": 12234,
+    "value": 90,
+    "window_days": [
+     -90,
+     90
+    ]
+   },
+   {
+    "came_true": 34,
+    "hit_ci": [
+     0.2468,
+     0.4256
+    ],
+    "hit_rate": 0.3301,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.42,
+     "lift": 2.04,
+     "lo": 1.22
+    },
+    "lift_random_days": {
+     "hi": 1.97,
+     "lift": 1.29,
+     "lo": 0.84
+    },
+    "median_lead_days": 1421.0,
+    "org_level": {
+     "matched_org_rate": 0.1592,
+     "n": 103,
+     "random_day_rate": 0.2549,
+     "signal_rate": 0.3301
+    },
+    "predictions": 103,
+    "share_of_tenders_caught": 0.0101,
+    "tenders_caught": 123,
+    "tenders_in_scope": 12234,
+    "value": 270,
+    "window_days": [
+     -90,
+     270
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how far from the stated date we still count the call"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: beats the same organisations on random days (lift 1.37 (95% interval 0.84 to 2.24) over a baseline of 16%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  -90,
+  90
+ ]
+}

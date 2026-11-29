@@ -1,0 +1,791 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.3302,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 473.26,
+   "lift": 105.0,
+   "lo": 23.3
+  },
+  "lift_vs_random_days": {
+   "hi": 7.33,
+   "lift": 5.19,
+   "lo": 3.68
+  },
+  "matched_orgs_same_days": 0.0022,
+  "matched_orgs_used": 462,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.0629,
+  "same_orgs_window_before": 0.008,
+  "signals_compared": 539
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "539 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "33%, 95% interval 29% to 37% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 5.19 (95% interval 3.68 to 7.33) over a baseline of 6.3%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 105.00 (95% interval 23.30 to 473.26) over a baseline of 0.2%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 161.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-12-10: before 34% (127 of 379), after 32% (51 of 160)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 48833,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 811,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 15
+  },
+  "missed": 11699,
+  "period": [
+   "2021-02-23",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "DEU"
+   ]
+  },
+  "share_caught": 0.0648,
+  "tenders_in_scope": 12510
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2025-05-26",
+   "happened": "no matching tender in the corpus by 2026-05-26",
+   "identifier": null,
+   "organisation": "Interkommunale Vergabestelle des Landkreise Fulda im Auftrag der Stadt Hünfeld",
+   "url": "https://ted.europa.eu/en/notice/-/detail/339279-2025",
+   "what": "Magistrat und Stadtwerke Hünfeld, Erschließung Neubaugebiet Molzbacher Höhe - Straßen- und Kanalbauarbeiten"
+  },
+  {
+   "date": "2024-11-07",
+   "happened": "no matching tender in the corpus by 2025-11-07",
+   "identifier": null,
+   "organisation": "Vergabe und Beschaffungszentrum Dortmund",
+   "url": "https://ted.europa.eu/en/notice/-/detail/680111-2024",
+   "what": "Jugendamt Dortmund"
+  },
+  {
+   "date": "2025-04-30",
+   "happened": "no matching tender in the corpus by 2026-04-30",
+   "identifier": null,
+   "organisation": "Stadt Hemau",
+   "url": "https://ted.europa.eu/en/notice/-/detail/277521-2025",
+   "what": "Baumeisterarbeiten"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825210-2026",
+   "tender": "Lieferung und Montage von Lichtsignalanlagen",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825210-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825901-2026",
+   "tender": "Landkreis Göttingen, Sanierung Schwimmhalle Adelebsen - Trockenbauarbeiten",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825901-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825907-2026",
+   "tender": "Tieloh 28 - Gebäudeautomation",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825907-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, Zentrale,  SSC VVM, Zentrale Vergabestelle",
+    "date": "2021-11-12",
+    "days_after_signal": 23,
+    "in_viran_dataset": false,
+    "notice": "ted:575740-2021",
+    "tender": "21O50305   TUD Willersbau, Gesamtsanierung",
+    "url": "https://ted.europa.eu/en/notice/-/detail/575740-2021"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer in Germany publishes the first works call naming a building and that procedure has no building installation lot (CPV 453), expect a separate later call for building installation work (CPV 453) from the same buyer naming the same building within 365 days. Window closes 2022-10-20.",
+   "saw": {
+    "date": "2021-10-20",
+    "identifier": null,
+    "organisation": "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, Zentrale,  SSC VVM, Zentrale Vergabestelle",
+    "url": "https://ted.europa.eu/en/notice/-/detail/531904-2021",
+    "what": "21O40419_Landesdirektion Sachsen, Servicestelle Dresden, Sanierung und Brandschutz"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Landkreis Rosenheim - Kreiseigener Hochbau",
+    "date": "2022-11-18",
+    "days_after_signal": 161,
+    "in_viran_dataset": false,
+    "notice": "ted:642351-2022",
+    "tender": "Elektroinstallationsarbeiten",
+    "url": "https://ted.europa.eu/en/notice/-/detail/642351-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer in Germany publishes the first works call naming a building and that procedure has no building installation lot (CPV 453), expect a separate later call for building installation work (CPV 453) from the same buyer naming the same building within 365 days. Window closes 2023-06-10.",
+   "saw": {
+    "date": "2022-06-10",
+    "identifier": null,
+    "organisation": "Landkreis Rosenheim - Kreiseigener Hochbau",
+    "url": "https://ted.europa.eu/en/notice/-/detail/309827-2022",
+    "what": "Gerüstarbeiten"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "GMH | Gebäudemanagement Hamburg GmbH",
+    "date": "2025-07-15",
+    "days_after_signal": 298,
+    "in_viran_dataset": false,
+    "notice": "ted:459343-2025",
+    "tender": "Heubergredder 38 - Blitzschutz",
+    "url": "https://ted.europa.eu/en/notice/-/detail/459343-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer in Germany publishes the first works call naming a building and that procedure has no building installation lot (CPV 453), expect a separate later call for building installation work (CPV 453) from the same buyer naming the same building within 365 days. Window closes 2025-09-20.",
+   "saw": {
+    "date": "2024-09-20",
+    "identifier": null,
+    "organisation": "GMH | Gebäudemanagement Hamburg GmbH",
+    "url": "https://ted.europa.eu/en/notice/-/detail/568126-2024",
+    "what": "GaLa-Bau, Heubergredder 38"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Stadt Würzburg",
+    "date": "2024-11-29",
+    "days_after_signal": 67,
+    "in_viran_dataset": false,
+    "notice": "ted:731077-2024",
+    "tender": "M0056 Umbau Bauhaus Würzburg - BA III - Südflügel und Kopfbau - 24BO0033 042 Sanitärtechnische Anlagen inkl. Instandhaltung nach ATV DIN 18299 und 18381",
+    "url": "https://ted.europa.eu/en/notice/-/detail/731077-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer in Germany publishes the first works call naming a building and that procedure has no building installation lot (CPV 453), expect a separate later call for building installation work (CPV 453) from the same buyer naming the same building within 365 days. Window closes 2025-09-23.",
+   "saw": {
+    "date": "2024-09-23",
+    "identifier": null,
+    "organisation": "Stadt Würzburg",
+    "url": "https://ted.europa.eu/en/notice/-/detail/569623-2024",
+    "what": "M0056 Umbau Bauhaus Würzburg - BA III - Südflügel und Kopfbau - 24BO0017 013.1 Baumeisterarbeiten nach DIN ATV 18299, 18300, 18330, 18331, 18335, 18336, 18459"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Landkreis Bad Kissingen",
+    "date": "2026-06-15",
+    "days_after_signal": 245,
+    "in_viran_dataset": false,
+    "notice": "ted:407083-2026",
+    "tender": "400_040.1 Eisspeicheranlage zur Wärme- und Kälteversorgung inkl. MSR Technik",
+    "url": "https://ted.europa.eu/en/notice/-/detail/407083-2026"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer in Germany publishes the first works call naming a building and that procedure has no building installation lot (CPV 453), expect a separate later call for building installation work (CPV 453) from the same buyer naming the same building within 365 days. Window closes 2026-10-13.",
+   "saw": {
+    "date": "2025-10-13",
+    "identifier": null,
+    "organisation": "Landkreis Bad Kissingen",
+    "url": "https://ted.europa.eu/en/notice/-/detail/668448-2025",
+    "what": "003.2 - 2.BA Entwässerung Erdbau"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 178,
+  "ci95": [
+   0.2919,
+   0.371
+  ],
+  "of": 539,
+  "rate": 0.3302
+ },
+ "id": "w4bs-eu-first-works-systems-apart-deu",
+ "idea": "Same rule, one country.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 8,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 14,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 35,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 44,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 77,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 161.0,
+  "n": 178,
+  "p10": 24.4,
+  "p25": 67.8,
+  "p75": 251.8,
+  "p90": 298.0,
+  "share_30_days_or_more": 0.876,
+  "share_90_days_or_more": 0.68
+ },
+ "leakage": {
+  "hits_within_7_days": 7,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 503,
+   "rate": 0.008,
+   "with_matching_tender": 4
+  },
+  "share_hits_within_7_days": 0.039,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 741,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 283,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 389,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 389,
+  "resolved": 389
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 51,
+   "hit_ci": [
+    0.2515,
+    0.3945
+   ],
+   "hit_rate": 0.3187,
+   "lift_random_days": {
+    "hi": 227.83,
+    "lift": 40.1,
+    "lo": 7.06
+   },
+   "median_lead_days": 161.0,
+   "predictions": 160
+  },
+  "before": {
+   "came_true": 127,
+   "hit_ci": [
+    0.2894,
+    0.3841
+   ],
+   "hit_rate": 0.3351,
+   "lift_random_days": {
+    "hi": 5.4,
+    "lift": 3.79,
+    "lo": 2.67
+   },
+   "median_lead_days": 161.0,
+   "predictions": 379
+  },
+  "cut_date": "2024-12-10",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a buyer in Germany publishes the first works call naming a building and that procedure has no building installation lot (CPV 453), expect a separate later call for building installation work (CPV 453) from the same buyer naming the same building within 365 days.",
+ "signal_file": "lab/signals/w4bs-eu-first-works-systems-apart-deu.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-02-23",
+  "in_file": 741,
+  "last": "2026-11-26",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every building (buyer + distinctive name word in the title of a design contest, architect call or architect award on TED 2017 to 2026) whose first works call on TED (none naming it before, TED 2017 on) was published Jan 2021 to Nov 2026: 3381 buildings; Germany only; kept only the 741 whose first works procedure carries no CPV 453 lot",
+  "scoreable": 539,
+  "usable": 741
+ },
+ "source": {
+  "how_dated": "publication date of the TED works notice",
+  "name": "TED notices (first works call for a building named earlier in a design contest or architect call)",
+  "url": "https://ted.europa.eu/en/advanced-search"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "453"
+  ],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Germany: first works call for a named building without installation lots, then the building-systems call",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 86,
+    "hit_ci": [
+     0.1013,
+     0.1503
+    ],
+    "hit_rate": 0.1237,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 514.16,
+     "lift": 78.64,
+     "lo": 12.03
+    },
+    "lift_random_days": {
+     "hi": 4.14,
+     "lift": 2.79,
+     "lo": 1.87
+    },
+    "median_lead_days": 42.5,
+    "org_level": {
+     "matched_org_rate": 0.0009,
+     "n": 695,
+     "random_day_rate": 0.0439,
+     "signal_rate": 0.1237
+    },
+    "predictions": 695,
+    "share_of_tenders_caught": 0.0157,
+    "tenders_caught": 197,
+    "tenders_in_scope": 12510,
+    "value": 90,
+    "window_days": [
+     1,
+     90
+    ]
+   },
+   {
+    "came_true": 126,
+    "hit_ci": [
+     0.169,
+     0.2309
+    ],
+    "hit_rate": 0.1981,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 545.79,
+     "lift": 97.31,
+     "lo": 17.35
+    },
+    "lift_random_days": {
+     "hi": 4.53,
+     "lift": 3.22,
+     "lo": 2.29
+    },
+    "median_lead_days": 66.0,
+    "org_level": {
+     "matched_org_rate": 0.0013,
+     "n": 636,
+     "random_day_rate": 0.061,
+     "signal_rate": 0.1981
+    },
+    "predictions": 636,
+    "share_of_tenders_caught": 0.0295,
+    "tenders_caught": 369,
+    "tenders_in_scope": 12510,
+    "value": 180,
+    "window_days": [
+     1,
+     180
+    ]
+   },
+   {
+    "came_true": 163,
+    "hit_ci": [
+     0.2469,
+     0.32
+    ],
+    "hit_rate": 0.282,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 541.79,
+     "lift": 109.0,
+     "lo": 21.93
+    },
+    "lift_random_days": {
+     "hi": 5.98,
+     "lift": 4.29,
+     "lo": 3.07
+    },
+    "median_lead_days": 138.0,
+    "org_level": {
+     "matched_org_rate": 0.0017,
+     "n": 578,
+     "random_day_rate": 0.0651,
+     "signal_rate": 0.282
+    },
+    "predictions": 578,
+    "share_of_tenders_caught": 0.0465,
+    "tenders_caught": 582,
+    "tenders_in_scope": 12510,
+    "value": 272,
+    "window_days": [
+     1,
+     272
+    ]
+   },
+   {
+    "came_true": 178,
+    "hit_ci": [
+     0.2919,
+     0.371
+    ],
+    "hit_rate": 0.3302,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 473.26,
+     "lift": 105.0,
+     "lo": 23.3
+    },
+    "lift_random_days": {
+     "hi": 7.33,
+     "lift": 5.19,
+     "lo": 3.68
+    },
+    "median_lead_days": 161.0,
+    "org_level": {
+     "matched_org_rate": 0.0022,
+     "n": 539,
+     "random_day_rate": 0.0629,
+     "signal_rate": 0.3302
+    },
+    "predictions": 539,
+    "share_of_tenders_caught": 0.0648,
+    "tenders_caught": 811,
+    "tenders_in_scope": 12510,
+    "value": 365,
+    "window_days": [
+     1,
+     365
+    ]
+   },
+   {
+    "came_true": 187,
+    "hit_ci": [
+     0.3618,
+     0.4511
+    ],
+    "hit_rate": 0.4056,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 620.08,
+     "lift": 125.0,
+     "lo": 25.2
+    },
+    "lift_random_days": {
+     "hi": 11.38,
+     "lift": 7.63,
+     "lo": 5.11
+    },
+    "median_lead_days": 206.0,
+    "org_level": {
+     "matched_org_rate": 0.0022,
+     "n": 461,
+     "random_day_rate": 0.0522,
+     "signal_rate": 0.4056
+    },
+    "predictions": 461,
+    "share_of_tenders_caught": 0.0868,
+    "tenders_caught": 1086,
+    "tenders_in_scope": 12510,
+    "value": 548,
+    "window_days": [
+     1,
+     548
+    ]
+   },
+   {
+    "came_true": 167,
+    "hit_ci": [
+     0.4003,
+     0.501
+    ],
+    "hit_rate": 0.4501,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 719.33,
+     "lift": 128.85,
+     "lo": 23.08
+    },
+    "lift_random_days": {
+     "hi": 15.43,
+     "lift": 9.26,
+     "lo": 5.56
+    },
+    "median_lead_days": 215.0,
+    "org_level": {
+     "matched_org_rate": 0.0022,
+     "n": 312,
+     "random_day_rate": 0.0463,
+     "signal_rate": 0.4423
+    },
+    "predictions": 371,
+    "share_of_tenders_caught": 0.0999,
+    "tenders_caught": 1250,
+    "tenders_in_scope": 12510,
+    "value": 730,
+    "window_days": [
+     1,
+     730
+    ]
+   },
+   {
+    "came_true": 89,
+    "hit_ci": [
+     0.3607,
+     0.4936
+    ],
+    "hit_rate": 0.4258,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 384.81,
+     "lift": 68.85,
+     "lo": 12.32
+    },
+    "lift_random_days": null,
+    "median_lead_days": 224.0,
+    "org_level": {
+     "matched_org_rate": 0.0038,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 209,
+    "share_of_tenders_caught": 0.1144,
+    "tenders_caught": 1431,
+    "tenders_in_scope": 12510,
+    "value": 1095,
+    "window_days": [
+     1,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 126,
+    "hit_ci": [
+     0.169,
+     0.2309
+    ],
+    "hit_rate": 0.1981,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 545.79,
+     "lift": 97.31,
+     "lo": 17.35
+    },
+    "lift_random_days": {
+     "hi": 4.53,
+     "lift": 3.22,
+     "lo": 2.29
+    },
+    "median_lead_days": 66.0,
+    "org_level": {
+     "matched_org_rate": 0.0013,
+     "n": 636,
+     "random_day_rate": 0.061,
+     "signal_rate": 0.1981
+    },
+    "predictions": 636,
+    "share_of_tenders_caught": 0.0295,
+    "tenders_caught": 369,
+    "tenders_in_scope": 12510,
+    "value": 180,
+    "window_days": [
+     1,
+     180
+    ]
+   },
+   {
+    "came_true": 178,
+    "hit_ci": [
+     0.2919,
+     0.371
+    ],
+    "hit_rate": 0.3302,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 473.26,
+     "lift": 105.0,
+     "lo": 23.3
+    },
+    "lift_random_days": {
+     "hi": 7.33,
+     "lift": 5.19,
+     "lo": 3.68
+    },
+    "median_lead_days": 161.0,
+    "org_level": {
+     "matched_org_rate": 0.0022,
+     "n": 539,
+     "random_day_rate": 0.0629,
+     "signal_rate": 0.3302
+    },
+    "predictions": 539,
+    "share_of_tenders_caught": 0.0648,
+    "tenders_caught": 811,
+    "tenders_in_scope": 12510,
+    "value": 365,
+    "window_days": [
+     1,
+     365
+    ]
+   },
+   {
+    "came_true": 167,
+    "hit_ci": [
+     0.4003,
+     0.501
+    ],
+    "hit_rate": 0.4501,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 719.33,
+     "lift": 128.85,
+     "lo": 23.08
+    },
+    "lift_random_days": {
+     "hi": 15.43,
+     "lift": 9.26,
+     "lo": 5.56
+    },
+    "median_lead_days": 215.0,
+    "org_level": {
+     "matched_org_rate": 0.0022,
+     "n": 312,
+     "random_day_rate": 0.0463,
+     "signal_rate": 0.4423
+    },
+    "predictions": 371,
+    "share_of_tenders_caught": 0.0999,
+    "tenders_caught": 1250,
+    "tenders_in_scope": 12510,
+    "value": 730,
+    "window_days": [
+     1,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long after the first works call we wait"
+  }
+ },
+ "verdict": "PROVEN",
+ "warnings": [],
+ "why": [
+  "passes every fixed threshold"
+ ],
+ "window_days": [
+  1,
+  365
+ ]
+}

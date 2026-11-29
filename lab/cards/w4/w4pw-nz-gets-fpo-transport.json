@@ -1,0 +1,671 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": null,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": null,
+  "lift_vs_random_days": null,
+  "matched_orgs_same_days": null,
+  "matched_orgs_used": 0,
+  "random_draws_per_signal": 0,
+  "same_orgs_random_days": null,
+  "same_orgs_window_before": null,
+  "signals_compared": 0
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "only matched tenders exist for this source: no baseline",
+   "ok": false
+  },
+  {
+   "check": "enough signals",
+   "detail": "6 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "50%, 95% interval 19% to 81% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "0 of 5 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: no baseline could be computed (organisations not found in the corpus, no complete tender list, or a window so long that no random day lies outside the signal's own window)",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "6 of 9 dates are estimates; scored 7 days later, the latest day they can have become public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 24.0 days (need 30)",
+   "ok": false
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-01-13: before 25% (1 of 4), after 100% (2 of 2); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 111,
+  "extra": {
+   "added": 119,
+   "already_in_corpus": 0,
+   "complete": false,
+   "file": "lab/corpus_extra/w4pw-nz-gets-related-tenders.jsonl",
+   "from": "2020-10-05",
+   "tenders": 119,
+   "to": "2026-11-27"
+  },
+  "from": "2020-10-05",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 5,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 27,
+  "period": [
+   "2021-07-17",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "NZL"
+   ]
+  },
+  "share_caught": 0.1562,
+  "tenders_in_scope": 32
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-07-17",
+   "happened": "no matching tender in the corpus by 2022-07-17",
+   "identifier": "24539782",
+   "organisation": "Ministry of Defence",
+   "url": "https://www.gets.govt.nz/MD/ExternalTenderDetails.htm?id=24539782",
+   "what": "FPO - Advance Notice of Intended Future Procurement of Utility Vehicles Medium/Light | 25101500 - Passenger motor vehicles 25101600 - Product and material transport ve | open Q3 2021 | indicative release Q4 2021 | value - | Awaiting approval"
+  },
+  {
+   "date": "2021-09-05",
+   "happened": "no matching tender in the corpus by 2022-09-05",
+   "identifier": "24762095",
+   "organisation": "Pharmaceutical Management Agency",
+   "url": "https://www.gets.govt.nz/PHARMAC/ExternalTenderDetails.htm?id=24762095",
+   "what": "Future Procurement Opportunity (FPO) – Supply of distribution and logistics Services for nicotine replacement therapy and condoms to community health organisations | 78100000 - Mail and cargo transport 80141700 - Distribution | open Q3 2021 | indicative release Q4 2021 | value $250K - $500K | Awaiti"
+  },
+  {
+   "date": "2023-05-27",
+   "happened": "no matching tender in the corpus by 2024-05-26",
+   "identifier": "27420647",
+   "organisation": "Waipa District Council",
+   "url": "https://www.gets.govt.nz/WADC/ExternalTenderDetails.htm?id=27420647",
+   "what": "Fleet Telematics & Vehicle Booking System RFP | 25000000 - Commercial and Military and Private Vehicles and their Accessories an | open Q2 2023 | indicative release Q2 2023 | value - | Initial development"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-04",
+   "notice": "gets-nz:35423316",
+   "tender": "Pharmac 2026/27 Invitation to Tender",
+   "url": "https://www.gets.govt.nz/PHARMAC/ExternalTenderDetails.htm?id=35423316"
+  },
+  {
+   "date": "2026-10-08",
+   "notice": "gets-nz:35143307",
+   "tender": "Security Officer Services",
+   "url": "https://www.gets.govt.nz/HEALTHNZ/ExternalTenderDetails.htm?id=35143307"
+  },
+  {
+   "date": "2026-08-11",
+   "notice": "gets-nz:34652993",
+   "tender": "Health NZ – Rotorua Hospital Special Care Baby Unit (SCBU) Facility Upgrade – Main Contractor",
+   "url": "https://www.gets.govt.nz/HEALTHNZ/ExternalTenderDetails.htm?id=34652993"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Health New Zealand (Te Whatu Ora)",
+    "date": "2025-02-06",
+    "days_after_signal": 24,
+    "in_viran_dataset": false,
+    "notice": "gets-nz:31018032",
+    "tender": "Emergency Air Ambulance Helicopter Services",
+    "url": "https://www.gets.govt.nz/HEALTHNZ/ExternalTenderDetails.htm?id=31018032"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a New Zealand agency publishes a future procurement opportunity on GETS, expect the tender that GETS links to it as a related tender within 365 days of the day the opportunity became public. Window closes 2026-01-13.",
+   "saw": {
+    "date": "2025-01-13",
+    "identifier": "30840913",
+    "organisation": "Health New Zealand (Te Whatu Ora)",
+    "url": "https://web.archive.org/web/20250113173035/https://www.gets.govt.nz/FutureProcurementOpportunitiesIndex.htm",
+    "what": "Advance Notice: Registrations of Interest (ROI) - Emergency Air Ambulance Helicopter Service (EAAHS) | 25130000 - Aircraft 78110000 - Passenger transport 85000000 - Healthcare Service | open Q4 2024 | indicative release Q1 2025 | value - | Awaiting approval"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Health New Zealand (Te Whatu Ora)",
+    "date": "2025-07-15",
+    "days_after_signal": 24,
+    "in_viran_dataset": false,
+    "notice": "gets-nz:32076983",
+    "tender": "Domestic Courier Services",
+    "url": "https://www.gets.govt.nz/HEALTHNZ/ExternalTenderDetails.htm?id=32076983"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a New Zealand agency publishes a future procurement opportunity on GETS, expect the tender that GETS links to it as a related tender within 365 days of the day the opportunity became public. Window closes 2026-06-21.",
+   "saw": {
+    "date": "2025-06-21",
+    "identifier": "31902731",
+    "organisation": "Health New Zealand (Te Whatu Ora)",
+    "url": "https://web.archive.org/web/20250621191639/https://www.gets.govt.nz/FutureProcurementOpportunitiesIndex.htm",
+    "what": "Domestic Courier Services | 78000000 - Transportation and Storage and Mail Services 85000000 - Healthcare Se | open Q2 2025 | indicative release Q3 2025 | value $500K - $1M | Awaiting approval"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Hawke's Bay Regional Council",
+    "date": "2026-01-12",
+    "days_after_signal": 55,
+    "in_viran_dataset": false,
+    "notice": "gets-nz:33280663",
+    "tender": "Hawke's Bay Regional Council Public Transport Contract: Napier-Hastings Unit",
+    "url": "https://www.gets.govt.nz/HBRC/ExternalTenderDetails.htm?id=33280663"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a New Zealand agency publishes a future procurement opportunity on GETS, expect the tender that GETS links to it as a related tender within 365 days of the day the opportunity became public. Window closes 2026-11-18.",
+   "saw": {
+    "date": "2025-11-18",
+    "identifier": "32990715",
+    "organisation": "Hawke's Bay Regional Council",
+    "url": "https://web.archive.org/web/20251118163805/https://www.gets.govt.nz/FutureProcurementOpportunitiesIndex.htm",
+    "what": "Hawke's Bay Urban Bus Services (Napier and Hastings) | 78110000 - Passenger transport | open Q4 2025 | indicative release Q1 2026 | value - | Awaiting approval"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 3,
+  "ci95": [
+   0.1876,
+   0.8124
+  ],
+  "of": 6,
+  "rate": 0.5
+ },
+ "id": "w4pw-nz-gets-fpo-transport",
+ "idea": "New Zealand agencies publish a \"Future Procurement Opportunity\" (FPO) on GETS to warn the market of a tender to come; when the tender is published the agency links it on the FPO page as a related tender.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 2,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 1,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 24.0,
+  "n": 3,
+  "p10": 24.0,
+  "p25": 24.0,
+  "p75": 39.5,
+  "p90": 48.8,
+  "share_30_days_or_more": 0.333,
+  "share_90_days_or_more": 0.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "identifier_in_a_call_on_or_before_signal": 0,
+  "identifier_in_a_notice_on_or_before_signal": 0,
+  "identifier_only_in_awards_or_prior_notices": 0,
+  "identifier_seen_in_a_call": 5,
+  "identifier_seen_in_any_notice": 5,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 0,
+   "rate": null,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 9,
+  "signals_with_any_linked_tender": 5,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 6,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "Maritime New Zealand"
+  ],
+  "not_found_in_corpus": 1,
+  "organisations": 7,
+  "resolved": 6
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 2,
+   "hit_ci": [
+    0.3424,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": null,
+   "median_lead_days": 39.5,
+   "predictions": 2
+  },
+  "before": {
+   "came_true": 1,
+   "hit_ci": [
+    0.0456,
+    0.6994
+   ],
+   "hit_rate": 0.25,
+   "lift_random_days": null,
+   "median_lead_days": 24.0,
+   "predictions": 4
+  },
+  "cut_date": "2025-01-13",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a New Zealand agency publishes a future procurement opportunity on GETS, expect the tender that GETS links to it as a related tender within 365 days of the day the opportunity became public.",
+ "signal_file": "lab/signals/w4pw-nz-gets-fpo-transport.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 6,
+  "estimated_dates_scored_days_later": 7,
+  "first": "2021-07-17",
+  "in_file": 9,
+  "last": "2026-06-25",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 9 opportunities whose first UNSPSC category on the FPO page is in the transport group",
+  "scoreable": 6,
+  "usable": 9
+ },
+ "source": {
+  "date_late_by_days": 7,
+  "how_dated": "the FPO page gives only the quarter it opened. Dated at the first Internet Archive copy of the GETS future-opportunities list that shows the FPO (203 copies on 107 days, 2020 to 2026) when that copy is not later than the number date plus 7 days; otherwise by its GETS notice number (date_basis estimated): GETS numbers notices in time order, and the FPO number is placed between tenders whose open date is on their own page (119 points; predicting each from its two neighbours misses by a median of 0 days, by more than 7 days too early in 5 of 117). Estimated dates are scored 7 days later",
+  "name": "GETS (New Zealand Government Electronic Tenders Service), future procurement opportunities",
+  "url": "https://www.gets.govt.nz/FutureProcurementOpportunitiesIndex.htm"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "New Zealand: future procurement opportunities on GETS, transport",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.2666,
+     0.8112
+    ],
+    "hit_rate": 0.5556,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 24.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.1562,
+    "tenders_caught": 5,
+    "tenders_in_scope": 32,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.2152,
+     0.7848
+    ],
+    "hit_rate": 0.5,
+    "label": "cautious",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 24.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 8,
+    "share_of_tenders_caught": 0.1562,
+    "tenders_caught": 5,
+    "tenders_in_scope": 32,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.2152,
+     0.7848
+    ],
+    "hit_rate": 0.5,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 24.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 8,
+    "share_of_tenders_caught": 0.1562,
+    "tenders_caught": 5,
+    "tenders_in_scope": 32,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.1876,
+     0.8124
+    ],
+    "hit_rate": 0.5,
+    "label": "balanced",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 24.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 6,
+    "share_of_tenders_caught": 0.1562,
+    "tenders_caught": 5,
+    "tenders_in_scope": 32,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0456,
+     0.6994
+    ],
+    "hit_rate": 0.25,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 24.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.1562,
+    "tenders_caught": 5,
+    "tenders_in_scope": 32,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.5615
+    ],
+    "hit_rate": 0.0,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.1562,
+    "tenders_caught": 5,
+    "tenders_in_scope": 32,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.5615
+    ],
+    "hit_rate": 0.0,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.1562,
+    "tenders_caught": 5,
+    "tenders_in_scope": 32,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.2152,
+     0.7848
+    ],
+    "hit_rate": 0.5,
+    "label": "cautious",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 24.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 8,
+    "share_of_tenders_caught": 0.1562,
+    "tenders_caught": 5,
+    "tenders_in_scope": 32,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.1876,
+     0.8124
+    ],
+    "hit_rate": 0.5,
+    "label": "balanced",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 24.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 6,
+    "share_of_tenders_caught": 0.1562,
+    "tenders_caught": 5,
+    "tenders_in_scope": 32,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.5615
+    ],
+    "hit_rate": 0.0,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.1562,
+    "tenders_caught": 5,
+    "tenders_in_scope": 32,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: complete tender list (only matched tenders exist for this source: no baseline)",
+  "fails: enough signals (6 scoreable signals (need 30))",
+  "fails: lead time (median 24.0 days (need 30))",
+  "fails: holds after the cut date (cut 2025-01-13: before 25% (1 of 4), after 100% (2 of 2); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

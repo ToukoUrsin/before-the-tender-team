@@ -1,0 +1,862 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.7134,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.91,
+   "lift": 1.57,
+   "lo": 1.3
+  },
+  "lift_vs_random_days": {
+   "hi": 2.23,
+   "lift": 2.06,
+   "lo": 1.89
+  },
+  "matched_orgs_same_days": 0.4111,
+  "matched_orgs_used": 177,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.3468,
+  "same_orgs_window_before": 0.3821,
+  "signals_compared": 1319
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "1503 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "27%, 95% interval 25% to 29% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "101 of 779 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 2.06 (95% interval 1.89 to 2.23) over a baseline of 35%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "4.4% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 322.5 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2022-01-25: before 25% (264 of 1052), after 32% (144 of 451)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 16546,
+  "extra": {
+   "added": 16562,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4df-wb-works-notices.jsonl",
+   "from": "2011-03-03",
+   "tenders": 16562,
+   "to": "2026-11-27"
+  },
+  "from": "2011-03-03",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 0,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 0,
+  "period": [
+   "2016-01-05",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": []
+  },
+  "share_caught": null,
+  "tenders_in_scope": 0
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-11-20",
+   "happened": "no matching tender in the corpus by 2026-11-20",
+   "identifier": "P179210",
+   "organisation": "World Bank project P179210 (Caribbean)",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00323952",
+   "what": "General procurement notice: OECS- Skills and Innovation Project"
+  },
+  {
+   "date": "2021-06-03",
+   "happened": "no matching tender in the corpus by 2023-06-03",
+   "identifier": "P174268",
+   "organisation": "World Bank project P174268 (Bangladesh)",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00131545",
+   "what": "General procurement notice: Bangladesh COVID 19 School Sector Response (GPE)"
+  },
+  {
+   "date": "2018-05-04",
+   "happened": "no matching tender in the corpus by 2020-05-03",
+   "identifier": "P161317",
+   "organisation": "World Bank project P161317 (Kenya)",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00052610",
+   "what": "General procurement notice: Kenya Industry and Entrepreneurship"
+  }
+ ],
+ "example_tenders_without_signal": [],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "World Bank project P158760 (China)",
+    "date": "2019-09-09",
+    "days_after_signal": 503,
+    "in_viran_dataset": false,
+    "notice": "OP00077158",
+    "tender": "Jiangxi Integrated Rural and Urban Water Supply and Wastewater Management Project loaned by the World Bank—General Contract for Raw Water Pipe Installation Project of ChengNan Water Treatment Plant in Yongxin County",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00077158"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a World Bank project publishes its general procurement notice, expect an invitation for bids for civil works quoting the project ID within 730 days. Window closes 2020-04-23.",
+   "saw": {
+    "date": "2018-04-24",
+    "identifier": "P158760",
+    "organisation": "World Bank project P158760 (China)",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00052234",
+    "what": "General procurement notice: Jiangxi Integrated Rural and Urban Water Supply and Wastewater Management Project"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "World Bank project P164295 (Central African Republic)",
+    "date": "2019-09-16",
+    "days_after_signal": 322,
+    "in_viran_dataset": false,
+    "notice": "OP00077503",
+    "tender": "Extension et Rehabilitation du Fondamental 1(salle d classe,latrine, puits avec pompe, aire de jeux/installation sportive,et article de classe- GROUPE  BANGUI",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00077503"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a World Bank project publishes its general procurement notice, expect an invitation for bids for civil works quoting the project ID within 730 days. Window closes 2020-10-28.",
+   "saw": {
+    "date": "2018-10-29",
+    "identifier": "P164295",
+    "organisation": "World Bank project P164295 (Central African Republic)",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00060638",
+    "what": "General procurement notice: Central African Republic Emergency Basic Education Support Project"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "World Bank project P156849 (Vietnam)",
+    "date": "2021-01-27",
+    "days_after_signal": 630,
+    "in_viran_dataset": false,
+    "notice": "OP00114481",
+    "tender": "Demolishing, removal and construction of temporary house for construction of C7 building",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00114481"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a World Bank project publishes its general procurement notice, expect an invitation for bids for civil works quoting the project ID within 730 days. Window closes 2021-05-07.",
+   "saw": {
+    "date": "2019-05-08",
+    "identifier": "P156849",
+    "organisation": "World Bank project P156849 (Vietnam)",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00072146",
+    "what": "General procurement notice: Support for Autonomous Higher Education Project (SAHEP)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "World Bank project P173702 (Eastern and Southern Africa)",
+    "date": "2021-05-21",
+    "days_after_signal": 169,
+    "in_viran_dataset": false,
+    "notice": "OP00130127",
+    "tender": "Travaux de construction d'un hangar de stockage de l'aéronef à Obock et réhabilitation des locaux de DAF à Djibouti",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00130127"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a World Bank project publishes its general procurement notice, expect an invitation for bids for civil works quoting the project ID within 730 days. Window closes 2022-12-03.",
+   "saw": {
+    "date": "2020-12-03",
+    "identifier": "P173702",
+    "organisation": "World Bank project P173702 (Eastern and Southern Africa)",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00107586",
+    "what": "General procurement notice: Emergency Locust Response Program"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "World Bank project P127226 (St. Lucia)",
+    "date": "2021-02-18",
+    "days_after_signal": 58,
+    "in_viran_dataset": false,
+    "notice": "OP00117680",
+    "tender": "Reconstruction of Selected Community Centre  :Construction of Roblot Community Centre",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00117680"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a World Bank project publishes its general procurement notice, expect an invitation for bids for civil works quoting the project ID within 730 days. Window closes 2022-12-22.",
+   "saw": {
+    "date": "2020-12-22",
+    "identifier": "P127226",
+    "organisation": "World Bank project P127226 (St. Lucia)",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00096623",
+    "what": "General procurement notice: Saint Lucia Disaster Vulnerability Reduction Project"
+   }
+  }
+ ],
+ "family": "devbank-plans",
+ "hit_rate": {
+  "came_true": 408,
+  "ci95": [
+   0.2496,
+   0.2945
+  ],
+  "of": 1503,
+  "rate": 0.2715
+ },
+ "id": "wb-gpn-first-works",
+ "idea": "A project announces in one general notice that it will buy works and goods; the first works tender quoting the project number follows within a year or two.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 5,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 18,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 38,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 45,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 118,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 184,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 322.5,
+  "n": 408,
+  "p10": 58.0,
+  "p25": 172.0,
+  "p75": 503.5,
+  "p90": 630.3,
+  "share_30_days_or_more": 0.946,
+  "share_90_days_or_more": 0.85
+ },
+ "leakage": {
+  "hits_within_7_days": 3,
+  "identifier_in_a_call_on_or_before_signal": 101,
+  "identifier_in_a_notice_on_or_before_signal": 101,
+  "identifier_only_in_awards_or_prior_notices": 0,
+  "identifier_seen_in_a_call": 779,
+  "identifier_seen_in_any_notice": 779,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 1319,
+   "rate": 0.3821,
+   "with_matching_tender": 504
+  },
+  "share_hits_within_7_days": 0.007,
+  "share_not_ahead": 0.044,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 779,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 101,
+  "tender_on_or_before_signal_only": 34
+ },
+ "organisations": {
+  "by_exact_name": 778,
+  "by_key_words": 845,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "World Bank project P506109 (El Salvador)",
+     "World Bank project P171316 (El Salvador)",
+     "World Bank project P178720 (El Salvador)"
+    ],
+    "org": "World Bank project P516626 (El Salvador)"
+   },
+   {
+    "matched": [
+     "World Bank project P164330 (Ghana)",
+     "World Bank project P180060 (Ghana)",
+     "World Bank project P176126 (Ghana)"
+    ],
+    "org": "World Bank project P513708 (Ghana)"
+   },
+   {
+    "matched": [
+     "World Bank project P150327 (Armenia)",
+     "World Bank project P148836 (Armenia)",
+     "World Bank project P130182 (Armenia)"
+    ],
+    "org": "World Bank project P508310 (Armenia)"
+   },
+   {
+    "matched": [
+     "World Bank project P107992 (Montenegro)",
+     "World Bank project P107473 (Montenegro)"
+    ],
+    "org": "World Bank project P507869 (Montenegro)"
+   },
+   {
+    "matched": [
+     "World Bank project P160865 (Nigeria)",
+     "World Bank project P170664 (Nigeria)",
+     "World Bank project P175237 (Nigeria)"
+    ],
+    "org": "World Bank project P177308 (Nigeria)"
+   },
+   {
+    "matched": [
+     "World Bank project P175747 (Morocco)",
+     "World Bank project P500402 (Morocco)",
+     "World Bank project P167894 (Morocco)"
+    ],
+    "org": "World Bank project P511426 (Morocco)"
+   },
+   {
+    "matched": [
+     "World Bank project P180076 (Ethiopia)",
+     "World Bank project P176731 (Ethiopia)",
+     "World Bank project P176327 (Ethiopia)"
+    ],
+    "org": "World Bank project P182057 (Ethiopia)"
+   },
+   {
+    "matched": [
+     "World Bank project P171778 (Dominican Republic)",
+     "World Bank project P180512 (Dominican Republic)",
+     "World Bank project P147277 (Dominican Republic)"
+    ],
+    "org": "World Bank project P176581 (Dominican Republic)"
+   }
+  ],
+  "not_found_examples": [
+   "World Bank project P515690 (Latin America and Caribbean)",
+   "World Bank project P512354 (Turkmenistan)",
+   "World Bank project P520201 (Eastern and Southern Africa)",
+   "World Bank project P515210 (India)",
+   "World Bank project P177917 (India)",
+   "World Bank project P507658 (Viet Nam)",
+   "World Bank project P181243 (Seychelles)",
+   "World Bank project P519441 (India)",
+   "World Bank project P512210 (Congo, Democratic Republic of)",
+   "World Bank project P515973 (Central Asia)",
+   "World Bank project P168961 (Bangladesh)",
+   "World Bank project P516041 (India)",
+   "World Bank project P512975 (Eastern and Southern Africa)",
+   "World Bank project P508519 (Bangladesh)",
+   "World Bank project P508559 (Caribbean)"
+  ],
+  "not_found_in_corpus": 247,
+  "organisations": 1870,
+  "resolved": 1623
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 144,
+   "hit_ci": [
+    0.2779,
+    0.3637
+   ],
+   "hit_rate": 0.3193,
+   "lift_random_days": {
+    "hi": 3.31,
+    "lift": 2.82,
+    "lo": 2.4
+   },
+   "median_lead_days": 313.5,
+   "predictions": 451
+  },
+  "before": {
+   "came_true": 264,
+   "hit_ci": [
+    0.2257,
+    0.278
+   ],
+   "hit_rate": 0.251,
+   "lift_random_days": {
+    "hi": 1.98,
+    "lift": 1.8,
+    "lo": 1.63
+   },
+   "median_lead_days": 326.5,
+   "predictions": 1052
+  },
+  "cut_date": "2022-01-25",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a World Bank project publishes its general procurement notice, expect an invitation for bids for civil works quoting the project ID within 730 days.",
+ "signal_file": "lab/signals/wb-gpn-first-works.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2016-01-05",
+  "in_file": 1870,
+  "last": "2026-11-26",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "the first general procurement notice of every project that published one from 2016 on; 1870 events",
+  "scoreable": 1503,
+  "usable": 1870
+ },
+ "source": {
+  "how_dated": "noticedate of the notice",
+  "name": "World Bank procurement notices API",
+  "url": "https://search.worldbank.org/api/v2/procnotices?format=json&notice_type_exact=General%20Procurement%20Notice"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "CW"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "World Bank: general procurement notice, then the first works tender",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 141,
+    "hit_ci": [
+     0.0674,
+     0.0925
+    ],
+    "hit_rate": 0.0791,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.91,
+     "lift": 1.32,
+     "lo": 0.91
+    },
+    "lift_random_days": {
+     "hi": 1.68,
+     "lift": 1.51,
+     "lo": 1.36
+    },
+    "median_lead_days": 80.0,
+    "org_level": {
+     "matched_org_rate": 0.1657,
+     "n": 1556,
+     "random_day_rate": 0.2527,
+     "signal_rate": 0.3811
+    },
+    "predictions": 1783,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 262,
+    "hit_ci": [
+     0.1389,
+     0.1735
+    ],
+    "hit_rate": 0.1554,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.93,
+     "lift": 1.48,
+     "lo": 1.13
+    },
+    "lift_random_days": {
+     "hi": 1.85,
+     "lift": 1.69,
+     "lo": 1.54
+    },
+    "median_lead_days": 187.0,
+    "org_level": {
+     "matched_org_rate": 0.2717,
+     "n": 1474,
+     "random_day_rate": 0.3142,
+     "signal_rate": 0.5305
+    },
+    "predictions": 1686,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 353,
+    "hit_ci": [
+     0.203,
+     0.244
+    ],
+    "hit_rate": 0.2229,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.92,
+     "lift": 1.53,
+     "lo": 1.23
+    },
+    "lift_random_days": {
+     "hi": 2.03,
+     "lift": 1.87,
+     "lo": 1.72
+    },
+    "median_lead_days": 273.0,
+    "org_level": {
+     "matched_org_rate": 0.3434,
+     "n": 1391,
+     "random_day_rate": 0.3391,
+     "signal_rate": 0.6341
+    },
+    "predictions": 1584,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 408,
+    "hit_ci": [
+     0.2496,
+     0.2945
+    ],
+    "hit_rate": 0.2715,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.91,
+     "lift": 1.57,
+     "lo": 1.3
+    },
+    "lift_random_days": {
+     "hi": 2.23,
+     "lift": 2.06,
+     "lo": 1.89
+    },
+    "median_lead_days": 322.5,
+    "org_level": {
+     "matched_org_rate": 0.4111,
+     "n": 1319,
+     "random_day_rate": 0.3468,
+     "signal_rate": 0.7134
+    },
+    "predictions": 1503,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 450,
+    "hit_ci": [
+     0.2891,
+     0.3369
+    ],
+    "hit_rate": 0.3125,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.84,
+     "lift": 1.55,
+     "lo": 1.3
+    },
+    "lift_random_days": {
+     "hi": 2.37,
+     "lift": 2.19,
+     "lo": 2.02
+    },
+    "median_lead_days": 393.0,
+    "org_level": {
+     "matched_org_rate": 0.4709,
+     "n": 1269,
+     "random_day_rate": 0.3554,
+     "signal_rate": 0.7778
+    },
+    "predictions": 1440,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 484,
+    "hit_ci": [
+     0.3253,
+     0.3755
+    ],
+    "hit_rate": 0.35,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.83,
+     "lift": 1.56,
+     "lo": 1.33
+    },
+    "lift_random_days": {
+     "hi": 2.52,
+     "lift": 2.33,
+     "lo": 2.15
+    },
+    "median_lead_days": 441.5,
+    "org_level": {
+     "matched_org_rate": 0.5087,
+     "n": 1215,
+     "random_day_rate": 0.3584,
+     "signal_rate": 0.8346
+    },
+    "predictions": 1383,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 442,
+    "hit_ci": [
+     0.3725,
+     0.4303
+    ],
+    "hit_rate": 0.4011,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.6,
+     "lift": 1.4,
+     "lo": 1.23
+    },
+    "lift_random_days": {
+     "hi": 2.86,
+     "lift": 2.62,
+     "lo": 2.4
+    },
+    "median_lead_days": 540.5,
+    "org_level": {
+     "matched_org_rate": 0.6346,
+     "n": 956,
+     "random_day_rate": 0.3501,
+     "signal_rate": 0.9174
+    },
+    "predictions": 1102,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1642,
+    "window_days": [
+     0,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 262,
+    "hit_ci": [
+     0.1389,
+     0.1735
+    ],
+    "hit_rate": 0.1554,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.93,
+     "lift": 1.48,
+     "lo": 1.13
+    },
+    "lift_random_days": {
+     "hi": 1.85,
+     "lift": 1.69,
+     "lo": 1.54
+    },
+    "median_lead_days": 187.0,
+    "org_level": {
+     "matched_org_rate": 0.2717,
+     "n": 1474,
+     "random_day_rate": 0.3142,
+     "signal_rate": 0.5305
+    },
+    "predictions": 1686,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 408,
+    "hit_ci": [
+     0.2496,
+     0.2945
+    ],
+    "hit_rate": 0.2715,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.91,
+     "lift": 1.57,
+     "lo": 1.3
+    },
+    "lift_random_days": {
+     "hi": 2.23,
+     "lift": 2.06,
+     "lo": 1.89
+    },
+    "median_lead_days": 322.5,
+    "org_level": {
+     "matched_org_rate": 0.4111,
+     "n": 1319,
+     "random_day_rate": 0.3468,
+     "signal_rate": 0.7134
+    },
+    "predictions": 1503,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 484,
+    "hit_ci": [
+     0.3253,
+     0.3755
+    ],
+    "hit_rate": 0.35,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.83,
+     "lift": 1.56,
+     "lo": 1.33
+    },
+    "lift_random_days": {
+     "hi": 2.52,
+     "lift": 2.33,
+     "lo": 2.15
+    },
+    "median_lead_days": 441.5,
+    "org_level": {
+     "matched_org_rate": 0.5087,
+     "n": 1215,
+     "random_day_rate": 0.3584,
+     "signal_rate": 0.8346
+    },
+    "predictions": 1383,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the first works tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: the code is not in tenders before the signal (101 of 779 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 2.06 (95% interval 1.89 to 2.23) over a baseline of 35%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

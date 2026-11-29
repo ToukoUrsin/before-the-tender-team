@@ -1,0 +1,862 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.6942,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.84,
+   "lift": 1.28,
+   "lo": 0.89
+  },
+  "lift_vs_random_days": {
+   "hi": 1.65,
+   "lift": 1.54,
+   "lo": 1.44
+  },
+  "matched_orgs_same_days": 0.4913,
+  "matched_orgs_used": 22,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.4499,
+  "same_orgs_window_before": 0.4276,
+  "signals_compared": 1426
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "1670 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "8.6%, 95% interval 7.3% to 10% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "2 of 315 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.54 (95% interval 1.44 to 1.65) over a baseline of 45%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0.3% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 665.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2021-06-25: before 7.5% (88 of 1172), after 11% (55 of 498)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 1727,
+  "extra": {
+   "added": 1731,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4df-wb-medlab-goods-notices.jsonl",
+   "from": "2013-08-08",
+   "tenders": 1731,
+   "to": "2026-11-26"
+  },
+  "from": "2013-08-08",
+  "notices": 4720359,
+  "to": "2026-11-26"
+ },
+ "coverage": {
+  "caught": 0,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 0,
+  "period": [
+   "2016-01-13",
+   "2026-11-26"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": []
+  },
+  "share_caught": null,
+  "tenders_in_scope": 0
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-08-02",
+   "happened": "no matching tender in the corpus by 2024-08-01",
+   "identifier": "P176013",
+   "organisation": "World Bank project P176013 (Lebanon)",
+   "url": "http://documents.worldbank.org/curated/en/924571627883833307",
+   "what": "Project appraisal document: Lebanon - Building Beirut Businesses Back and Better (B5) Fund Project"
+  },
+  {
+   "date": "2021-04-05",
+   "happened": "no matching tender in the corpus by 2024-04-04",
+   "identifier": "P123457",
+   "organisation": "World Bank project P123457 (Bangladesh)",
+   "url": "http://documents.worldbank.org/curated/en/483251617656910916",
+   "what": "Project appraisal document: Bangladesh - Integrated Agricultural Development Project"
+  },
+  {
+   "date": "2018-11-03",
+   "happened": "no matching tender in the corpus by 2021-11-02",
+   "identifier": "P164603",
+   "organisation": "World Bank project P164603 (Ghana)",
+   "url": "http://documents.worldbank.org/curated/en/658391551735994200",
+   "what": "Project appraisal document: Ghana - Productive Safety Net Project"
+  }
+ ],
+ "example_tenders_without_signal": [],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "World Bank project P164536 (Madagascar)",
+    "date": "2021-06-22",
+    "days_after_signal": 1005,
+    "in_viran_dataset": false,
+    "notice": "OP00134592",
+    "tender": "MRI - Fourniture et livraison de matériels de prise de vue et accessoires en appui au service de  communication du MTTM",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00134592"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the appraisal document of a World Bank investment project is disclosed, expect an invitation for bids for medical or laboratory goods quoting the project ID within 1,095 days. Window closes 2021-09-20.",
+   "saw": {
+    "date": "2018-09-21",
+    "identifier": "P164536",
+    "organisation": "World Bank project P164536 (Madagascar)",
+    "url": "http://documents.worldbank.org/curated/en/348081537500634040",
+    "what": "Project appraisal document: Madagascar - Integrated Growth Poles and Corridor SOP 2 Project"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "World Bank project P161305 (Kenya)",
+    "date": "2021-10-12",
+    "days_after_signal": 396,
+    "in_viran_dataset": false,
+    "notice": "OP00150055",
+    "tender": "MTRD:  Design, Supply, Installation and Commissioning of Integrated Information System: Lot 1: Client Server System (CSS); Lot 2: Library Information Management System (LIMS); Lot 3:Laboratory Management System (LMS);Lot 4: Pavement Management System(PMS)",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00150055"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the appraisal document of a World Bank investment project is disclosed, expect an invitation for bids for medical or laboratory goods quoting the project ID within 1,095 days. Window closes 2023-09-11.",
+   "saw": {
+    "date": "2020-09-11",
+    "identifier": "P161305",
+    "organisation": "World Bank project P161305 (Kenya)",
+    "url": "http://documents.worldbank.org/curated/en/607871599876158923",
+    "what": "Project appraisal document: Kenya - Horn of Africa Gateway Development Project"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "World Bank project P174177 (Peru)",
+    "date": "2023-04-24",
+    "days_after_signal": 665,
+    "in_viran_dataset": false,
+    "notice": "OP00224592",
+    "tender": "ADQUISICIÓN DE EQUIPOS PARA PCR PARA LABORATORIO DE BIOLOGÍA MOLECULAR DE LOS LABORATORIOS REFERENCIALES REGIONALES DE SALUD PÚBLICA",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00224592"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the appraisal document of a World Bank investment project is disclosed, expect an invitation for bids for medical or laboratory goods quoting the project ID within 1,095 days. Window closes 2024-06-27.",
+   "saw": {
+    "date": "2021-06-28",
+    "identifier": "P174177",
+    "organisation": "World Bank project P174177 (Peru)",
+    "url": "http://documents.worldbank.org/curated/en/338981624845778878",
+    "what": "Project appraisal document: Peru - Strengthening of the Public Health Emergency Preparedness and Response Project"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "World Bank project P176630 (Angola)",
+    "date": "2022-06-03",
+    "days_after_signal": 305,
+    "in_viran_dataset": false,
+    "notice": "OP00182479",
+    "tender": "Procurement of Test Kits, Reagents and Laboratorial Consumables",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00182479"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the appraisal document of a World Bank investment project is disclosed, expect an invitation for bids for medical or laboratory goods quoting the project ID within 1,095 days. Window closes 2024-08-01.",
+   "saw": {
+    "date": "2021-08-02",
+    "identifier": "P176630",
+    "organisation": "World Bank project P176630 (Angola)",
+    "url": "http://documents.worldbank.org/curated/en/825051627869639144",
+    "what": "Project appraisal document: Angola - COVID-19 Strategic Preparedness and Response Project"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "World Bank project P178831 (Tajikistan)",
+    "date": "2026-04-16",
+    "days_after_signal": 905,
+    "in_viran_dataset": false,
+    "notice": "OP00438492",
+    "tender": "Furniture, equipment & sanitary items for 14 RHCs in Dangara, Temurmalik, Levakant, Nurek city & Baljuvon & 1 DHC in Temurmalik: \nLot 1: Office furniture \nLot 2: Medical equiment and furniture \nLot 3: Office equipment \nLot 4: Sanitary items",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00438492"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the appraisal document of a World Bank investment project is disclosed, expect an invitation for bids for medical or laboratory goods quoting the project ID within 1,095 days. Window closes 2026-10-23.",
+   "saw": {
+    "date": "2023-10-24",
+    "identifier": "P178831",
+    "organisation": "World Bank project P178831 (Tajikistan)",
+    "url": "http://documents.worldbank.org/curated/en/099100423165034155",
+    "what": "Project appraisal document: Tajikistan - Millati Solim Project"
+   }
+  }
+ ],
+ "family": "devbank-plans",
+ "hit_rate": {
+  "came_true": 143,
+  "ci95": [
+   0.0731,
+   0.1
+  ],
+  "of": 1670,
+  "rate": 0.0856
+ },
+ "id": "wb-appraisal-doc-medlab-goods",
+ "idea": "Projects in every sector buy medical and laboratory equipment (agriculture and education laboratories, veterinary services, food safety), and the tender quotes the project ID.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 1,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 1,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 4,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 19,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 56,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 62,
+    "to": null
+   }
+  ],
+  "median": 665.0,
+  "n": 143,
+  "p10": 306.0,
+  "p25": 401.5,
+  "p75": 906.0,
+  "p90": 1009.8,
+  "share_30_days_or_more": 0.993,
+  "share_90_days_or_more": 0.986
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "identifier_in_a_call_on_or_before_signal": 2,
+  "identifier_in_a_notice_on_or_before_signal": 2,
+  "identifier_only_in_awards_or_prior_notices": 0,
+  "identifier_seen_in_a_call": 315,
+  "identifier_seen_in_any_notice": 315,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 1319,
+   "rate": 0.4276,
+   "with_matching_tender": 564
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.003,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 315,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 2,
+  "tender_on_or_before_signal_only": 1
+ },
+ "organisations": {
+  "by_exact_name": 314,
+  "by_key_words": 1444,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "World Bank project P178663 (Brazil)",
+     "World Bank project P158000 (Brazil)",
+     "World Bank project P170850 (Brazil)"
+    ],
+    "org": "World Bank project P507629 (Brazil)"
+   },
+   {
+    "matched": [
+     "World Bank project P504764 (Rwanda)",
+     "World Bank project P180228 (Rwanda)",
+     "World Bank project P173855 (Rwanda)"
+    ],
+    "org": "World Bank project P505213 (Rwanda)"
+   },
+   {
+    "matched": [
+     "World Bank project P167890 (Congo, Republic of)",
+     "World Bank project P173851 (Congo, Republic of)",
+     "World Bank project P106975 (Congo, Republic of)"
+    ],
+    "org": "World Bank project P505271 (Congo, Republic of)"
+   },
+   {
+    "matched": [
+     "World Bank project P173296 (Uganda)",
+     "World Bank project P176747 (Uganda)",
+     "World Bank project P166570 (Uganda)"
+    ],
+    "org": "World Bank project P176263 (Uganda)"
+   },
+   {
+    "matched": [
+     "World Bank project P167996 (Paraguay)",
+     "World Bank project P114971 (Paraguay)"
+    ],
+    "org": "World Bank project P504535 (Paraguay)"
+   },
+   {
+    "matched": [
+     "World Bank project P178663 (Brazil)",
+     "World Bank project P158000 (Brazil)",
+     "World Bank project P170850 (Brazil)"
+    ],
+    "org": "World Bank project P508221 (Brazil)"
+   },
+   {
+    "matched": [
+     "World Bank project P178663 (Brazil)",
+     "World Bank project P158000 (Brazil)",
+     "World Bank project P170850 (Brazil)"
+    ],
+    "org": "World Bank project P507029 (Brazil)"
+   },
+   {
+    "matched": [
+     "World Bank project P178663 (Brazil)",
+     "World Bank project P158000 (Brazil)",
+     "World Bank project P170850 (Brazil)"
+    ],
+    "org": "World Bank project P508363 (Brazil)"
+   }
+  ],
+  "not_found_examples": [
+   "World Bank project P500481 (Colombia)",
+   "World Bank project P180533 (Mexico)",
+   "World Bank project P505562 (Yemen, Republic of)",
+   "World Bank project P181737 (Mexico)",
+   "World Bank project P501071 (India)",
+   "World Bank project P505923 (Multi-Regional)",
+   "World Bank project P507749 (Samoa)",
+   "World Bank project P507869 (Montenegro)",
+   "World Bank project P500628 (Western and Central Africa)",
+   "World Bank project P507698 (Montenegro)",
+   "World Bank project P505190 (South Asia)",
+   "World Bank project P173620 (Western Balkans)",
+   "World Bank project P506439 (Eastern and Southern Africa)",
+   "World Bank project P508537 (Pacific Islands)",
+   "World Bank project P180932 (India)"
+  ],
+  "not_found_in_corpus": 316,
+  "organisations": 2074,
+  "resolved": 1758
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 55,
+   "hit_ci": [
+    0.0858,
+    0.141
+   ],
+   "hit_rate": 0.1104,
+   "lift_random_days": {
+    "hi": 2.61,
+    "lift": 2.29,
+    "lo": 2.01
+   },
+   "median_lead_days": 665.0,
+   "predictions": 498
+  },
+  "before": {
+   "came_true": 88,
+   "hit_ci": [
+    0.0613,
+    0.0916
+   ],
+   "hit_rate": 0.0751,
+   "lift_random_days": {
+    "hi": 1.41,
+    "lift": 1.3,
+    "lo": 1.2
+   },
+   "median_lead_days": 659.5,
+   "predictions": 1172
+  },
+  "cut_date": "2021-06-25",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If the appraisal document of a World Bank investment project is disclosed, expect an invitation for bids for medical or laboratory goods quoting the project ID within 1,095 days.",
+ "signal_file": "lab/signals/wb-appraisal-doc-medlab-goods.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2016-01-13",
+  "in_file": 2074,
+  "last": "2026-09-15",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every investment project (additional financings left out) whose first project appraisal document was disclosed from 2016 on (the appraisal document goes public at board approval); all sectors; 2074 events",
+  "scoreable": 1670,
+  "usable": 2074
+ },
+ "source": {
+  "how_dated": "disclosure_date of the document as recorded by the World Bank document API (the day the file went public)",
+  "name": "World Bank Documents and Reports API (v3)",
+  "url": "https://search.worldbank.org/api/v3/wds?format=json&docty_exact=Project%20Appraisal%20Document"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "GO"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "World Bank: any project approved, then the first medical or laboratory goods tender",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 37,
+    "hit_ci": [
+     0.0132,
+     0.025
+    ],
+    "hit_rate": 0.0182,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 0.95,
+     "lift": 0.35,
+     "lo": 0.13
+    },
+    "lift_random_days": {
+     "hi": 1.3,
+     "lift": 1.19,
+     "lo": 1.09
+    },
+    "median_lead_days": 279.0,
+    "org_level": {
+     "matched_org_rate": 0.248,
+     "n": 1729,
+     "random_day_rate": 0.3319,
+     "signal_rate": 0.3962
+    },
+    "predictions": 2035,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 94,
+    "hit_ci": [
+     0.0415,
+     0.0615
+    ],
+    "hit_rate": 0.0505,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.73,
+     "lift": 1.05,
+     "lo": 0.64
+    },
+    "lift_random_days": {
+     "hi": 1.46,
+     "lift": 1.36,
+     "lo": 1.26
+    },
+    "median_lead_days": 458.0,
+    "org_level": {
+     "matched_org_rate": 0.375,
+     "n": 1588,
+     "random_day_rate": 0.4229,
+     "signal_rate": 0.5743
+    },
+    "predictions": 1860,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 122,
+    "hit_ci": [
+     0.0579,
+     0.0815
+    ],
+    "hit_rate": 0.0687,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.66,
+     "lift": 1.08,
+     "lo": 0.71
+    },
+    "lift_random_days": {
+     "hi": 1.54,
+     "lift": 1.44,
+     "lo": 1.34
+    },
+    "median_lead_days": 560.0,
+    "org_level": {
+     "matched_org_rate": 0.4417,
+     "n": 1516,
+     "random_day_rate": 0.4406,
+     "signal_rate": 0.6346
+    },
+    "predictions": 1775,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 143,
+    "hit_ci": [
+     0.0731,
+     0.1
+    ],
+    "hit_rate": 0.0856,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.84,
+     "lift": 1.28,
+     "lo": 0.89
+    },
+    "lift_random_days": {
+     "hi": 1.65,
+     "lift": 1.54,
+     "lo": 1.44
+    },
+    "median_lead_days": 665.0,
+    "org_level": {
+     "matched_org_rate": 0.4913,
+     "n": 1426,
+     "random_day_rate": 0.4499,
+     "signal_rate": 0.6942
+    },
+    "predictions": 1670,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 160,
+    "hit_ci": [
+     0.088,
+     0.118
+    ],
+    "hit_rate": 0.102,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.77,
+     "lift": 1.28,
+     "lo": 0.92
+    },
+    "lift_random_days": {
+     "hi": 1.74,
+     "lift": 1.63,
+     "lo": 1.52
+    },
+    "median_lead_days": 778.5,
+    "org_level": {
+     "matched_org_rate": 0.5571,
+     "n": 1333,
+     "random_day_rate": 0.453,
+     "signal_rate": 0.7367
+    },
+    "predictions": 1568,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1278,
+    "window_days": [
+     0,
+     1278
+    ]
+   },
+   {
+    "came_true": 169,
+    "hit_ci": [
+     0.0995,
+     0.1321
+    ],
+    "hit_rate": 0.1148,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.77,
+     "lift": 1.3,
+     "lo": 0.95
+    },
+    "lift_random_days": {
+     "hi": 1.84,
+     "lift": 1.72,
+     "lo": 1.6
+    },
+    "median_lead_days": 857.0,
+    "org_level": {
+     "matched_org_rate": 0.5805,
+     "n": 1208,
+     "random_day_rate": 0.4548,
+     "signal_rate": 0.7815
+    },
+    "predictions": 1472,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1460,
+    "window_days": [
+     0,
+     1460
+    ]
+   },
+   {
+    "came_true": 165,
+    "hit_ci": [
+     0.1403,
+     0.1854
+    ],
+    "hit_rate": 0.1616,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.39,
+     "lift": 1.17,
+     "lo": 0.99
+    },
+    "lift_random_days": {
+     "hi": 2.85,
+     "lift": 2.33,
+     "lo": 1.91
+    },
+    "median_lead_days": 1156.0,
+    "org_level": {
+     "matched_org_rate": 0.8519,
+     "n": 153,
+     "random_day_rate": 0.3987,
+     "signal_rate": 0.9346
+    },
+    "predictions": 1021,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 2190,
+    "window_days": [
+     0,
+     2190
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 94,
+    "hit_ci": [
+     0.0415,
+     0.0615
+    ],
+    "hit_rate": 0.0505,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.73,
+     "lift": 1.05,
+     "lo": 0.64
+    },
+    "lift_random_days": {
+     "hi": 1.46,
+     "lift": 1.36,
+     "lo": 1.26
+    },
+    "median_lead_days": 458.0,
+    "org_level": {
+     "matched_org_rate": 0.375,
+     "n": 1588,
+     "random_day_rate": 0.4229,
+     "signal_rate": 0.5743
+    },
+    "predictions": 1860,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 143,
+    "hit_ci": [
+     0.0731,
+     0.1
+    ],
+    "hit_rate": 0.0856,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.84,
+     "lift": 1.28,
+     "lo": 0.89
+    },
+    "lift_random_days": {
+     "hi": 1.65,
+     "lift": 1.54,
+     "lo": 1.44
+    },
+    "median_lead_days": 665.0,
+    "org_level": {
+     "matched_org_rate": 0.4913,
+     "n": 1426,
+     "random_day_rate": 0.4499,
+     "signal_rate": 0.6942
+    },
+    "predictions": 1670,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 169,
+    "hit_ci": [
+     0.0995,
+     0.1321
+    ],
+    "hit_rate": 0.1148,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.77,
+     "lift": 1.3,
+     "lo": 0.95
+    },
+    "lift_random_days": {
+     "hi": 1.84,
+     "lift": 1.72,
+     "lo": 1.6
+    },
+    "median_lead_days": 857.0,
+    "org_level": {
+     "matched_org_rate": 0.5805,
+     "n": 1208,
+     "random_day_rate": 0.4548,
+     "signal_rate": 0.7815
+    },
+    "predictions": 1472,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1460,
+    "window_days": [
+     0,
+     1460
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the first medical or laboratory goods tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: hit rate (8.6%, 95% interval 7.3% to 10% (lower end must reach 10%))"
+ ],
+ "window_days": [
+  0,
+  1095
+ ]
+}

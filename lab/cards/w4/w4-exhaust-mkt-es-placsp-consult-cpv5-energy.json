@@ -1,0 +1,804 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.5882,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 8.3,
+   "lift": 3.0,
+   "lo": 1.08
+  },
+  "lift_vs_random_days": {
+   "hi": 3.14,
+   "lift": 1.54,
+   "lo": 0.76
+  },
+  "matched_orgs_same_days": 0.1765,
+  "matched_orgs_used": 79,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.371,
+  "same_orgs_window_before": 0.2308,
+  "signals_compared": 17
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "17 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "59%, 95% interval 36% to 78% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.54 (95% interval 0.76 to 3.14) over a baseline of 37%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 3.00 (95% interval 1.08 to 8.30) over a baseline of 18%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 151.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-01-27: before 58% (7 of 12), after 60% (3 of 5); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 802485,
+  "extra": {
+   "added": 678593,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4-exhaust-mkt-es-placsp-tenders.jsonl",
+   "from": "2022-04-01",
+   "tenders": 678593,
+   "to": "2026-11-27"
+  },
+  "from": "2022-04-01",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 27,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 3
+  },
+  "missed": 8655,
+  "period": [
+   "2022-11-25",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "ESP"
+   ]
+  },
+  "share_caught": 0.0031,
+  "tenders_in_scope": 8682
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2023-06-27",
+   "happened": "no matching tender in the corpus by 2024-06-26",
+   "identifier": "PLACSP-CPM-12988426",
+   "organisation": "Gerencia del Hospital Intermutual de Levante",
+   "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=RrWJJPQUwoXmnwcj%2BxbdTg%3D%3D&isConsPre=1",
+   "what": "CPM-HIL12 | Consulta Preliminar de Mercado para la contratación del SUMINISTRO DE GAS NATURAL para las instalaciones del Hospital Intermutual de Levante"
+  },
+  {
+   "date": "2024-07-15",
+   "happened": "no matching tender in the corpus by 2025-07-15",
+   "identifier": "PLACSP-CPM-15322907",
+   "organisation": "Alcaldía del Ayuntamiento de Consuegra",
+   "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=K0AxRhpw7uI%2FbjW6njtWLw%3D%3D&isConsPre=1",
+   "what": "1078/2024 | Consulta preliminar del mercado, a los efectos de preparar correctamente la licitación del contrato e informar a los operadores económicos acerca de los planes de contratación del órgano correspondiente y de los requisitos que exigirá para concurrir al procedimiento a fin de que por los "
+  },
+  {
+   "date": "2025-01-27",
+   "happened": "no matching tender in the corpus by 2026-01-27",
+   "identifier": "PLACSP-CPM-16554588",
+   "organisation": "Junta de Contratación del Ministerio de Defensa",
+   "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=lCgh7BBEIizjHF5qKI4aaw%3D%3D&isConsPre=1",
+   "what": "CM 01/2025 COMBUSTIBLES LÍQUIDOS | Recabar información del mercado relativo a diferentes aspectos del suministro de estos combustibles, todo ello conforme al Artículo 115 Consultas preliminares del mercado de la Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público, por la que se transponen"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:827384-2026",
+   "tender": "Servicio integral para el diseño, montaje y gestión de los espacios, infraestructuras y servicios necesarios para la organización y desarrollo del campeonato Balearskills 2027 en el Velódromo de las Islas Baleares.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/827384-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:827780-2026",
+   "tender": "Servicio de Seguridad en las Dependencias de los Servicios Centrales de ENAIRE",
+   "url": "https://ted.europa.eu/en/notice/-/detail/827780-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "placsp:21009268",
+   "tender": "Servicio de Seguridad en las Dependencias de los Servicios Centrales de ENAIRE",
+   "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Wbmu5LxRQBWkU02jNGj1Fw%3D%3D"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Dirección Económico-Financiera de ENAIRE",
+    "date": "2023-03-24",
+    "days_after_signal": 119,
+    "in_viran_dataset": false,
+    "notice": "placsp:12424044",
+    "tender": "Adquisición de material de electricidad para los Servicios Centrales de ENAIRE",
+    "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=cuVU0%2BYhrJABPRBxZ4nJ%2Fg%3D%3D"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Spanish contracting body publishes a preliminary market consultation on PLACSP, expect its call (contract notice on PLACSP, a regional platform or TED) with the same first five CPV digits within 365 days. Window closes 2023-11-25.",
+   "saw": {
+    "date": "2022-11-25",
+    "identifier": "PLACSP-CPM-11935861",
+    "organisation": "Dirección Económico-Financiera de ENAIRE",
+    "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=04Lg%2FOxsxkkuf4aBO%2BvQlQ%3D%3D&isConsPre=1",
+    "what": "CPM 1/2022_ENERGIA | Recabar información referente a diversos aspectos relativos al suministro de energía eléctrica para ENAIRE"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Junta de Gobierno del Ayuntamiento de Murcia",
+    "date": "2023-05-21",
+    "days_after_signal": 145,
+    "in_viran_dataset": false,
+    "notice": "placsp:12779111",
+    "tender": "Suministro de energía eléctrica en el Ayuntamiento de Murcia, mediante dos (2) lotes",
+    "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=mbh17WNRpPV70UvEyYJSGw%3D%3D"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Spanish contracting body publishes a preliminary market consultation on PLACSP, expect its call (contract notice on PLACSP, a regional platform or TED) with the same first five CPV digits within 365 days. Window closes 2023-12-27.",
+   "saw": {
+    "date": "2022-12-27",
+    "identifier": "PLACSP-CPM-11936201",
+    "organisation": "Junta de Gobierno del Ayuntamiento de Murcia",
+    "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=RyP17q1mhzR7h85%2Fpmmsfw%3D%3D&isConsPre=1",
+    "what": "P_22_0239 | Con el objeto de preparar la licitación del contrato relativo al SUMINISTRO DE ENERGÍA ELÉCTRICA EN EL AYUNTAMIENTO DE MURCIA, MEDIANTE DOS (2) LOTES, por el Servicio de Alumbrado Público y Servicios Industriales se ha solicitado efectuar consulta preliminar de mercado, abierta y dirigid"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Secretaría General de la Consejería de Educación, Cultura y Deportes de la Junta de Comunidades de Castilla-La Mancha",
+    "date": "2024-09-19",
+    "days_after_signal": 197,
+    "in_viran_dataset": false,
+    "notice": "placsp:15681917",
+    "tender": "Suministro gasóleo para calefacción edificio EASM Ciudad Real",
+    "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=3i2T%2F2tmnKc3vLk2DU2Ddg%3D%3D"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Spanish contracting body publishes a preliminary market consultation on PLACSP, expect its call (contract notice on PLACSP, a regional platform or TED) with the same first five CPV digits within 365 days. Window closes 2025-03-06.",
+   "saw": {
+    "date": "2024-03-06",
+    "identifier": "PLACSP-CPM-14497560",
+    "organisation": "Secretaría General de la Consejería de Educación, Cultura y Deportes de la Junta de Comunidades de Castilla-La Mancha",
+    "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=EsVnrhoQJetxseVhcqrkhw%3D%3D&isConsPre=1",
+    "what": "EDU01 | Aspectos relacionadas con la contratación del suministro de gasóleo C para los centros de Educación Secundaria dependientes de la Consejería de Educación, Cultura y Deportes de Castilla-La Mancha."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Gerencia de la Empresa Municipal de Aguas y Saneamiento de Murcia S.A.",
+    "date": "2025-07-25",
+    "days_after_signal": 234,
+    "in_viran_dataset": false,
+    "notice": "placsp:17739303",
+    "tender": "Servicio de Conservación de Redes, obra civil y obras de renovación y mejora de infraestructuras de EMUASA - 3 lotes",
+    "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=b25qwlRsQ06FlFRHfEzEaw%3D%3D"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Spanish contracting body publishes a preliminary market consultation on PLACSP, expect its call (contract notice on PLACSP, a regional platform or TED) with the same first five CPV digits within 365 days. Window closes 2025-12-03.",
+   "saw": {
+    "date": "2024-12-03",
+    "identifier": "PLACSP-CPM-16211498",
+    "organisation": "Gerencia de la Empresa Municipal de Aguas y Saneamiento de Murcia S.A.",
+    "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=dvj2QPVT3RwZDGvgaZEVxQ%3D%3D&isConsPre=1",
+    "what": "CPM 001-SER-2024 | Consulta preliminar del mercado proyecto de Compra Pública de Innovación “GeHMA (Gestión de Recursos Hídricos y Medio Ambiente)”"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Dirección General Económico-Financiera de la Entidad Pública Empresarial RENFE-Operadora",
+    "date": "2025-05-28",
+    "days_after_signal": 51,
+    "in_viran_dataset": false,
+    "notice": "placsp:17363075",
+    "tender": "Acuerdo marco para el suministro de energía eléctrica para usos distintos de tracción y venta de excedentes y garantías de origen",
+    "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=dggjnmp6GzvzAq95uGTrDQ%3D%3D"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Spanish contracting body publishes a preliminary market consultation on PLACSP, expect its call (contract notice on PLACSP, a regional platform or TED) with the same first five CPV digits within 365 days. Window closes 2026-04-07.",
+   "saw": {
+    "date": "2025-04-07",
+    "identifier": "PLACSP-CPM-17079258",
+    "organisation": "Dirección General Económico-Financiera de la Entidad Pública Empresarial RENFE-Operadora",
+    "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=TtbErn1OEaZVkTabT%2FRM8A%3D%3D&isConsPre=1",
+    "what": "2025-CONS-001 | Preparación de la licitación del suministro de energía eléctrica para usos distintos de tracción y venta de excedentes con garantías de origen"
+   }
+  }
+ ],
+ "family": "market-consultation",
+ "hit_rate": {
+  "came_true": 10,
+  "ci95": [
+   0.3601,
+   0.7839
+  ],
+  "of": 17,
+  "rate": 0.5882
+ },
+ "id": "w4-exhaust-mkt-es-placsp-consult-cpv5-energy",
+ "idea": "A Spanish contracting body that opens a preliminary market consultation on the national platform is writing a specification; its contract notice in the same CPV group follows. The consultation is not on TED.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 2,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 4,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 4,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 151.0,
+  "n": 10,
+  "p10": 57.3,
+  "p25": 124.5,
+  "p75": 200.0,
+  "p90": 244.9,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 0.8
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 13,
+   "rate": 0.2308,
+   "with_matching_tender": 3
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 14,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 5,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 11,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 16,
+  "resolved": 16
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 3,
+   "hit_ci": [
+    0.2307,
+    0.8824
+   ],
+   "hit_rate": 0.6,
+   "lift_random_days": {
+    "hi": 4.94,
+    "lift": 1.48,
+    "lo": 0.45
+   },
+   "median_lead_days": 141.0,
+   "predictions": 5
+  },
+  "before": {
+   "came_true": 7,
+   "hit_ci": [
+    0.3195,
+    0.8067
+   ],
+   "hit_rate": 0.5833,
+   "lift_random_days": {
+    "hi": 3.49,
+    "lift": 1.52,
+    "lo": 0.66
+   },
+   "median_lead_days": 157.0,
+   "predictions": 12
+  },
+  "cut_date": "2025-01-27",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Spanish contracting body publishes a preliminary market consultation on PLACSP, expect its call (contract notice on PLACSP, a regional platform or TED) with the same first five CPV digits within 365 days.",
+ "signal_file": "lab/signals/w4-exhaust-mkt-es-placsp-consult-cpv5-energy.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2022-11-25",
+  "in_file": 19,
+  "last": "2026-02-23",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "FILTERED VARIANT of the full list: sector energy: 19 of 2341 signals. Sector by CPV division of the first CPV code (medical 33, lab 38, construction 45+71, it 48+72, transport 34+60, energy 09+65, other = the rest or no code). All 2341 preliminary market consultations in the feed, 2022-04-08 to 2026-11-27, hits and non-hits. 1178 carry a CPV code. The 1163 without a CPV code are in the file but cannot be scored by a CPV rule: their url field is left empty so that the bench counts them as issued and not scoreable, and their link is at the end of the text field. org = most frequent organ name of the tax number, org_id = tax number (NIF). source = sector or \"no CPV code\".",
+  "scoreable": 17,
+  "usable": 19
+ },
+ "source": {
+  "how_dated": "IssueDate of the consultation notice on the buyer profile, or the first time the entry appears in the feed if earlier",
+  "name": "PLACSP open data, syndication 1403 \"Consultas preliminares de mercado\" (ATOM, yearly zip files; reuse allowed with attribution)",
+  "url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1403/CPM_SectorPublico.atom"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": 5,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Spain: preliminary market consultations on PLACSP, then a call on PLACSP or TED (same five CPV digits) (energy only)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0294,
+     0.3139
+    ],
+    "hit_rate": 0.1053,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 11.45,
+     "lift": 1.67,
+     "lo": 0.24
+    },
+    "lift_random_days": {
+     "hi": 3.44,
+     "lift": 0.75,
+     "lo": 0.16
+    },
+    "median_lead_days": 54.5,
+    "org_level": {
+     "matched_org_rate": 0.0526,
+     "n": 19,
+     "random_day_rate": 0.1484,
+     "signal_rate": 0.1053
+    },
+    "predictions": 19,
+    "share_of_tenders_caught": 0.0002,
+    "tenders_caught": 2,
+    "tenders_in_scope": 8682,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.2314,
+     0.6372
+    ],
+    "hit_rate": 0.4211,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 13.81,
+     "lift": 3.7,
+     "lo": 0.99
+    },
+    "lift_random_days": {
+     "hi": 4.36,
+     "lift": 1.73,
+     "lo": 0.69
+    },
+    "median_lead_days": 143.0,
+    "org_level": {
+     "matched_org_rate": 0.0947,
+     "n": 19,
+     "random_day_rate": 0.232,
+     "signal_rate": 0.4211
+    },
+    "predictions": 19,
+    "share_of_tenders_caught": 0.0014,
+    "tenders_caught": 12,
+    "tenders_in_scope": 8682,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 11,
+    "hit_ci": [
+     0.3628,
+     0.7686
+    ],
+    "hit_rate": 0.5789,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 10.01,
+     "lift": 3.48,
+     "lo": 1.21
+    },
+    "lift_random_days": {
+     "hi": 4.19,
+     "lift": 1.94,
+     "lo": 0.89
+    },
+    "median_lead_days": 157.0,
+    "org_level": {
+     "matched_org_rate": 0.1474,
+     "n": 19,
+     "random_day_rate": 0.2864,
+     "signal_rate": 0.5789
+    },
+    "predictions": 19,
+    "share_of_tenders_caught": 0.0029,
+    "tenders_caught": 25,
+    "tenders_in_scope": 8682,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.3601,
+     0.7839
+    ],
+    "hit_rate": 0.5882,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 8.3,
+     "lift": 3.0,
+     "lo": 1.08
+    },
+    "lift_random_days": {
+     "hi": 3.14,
+     "lift": 1.54,
+     "lo": 0.76
+    },
+    "median_lead_days": 151.0,
+    "org_level": {
+     "matched_org_rate": 0.1765,
+     "n": 17,
+     "random_day_rate": 0.371,
+     "signal_rate": 0.5882
+    },
+    "predictions": 17,
+    "share_of_tenders_caught": 0.0031,
+    "tenders_caught": 27,
+    "tenders_in_scope": 8682,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 11,
+    "hit_ci": [
+     0.4805,
+     0.891
+    ],
+    "hit_rate": 0.7333,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 8.71,
+     "lift": 3.29,
+     "lo": 1.24
+    },
+    "lift_random_days": {
+     "hi": 2.98,
+     "lift": 1.6,
+     "lo": 0.86
+    },
+    "median_lead_days": 157.0,
+    "org_level": {
+     "matched_org_rate": 0.2,
+     "n": 15,
+     "random_day_rate": 0.4467,
+     "signal_rate": 0.7333
+    },
+    "predictions": 15,
+    "share_of_tenders_caught": 0.0038,
+    "tenders_caught": 33,
+    "tenders_in_scope": 8682,
+    "value": 452,
+    "window_days": [
+     0,
+     452
+    ]
+   },
+   {
+    "came_true": 11,
+    "hit_ci": [
+     0.4805,
+     0.891
+    ],
+    "hit_rate": 0.7333,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 7.99,
+     "lift": 3.11,
+     "lo": 1.21
+    },
+    "lift_random_days": {
+     "hi": 3.43,
+     "lift": 1.79,
+     "lo": 0.94
+    },
+    "median_lead_days": 157.0,
+    "org_level": {
+     "matched_org_rate": 0.2133,
+     "n": 14,
+     "random_day_rate": 0.4226,
+     "signal_rate": 0.7857
+    },
+    "predictions": 15,
+    "share_of_tenders_caught": 0.004,
+    "tenders_caught": 35,
+    "tenders_in_scope": 8682,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.3542,
+     0.8794
+    ],
+    "hit_rate": 0.6667,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 5.32,
+     "lift": 1.97,
+     "lo": 0.73
+    },
+    "lift_random_days": {
+     "hi": 29.81,
+     "lift": 1.0,
+     "lo": 0.03
+    },
+    "median_lead_days": 151.0,
+    "org_level": {
+     "matched_org_rate": 0.3111,
+     "n": 1,
+     "random_day_rate": 0.0,
+     "signal_rate": 0.0
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.0054,
+    "tenders_caught": 47,
+    "tenders_in_scope": 8682,
+    "value": 810,
+    "window_days": [
+     0,
+     810
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.2314,
+     0.6372
+    ],
+    "hit_rate": 0.4211,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 13.81,
+     "lift": 3.7,
+     "lo": 0.99
+    },
+    "lift_random_days": {
+     "hi": 4.36,
+     "lift": 1.73,
+     "lo": 0.69
+    },
+    "median_lead_days": 143.0,
+    "org_level": {
+     "matched_org_rate": 0.0947,
+     "n": 19,
+     "random_day_rate": 0.232,
+     "signal_rate": 0.4211
+    },
+    "predictions": 19,
+    "share_of_tenders_caught": 0.0014,
+    "tenders_caught": 12,
+    "tenders_in_scope": 8682,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.3601,
+     0.7839
+    ],
+    "hit_rate": 0.5882,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 8.3,
+     "lift": 3.0,
+     "lo": 1.08
+    },
+    "lift_random_days": {
+     "hi": 3.14,
+     "lift": 1.54,
+     "lo": 0.76
+    },
+    "median_lead_days": 151.0,
+    "org_level": {
+     "matched_org_rate": 0.1765,
+     "n": 17,
+     "random_day_rate": 0.371,
+     "signal_rate": 0.5882
+    },
+    "predictions": 17,
+    "share_of_tenders_caught": 0.0031,
+    "tenders_caught": 27,
+    "tenders_in_scope": 8682,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 11,
+    "hit_ci": [
+     0.4805,
+     0.891
+    ],
+    "hit_rate": 0.7333,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 7.99,
+     "lift": 3.11,
+     "lo": 1.21
+    },
+    "lift_random_days": {
+     "hi": 3.43,
+     "lift": 1.79,
+     "lo": 0.94
+    },
+    "median_lead_days": 157.0,
+    "org_level": {
+     "matched_org_rate": 0.2133,
+     "n": 14,
+     "random_day_rate": 0.4226,
+     "signal_rate": 0.7857
+    },
+    "predictions": 15,
+    "share_of_tenders_caught": 0.004,
+    "tenders_caught": 35,
+    "tenders_in_scope": 8682,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the call"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (17 scoreable signals (need 30))",
+  "fails: beats the same organisations on random days (lift 1.54 (95% interval 0.76 to 3.14) over a baseline of 37%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 3.00 (95% interval 1.08 to 8.30) over a baseline of 18%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2025-01-27: before 58% (7 of 12), after 60% (3 of 5); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

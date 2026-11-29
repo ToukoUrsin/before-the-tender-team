@@ -1,66 +1,92 @@
-# Hub submission draft (Viran): NOT submitted
+# Hub write-up, Viran challenge
 
-Hub limits: description 5,000 characters of plain text (blank line = paragraph, "- " = bullet), up to 5 screenshots with captions, links (Demo, Repo, Video, Slides, Other).
+Submitted to Viran on 29.11.2026 at 10:22 UTC (12:22 Helsinki). Description last edited 10:25 UTC. The hub keeps the write-up editable until 15:00 Helsinki; partners see the version at 15:00.
+Form: https://prompthack.aaltoes.com/hackathon-05/team/project?for=viran . This file is what is on the hub.
 
-**Project name:** Tender Watch
+## Project name
 
-**One-line pitch:** Two ways to find the public traces a purchase leaves before its tender, one test bench for every idea, and an agent that runs the survivors every day.
+Before the tender
 
-**Links:** Demo: https://api.maritime.sh/a/076286a2-b813-43a5-add9-098b3b0bf173 · Video: the three-minute film, to be linked · Slides or Other: the full report (v3/WRITEUP.pdf, also WRITEUP.html) and v3/proof_table.csv, to be hosted
+## One-line pitch (136 of 140 characters)
 
-**Screenshots:** files in v3/fig/, in this order
-1. shot1.png, "A public purchase is decided long before its tender. Each of the first four steps leaves a public trace."
-2. shot2.png, "The method: two ways to find a trace, and one bench that asks every idea the same five questions."
-3. shot3.png, "Route A, a real pair: the same code in Italy's project register and in the tender published 239 days later."
-4. shot4.png, "Each trace by how early it comes and how often a tender follows, with the bench's baseline beside it."
-5. shot5.png, "Seen from orbit: forest, bare soil 18 days later, then the hospital. Its MRI and CT tenders came 28 months after the ground was cleared."
+Six methods to find the signals a purchase leaves before its tender, one test for all of them, and a sealed forecast of 485,798 tenders.
 
-**Description (4682 characters):**
+## The story (4633 of 5,000 characters)
 
 The problem
-A public tender gives a supplier about 30 days, on a wish list someone else already wrote. The purchase was decided long before: someone needed it, someone found the money, someone approved it, someone put it in a plan. Each step leaves a public trace with a date. Viran asked for those traces, with proof, found by a method it can trust.
+A public tender gives a supplier about 30 days. The purchase began years before: someone needed it, found the money, approved it and put it in a plan. Each step leaves a public signal with a date.
 
-The method
-Two ways to find a trace, and one bench that tests every idea.
-- Route A, follow the code. Some countries give each funded project a code that later documents must quote, the tender included. A short script reads tender notices, keeps everything shaped like a code and counts the shapes. A shape that repeats thousands of times is a register. It found registers in nine countries without being told about any of them.
-- Route B, who must say yes. Where there is no code we ask one question per country: who has to say yes before this purchase, and do they publish it? In Czechia it is a ministry commission, in Japan the city council.
-- The bench. Every idea is a dated list of traces, scored against 2.1 million calls for tenders under one definition of a hit: a later call, in a different document, tied by the exact code or by the same organisation and a written rule. Two baselines: the same organisations on random days, and similar organisations with no trace. Six fixed pass marks.
-110 ideas scored: 9 proven, 76 partial, 25 dead. The dead ones stay on the list.
+Six methods to find those signals
+- Follow the project code. Italy gives each funded project a code, and the tender must quote it. For large building works a tender followed 19% of 2,901 codes, a median 202 days early. A script that looks for repeating codes in tender notices, and one agent reading national portals, found the same kind of code in 9 countries.
+- Who approves the money. Poland's health ministry lists the hospital projects it funds. 37% of 494 listed projects got the hospital's tender within a year, a median 98 days early. Hospitals not on the list: 12%.
+- What is said in meetings. Councils say it before they tender. 68% of spoken plans were followed by the tender (32 of 47 sampled). By chance: 0.8%. A median 83 days early, 267 cases in 8 countries.
+- Seen from orbit. At 10 of 11 hospitals the scanner tender came after we saw the ground broken, a median 12 months later. The building tender is the earlier signal. The satellite confirms the works started.
+- A new building. See the next block.
+- A failed tender comes back. Spain, after a tribunal strikes down the tender documents: 33% against 11% by chance, 145 days early. Europe, after no winner: 29% tender the same thing again within 180 days, by chance 9.0%, only 25 days early.
 
-Proven (median days early, share followed by a tender)
-- Italy, project codes for building works: 202 days, 19% of 2,901 codes.
-- Italy, lines in buyers' purchase programmes: 152 days, 15%.
-- United Kingdom, pipeline notices: 142 days, 14%.
-- The buyer states when its next tender comes: 357 days, 66% against 41% on random days.
-- A market consultation: 86.5 days, 65% against 40%.
+Construction, Viran's next sector
+- Finland: 25% of design tenders for a named building were followed by the building tender within two years (239 of 955). By chance: 8.6%. A median 326 days early.
+- Italy: 19% of project codes were followed by the building tender, 202 days early (562 of 2,901).
+- A building tender also tells what goes inside: 1,720 new buildings are due to buy equipment and furniture now, of 3,787 tendered since January 2024.
+- The forecast holds 163,233 construction tenders.
 
-Viran's own ideas on the bench
-- A contract's end date, as first written: 71% against 60% on random days. Weak. Tightened to the same object and to contracts that cannot be renewed: 32% against 21%, proven. The knob is the window: narrow gives 1.71 times the random days, wide gives 1.34.
-- A donation or grant, matched by buyer: dead, 98% against 98%. Money works as a trace when it carries a code.
-- Cancelled tenders, asked for on the call: 32% are back within 180 days, against 10%. Partial, because the median warning is 25 days.
+How we tested
+Every signal took the same test: a dated list, checked against 2,120,847 tenders and compared with the same buyers on random days. 1,633 signals tested: 382 work, 982 work partly, 269 do not work. A re-check fetched both documents of each case again: 58,518 of 68,486 cases passed.
 
-Strong, with one pass mark missed
-- Spain, research equipment grants: 58% of the 2021 list, 340 days.
-- Czechia, ministry device commission: 50% within a year, against 39% on random days and 5% at similar hospitals.
-- Japan, city hospital budgets: 58% against 11%. Draft specifications: 90%.
+Two tests nobody can fake
+- A US list frozen on 28 November 2025 and checked a year later: 7 of 8 signals held. Designer notices at veterans' hospitals: 128 of 999 got their building tender, against 2 of 2,109 in reverse order.
+- Today's forecast is sealed. File forecast_sealed_20261129T003241Z.csv, SHA-256 04228677266a1970e263663816b8f6b4db9870252cdeeb6cd91a6508732fba20, 29 November 2026, 00:32 UTC. Check us in 90 days.
 
-We audited ourselves
-Before the bench, a third run was told to break our numbers. It opened both ends of 80 random pairs again: 54 hold, 25 fail. It killed the cyber attack trace. Of 2,577 rows in the proof table, 1,897 pass a strict test on both ends. The rows that fail are marked in the table, not removed.
+The forecast
+485,798 tenders flagged that do not exist yet, each with the buyer, the thing and a likelihood. The model expects 49,547 of them to come. Most rows are unlikely, and the list says so: 335,990 are below 10%. 163,233 are construction, 44,552 medical, 10,292 laboratory. Tested on the past, the high numbers are too high: of 100 rows the model put at 40 to 60%, 36 came. Every row prints the tested number.
 
-Finland: every trace against every tender
-Seven kinds of trace, scored against all 95,465 tenders on the national portal. Together they announce 18.1% of the tenders since 2025, a median 194 days ahead. For medical supplies and devices it is 37.9%.
+On Viran's own tenders
+Of 8,615 tenders, 545 were announced by the buyer. We would have flagged 607 more, a median 111 days early. In Finland we see 18.1% of tenders coming, a median 194 days early. Medical: 37.9%.
 
-Construction is next
-One new building sets off a chain of tenders. The building clock puts every public step on one time line, from the loan decision to the last furniture tender. A free yearly air photo, read by a vision model, gives the stage of the building. At 5 hospitals, 32 of 32 imaging tenders came after the frame was up. A photo showing a frame or a closed roof was followed by a tender naming the building within a year in 11 of 15 cases, against 1 of 19 for an untouched plot. The tender to build is the clearer first sign. The picture is a free progress clock.
+What failed
+- 269 signals do not work, and they stay on the list.
+- A cyber attack: 13 of 16 bodies tendered IT in the year after, and 14 of 16 in the year before.
+- A grant, matched by buyer: 98% against 98% by chance.
+- Market consultations: on a re-check, 18% of the hits were the same purchase.
+- An agent told to act as a hostile judge found 2 of our 15 showcase cases wrong and 4 weak. All 6 were replaced.
 
-On Viran's own data
-Of 8,615 tenders, 545 came with a prior notice. Our rules flag 607 more, a median 111 days early. 206 of those come from a register outside the tender portal, a median 468 days early. 376 come only from the buyer's own failed tender.
+What Viran can use on Monday
+- One file with Finland's 4,128 flagged medical, laboratory and construction tenders: buyer, thing, dates, likelihood and the signal behind each (the "Monday pack" link).
+- Each signal that works as one sentence a developer can implement, with its public source.
+- The sealed forecast and its hash, to check us.
+- Tender Watch, an agent hosted on Maritime, checks 6 tender portals every morning: https://api.maritime.sh/a/076286a2-b813-43a5-add9-098b3b0bf173
 
-What a supplier gets
-Tender Watch, an agent on Maritime, holds 5,281 open predictions and checks six tender portals every day. Each row names the buyer, the thing, the trace, its hit rate and the source link. A new idea can be put on the bench with one command.
+Tools
+The Stage walks through the six methods. The Explorer opens each signal with its source documents.
 
 What is AI about it
-AI coding agents (Claude Code) did the research, the scraping and the measuring, and a second and a third run checked them. No model decides a prediction: a rule fires when a register gains a line.
+AI coding agents (Claude Code) did the research and the measuring, and later runs checked them. No model decides a prediction: a signal fires when a register gains a line. Everything was built this weekend; there is no earlier code. The code is shown at the demo on request.
 
-What is next
-Forward hits. Every prediction was registered on 28 November 2026. Tenders that appear after that date are counted apart from the tests on the past.
+## Links (the hub allows six)
+
+- Demo: https://before-the-tender.fly.dev/
+- Video: https://before-the-tender.fly.dev/film60.mp4
+- Slides: https://before-the-tender.fly.dev/deck.pdf
+- Full report: https://before-the-tender.fly.dev/report/
+- Evidence: every signal and its documents: https://before-the-tender.fly.dev/explorer/
+- Monday pack: 4,128 Finnish tenders: https://before-the-tender.fly.dev/report/monday/finland_medical_lab_construction.csv
+
+The Tender Watch agent's address is in the story and in the Maritime note, because the hub has no seventh link.
+No repository link: the story says the code is shown at the demo on request.
+
+## Screenshots (five, with captions; files in hub/)
+
+1. hub/hub1_methods.png: Six methods to find the signals a purchase leaves before its tender. Each one opens its own slide.
+2. hub/hub2_construction.png: Construction, Viran's next sector: three tested numbers and Finland's ten most likely building tenders that are not announced yet.
+3. hub/hub3_orbit.png: Seen from orbit: free satellite pictures of one hospital site in Finland. The MRI and CT tender came 839 days after the bare soil.
+4. hub/hub4_tested.png: How we tested: 1,633 signals took the same test. Each dot is one signal, by days early and how often the tender followed.
+5. hub/hub5_forecast.png: The forecast: 485,798 tenders flagged that do not exist yet. The model expects 49,547 of them to come.
+
+## Maritime prize: the note on the team page ("How we used Maritime", 770 of 1,500 characters, saved 10:23 UTC)
+
+Tender Watch runs on Maritime as an always-on agent: https://api.maritime.sh/a/076286a2-b813-43a5-add9-098b3b0bf173 . It holds a ledger of 5,276 open predictions of public tenders that are not published yet, registered on 28 November 2026. Every morning, with no laptop open, it checks six tender portals (the EU's TED, Greece's KIMDIS, Japan's national register, Taiwan's PCC, the UK's Find a Tender, the World Bank), matches new tenders against the ledger and updates its public page and its chat. It audits itself: a match counts as a hit only after both documents were read. So far 0 forward hits, 3 matches pass the audit and 10 were withdrawn, and the page shows all of them. Every signal is one sentence with its tested numbers, and no model decides a prediction.
+
+## Not done on the hub
+
+- No team photo.
+- "Same project for both challenges" is off: the Atenos write-up is separate and belongs to another thread.

@@ -1,0 +1,701 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": null,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": null,
+  "lift_vs_random_days": null,
+  "matched_orgs_same_days": null,
+  "matched_orgs_used": 0,
+  "random_draws_per_signal": 0,
+  "same_orgs_random_days": null,
+  "same_orgs_window_before": null,
+  "signals_compared": 0
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "only matched tenders exist for this source: no baseline",
+   "ok": false
+  },
+  {
+   "check": "enough signals",
+   "detail": "788 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "10%, 95% interval 8.2% to 12% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "13 of 161 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: no baseline could be computed (organisations not found in the corpus, no complete tender list, or a window so long that no random day lies outside the signal's own window)",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "6.2% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 347.5 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-04-06: before 12% (64 of 551), after 6.8% (16 of 237)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 0,
+  "extra": {
+   "added": 1259,
+   "already_in_corpus": 0,
+   "complete": false,
+   "file": "lab/corpus_extra/w4df-afdb-notices.jsonl",
+   "from": "2019-07-02",
+   "tenders": 1259,
+   "to": "2026-11-23"
+  },
+  "from": "2019-07-02",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 0,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 0,
+  "period": [
+   "2019-01-02",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "all",
+   "countries": []
+  },
+  "share_caught": null,
+  "tenders_in_scope": 0
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2023-12-13",
+   "happened": "no matching tender in the corpus by 2025-12-12",
+   "identifier": "P-AO-AA0-011",
+   "organisation": "AfDB project P-AO-AA0-011",
+   "url": "https://mapafrica.afdb.org/en/projects/46002-P-AO-AA0-011",
+   "what": "AfDB approves Angola - Agriculture Sector Reform Program (ASRP) (other)"
+  },
+  {
+   "date": "2024-06-26",
+   "happened": "no matching tender in the corpus by 2026-06-26",
+   "identifier": "P-MA-K00-023",
+   "organisation": "AfDB project P-MA-K00-023",
+   "url": "https://mapafrica.afdb.org/en/projects/46002-P-MA-K00-023",
+   "what": "AfDB approves Morocco - Economic Governance and Resilience to Climate Change Support Program (GRCCP) - Phase I (other)"
+  },
+  {
+   "date": "2023-12-04",
+   "happened": "no matching tender in the corpus by 2025-12-03",
+   "identifier": "P-TZ-HAB-022",
+   "organisation": "AfDB project P-TZ-HAB-022",
+   "url": "https://mapafrica.afdb.org/en/projects/46002-P-TZ-HAB-022",
+   "what": "AfDB approves TANZANIA - Bank of Africa Limited (BOAT) (other)"
+  }
+ ],
+ "example_tenders_without_signal": [],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "AfDB project P-SL-AA0-019",
+    "date": "2020-06-25",
+    "days_after_signal": 344,
+    "in_viran_dataset": false,
+    "notice": "afdb:94a7178fc4e18971",
+    "tender": "finalised_specific_procurement_notice_-_procurement_of_vehicles_and_motorcycles.pdf",
+    "url": "https://www.afdb.org/sites/default/files/documents/project-related-procurement/finalised_specific_procurement_notice_-_procurement_of_vehicles_and_motorcycles.pdf"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If AfDB approves a project, expect an invitation for bids or specific procurement notice that AfDB itself links to that project id (document link in the project record of its IATI file) within 730 days. Window closes 2021-07-16.",
+   "saw": {
+    "date": "2019-07-17",
+    "identifier": "P-SL-AA0-019",
+    "organisation": "AfDB project P-SL-AA0-019",
+    "url": "https://mapafrica.afdb.org/en/projects/46002-P-SL-AA0-019",
+    "what": "AfDB approves Sierra Leone - Agribusiness and Rice Value Chain Support Project (SLARiS) (other)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "AfDB project P-CF-AA0-010",
+    "date": "2022-11-16",
+    "days_after_signal": 660,
+    "in_viran_dataset": false,
+    "notice": "afdb:ecb694bc26990c84",
+    "tender": "aao_engins_et_equipements_agricoles_31_octobre_2022_1.pdf",
+    "url": "https://www.afdb.org/sites/default/files/documents/project-related-procurement/aao_engins_et_equipements_agricoles_31_octobre_2022_1.pdf"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If AfDB approves a project, expect an invitation for bids or specific procurement notice that AfDB itself links to that project id (document link in the project record of its IATI file) within 730 days. Window closes 2023-01-25.",
+   "saw": {
+    "date": "2021-01-25",
+    "identifier": "P-CF-AA0-010",
+    "organisation": "AfDB project P-CF-AA0-010",
+    "url": "https://mapafrica.afdb.org/en/projects/46002-P-CF-AA0-010",
+    "what": "AfDB approves Central African Republic - Resilience, Food and Nutrition Security Support Project in Kemo and Ouaka Prefectures (PARSANKO) (other)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "AfDB project P-UG-DB0-031",
+    "date": "2023-01-16",
+    "days_after_signal": 110,
+    "in_viran_dataset": false,
+    "notice": "afdb:f4cefe225c977f37",
+    "tender": "uganda_-_transport_sector_-_spn_-_civil_works_-_namagumba-budadiri-nalugugu_upgrading_project_-_jan_2023.pdf",
+    "url": "https://www.afdb.org/sites/default/files/documents/project-related-procurement/uganda_-_transport_sector_-_spn_-_civil_works_-_namagumba-budadiri-nalugugu_upgrading_project_-_jan_2023.pdf"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If AfDB approves a project, expect an invitation for bids or specific procurement notice that AfDB itself links to that project id (document link in the project record of its IATI file) within 730 days. Window closes 2024-09-27.",
+   "saw": {
+    "date": "2022-09-28",
+    "identifier": "P-UG-DB0-031",
+    "organisation": "AfDB project P-UG-DB0-031",
+    "url": "https://mapafrica.afdb.org/en/projects/46002-P-UG-DB0-031",
+    "what": "AfDB approves Uganda - Namagumba Budaduri-Naluguga Road Upgrading Project (transport)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "AfDB project P-ET-E00-016",
+    "date": "2023-06-14",
+    "days_after_signal": 205,
+    "in_viran_dataset": false,
+    "notice": "afdb:851c81a00aa255ec",
+    "tender": "brwdilp_ifb_reservoirs_12_june_2023_final.pdf",
+    "url": "https://www.afdb.org/sites/default/files/documents/project-related-procurement/brwdilp_ifb_reservoirs_12_june_2023_final.pdf"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If AfDB approves a project, expect an invitation for bids or specific procurement notice that AfDB itself links to that project id (document link in the project record of its IATI file) within 730 days. Window closes 2024-11-20.",
+   "saw": {
+    "date": "2022-11-21",
+    "identifier": "P-ET-E00-016",
+    "organisation": "AfDB project P-ET-E00-016",
+    "url": "https://mapafrica.afdb.org/en/projects/46002-P-ET-E00-016",
+    "what": "AfDB approves Ethiopia - Borana Resilient Water Development for Improved Livelihoods Program (PHASE 1) (construction)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "AfDB project P-NA-DZ0-002",
+    "date": "2025-04-14",
+    "days_after_signal": 531,
+    "in_viran_dataset": false,
+    "notice": "afdb:08a5017e7dc520f9",
+    "tender": "final_spn_-_supply_of_rails_and_turnouts_lot_2_-_tiip_ii_publication_09042025.pdf",
+    "url": "https://www.afdb.org/sites/default/files/documents/project-related-procurement/final_spn_-_supply_of_rails_and_turnouts_lot_2_-_tiip_ii_publication_09042025.pdf"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If AfDB approves a project, expect an invitation for bids or specific procurement notice that AfDB itself links to that project id (document link in the project record of its IATI file) within 730 days. Window closes 2025-10-30.",
+   "saw": {
+    "date": "2023-10-31",
+    "identifier": "P-NA-DZ0-002",
+    "organisation": "AfDB project P-NA-DZ0-002",
+    "url": "https://mapafrica.afdb.org/en/projects/46002-P-NA-DZ0-002",
+    "what": "AfDB approves Namibia - Transport Infrastructure Improvement Project -  Phase II (transport)"
+   }
+  }
+ ],
+ "family": "devbank-plans",
+ "hit_rate": {
+  "came_true": 80,
+  "ci95": [
+   0.0823,
+   0.1246
+  ],
+  "of": 788,
+  "rate": 0.1015
+ },
+ "id": "w4df-afdb-approval-first-call",
+ "idea": "The African Development Bank lists, inside each project record of its open IATI files, the procurement notices of that project. The approval date is in the same record.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 1,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 4,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 12,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 26,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 37,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 347.5,
+  "n": 80,
+  "p10": 113.6,
+  "p25": 212.5,
+  "p75": 533.0,
+  "p90": 660.6,
+  "share_30_days_or_more": 0.988,
+  "share_90_days_or_more": 0.938
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "identifier_in_a_call_on_or_before_signal": 13,
+  "identifier_in_a_notice_on_or_before_signal": 33,
+  "identifier_only_in_awards_or_prior_notices": 245,
+  "identifier_seen_in_a_call": 161,
+  "identifier_seen_in_any_notice": 406,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 0,
+   "rate": null,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.062,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 161,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 13,
+  "tender_on_or_before_signal_only": 10
+ },
+ "organisations": {
+  "by_exact_name": 0,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "AfDB project P-AO-AA0-011",
+   "AfDB project P-AO-AAZ-005",
+   "AfDB project P-AO-D00-011",
+   "AfDB project P-AO-E00-006",
+   "AfDB project P-AO-FA0-003",
+   "AfDB project P-AO-HA0-004",
+   "AfDB project P-AO-I00-001",
+   "AfDB project P-AO-K00-007",
+   "AfDB project P-AO-K00-009",
+   "AfDB project P-BF-A00-012",
+   "AfDB project P-BF-A00-015",
+   "AfDB project P-BF-AA0-032",
+   "AfDB project P-BF-AA0-035",
+   "AfDB project P-BF-AA0-037",
+   "AfDB project P-BF-AA0-042"
+  ],
+  "not_found_in_corpus": 1103,
+  "organisations": 1103,
+  "resolved": 0
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 16,
+   "hit_ci": [
+    0.042,
+    0.1068
+   ],
+   "hit_rate": 0.0675,
+   "lift_random_days": null,
+   "median_lead_days": 408.0,
+   "predictions": 237
+  },
+  "before": {
+   "came_true": 64,
+   "hit_ci": [
+    0.092,
+    0.1456
+   ],
+   "hit_rate": 0.1162,
+   "lift_random_days": null,
+   "median_lead_days": 347.5,
+   "predictions": 551
+  },
+  "cut_date": "2023-04-06",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If AfDB approves a project, expect an invitation for bids or specific procurement notice that AfDB itself links to that project id (document link in the project record of its IATI file) within 730 days.",
+ "signal_file": "lab/signals/w4df-afdb-approval-first-call.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2019-01-02",
+  "in_file": 1103,
+  "last": "2026-10-30",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every AfDB project id (P-..) with an approval date from 2019-01-01 to 2026-11-27 in the 57 IATI files generated 26 Nov 2026: 1103. All kinds of operation are in (budget support, studies, lines of credit and private-sector operations cannot be told apart from the file fields used here).",
+  "scoreable": 788,
+  "usable": 1103
+ },
+ "source": {
+  "how_dated": "activity-date type 1 = the Approval Date AfDB shows on the project page (checked on P-MZ-F00-019: 05 Dec 2023 on both)",
+  "name": "AfDB IATI activity files",
+  "url": "https://iatiregistry.org/publisher/afdb"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "AfDB: project approved, then the first invitation for bids or specific procurement notice AfDB links to the project",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 26,
+    "hit_ci": [
+     0.0176,
+     0.0374
+    ],
+    "hit_rate": 0.0257,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 109.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 1011,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 48,
+    "hit_ci": [
+     0.0389,
+     0.0673
+    ],
+    "hit_rate": 0.0512,
+    "label": "cautious",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 210.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 937,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 66,
+    "hit_ci": [
+     0.0612,
+     0.0971
+    ],
+    "hit_rate": 0.0773,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 291.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 854,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 80,
+    "hit_ci": [
+     0.0823,
+     0.1246
+    ],
+    "hit_rate": 0.1015,
+    "label": "balanced",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 347.5,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 788,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 89,
+    "hit_ci": [
+     0.1033,
+     0.1522
+    ],
+    "hit_rate": 0.1257,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 392.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 708,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 94,
+    "hit_ci": [
+     0.1227,
+     0.178
+    ],
+    "hit_rate": 0.1483,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 435.5,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 634,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 74,
+    "hit_ci": [
+     0.1598,
+     0.24
+    ],
+    "hit_rate": 0.1968,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 682.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 376,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1642,
+    "window_days": [
+     0,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 48,
+    "hit_ci": [
+     0.0389,
+     0.0673
+    ],
+    "hit_rate": 0.0512,
+    "label": "cautious",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 210.0,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 937,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 80,
+    "hit_ci": [
+     0.0823,
+     0.1246
+    ],
+    "hit_rate": 0.1015,
+    "label": "balanced",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 347.5,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 788,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 94,
+    "hit_ci": [
+     0.1227,
+     0.178
+    ],
+    "hit_rate": 0.1483,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": 435.5,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 634,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the notice"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: complete tender list (only matched tenders exist for this source: no baseline)",
+  "fails: hit rate (10%, 95% interval 8.2% to 12% (lower end must reach 10%))"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

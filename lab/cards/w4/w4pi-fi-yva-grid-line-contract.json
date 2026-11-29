@@ -1,0 +1,701 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": null,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 103.28,
+   "lift": 7.0,
+   "lo": 0.47
+  },
+  "lift_vs_random_days": null,
+  "matched_orgs_same_days": 0.0,
+  "matched_orgs_used": 5,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": null,
+  "same_orgs_window_before": null,
+  "signals_compared": 0
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "4 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "75%, 95% interval 30% to 95% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "no baseline could be computed (organisations not found in the corpus, no complete tender list, or a window so long that no random day lies outside the signal's own window)",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 7.00 (95% interval 0.47 to 103.28) over a baseline of 0%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 372.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2022-05-05: before 67% (2 of 3), after 100% (1 of 1); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 13876,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 27,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 4
+  },
+  "missed": 188,
+  "period": [
+   "2015-11-17",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FIN"
+   ]
+  },
+  "share_caught": 0.1256,
+  "tenders_in_scope": 215
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-01-25",
+   "happened": "no matching tender in the corpus by 2025-01-24",
+   "identifier": "400-110-KVN-VOIMAJOHTOHANKE-VALILLA-PETAJASKOSKI-NUOJUANKANG",
+   "organisation": "Fingrid Oyj",
+   "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/400-110-kvn-voimajohtohanke-valilla-petajaskoski-nuojuankangas-rovaniemi-vaala",
+   "what": "400 + 110 kV:n voimajohtohanke välillä Petäjäskoski - Nuojuankangas, Rovaniemi, Vaala"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-26",
+   "notice": "ted:823662-2026",
+   "tender": "KLH03 Kontiolahden 110 kV kytkinlaitoksen laajennus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/823662-2026"
+  },
+  {
+   "date": "2026-11-17",
+   "notice": "ted:800004-2026",
+   "tender": "Kukonkylän uusi 400/110kV muuntoasema",
+   "url": "https://ted.europa.eu/en/notice/-/detail/800004-2026"
+  },
+  {
+   "date": "2026-11-13",
+   "notice": "ted:790030-2026",
+   "tender": "LK01 Lähteenkylän 400kV sähköaseman maanrakennustyöt",
+   "url": "https://ted.europa.eu/en/notice/-/detail/790030-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Fingrid Oyj",
+    "date": "2022-04-04",
+    "days_after_signal": 117,
+    "in_viran_dataset": false,
+    "notice": "ted:175539-2022",
+    "tender": "Synchronous condenser station to Jylkkä 400/110 kV substation",
+    "url": "https://ted.europa.eu/en/notice/-/detail/175539-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the Finnish grid company opens an environmental impact assessment for a power line, expect a design or construction notice (call or award; CPV 45, 71, 65) naming an end point of the line within 1825 days. Window closes 2025-12-07.",
+   "saw": {
+    "date": "2021-12-08",
+    "identifier": "JYLKKA-KALAJOKI-ALAJARVI-2X400110-KILOVOLTIN-VOIMAJOHTOHANKE",
+    "organisation": "Fingrid Oyj",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/jylkka-kalajoki-alajarvi-2x400110-kilovoltin-voimajohtohanke",
+    "what": "Jylkkä (Kalajoki) - Alajärvi 2x400+110 kilovoltin voimajohtohanke"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Fingrid Oyj",
+    "date": "2023-05-12",
+    "days_after_signal": 372,
+    "in_viran_dataset": false,
+    "notice": "ted:283601-2023",
+    "tender": "FG115 20 KV KONDENSAATTORIN LISÄÄMINEN HI AJ TO",
+    "url": "https://ted.europa.eu/en/notice/-/detail/283601-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the Finnish grid company opens an environmental impact assessment for a power line, expect a design or construction notice (call or award; CPV 45, 71, 65) naming an end point of the line within 1825 days. Window closes 2026-05-04.",
+   "saw": {
+    "date": "2022-05-05",
+    "identifier": "FINGRID-OYJ-ALAJARVI-HIKIA-400110-KILOVOLTIN-VOIMAJOHTOHANKE",
+    "organisation": "Fingrid Oyj",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/fingrid-oyj-alajarvi-hikia-400110-kilovoltin-voimajohtohanke-yva",
+    "what": "Fingrid Oyj, Alajärvi-Hikiä 400+110 kilovoltin voimajohtohanke YVA"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Fingrid Oyj",
+    "date": "2023-11-17",
+    "days_after_signal": 378,
+    "in_viran_dataset": false,
+    "notice": "ted:700656-2023",
+    "tender": "Kristinestad STATCOM",
+    "url": "https://ted.europa.eu/en/notice/-/detail/700656-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the Finnish grid company opens an environmental impact assessment for a power line, expect a design or construction notice (call or award; CPV 45, 71, 65) naming an end point of the line within 1825 days. Window closes 2026-11-03.",
+   "saw": {
+    "date": "2022-11-04",
+    "identifier": "KRISTIINANKAUPUNKI-NOKIA-400-110-KILOVOLTIN-VOIMAJOHTOHANKE",
+    "organisation": "Fingrid Oyj",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/kristiinankaupunki-nokia-400-110-kilovoltin-voimajohtohanke",
+    "what": "Kristiinankaupunki-Nokia 400 + 110 kilovoltin voimajohtohanke"
+   }
+  }
+ ],
+ "family": "w4-permits-infra",
+ "hit_rate": {
+  "came_true": 3,
+  "ci95": [
+   0.3006,
+   0.9544
+  ],
+  "of": 4,
+  "rate": 0.75
+ },
+ "id": "w4pi-fi-yva-grid-line-contract",
+ "idea": "The assessment names the line years before the grid company signs the design and construction contracts; there is no open call, only an award notice.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 1,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 2,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 372.0,
+  "n": 3,
+  "p10": 168.0,
+  "p25": 244.5,
+  "p75": 375.0,
+  "p90": 376.8,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 0,
+   "rate": null,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 15,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 1,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 1,
+  "resolved": 1
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 1,
+   "hit_ci": [
+    0.2065,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": null,
+   "median_lead_days": 378.0,
+   "predictions": 1
+  },
+  "before": {
+   "came_true": 2,
+   "hit_ci": [
+    0.2077,
+    0.9385
+   ],
+   "hit_rate": 0.6667,
+   "lift_random_days": null,
+   "median_lead_days": 244.5,
+   "predictions": 3
+  },
+  "cut_date": "2022-05-05",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If the Finnish grid company opens an environmental impact assessment for a power line, expect a design or construction notice (call or award; CPV 45, 71, 65) naming an end point of the line within 1825 days.",
+ "signal_file": "lab/signals/w4pi-fi-yva-grid-line-contract.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2015-11-17",
+  "in_file": 23,
+  "last": "2026-11-12",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 23 assessment cases of the grid company on the site, 2015 to Nov 2026",
+  "scoreable": 4,
+  "usable": 23
+ },
+ "source": {
+  "how_dated": "date printed on the first document of the case (announcement of the assessment programme, or the authority statement on it when the announcement is not kept)",
+  "name": "ymparisto.fi register of environmental impact assessments (YVA)",
+  "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "45",
+   "71",
+   "65"
+  ],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition",
+   "result"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Finland: the grid company starts an impact assessment for a power line",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.0889,
+     0.5323
+    ],
+    "hit_rate": 0.25,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 17.3,
+     "lift": 2.69,
+     "lo": 0.42
+    },
+    "lift_random_days": {
+     "hi": 1.93,
+     "lift": 0.64,
+     "lo": 0.21
+    },
+    "median_lead_days": 117.0,
+    "org_level": {
+     "matched_org_rate": 0.0667,
+     "n": 12,
+     "random_day_rate": 0.413,
+     "signal_rate": 0.25
+    },
+    "predictions": 12,
+    "share_of_tenders_caught": 0.0512,
+    "tenders_caught": 11,
+    "tenders_in_scope": 215,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.4526,
+     0.9368
+    ],
+    "hit_rate": 0.7778,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 228.91,
+     "lift": 15.0,
+     "lo": 0.98
+    },
+    "lift_random_days": {
+     "hi": 2.5,
+     "lift": 1.25,
+     "lo": 0.63
+    },
+    "median_lead_days": 373.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 8,
+     "random_day_rate": 0.5863,
+     "signal_rate": 0.75
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.0837,
+    "tenders_caught": 18,
+    "tenders_in_scope": 215,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.4869,
+     0.9743
+    ],
+    "hit_rate": 0.8571,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 194.29,
+     "lift": 13.0,
+     "lo": 0.87
+    },
+    "lift_random_days": null,
+    "median_lead_days": 542.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 7,
+    "share_of_tenders_caught": 0.0977,
+    "tenders_caught": 21,
+    "tenders_in_scope": 215,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.3006,
+     0.9544
+    ],
+    "hit_rate": 0.75,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 103.28,
+     "lift": 7.0,
+     "lo": 0.47
+    },
+    "lift_random_days": null,
+    "median_lead_days": 372.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.1256,
+    "tenders_caught": 27,
+    "tenders_in_scope": 215,
+    "value": 1460,
+    "window_days": [
+     0,
+     1460
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.4385,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 96.07,
+     "lift": 7.0,
+     "lo": 0.51
+    },
+    "lift_random_days": null,
+    "median_lead_days": 372.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.1302,
+    "tenders_caught": 28,
+    "tenders_in_scope": 215,
+    "value": 1642,
+    "window_days": [
+     0,
+     1642
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.2065,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 37.67,
+     "lift": 3.0,
+     "lo": 0.24
+    },
+    "lift_random_days": null,
+    "median_lead_days": 1535.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 1,
+    "share_of_tenders_caught": 0.1349,
+    "tenders_caught": 29,
+    "tenders_in_scope": 215,
+    "value": 1825,
+    "window_days": [
+     0,
+     1825
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.1535,
+    "tenders_caught": 33,
+    "tenders_in_scope": 215,
+    "value": 2738,
+    "window_days": [
+     0,
+     2738
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.4526,
+     0.9368
+    ],
+    "hit_rate": 0.7778,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 228.91,
+     "lift": 15.0,
+     "lo": 0.98
+    },
+    "lift_random_days": {
+     "hi": 2.5,
+     "lift": 1.25,
+     "lo": 0.63
+    },
+    "median_lead_days": 373.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 8,
+     "random_day_rate": 0.5863,
+     "signal_rate": 0.75
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.0837,
+    "tenders_caught": 18,
+    "tenders_in_scope": 215,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.3006,
+     0.9544
+    ],
+    "hit_rate": 0.75,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 103.28,
+     "lift": 7.0,
+     "lo": 0.47
+    },
+    "lift_random_days": null,
+    "median_lead_days": 372.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.1256,
+    "tenders_caught": 27,
+    "tenders_in_scope": 215,
+    "value": 1460,
+    "window_days": [
+     0,
+     1460
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.2065,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 37.67,
+     "lift": 3.0,
+     "lo": 0.24
+    },
+    "lift_random_days": null,
+    "median_lead_days": 1535.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 1,
+    "share_of_tenders_caught": 0.1349,
+    "tenders_caught": 29,
+    "tenders_in_scope": 215,
+    "value": 1825,
+    "window_days": [
+     0,
+     1825
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (4 scoreable signals (need 30))",
+  "fails: beats the same organisations on random days (no baseline could be computed (organisations not found in the corpus, no complete tender list, or a window so long that no random day lies outside the signal's own window))",
+  "fails: beats matched organisations without the signal (lift 7.00 (95% interval 0.47 to 103.28) over a baseline of 0%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2022-05-05: before 67% (2 of 3), after 100% (1 of 1); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  1460
+ ]
+}

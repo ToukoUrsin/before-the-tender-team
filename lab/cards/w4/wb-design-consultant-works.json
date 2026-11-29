@@ -1,0 +1,859 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.5875,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.78,
+   "lift": 1.6,
+   "lo": 1.44
+  },
+  "lift_vs_random_days": {
+   "hi": 11.53,
+   "lift": 9.0,
+   "lo": 7.03
+  },
+  "matched_orgs_same_days": 0.3611,
+  "matched_orgs_used": 695,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.0648,
+  "same_orgs_window_before": 0.3489,
+  "signals_compared": 943
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "943 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "59%, 95% interval 56% to 62% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 9.00 (95% interval 7.03 to 11.53) over a baseline of 6.5%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.60 (95% interval 1.44 to 1.78) over a baseline of 36%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 170.5 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-06-12: before 57% (377 of 660), after 63% (177 of 283)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 16044,
+  "extra": {
+   "added": 46431,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4df-wb-notices.jsonl",
+   "from": "2005-08-30",
+   "tenders": 46431,
+   "to": "2026-11-27"
+  },
+  "from": "2005-08-30",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 0,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 0,
+  "period": [
+   "2017-02-10",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": []
+  },
+  "share_caught": null,
+  "tenders_in_scope": 0
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-11-17",
+   "happened": "no matching tender in the corpus by 2026-11-17",
+   "identifier": "P176297",
+   "organisation": "World Bank project P176297 (Peru)",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00307269",
+   "what": "Servicio de diseño de modelo de operación para el fortalecimiento de las capacidades del CONCYTEC para proporcionar asistencia a las universidades e IPI en  materia de Transferencia Tecnológica | PE-PROCIENCIA-404570-CS-QCBS"
+  },
+  {
+   "date": "2023-01-10",
+   "happened": "no matching tender in the corpus by 2025-01-09",
+   "identifier": "P159577",
+   "organisation": "World Bank project P159577 (Pakistan)",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00210058",
+   "what": "Hiring of Firm/JV for “Master Plan and Feasibility Study of an International Bus Terminal to Service Buses Traveling between Afghanistan and Pakistan” | PK-KP SDU-334306-CS-CQS"
+  },
+  {
+   "date": "2020-07-14",
+   "happened": "no matching tender in the corpus by 2022-07-14",
+   "identifier": "P152281",
+   "organisation": "World Bank project P152281 (Bolivia)",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00091794",
+   "what": "ESTUDIO DE DISEÑO TÉCNICO DE PRE INVERSIÓN PARA LA CONSTRUCCIÓN DE LA CARRETERA SAN IGNACIO – SAN MATIAS | BO-ABC-143804-CS-QCBS"
+  }
+ ],
+ "example_tenders_without_signal": [],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "World Bank project P168308 (Cote d'Ivoire)",
+    "date": "2021-08-03",
+    "days_after_signal": 531,
+    "in_viran_dataset": false,
+    "notice": "OP00140952",
+    "tender": "Recrutement d'une entreprise pour la réalisation des travaux de construction des ouvrages de drainage des eaux pluviales de Anonkoua-kouté commune d'Abobo",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00140952"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a World Bank project publishes a request for expressions of interest for a design or feasibility consultant, expect an invitation for bids for civil works quoting the same project ID within 730 days. Window closes 2022-02-18.",
+   "saw": {
+    "date": "2020-02-19",
+    "identifier": "P168308",
+    "organisation": "World Bank project P168308 (Cote d'Ivoire)",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00084757",
+    "what": "Etude de faisabilité technique du projet de modernisation et de gestion intercommunale des déchets solides des villes de Korhogo, Sinematiali, Ferkessedougou et Ouangolodougou, et du mode de contractualisation des infrastructures avec le secteur privé. | CI-PARU-155231-CS-QBS"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "World Bank project P133828 (Georgia)",
+    "date": "2020-08-19",
+    "days_after_signal": 50,
+    "in_viran_dataset": false,
+    "notice": "OP00094594",
+    "tender": "Kvemo Samgori On-Farm Network Rehabilitation, section G33. G33-1",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00094594"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a World Bank project publishes a request for expressions of interest for a design or feasibility consultant, expect an invitation for bids for civil works quoting the same project ID within 730 days. Window closes 2022-06-30.",
+   "saw": {
+    "date": "2020-06-30",
+    "identifier": "P133828",
+    "organisation": "World Bank project P133828 (Georgia)",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00090792",
+    "what": "Feasibility Study for 20 Reservoirs | IDIC/AF/CS/QCBS/01"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "World Bank project P163592 (Central Asia)",
+    "date": "2022-08-10",
+    "days_after_signal": 19,
+    "in_viran_dataset": false,
+    "notice": "OP00190754",
+    "tender": "Construction of playground in the village of Kashka-Terek, Uzgen rayon of Osh oblast.",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00190754"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a World Bank project publishes a request for expressions of interest for a design or feasibility consultant, expect an invitation for bids for civil works quoting the same project ID within 730 days. Window closes 2024-07-21.",
+   "saw": {
+    "date": "2022-07-22",
+    "identifier": "P163592",
+    "organisation": "World Bank project P163592 (Central Asia)",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00188103",
+    "what": "Selection of Consulting company to develop of a feasibility study of economic objects | IDA-ARIS-CSP-CQ-2022-08"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "World Bank project P163568 (Gambia, The)",
+    "date": "2023-01-18",
+    "days_after_signal": 170,
+    "in_viran_dataset": false,
+    "notice": "OP00207841",
+    "tender": "Intervention boreholes in GBA and Provinces with associated infrastructure",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00207841"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a World Bank project publishes a request for expressions of interest for a design or feasibility consultant, expect an invitation for bids for civil works quoting the same project ID within 730 days. Window closes 2024-07-31.",
+   "saw": {
+    "date": "2022-08-01",
+    "identifier": "P163568",
+    "organisation": "World Bank project P163568 (Gambia, The)",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00189447",
+    "what": "CONSULTING FIRM TO CONDUCT FEASIBILITY STUDY - WASTEWATER SYSTEMS FOR BANJUL AND KOTU - EMERGENCY WORKS AND MEDIUM-LONG TERM PLANS | GM-NAWEC-299228-CS-CQS"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "World Bank project P178389 (Congo, Democratic Republic of)",
+    "date": "2025-07-07",
+    "days_after_signal": 356,
+    "in_viran_dataset": false,
+    "notice": "OP00363113",
+    "tender": "Travaux d’exécution des forages dans les provinces suivantes : Kwilu, Kasaï, Kasaï Central et Kasaï Oriental\nLot 1:  MANGAI , LUEBO, MWEKA ET VILLE DE BANDUNDU\nLot 2:  LUIZA, DEMBA, KATANDA, DIMBELENGE , TSHIBOTE ET LUSONGE",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00363113"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a World Bank project publishes a request for expressions of interest for a design or feasibility consultant, expect an invitation for bids for civil works quoting the same project ID within 730 days. Window closes 2026-07-16.",
+   "saw": {
+    "date": "2024-07-16",
+    "identifier": "P178389",
+    "organisation": "World Bank project P178389 (Congo, Democratic Republic of)",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00300601",
+    "what": "Etudes d'Avant-Projet détaillé (APD) et élaboration du Dossier d'appel d'offres (DAO) pour les systèmes d'alimentation en eau potable des sites prioritaires sélectionnés des provinces du Kasaï Central et du Kasaï Oriental | ZR-CEP-O-434637-CS-QCBS"
+   }
+  }
+ ],
+ "family": "devbank-plans",
+ "hit_rate": {
+  "came_true": 554,
+  "ci95": [
+   0.5558,
+   0.6185
+  ],
+  "of": 943,
+  "rate": 0.5875
+ },
+ "id": "wb-design-consultant-works",
+ "idea": "A project that asks for a consultant to design a building or road will tender the works once the design is done.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 21,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 66,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 111,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 84,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 138,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 134,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 170.5,
+  "n": 554,
+  "p10": 19.3,
+  "p25": 50.5,
+  "p75": 356.8,
+  "p90": 531.7,
+  "share_30_days_or_more": 0.843,
+  "share_90_days_or_more": 0.648
+ },
+ "leakage": {
+  "hits_within_7_days": 19,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 943,
+   "rate": 0.3489,
+   "with_matching_tender": 329
+  },
+  "share_hits_within_7_days": 0.034,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 889,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 581,
+  "by_key_words": 35,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "World Bank project P174806 (Mongolia)",
+     "World Bank project P176631 (Mongolia)",
+     "World Bank project P178190 (Mongolia)"
+    ],
+    "org": "World Bank project P512300 (Mongolia)"
+   },
+   {
+    "matched": [
+     "World Bank project P505208 (Azerbaijan)",
+     "World Bank project P178125 (Azerbaijan)",
+     "World Bank project P171250 (Azerbaijan)"
+    ],
+    "org": "World Bank project P515925 (Azerbaijan)"
+   },
+   {
+    "matched": [
+     "World Bank project P181243 (Seychelles)"
+    ],
+    "org": "World Bank project P519008 (Seychelles)"
+   },
+   {
+    "matched": [
+     "World Bank project P505208 (Azerbaijan)",
+     "World Bank project P178125 (Azerbaijan)",
+     "World Bank project P171250 (Azerbaijan)"
+    ],
+    "org": "World Bank project P516198 (Azerbaijan)"
+   },
+   {
+    "matched": [
+     "World Bank project P504400 (Ecuador)",
+     "World Bank project P167416 (Ecuador)",
+     "World Bank project P181079 (Ecuador)"
+    ],
+    "org": "World Bank project P180361 (Ecuador)"
+   },
+   {
+    "matched": [
+     "World Bank project P178694 (Fiji)"
+    ],
+    "org": "World Bank project P515153 (Fiji)"
+   },
+   {
+    "matched": [
+     "World Bank project P174806 (Mongolia)",
+     "World Bank project P176631 (Mongolia)",
+     "World Bank project P178190 (Mongolia)"
+    ],
+    "org": "World Bank project P514972 (Mongolia)"
+   },
+   {
+    "matched": [
+     "World Bank project P506109 (El Salvador)",
+     "World Bank project P178720 (El Salvador)",
+     "World Bank project P171316 (El Salvador)"
+    ],
+    "org": "World Bank project P181983 (El Salvador)"
+   }
+  ],
+  "not_found_examples": [
+   "World Bank project P181998 (Peru)",
+   "World Bank project P505179 (Argentina)",
+   "World Bank project P507958 (Honduras)",
+   "World Bank project P518850 (Georgia)",
+   "World Bank project P517244 (Nepal)",
+   "World Bank project P513127 (Somalia, Federal Republic of)",
+   "World Bank project P510198 (Lao People's Democratic Republic)",
+   "World Bank project P518023 (Liberia)",
+   "World Bank project P514903 (Ghana)",
+   "World Bank project P181899 (Philippines)",
+   "World Bank project P177048 (Kenya)",
+   "World Bank project P181917 (Armenia)",
+   "World Bank project P508698 (Tanzania)",
+   "World Bank project P176763 (Benin)",
+   "World Bank project P182068 (Zambia)"
+  ],
+  "not_found_in_corpus": 76,
+  "organisations": 692,
+  "resolved": 616
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 177,
+   "hit_ci": [
+    0.5677,
+    0.6798
+   ],
+   "hit_rate": 0.6254,
+   "lift_random_days": {
+    "hi": 31.54,
+    "lift": 17.21,
+    "lo": 9.39
+   },
+   "median_lead_days": 134.0,
+   "predictions": 283
+  },
+  "before": {
+   "came_true": 377,
+   "hit_ci": [
+    0.5331,
+    0.6085
+   ],
+   "hit_rate": 0.5712,
+   "lift_random_days": {
+    "hi": 9.55,
+    "lift": 7.29,
+    "lo": 5.57
+   },
+   "median_lead_days": 187.0,
+   "predictions": 660
+  },
+  "cut_date": "2023-06-12",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a World Bank project publishes a request for expressions of interest for a design or feasibility consultant, expect an invitation for bids for civil works quoting the same project ID within 730 days.",
+ "signal_file": "lab/signals/wb-design-consultant-works.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2017-02-10",
+  "in_file": 1451,
+  "last": "2026-11-27",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every request for expressions of interest from 2017 on whose description matches a design word list (detailed design, engineering design, feasibility study, etudes techniques, diseno, architectur*) and not the supervision list; 1451 events",
+  "scoreable": 943,
+  "usable": 1451
+ },
+ "source": {
+  "how_dated": "noticedate of the notice",
+  "name": "World Bank procurement notices API",
+  "url": "https://search.worldbank.org/api/v2/procnotices?format=json&notice_type_exact=Request%20for%20Expression%20of%20Interest"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "CW"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "World Bank: call for a design or feasibility consultant, then the works tender",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 373,
+    "hit_ci": [
+     0.286,
+     0.3384
+    ],
+    "hit_rate": 0.3116,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.59,
+     "lift": 2.18,
+     "lo": 1.83
+    },
+    "lift_random_days": {
+     "hi": 6.58,
+     "lift": 5.18,
+     "lo": 4.08
+    },
+    "median_lead_days": 50.0,
+    "org_level": {
+     "matched_org_rate": 0.1397,
+     "n": 1197,
+     "random_day_rate": 0.0598,
+     "signal_rate": 0.3116
+    },
+    "predictions": 1197,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 517,
+    "hit_ci": [
+     0.4287,
+     0.4867
+    ],
+    "hit_rate": 0.4575,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.34,
+     "lift": 2.04,
+     "lo": 1.78
+    },
+    "lift_random_days": {
+     "hi": 7.96,
+     "lift": 6.4,
+     "lo": 5.14
+    },
+    "median_lead_days": 97.0,
+    "org_level": {
+     "matched_org_rate": 0.2193,
+     "n": 1130,
+     "random_day_rate": 0.0712,
+     "signal_rate": 0.4575
+    },
+    "predictions": 1130,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 560,
+    "hit_ci": [
+     0.5116,
+     0.5723
+    ],
+    "hit_rate": 0.5421,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.05,
+     "lift": 1.82,
+     "lo": 1.62
+    },
+    "lift_random_days": {
+     "hi": 9.85,
+     "lift": 7.82,
+     "lo": 6.21
+    },
+    "median_lead_days": 146.5,
+    "org_level": {
+     "matched_org_rate": 0.295,
+     "n": 1033,
+     "random_day_rate": 0.0689,
+     "signal_rate": 0.5421
+    },
+    "predictions": 1033,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 554,
+    "hit_ci": [
+     0.5558,
+     0.6185
+    ],
+    "hit_rate": 0.5875,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.78,
+     "lift": 1.6,
+     "lo": 1.44
+    },
+    "lift_random_days": {
+     "hi": 11.53,
+     "lift": 9.0,
+     "lo": 7.03
+    },
+    "median_lead_days": 170.5,
+    "org_level": {
+     "matched_org_rate": 0.3611,
+     "n": 943,
+     "random_day_rate": 0.0648,
+     "signal_rate": 0.5875
+    },
+    "predictions": 943,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 526,
+    "hit_ci": [
+     0.5952,
+     0.6605
+    ],
+    "hit_rate": 0.6284,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.65,
+     "lift": 1.49,
+     "lo": 1.35
+    },
+    "lift_random_days": {
+     "hi": 11.81,
+     "lift": 9.15,
+     "lo": 7.09
+    },
+    "median_lead_days": 199.5,
+    "org_level": {
+     "matched_org_rate": 0.4166,
+     "n": 837,
+     "random_day_rate": 0.0681,
+     "signal_rate": 0.6284
+    },
+    "predictions": 837,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 486,
+    "hit_ci": [
+     0.6166,
+     0.6848
+    ],
+    "hit_rate": 0.6515,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.52,
+     "lift": 1.37,
+     "lo": 1.25
+    },
+    "lift_random_days": {
+     "hi": 12.75,
+     "lift": 9.71,
+     "lo": 7.39
+    },
+    "median_lead_days": 214.0,
+    "org_level": {
+     "matched_org_rate": 0.4703,
+     "n": 746,
+     "random_day_rate": 0.0665,
+     "signal_rate": 0.6515
+    },
+    "predictions": 746,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 326,
+    "hit_ci": [
+     0.6224,
+     0.7057
+    ],
+    "hit_rate": 0.6653,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.23,
+     "lift": 1.11,
+     "lo": 1.0
+    },
+    "lift_random_days": {
+     "hi": 17.54,
+     "lift": 12.09,
+     "lo": 8.34
+    },
+    "median_lead_days": 306.0,
+    "org_level": {
+     "matched_org_rate": 0.5888,
+     "n": 490,
+     "random_day_rate": 0.0541,
+     "signal_rate": 0.6653
+    },
+    "predictions": 490,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1642,
+    "window_days": [
+     0,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 517,
+    "hit_ci": [
+     0.4287,
+     0.4867
+    ],
+    "hit_rate": 0.4575,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.34,
+     "lift": 2.04,
+     "lo": 1.78
+    },
+    "lift_random_days": {
+     "hi": 7.96,
+     "lift": 6.4,
+     "lo": 5.14
+    },
+    "median_lead_days": 97.0,
+    "org_level": {
+     "matched_org_rate": 0.2193,
+     "n": 1130,
+     "random_day_rate": 0.0712,
+     "signal_rate": 0.4575
+    },
+    "predictions": 1130,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 554,
+    "hit_ci": [
+     0.5558,
+     0.6185
+    ],
+    "hit_rate": 0.5875,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.78,
+     "lift": 1.6,
+     "lo": 1.44
+    },
+    "lift_random_days": {
+     "hi": 11.53,
+     "lift": 9.0,
+     "lo": 7.03
+    },
+    "median_lead_days": 170.5,
+    "org_level": {
+     "matched_org_rate": 0.3611,
+     "n": 943,
+     "random_day_rate": 0.0648,
+     "signal_rate": 0.5875
+    },
+    "predictions": 943,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 486,
+    "hit_ci": [
+     0.6166,
+     0.6848
+    ],
+    "hit_rate": 0.6515,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.52,
+     "lift": 1.37,
+     "lo": 1.25
+    },
+    "lift_random_days": {
+     "hi": 12.75,
+     "lift": 9.71,
+     "lo": 7.39
+    },
+    "median_lead_days": 214.0,
+    "org_level": {
+     "matched_org_rate": 0.4703,
+     "n": 746,
+     "random_day_rate": 0.0665,
+     "signal_rate": 0.6515
+    },
+    "predictions": 746,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the works tender"
+  }
+ },
+ "verdict": "PROVEN",
+ "warnings": [],
+ "why": [
+  "passes every fixed threshold"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

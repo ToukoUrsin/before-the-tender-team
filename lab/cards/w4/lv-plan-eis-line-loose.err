@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/home/daytona/w/lab/bench.py", line 1066, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/daytona/w/lab/bench.py", line 1041, in main
+    card = b.run()
+  File "/home/daytona/w/lab/bench.py", line 638, in run
+    add_rxm("ctl")
+    ~~~~~~~^^^^^^^
+  File "/home/daytona/w/lab/bench.py", line 483, in add_rxm
+    c.execute("create or replace temp table rx_pair as select n.rx, n.k, c.txt from rx_need n join cand c using (k)")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.OutOfMemoryException: Out of Memory Error: failed to offload data block of size 256.0 KiB (7.5 GiB/7.5 GiB used).
+This limit was set by the 'max_temp_directory_size' setting.
+By default, this setting utilizes the available disk space on the drive where the 'temp_directory' is located.
+You can adjust this setting, by using (for example) PRAGMA max_temp_directory_size='10GiB'
+
+Possible solutions:
+* Reducing the number of threads (SET threads=X)
+* Disabling insertion-order preservation (SET preserve_insertion_order=false)
+* Increasing the memory limit (SET memory_limit='...GB')
+
+See also https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads

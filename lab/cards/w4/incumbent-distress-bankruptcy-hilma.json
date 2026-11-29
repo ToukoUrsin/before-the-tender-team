@@ -1,0 +1,688 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.5321,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 4.43,
+   "lift": 2.88,
+   "lo": 1.87
+  },
+  "lift_vs_random_days": {
+   "hi": 1.34,
+   "lift": 1.04,
+   "lo": 0.81
+  },
+  "matched_orgs_same_days": 0.1817,
+  "matched_orgs_used": 258,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.5121,
+  "same_orgs_window_before": 0.4404,
+  "signals_compared": 109
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "109 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "53%, 95% interval 44% to 62% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.04 (95% interval 0.81 to 1.34) over a baseline of 51%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 2.88 (95% interval 1.87 to 4.43) over a baseline of 18%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 28.0 days (need 30)",
+   "ok": false
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-08-07: before 49% (38 of 77), after 62% (20 of 32)",
+   "ok": true
+  }
+ ],
+ "claimed": {
+  "baseline": 0.62,
+  "hit_rate": 0.45,
+  "median_lead_days": 56,
+  "n_signals": 60,
+  "text": "bankruptcy, all: 45% followed in [-30,+180] days vs 62% placebo one year earlier (n=60 with a full window); sole winner 57% vs 86% (n=7); with title match 13% vs 36%. No lift.",
+  "verdict": "PARTIAL",
+  "where": "signals_summary.csv row incumbent-distress; incumbent-distress.md backtest"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 79144,
+  "extra": {
+   "added": 36879,
+   "already_in_corpus": 26231,
+   "complete": true,
+   "file": "lab/corpus_extra/w4-near-miss-fi-hilma-calls-2021-firstpub.jsonl",
+   "from": "2021-01-04",
+   "tenders": 63110,
+   "to": "2026-11-28"
+  },
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-28"
+ },
+ "coverage": {
+  "caught": 342,
+  "in_viran_dataset": {
+   "caught": 13,
+   "tenders_in_scope": 891
+  },
+  "missed": 33059,
+  "period": [
+   "2021-11-11",
+   "2026-11-28"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FIN"
+   ]
+  },
+  "share_caught": 0.0102,
+  "tenders_in_scope": 33401
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2022-09-21",
+   "happened": "no matching tender in the corpus by 2023-03-20",
+   "identifier": "428532-2021",
+   "organisation": "Lahden kaupunki",
+   "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=2157390-8",
+   "what": "Register entry KONK for a winner (business ID 2157390-8) of the contract awarded in TED 428532-2021 (2021-08-21, 1 winners): Suojavarusteet 2020-2022 - DPS, sisäinen kilpailutus - Lahti II"
+  },
+  {
+   "date": "2024-09-05",
+   "happened": "no matching tender in the corpus by 2025-03-04",
+   "identifier": "247444-2023",
+   "organisation": "Tampereen Sähkölaitos Oy",
+   "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=0199584-7",
+   "what": "Register entry KONK for a winner (business ID 0199584-7) of the contract awarded in TED 247444-2023 (2023-04-23, 1 winners): Tampereen Sähkölaitos Oy - NSL3-S102 - NSL3 Lisä-LTO lämpöpumppurakennus"
+  },
+  {
+   "date": "2025-05-14",
+   "happened": "no matching tender in the corpus by 2025-11-10",
+   "identifier": "314972-2021",
+   "organisation": "Pohjois-Pohjanmaan sairaanhoitopiirin kuntayhtymä",
+   "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=2725974-1",
+   "what": "Register entry KONK for a winner (business ID 2725974-1) of the contract awarded in TED 314972-2021 (2021-06-19, 3 winners): LVI-eristystyöt"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824930-2026",
+   "tender": "Pääkaupunkiseudun kansalaisopistojen toiminnanohjauksen kokonaisratkaisu",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824930-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825186-2026",
+   "tender": "Peltolammin alueurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825186-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825401-2026",
+   "tender": "Kirjastoaineistojen logistiikka- ja kuljetuspalvelut",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825401-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Lapin hyvinvointialue",
+    "date": "2024-07-11",
+    "days_after_signal": 1,
+    "in_viran_dataset": false,
+    "notice": "ted:416759-2024",
+    "tender": "Hammaslaboratoriopalveluiden hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/416759-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a winner of a Finnish buyer's contract gets a bankruptcy entry in the trade register, expect a competition or direct-award notice from the same buyer in the same CPV group (3 digits) within 180 days. Window closes 2025-01-06.",
+   "saw": {
+    "date": "2024-07-10",
+    "identifier": "509603-2023",
+    "organisation": "Lapin hyvinvointialue",
+    "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=3247460-6",
+    "what": "Register entry KONK for a winner (business ID 3247460-6) of the contract awarded in TED 509603-2023 (2023-08-20, 1 winners): Sote-alan henkilöstövuokraus 2021-2025 - DPS, sisäinen kilpailutus - Lapin hyvinvointialue"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Elinkeino-, liikenne- ja ympäristökeskus",
+    "date": "2025-08-18",
+    "days_after_signal": 10,
+    "in_viran_dataset": false,
+    "notice": "hilma:2025-159394",
+    "tender": "Reunapaalu-urakka POS ELY 2025",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procurement/110345/notice/159394/overview"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a winner of a Finnish buyer's contract gets a bankruptcy entry in the trade register, expect a competition or direct-award notice from the same buyer in the same CPV group (3 digits) within 180 days. Window closes 2026-02-04.",
+   "saw": {
+    "date": "2025-08-08",
+    "identifier": "77891-2024",
+    "organisation": "Elinkeino-, liikenne- ja ympäristökeskus",
+    "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=3193605-5",
+    "what": "Register entry KONK for a winner (business ID 3193605-5) of the contract awarded in TED 77891-2024 (2024-02-06, 1 winners): Mt 148 ja Brobölentien liittymän parantaminen, KU"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Keski-Suomen hyvinvointialue",
+    "date": "2026-03-19",
+    "days_after_signal": 127,
+    "in_viran_dataset": false,
+    "notice": "ted:191688-2026",
+    "tender": "Lääkärien ja erikoislääkärien rekrytointi- ja suorahakupalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/191688-2026"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a winner of a Finnish buyer's contract gets a bankruptcy entry in the trade register, expect a competition or direct-award notice from the same buyer in the same CPV group (3 digits) within 180 days. Window closes 2026-05-11.",
+   "saw": {
+    "date": "2025-11-12",
+    "identifier": "573484-2024",
+    "organisation": "Keski-Suomen hyvinvointialue",
+    "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=3258158-3",
+    "what": "Register entry KONK for a winner (business ID 3258158-3) of the contract awarded in TED 573484-2024 (2024-09-24, 1 winners): Jälki-ilmoitus: Sote-alan henkilöstövuokraus 2021-2025 – DPS, sisäinen kilpailutus, Lähihoitajia Äänekosken asumispalveluyksiköihin (Tukipuu, Hoivala, Wisiitti) / Kilpailutusn"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Kangasalan kaupunki",
+    "date": "2026-01-22",
+    "days_after_signal": 24,
+    "in_viran_dataset": false,
+    "notice": "hilma:2026-038806",
+    "tender": "Lamminrahkan pohjoisosan 3. vaiheen rakennusurakka",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/25867/enotice/38806/"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a winner of a Finnish buyer's contract gets a bankruptcy entry in the trade register, expect a competition or direct-award notice from the same buyer in the same CPV group (3 digits) within 180 days. Window closes 2026-06-27.",
+   "saw": {
+    "date": "2025-12-29",
+    "identifier": "601621-2023",
+    "organisation": "Kangasalan kaupunki",
+    "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=1040845-6",
+    "what": "Register entry KONK for a winner (business ID 1040845-6) of the contract awarded in TED 601621-2023 (2023-10-05, 1 winners): Lemetyn alueen rakennusurakka"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Sansia Oy",
+    "date": "2026-05-07",
+    "days_after_signal": 71,
+    "in_viran_dataset": false,
+    "notice": "ted:312061-2026",
+    "tender": "Työterveyslääkärityövoiman vuokraus Siun työterveys Oy:lle",
+    "url": "https://ted.europa.eu/en/notice/-/detail/312061-2026"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a winner of a Finnish buyer's contract gets a bankruptcy entry in the trade register, expect a competition or direct-award notice from the same buyer in the same CPV group (3 digits) within 180 days. Window closes 2026-08-24.",
+   "saw": {
+    "date": "2026-02-25",
+    "identifier": "588494-2022",
+    "organisation": "Sansia Oy",
+    "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=2890042-2",
+    "what": "Register entry KONK for a winner (business ID 2890042-2) of the contract awarded in TED 588494-2022 (2022-10-22, 3 winners): Rekrytointipalvelut"
+   }
+  }
+ ],
+ "family": "incumbent-distress",
+ "hit_rate": {
+  "came_true": 58,
+  "ci95": [
+   0.4389,
+   0.6231
+  ],
+  "of": 109,
+  "rate": 0.5321
+ },
+ "id": "incumbent-distress-bankruptcy-hilma",
+ "idea": "When the supplier holding a contract goes bankrupt, the buyer must replace it with an emergency award or a new tender.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 12,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 17,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 17,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 12,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 28.0,
+  "n": 58,
+  "p10": 1.7,
+  "p25": 10.0,
+  "p75": 76.2,
+  "p90": 127.0,
+  "share_30_days_or_more": 0.5,
+  "share_90_days_or_more": 0.207
+ },
+ "leakage": {
+  "hits_within_7_days": 11,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 109,
+   "rate": 0.4404,
+   "with_matching_tender": 48
+  },
+  "share_hits_within_7_days": 0.19,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 311,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 151,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 82,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 75,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 157,
+  "resolved": 157
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 20,
+   "hit_ci": [
+    0.4525,
+    0.7707
+   ],
+   "hit_rate": 0.625,
+   "lift_random_days": {
+    "hi": 1.79,
+    "lift": 1.18,
+    "lo": 0.78
+   },
+   "median_lead_days": 45.5,
+   "predictions": 32
+  },
+  "before": {
+   "came_true": 38,
+   "hit_ci": [
+    0.3848,
+    0.6028
+   ],
+   "hit_rate": 0.4935,
+   "lift_random_days": {
+    "hi": 1.34,
+    "lift": 0.98,
+    "lo": 0.71
+   },
+   "median_lead_days": 15.5,
+   "predictions": 77
+  },
+  "cut_date": "2025-08-07",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a winner of a Finnish buyer's contract gets a bankruptcy entry in the trade register, expect a competition or direct-award notice from the same buyer in the same CPV group (3 digits) within 180 days.",
+ "signal_file": "lab/signals/w4/incumbent-distress-bankruptcy-hilma.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-11-11",
+  "in_file": 327,
+  "last": "2026-11-25",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "SAME events and SAME rule as incumbent-distress-bankruptcy; only the tender list is wider (national Hilma calls added). All 327 (award notice, bankruptcy entry date) events 2021 to 2026. 119 are the old card's events (TED eForms awards late 2023 to 2026), kept as they were. 208 are new: every bankruptcy entry (KONK) registered after the award and within 4 years, for any winner named with a business ID in a Hilma award notice published 2021-01-01 to 2026-11-27 (30,066 notices, 17,692 distinct winner IDs; EU and national). One event per (buyer, bankrupt winner, CPV group, entry date); repeats of the same contract in later notices are dropped ({'new event': 208, 'repeat notice of same buyer, winner, CPV group, date': 72, 'already in old file': 172}). event.id = TED number of the award notice, or the Hilma notice id for national awards. event.source = number of winners of the award. Winners are given by business ID only. Limit of the source: the PRH bulk file of 2026-11-27 holds 466,904 companies and 11,766 of the 17,692 winner IDs; 5,926 winner IDs are not in it. The PRH per-ID API was asked for 5926 of those: 855 are returned (all struck off the register, 809 with an end date) but the API gives no bankruptcy entry for a struck-off company (0 entries found); 5071 are not companies in the register at all (sole traders, associations, public bodies, foreign firms); 0 errors. So a bankruptcy whose estate was closed and the company removed before 2026-11-27 cannot be seen in PRH open data, and events before 2023 are thin (see the year counts).",
+  "scoreable": 109,
+  "usable": 327
+ },
+ "source": {
+  "how_dated": "registrationDate of the entry in the PRH API (0 to 3 days after the court decision); for prepayment-register removal the endDate of the entry",
+  "name": "Finnish Trade Register / YTJ open data (PRH), bankruptcy entries, joined by business ID to winners of Finnish award notices: all of Hilma 2021 to 2026 (EU and national awards) plus the old file's TED eForms awards",
+  "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/all_companies"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition",
+   "direct_award_prenotice"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": 3,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Finland: the incumbent supplier goes bankrupt (tender side: TED plus every Hilma call from 2021)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 39,
+    "hit_ci": [
+     0.434,
+     0.6595
+    ],
+    "hit_rate": 0.5493,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 4.29,
+     "lift": 2.62,
+     "lo": 1.59
+    },
+    "lift_random_days": {
+     "hi": 1.41,
+     "lift": 1.04,
+     "lo": 0.77
+    },
+    "median_lead_days": 32.0,
+    "org_level": {
+     "matched_org_rate": 0.2056,
+     "n": 71,
+     "random_day_rate": 0.5269,
+     "signal_rate": 0.5493
+    },
+    "predictions": 71,
+    "share_of_tenders_caught": 0.0075,
+    "tenders_caught": 251,
+    "tenders_in_scope": 33401,
+    "value": [
+     "sole winner"
+    ],
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 58,
+    "hit_ci": [
+     0.4389,
+     0.6231
+    ],
+    "hit_rate": 0.5321,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 4.43,
+     "lift": 2.88,
+     "lo": 1.87
+    },
+    "lift_random_days": {
+     "hi": 1.34,
+     "lift": 1.04,
+     "lo": 0.81
+    },
+    "median_lead_days": 28.0,
+    "org_level": {
+     "matched_org_rate": 0.1817,
+     "n": 109,
+     "random_day_rate": 0.5121,
+     "signal_rate": 0.5321
+    },
+    "predictions": 109,
+    "share_of_tenders_caught": 0.0102,
+    "tenders_caught": 342,
+    "tenders_in_scope": 33401,
+    "value": [
+     "sole winner",
+     "2-3 winners"
+    ],
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 124,
+    "hit_ci": [
+     0.4274,
+     0.5494
+    ],
+    "hit_rate": 0.4882,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.84,
+     "lift": 2.19,
+     "lo": 1.69
+    },
+    "lift_random_days": {
+     "hi": 1.19,
+     "lift": 1.0,
+     "lo": 0.83
+    },
+    "median_lead_days": 33.5,
+    "org_level": {
+     "matched_org_rate": 0.222,
+     "n": 254,
+     "random_day_rate": 0.4899,
+     "signal_rate": 0.4882
+    },
+    "predictions": 254,
+    "share_of_tenders_caught": 0.0286,
+    "tenders_caught": 955,
+    "tenders_in_scope": 33401,
+    "value": [
+     "sole winner",
+     "2-3 winners",
+     "4+ winners"
+    ],
+    "window_days": [
+     0,
+     180
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 39,
+    "hit_ci": [
+     0.434,
+     0.6595
+    ],
+    "hit_rate": 0.5493,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 4.29,
+     "lift": 2.62,
+     "lo": 1.59
+    },
+    "lift_random_days": {
+     "hi": 1.41,
+     "lift": 1.04,
+     "lo": 0.77
+    },
+    "median_lead_days": 32.0,
+    "org_level": {
+     "matched_org_rate": 0.2056,
+     "n": 71,
+     "random_day_rate": 0.5269,
+     "signal_rate": 0.5493
+    },
+    "predictions": 71,
+    "share_of_tenders_caught": 0.0075,
+    "tenders_caught": 251,
+    "tenders_in_scope": 33401,
+    "value": [
+     "sole winner"
+    ],
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 58,
+    "hit_ci": [
+     0.4389,
+     0.6231
+    ],
+    "hit_rate": 0.5321,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 4.43,
+     "lift": 2.88,
+     "lo": 1.87
+    },
+    "lift_random_days": {
+     "hi": 1.34,
+     "lift": 1.04,
+     "lo": 0.81
+    },
+    "median_lead_days": 28.0,
+    "org_level": {
+     "matched_org_rate": 0.1817,
+     "n": 109,
+     "random_day_rate": 0.5121,
+     "signal_rate": 0.5321
+    },
+    "predictions": 109,
+    "share_of_tenders_caught": 0.0102,
+    "tenders_caught": 342,
+    "tenders_in_scope": 33401,
+    "value": [
+     "sole winner",
+     "2-3 winners"
+    ],
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 124,
+    "hit_ci": [
+     0.4274,
+     0.5494
+    ],
+    "hit_rate": 0.4882,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.84,
+     "lift": 2.19,
+     "lo": 1.69
+    },
+    "lift_random_days": {
+     "hi": 1.19,
+     "lift": 1.0,
+     "lo": 0.83
+    },
+    "median_lead_days": 33.5,
+    "org_level": {
+     "matched_org_rate": 0.222,
+     "n": 254,
+     "random_day_rate": 0.4899,
+     "signal_rate": 0.4882
+    },
+    "predictions": 254,
+    "share_of_tenders_caught": 0.0286,
+    "tenders_caught": 955,
+    "tenders_in_scope": 33401,
+    "value": [
+     "sole winner",
+     "2-3 winners",
+     "4+ winners"
+    ],
+    "window_days": [
+     0,
+     180
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "keep only the strictest source",
+   "fewer_misses": "add the looser sources",
+   "knob": "source",
+   "label": "how exposed the buyer is (number of winners on the contract)"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 1.04, interval 0.81 to 1.34, a lift of 1.5 is ruled out"
+ ],
+ "window_days": [
+  0,
+  180
+ ]
+}

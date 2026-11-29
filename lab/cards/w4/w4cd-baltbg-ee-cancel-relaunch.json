@@ -1,0 +1,808 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.3576,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 2287.45,
+   "lift": 508.53,
+   "lo": 113.05
+  },
+  "lift_vs_random_days": {
+   "hi": 6.63,
+   "lift": 5.64,
+   "lo": 4.79
+  },
+  "matched_orgs_same_days": 0.0005,
+  "matched_orgs_used": 119,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.0633,
+  "same_orgs_window_before": 0.2786,
+  "signals_compared": 2416
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "2416 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "36%, 95% interval 34% to 38% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 5.64 (95% interval 4.79 to 6.63) over a baseline of 6.3%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 508.53 (95% interval 113.05 to 2287.45) over a baseline of 0.1%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 13.0 days (need 30)",
+   "ok": false
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-05-05: before 36% (601 of 1691), after 36% (263 of 725)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 46673,
+  "extra": {
+   "added": 30131,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4cd-baltbg-ee-calls.jsonl",
+   "from": "2023-05-14",
+   "tenders": 30131,
+   "to": "2026-11-27"
+  },
+  "from": "2023-05-14",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 1184,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 330
+  },
+  "missed": 31057,
+  "period": [
+   "2024-01-02",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "EST"
+   ]
+  },
+  "share_caught": 0.0367,
+  "tenders_in_scope": 32241
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-01-02",
+   "happened": "no matching tender in the corpus by 2024-06-30",
+   "identifier": null,
+   "organisation": "Enefit Green AS",
+   "url": "https://riigihanked.riik.ee/rhr-web/#/procurement-ref/271115",
+   "what": "Result notice: no winner in any lot (chan-need): Seinapalu päikesepargi ehitusplatsi ettevalmistustööd ja teenindusteede ehitus"
+  },
+  {
+   "date": "2024-07-24",
+   "happened": "no matching tender in the corpus by 2025-01-20",
+   "identifier": null,
+   "organisation": "Kohila Vallavalitsus",
+   "url": "https://riigihanked.riik.ee/rhr-web/#/procurement-ref/280568",
+   "what": "Result notice: no winner in any lot (ins-fund): Sotsiaaltranspordi teenus Kohila vallas 2024-2026"
+  },
+  {
+   "date": "2025-04-14",
+   "happened": "no matching tender in the corpus by 2025-10-11",
+   "identifier": null,
+   "organisation": "ARU Põllumajanduse Osaühing",
+   "url": "https://riigihanked.riik.ee/rhr-web/#/procurement-ref/283046",
+   "what": "Result notice: no winner in any lot (chan-need): Saaremetsa bioressursside väärindamise keskuse jäätmekäitluse seadmete soetamine"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824658-2026",
+   "tender": "Elektrivarustuse ostmine",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824658-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824785-2026",
+   "tender": "Reaktiivid kaudsel immuunfluorestsentsmeetodil tehtavatele analüüsidele",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824785-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825044-2026",
+   "tender": "Tartu linna jäätmejaamade haldus 2027",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825044-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Tallinna Keskkonna- ja Kommunaalamet",
+    "date": "2024-05-02",
+    "days_after_signal": 38,
+    "in_viran_dataset": false,
+    "notice": "eerhr:061409fb-6e0a-476e-824d-b357bef02865",
+    "tender": "Pirita Kose lasteaia (Kose tee 58) välisvalgustuse rekonstrueerimine",
+    "url": "https://riigihanked.riik.ee/rhr-web/#/procurement-ref/278578"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an Estonian procedure ends with no winner in any lot, expect a new call from the same buyer with the same title words within 365 days. Window closes 2024-09-21.",
+   "saw": {
+    "date": "2024-03-25",
+    "identifier": null,
+    "organisation": "Tallinna Keskkonna- ja Kommunaalamet",
+    "url": "https://riigihanked.riik.ee/rhr-web/#/procurement-ref/274162",
+    "what": "Result notice: no winner in any lot (all-rej): Pirita Kose lasteaia (Kose tee 58) välisvalgustuse rekonstrueerimine"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Sihtasutus Viljandi Haigla",
+    "date": "2024-08-19",
+    "days_after_signal": 95,
+    "in_viran_dataset": false,
+    "notice": "eerhr:52ab85e6-15b4-4d18-8881-aa58a4488c15",
+    "tender": "Siemens kompuutertomograafi ja röntgenseadme kolimine",
+    "url": "https://riigihanked.riik.ee/rhr-web/#/procurement-ref/283349"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an Estonian procedure ends with no winner in any lot, expect a new call from the same buyer with the same title words within 365 days. Window closes 2024-11-12.",
+   "saw": {
+    "date": "2024-05-16",
+    "identifier": null,
+    "organisation": "Sihtasutus Viljandi Haigla",
+    "url": "https://riigihanked.riik.ee/rhr-web/#/procurement-ref/278119",
+    "what": "Result notice: no winner in any lot (no-rece): Siemens kompuutertomograafi ja röntgenseadme kolimine"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Tallinna Vangla",
+    "date": "2025-01-21",
+    "days_after_signal": 4,
+    "in_viran_dataset": false,
+    "notice": "eerhr:ec20c923-36e3-4493-bebb-3e9d2d1067e4",
+    "tender": "Venitatud võrgudetailide ostmine Tallinna Vanglale",
+    "url": "https://riigihanked.riik.ee/rhr-web/#/procurement-ref/289529"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an Estonian procedure ends with no winner in any lot, expect a new call from the same buyer with the same title words within 365 days. Window closes 2025-07-16.",
+   "saw": {
+    "date": "2025-01-17",
+    "identifier": null,
+    "organisation": "Tallinna Vangla",
+    "url": "https://riigihanked.riik.ee/rhr-web/#/procurement-ref/287847",
+    "what": "Result notice: no winner in any lot (chan-need): Venitatud võrgudetailide ostmine Tallinna Vanglale"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Lääne-Harju Vallavalitsus",
+    "date": "2025-07-24",
+    "days_after_signal": 13,
+    "in_viran_dataset": false,
+    "notice": "eerhr:7c22c8a0-dad6-4df7-8786-b37b6438cfec",
+    "tender": "Lustipesa Lasteaia Kurepesa maja ruumide osaline renoveerimine",
+    "url": "https://riigihanked.riik.ee/rhr-web/#/procurement-ref/298402-0000"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an Estonian procedure ends with no winner in any lot, expect a new call from the same buyer with the same title words within 365 days. Window closes 2026-01-07.",
+   "saw": {
+    "date": "2025-07-11",
+    "identifier": null,
+    "organisation": "Lääne-Harju Vallavalitsus",
+    "url": "https://riigihanked.riik.ee/rhr-web/#/procurement-ref/297024-0000",
+    "what": "Result notice: no winner in any lot (all-rej): Lustipesa Lasteaia Kurepesa maja ruumide osaline renoveerimine"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Aktsiaselts Ida-Tallinna Keskhaigla",
+    "date": "2025-08-12",
+    "days_after_signal": 1,
+    "in_viran_dataset": false,
+    "notice": "eerhr:3c479f81-64f1-4dbc-8273-8542f24d539c",
+    "tender": "Trabektediin",
+    "url": "https://riigihanked.riik.ee/rhr-web/#/procurement-ref/298986-0000"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an Estonian procedure ends with no winner in any lot, expect a new call from the same buyer with the same title words within 365 days. Window closes 2026-02-07.",
+   "saw": {
+    "date": "2025-08-11",
+    "identifier": null,
+    "organisation": "Aktsiaselts Ida-Tallinna Keskhaigla",
+    "url": "https://riigihanked.riik.ee/rhr-web/#/procurement-ref/298898-0000",
+    "what": "Result notice: no winner in any lot (no-rece): Trabektediin"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 864,
+  "ci95": [
+   0.3387,
+   0.3769
+  ],
+  "of": 2416,
+  "rate": 0.3576
+ },
+ "id": "w4cd-baltbg-ee-cancel-relaunch",
+ "idea": "The buyer still needs the thing: after a result notice with no winner, the same buyer publishes a near-identical call, usually within weeks.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 321,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 284,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 167,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 92,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 13.0,
+  "n": 864,
+  "p10": 1.0,
+  "p25": 4.0,
+  "p75": 38.0,
+  "p90": 95.0,
+  "share_30_days_or_more": 0.31,
+  "share_90_days_or_more": 0.106
+ },
+ "leakage": {
+  "hits_within_7_days": 291,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 2416,
+   "rate": 0.2786,
+   "with_matching_tender": 673
+  },
+  "share_hits_within_7_days": 0.337,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 2422,
+  "signals_with_any_linked_tender": 965,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 332,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 218,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "Tartu Linnamuuseum",
+   "Intar MW OÜ",
+   "Viljandi vald, Ramsi alevik, Keskuse tee 6 korteriühistu",
+   "Viljandi vald, Jämejala küla, Pargi tee 26 korteriühistu",
+   "Tartu linn, Piiri tn 16 korteriühistu",
+   "PAALAKALDA OÜ"
+  ],
+  "not_found_in_corpus": 6,
+  "organisations": 556,
+  "resolved": 550
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 263,
+   "hit_ci": [
+    0.3286,
+    0.3984
+   ],
+   "hit_rate": 0.3628,
+   "lift_random_days": {
+    "hi": 8.67,
+    "lift": 6.35,
+    "lo": 4.65
+   },
+   "median_lead_days": 11.0,
+   "predictions": 725
+  },
+  "before": {
+   "came_true": 601,
+   "hit_ci": [
+    0.3329,
+    0.3785
+   ],
+   "hit_rate": 0.3554,
+   "lift_random_days": {
+    "hi": 6.47,
+    "lift": 5.35,
+    "lo": 4.43
+   },
+   "median_lead_days": 15.0,
+   "predictions": 1691
+  },
+  "cut_date": "2025-05-05",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If an Estonian procedure ends with no winner in any lot, expect a new call from the same buyer with the same title words within 365 days.",
+ "signal_file": "lab/signals/w4cd-baltbg-ee-cancel-relaunch.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2024-01-02",
+  "in_file": 2422,
+  "last": "2025-10-31",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every procedure whose first no-winner result notice is dated 2024-01-01 to 2025-10-31 and that never got a winner in any lot (2422 procedures)",
+  "scoreable": 2416,
+  "usable": 2422
+ },
+ "source": {
+  "how_dated": "issue date of the result notice (the register publishes it zero to a few days later)",
+  "name": "Estonian public procurement register (riigihanked.riik.ee) open data: monthly eForms XML of result notices; national below-threshold procedures included",
+  "url": "https://riigihanked.riik.ee/rhr/api/public/v1/opendata/notice_award/2025/month/1/xml"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Estonia: a procedure ends with no winner in any lot",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 456,
+    "hit_ci": [
+     0.1736,
+     0.2048
+    ],
+    "hit_rate": 0.1887,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 14611.13,
+     "lift": 913.0,
+     "lo": 57.05
+    },
+    "lift_random_days": {
+     "hi": 21.85,
+     "lift": 15.18,
+     "lo": 10.54
+    },
+    "median_lead_days": 4.5,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 2416,
+     "random_day_rate": 0.0122,
+     "signal_rate": 0.1887
+    },
+    "predictions": 2416,
+    "share_of_tenders_caught": 0.0158,
+    "tenders_caught": 508,
+    "tenders_in_scope": 32241,
+    "value": 15,
+    "window_days": [
+     0,
+     15
+    ]
+   },
+   {
+    "came_true": 605,
+    "hit_ci": [
+     0.2335,
+     0.2681
+    ],
+    "hit_rate": 0.2504,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 19372.92,
+     "lift": 1211.0,
+     "lo": 75.7
+    },
+    "lift_random_days": {
+     "hi": 16.39,
+     "lift": 12.32,
+     "lo": 9.26
+    },
+    "median_lead_days": 7.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 2416,
+     "random_day_rate": 0.0201,
+     "signal_rate": 0.2504
+    },
+    "predictions": 2416,
+    "share_of_tenders_caught": 0.0223,
+    "tenders_caught": 719,
+    "tenders_in_scope": 32241,
+    "value": 30,
+    "window_days": [
+     0,
+     30
+    ]
+   },
+   {
+    "came_true": 800,
+    "hit_ci": [
+     0.3126,
+     0.3501
+    ],
+    "hit_rate": 0.3311,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 7023.45,
+     "lift": 889.44,
+     "lo": 112.64
+    },
+    "lift_random_days": {
+     "hi": 8.76,
+     "lift": 7.24,
+     "lo": 5.98
+    },
+    "median_lead_days": 12.0,
+    "org_level": {
+     "matched_org_rate": 0.0002,
+     "n": 2416,
+     "random_day_rate": 0.0456,
+     "signal_rate": 0.3311
+    },
+    "predictions": 2416,
+    "share_of_tenders_caught": 0.0328,
+    "tenders_caught": 1059,
+    "tenders_in_scope": 32241,
+    "value": 105,
+    "window_days": [
+     0,
+     105
+    ]
+   },
+   {
+    "came_true": 864,
+    "hit_ci": [
+     0.3387,
+     0.3769
+    ],
+    "hit_rate": 0.3576,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2287.45,
+     "lift": 508.53,
+     "lo": 113.05
+    },
+    "lift_random_days": {
+     "hi": 6.63,
+     "lift": 5.64,
+     "lo": 4.79
+    },
+    "median_lead_days": 13.0,
+    "org_level": {
+     "matched_org_rate": 0.0005,
+     "n": 2416,
+     "random_day_rate": 0.0633,
+     "signal_rate": 0.3576
+    },
+    "predictions": 2416,
+    "share_of_tenders_caught": 0.0367,
+    "tenders_caught": 1184,
+    "tenders_in_scope": 32241,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 903,
+    "hit_ci": [
+     0.3547,
+     0.3932
+    ],
+    "hit_rate": 0.3738,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1664.47,
+     "lift": 430.24,
+     "lo": 111.21
+    },
+    "lift_random_days": {
+     "hi": 5.23,
+     "lift": 4.54,
+     "lo": 3.93
+    },
+    "median_lead_days": 15.0,
+    "org_level": {
+     "matched_org_rate": 0.0007,
+     "n": 2416,
+     "random_day_rate": 0.0822,
+     "signal_rate": 0.3738
+    },
+    "predictions": 2416,
+    "share_of_tenders_caught": 0.0403,
+    "tenders_caught": 1300,
+    "tenders_in_scope": 32241,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 945,
+    "hit_ci": [
+     0.3719,
+     0.4108
+    ],
+    "hit_rate": 0.3911,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1497.47,
+     "lift": 411.09,
+     "lo": 112.85
+    },
+    "lift_random_days": {
+     "hi": 3.92,
+     "lift": 3.47,
+     "lo": 3.07
+    },
+    "median_lead_days": 16.0,
+    "org_level": {
+     "matched_org_rate": 0.0007,
+     "n": 2382,
+     "random_day_rate": 0.1125,
+     "signal_rate": 0.3908
+    },
+    "predictions": 2416,
+    "share_of_tenders_caught": 0.0432,
+    "tenders_caught": 1394,
+    "tenders_in_scope": 32241,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 715,
+    "hit_ci": [
+     0.3728,
+     0.4177
+    ],
+    "hit_rate": 0.395,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1133.31,
+     "lift": 311.09,
+     "lo": 85.39
+    },
+    "lift_random_days": {
+     "hi": 2.05,
+     "lift": 1.7,
+     "lo": 1.42
+    },
+    "median_lead_days": 18.0,
+    "org_level": {
+     "matched_org_rate": 0.001,
+     "n": 527,
+     "random_day_rate": 0.2357,
+     "signal_rate": 0.4023
+    },
+    "predictions": 1810,
+    "share_of_tenders_caught": 0.0457,
+    "tenders_caught": 1474,
+    "tenders_in_scope": 32241,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 605,
+    "hit_ci": [
+     0.2335,
+     0.2681
+    ],
+    "hit_rate": 0.2504,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 19372.92,
+     "lift": 1211.0,
+     "lo": 75.7
+    },
+    "lift_random_days": {
+     "hi": 16.39,
+     "lift": 12.32,
+     "lo": 9.26
+    },
+    "median_lead_days": 7.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 2416,
+     "random_day_rate": 0.0201,
+     "signal_rate": 0.2504
+    },
+    "predictions": 2416,
+    "share_of_tenders_caught": 0.0223,
+    "tenders_caught": 719,
+    "tenders_in_scope": 32241,
+    "value": 30,
+    "window_days": [
+     0,
+     30
+    ]
+   },
+   {
+    "came_true": 864,
+    "hit_ci": [
+     0.3387,
+     0.3769
+    ],
+    "hit_rate": 0.3576,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2287.45,
+     "lift": 508.53,
+     "lo": 113.05
+    },
+    "lift_random_days": {
+     "hi": 6.63,
+     "lift": 5.64,
+     "lo": 4.79
+    },
+    "median_lead_days": 13.0,
+    "org_level": {
+     "matched_org_rate": 0.0005,
+     "n": 2416,
+     "random_day_rate": 0.0633,
+     "signal_rate": 0.3576
+    },
+    "predictions": 2416,
+    "share_of_tenders_caught": 0.0367,
+    "tenders_caught": 1184,
+    "tenders_in_scope": 32241,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 945,
+    "hit_ci": [
+     0.3719,
+     0.4108
+    ],
+    "hit_rate": 0.3911,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1497.47,
+     "lift": 411.09,
+     "lo": 112.85
+    },
+    "lift_random_days": {
+     "hi": 3.92,
+     "lift": 3.47,
+     "lo": 3.07
+    },
+    "median_lead_days": 16.0,
+    "org_level": {
+     "matched_org_rate": 0.0007,
+     "n": 2382,
+     "random_day_rate": 0.1125,
+     "signal_rate": 0.3908
+    },
+    "predictions": 2416,
+    "share_of_tenders_caught": 0.0432,
+    "tenders_caught": 1394,
+    "tenders_in_scope": 32241,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the new call"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: lead time (median 13.0 days (need 30))"
+ ],
+ "window_days": [
+  0,
+  180
+ ]
+}

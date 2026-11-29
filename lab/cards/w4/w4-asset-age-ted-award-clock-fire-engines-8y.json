@@ -1,0 +1,884 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 0.3974,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 0.97,
+   "lift": 0.91,
+   "lo": 0.86
+  },
+  "lift_vs_random_days": {
+   "hi": 1.06,
+   "lift": 0.99,
+   "lo": 0.92
+  },
+  "matched_orgs_same_days": 0.4386,
+  "matched_orgs_used": 582,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.4035,
+  "same_orgs_window_before": 0.4121,
+  "signals_compared": 2330
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "2657 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "40%, 95% interval 38% to 42% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 0.99 (95% interval 0.92 to 1.06) over a baseline of 40%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 0.91 (95% interval 0.86 to 0.97) over a baseline of 44%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 234.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-12-30: before 39% (731 of 1856), after 41% (328 of 801)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 16843,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 3054,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 9
+  },
+  "missed": 2851,
+  "period": [
+   "2021-01-02",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "AUT",
+    "BEL",
+    "BGR",
+    "CHE",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DNK",
+    "EST",
+    "ESP",
+    "FIN",
+    "FRA",
+    "GBR",
+    "GRC",
+    "HRV",
+    "HUN",
+    "IRL",
+    "ISL",
+    "ITA",
+    "LIE",
+    "LTU",
+    "LVA",
+    "MLT",
+    "NLD",
+    "NOR",
+    "POL",
+    "PRT",
+    "ROU",
+    "SWE",
+    "SVN",
+    "SVK"
+   ]
+  },
+  "share_caught": 0.5172,
+  "tenders_in_scope": 5905
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-01-05",
+   "happened": "no matching tender in the corpus by 2023-01-05",
+   "identifier": null,
+   "organisation": "Gemeinde Zachenberg",
+   "url": "https://ted.europa.eu/en/notice/-/detail/3785-2014",
+   "what": "Fahrgestell für Löschgruppenfahrzeug LF 10 (award notice of 2014-01-05, CPV 34144213)"
+  },
+  {
+   "date": "2022-07-08",
+   "happened": "no matching tender in the corpus by 2024-07-07",
+   "identifier": null,
+   "organisation": "Câmara Municipal de Lisboa",
+   "url": "https://ted.europa.eu/en/notice/-/detail/240711-2015",
+   "what": "fire engines (award notice of 2015-07-08, CPV 34144210)"
+  },
+  {
+   "date": "2023-11-17",
+   "happened": "no matching tender in the corpus by 2025-11-16",
+   "identifier": null,
+   "organisation": "Obec Dobřív",
+   "url": "https://ted.europa.eu/en/notice/-/detail/408144-2016",
+   "what": "Část 1: Velkokapacitní požární cisterna na dopravu vody (award notice of 2016-11-16, CPV 34144212)"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825603-2026",
+   "tender": "Cisternová automobilová striekačka na hasenie lesných požiarov na podvozku 4x4",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825603-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826426-2026",
+   "tender": "Ersatzbeschaffung eines Tanklöschfahrzeugs TLF3000 nach DIN 14530-22 mit Gruppenkabine",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826426-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826993-2026",
+   "tender": "Beschaffung von zwei Löschfahrzeugen (LF 20 und HLF 20) für die Feuerwehr",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826993-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Gemeinde Sonsbeck — Der Bürgermeister",
+    "date": "2021-04-30",
+    "days_after_signal": 26,
+    "in_viran_dataset": false,
+    "notice": "ted:214443-2021",
+    "tender": "Bau und Lieferung eines Hilfeleistungs-Löschgruppenfahrzeuges HLF20 gemäß DIN 14530-27 inklusive feuerwehrtechnischer Beladung",
+    "url": "https://ted.europa.eu/en/notice/-/detail/214443-2021"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's TED award notice shows it bought fire engines, expect its call for the same class (same first five CPV digits) within one year either side of the 8th anniversary of that award. Window closes 2023-04-04.",
+   "saw": {
+    "date": "2021-04-04",
+    "identifier": null,
+    "organisation": "Gemeinde Sonsbeck",
+    "url": "https://ted.europa.eu/en/notice/-/detail/120492-2014",
+    "what": "Bau und Lieferung von Fahrgestell und Aufbau für ein HLF 20 gemäß DIN 14530-27 (award notice of 2014-04-04, CPV 34144213)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "MINISTRSTVO ZA OBRAMBO",
+    "date": "2021-12-07",
+    "days_after_signal": 234,
+    "in_viran_dataset": false,
+    "notice": "ted:623608-2021",
+    "tender": "NAKUP LETALIŠKIH GASILSKIH VOZIL ZA LETALIŠČE CERKLJE OB KRKI",
+    "url": "https://ted.europa.eu/en/notice/-/detail/623608-2021"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's TED award notice shows it bought fire engines, expect its call for the same class (same first five CPV digits) within one year either side of the 8th anniversary of that award. Window closes 2023-04-17.",
+   "saw": {
+    "date": "2021-04-17",
+    "identifier": null,
+    "organisation": "Ministrstvo za obrambo Ljubljana",
+    "url": "https://ted.europa.eu/en/notice/-/detail/135747-2014",
+    "what": "fire engines (award notice of 2014-04-17, CPV 34144210)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Gemeinde Tiefenbach",
+    "date": "2024-07-31",
+    "days_after_signal": 443,
+    "in_viran_dataset": false,
+    "notice": "ted:459232-2024",
+    "tender": "Lieferung eines Löschgruppenfahrzeuges LF 10 mit Beladung für die Gemeinde Tiefenbach, Lkr. Landshut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/459232-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's TED award notice shows it bought fire engines, expect its call for the same class (same first five CPV digits) within one year either side of the 8th anniversary of that award. Window closes 2025-05-14.",
+   "saw": {
+    "date": "2023-05-15",
+    "identifier": null,
+    "organisation": "Gemeinde Tiefenbach",
+    "url": "https://ted.europa.eu/en/notice/-/detail/170749-2016",
+    "what": "Beschaffung eines Löschgruppenfahrzeuges LF20 (award notice of 2016-05-14, CPV 34144213)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Gemeinde Altenstadt",
+    "date": "2024-09-30",
+    "days_after_signal": 91,
+    "in_viran_dataset": false,
+    "notice": "ted:587624-2024",
+    "tender": "Beschaffung eines Löschgruppenfahrzeugs LF 20 für die Freiwillige Feuerwehr Altenstadt",
+    "url": "https://ted.europa.eu/en/notice/-/detail/587624-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's TED award notice shows it bought fire engines, expect its call for the same class (same first five CPV digits) within one year either side of the 8th anniversary of that award. Window closes 2026-07-01.",
+   "saw": {
+    "date": "2024-07-01",
+    "identifier": null,
+    "organisation": "Gemeindevorstand der Gemeinde Altenstadt",
+    "url": "https://ted.europa.eu/en/notice/-/detail/41547-2017",
+    "what": "Feuerwehrtechnische Beladung Feuerwehrfahrzeug Rüstwagen (RW) (award notice of 2017-07-01, CPV 34144210)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Městská část Praha-Zbraslav",
+    "date": "2026-03-04",
+    "days_after_signal": 611,
+    "in_viran_dataset": false,
+    "notice": "ted:150043-2026",
+    "tender": "Dodávka cisternové automobilové stříkačky",
+    "url": "https://ted.europa.eu/en/notice/-/detail/150043-2026"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's TED award notice shows it bought fire engines, expect its call for the same class (same first five CPV digits) within one year either side of the 8th anniversary of that award. Window closes 2026-07-01.",
+   "saw": {
+    "date": "2024-07-01",
+    "identifier": null,
+    "organisation": "Městská část Praha-Zbraslav",
+    "url": "https://ted.europa.eu/en/notice/-/detail/435945-2017",
+    "what": "MČ Praha-Zbraslav – Dodávka cisternového hasičského vozu pro JSDH. (award notice of 2017-07-01, CPV 34144212)"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 1059,
+  "ci95": [
+   0.3801,
+   0.4173
+  ],
+  "of": 2657,
+  "rate": 0.3986
+ },
+ "id": "w4-asset-age-ted-award-clock-fire-engines-8y",
+ "idea": "The buyer's own award notice is the birth certificate of the asset: 8 years later it is due for replacement.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 37,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 84,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 142,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 172,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 271,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 353,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 234.0,
+  "n": 1059,
+  "p10": 26.8,
+  "p25": 91.5,
+  "p75": 444.0,
+  "p90": 611.4,
+  "share_30_days_or_more": 0.889,
+  "share_90_days_or_more": 0.754
+ },
+ "leakage": {
+  "hits_within_7_days": 30,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 1502,
+   "rate": 0.4121,
+   "with_matching_tender": 619
+  },
+  "share_hits_within_7_days": 0.028,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 3162,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 1352,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 1626,
+  "by_key_words": 82,
+  "by_name_inside_name": 537,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "Stadt Heilbronn - Feuerwehr -"
+    ],
+    "org": "Feuerwehr Heilbronn"
+   },
+   {
+    "matched": [
+     "Stowarzyszenie Samorządów Euroregionu \"BUG\""
+    ],
+    "org": "Stowarzyszenie Samorządów Euroregionu Puszcza Białowieska"
+   },
+   {
+    "matched": [
+     "Comité Ejecutivo del Consorcio Provincial Contra Incendios y Salvamentos de Huelva",
+     "Consejo de Administración del Consorcio para el Servicio Contra Incendios y de Salvamento de la provincia de Ciudad Real",
+     "Consejo General del Consorcio Provincial Contra Incendios y Salvamentos de Huelva"
+    ],
+    "org": "Consorcio Contra Incendios y Salvamento de las Comarcas de O Carballiño y Ribeiro"
+   },
+   {
+    "matched": [
+     "Kärntner Landesfeuerwehrverband",
+     "Kärntner Landesfeuerwehrverband und die Gemeinden des Bundeslandes Kärnten",
+     "LANDESFEUERWEHRVERBAND SALZBURG"
+    ],
+    "org": "NÖ Landesfeuerwehrverband"
+   },
+   {
+    "matched": [
+     "Stadtverwaltung Pausa-Mühltroff"
+    ],
+    "org": "Stadt Pausa-Mühltroff"
+   },
+   {
+    "matched": [
+     "Stadt Oettingen i. Bayern"
+    ],
+    "org": "Stadt Oettingen in Bayern"
+   },
+   {
+    "matched": [
+     "Stadtverwaltung Sulz am Neckar - Finanzverwaltung"
+    ],
+    "org": "Stadt Sulz am Neckar"
+   },
+   {
+    "matched": [
+     "SDIS 11 - SERVICE DEPARTEMENTAL D'INCENDIE ET DE SECOURS DE L'AUDE",
+     "service départemental d''incendie et de secours de l''aude (SDIS 11)"
+    ],
+    "org": "Service incendie de l'Aude"
+   }
+  ],
+  "not_found_examples": [
+   "Vergabestelle des Kreises Düren",
+   "DGA Essais de missiles",
+   "KommunalAgenturNRW GmbH",
+   "Gemeinde Stadl an der Mur",
+   "Gemeindeverwaltung Berg",
+   "Stadtverwaltung Werdau",
+   "Stadtverwaltung Plauen",
+   "Stadtverwaltung Neu-Ulm; FB1/Feuerwehr",
+   "Stadtverwaltung Wernau (Neckar)",
+   "Freiwillige Feuerwehr Arbesbach",
+   "Mažeikių objektinė priešgaisrinė gelbėjimo valdyba",
+   "Brannvesenet Sør-Rogaland IKS",
+   "Υπουργείο Δημόσιας Τάξης και Προστασίας του Πολίτη; Γενική Γραμματεία Πολιτικής Προστασίας; Αρχηγείο Πυροσβεστικού Σώματος; Β΄Κλάδος Διοικητικής Υποστήριξης; Διεύθυνση Οικονομικών / Τμήμα 4o Προμηθειών",
+   "Henning Nöh; LRA Bodenseekreis; Rechts- und Ordnungsamt; Brand- und KatS",
+   "Stadt Uhingen"
+  ],
+  "not_found_in_corpus": 467,
+  "organisations": 2712,
+  "resolved": 2245
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 328,
+   "hit_ci": [
+    0.3759,
+    0.4439
+   ],
+   "hit_rate": 0.4095,
+   "lift_random_days": {
+    "hi": 1.11,
+    "lift": 0.99,
+    "lo": 0.88
+   },
+   "median_lead_days": 207.5,
+   "predictions": 801
+  },
+  "before": {
+   "came_true": 731,
+   "hit_ci": [
+    0.3719,
+    0.4163
+   ],
+   "hit_rate": 0.3939,
+   "lift_random_days": {
+    "hi": 1.07,
+    "lift": 0.98,
+    "lo": 0.9
+   },
+   "median_lead_days": 258.0,
+   "predictions": 1856
+  },
+  "cut_date": "2023-12-30",
+  "holds": false,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a buyer's TED award notice shows it bought fire engines, expect its call for the same class (same first five CPV digits) within one year either side of the 8th anniversary of that award.",
+ "signal_file": "lab/signals/w4-asset-age-ted-award-clock-fire-engines-8y.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": 0,
+  "first": "2021-01-02",
+  "in_file": 3162,
+  "last": "2024-07-01",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every TED award notice with a winner, supplies or works, main CPV in 341442, whose 8-year anniversary falls between 2022-01-01 and 2025-11-27; one event per buyer, class and award year",
+  "scoreable": 2657,
+  "usable": 3162
+ },
+ "source": {
+  "date_late_by_days": 0,
+  "how_dated": "event date = the day the alert is issued, one year before the anniversary of the award; the award notice itself (date in the event text) was public years earlier, so this date is a safe upper bound",
+  "name": "TED contract award notices 2006-2023 (Commission TED CSV open data) ",
+  "url": "https://data.europa.eu/data/datasets/ted-csv"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "341442"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": 5,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Asset age from the buyer's own past award: fire engines, 8 years on",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 803,
+    "hit_ci": [
+     0.2851,
+     0.32
+    ],
+    "hit_rate": 0.3022,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.03,
+     "lift": 0.95,
+     "lo": 0.88
+    },
+    "lift_random_days": {
+     "hi": 1.06,
+     "lift": 0.98,
+     "lo": 0.9
+    },
+    "median_lead_days": 161.0,
+    "org_level": {
+     "matched_org_rate": 0.3182,
+     "n": 2657,
+     "random_day_rate": 0.308,
+     "signal_rate": 0.3022
+    },
+    "predictions": 2657,
+    "share_of_tenders_caught": 0.3639,
+    "tenders_caught": 2149,
+    "tenders_in_scope": 5905,
+    "value": 90,
+    "window_days": [
+     -365,
+     90
+    ]
+   },
+   {
+    "came_true": 902,
+    "hit_ci": [
+     0.3217,
+     0.3577
+    ],
+    "hit_rate": 0.3395,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.04,
+     "lift": 0.97,
+     "lo": 0.9
+    },
+    "lift_random_days": {
+     "hi": 1.09,
+     "lift": 1.01,
+     "lo": 0.94
+    },
+    "median_lead_days": 196.0,
+    "org_level": {
+     "matched_org_rate": 0.3526,
+     "n": 2656,
+     "random_day_rate": 0.3357,
+     "signal_rate": 0.3392
+    },
+    "predictions": 2657,
+    "share_of_tenders_caught": 0.4218,
+    "tenders_caught": 2491,
+    "tenders_in_scope": 5905,
+    "value": 180,
+    "window_days": [
+     -365,
+     180
+    ]
+   },
+   {
+    "came_true": 969,
+    "hit_ci": [
+     0.3466,
+     0.3832
+    ],
+    "hit_rate": 0.3647,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.01,
+     "lift": 0.94,
+     "lo": 0.88
+    },
+    "lift_random_days": {
+     "hi": 1.06,
+     "lift": 0.99,
+     "lo": 0.92
+    },
+    "median_lead_days": 212.0,
+    "org_level": {
+     "matched_org_rate": 0.3891,
+     "n": 2625,
+     "random_day_rate": 0.3678,
+     "signal_rate": 0.3646
+    },
+    "predictions": 2657,
+    "share_of_tenders_caught": 0.4642,
+    "tenders_caught": 2741,
+    "tenders_in_scope": 5905,
+    "value": 272,
+    "window_days": [
+     -365,
+     272
+    ]
+   },
+   {
+    "came_true": 1059,
+    "hit_ci": [
+     0.3801,
+     0.4173
+    ],
+    "hit_rate": 0.3986,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 0.97,
+     "lift": 0.91,
+     "lo": 0.86
+    },
+    "lift_random_days": {
+     "hi": 1.06,
+     "lift": 0.99,
+     "lo": 0.92
+    },
+    "median_lead_days": 234.0,
+    "org_level": {
+     "matched_org_rate": 0.4386,
+     "n": 2330,
+     "random_day_rate": 0.4035,
+     "signal_rate": 0.3974
+    },
+    "predictions": 2657,
+    "share_of_tenders_caught": 0.5172,
+    "tenders_caught": 3054,
+    "tenders_in_scope": 5905,
+    "value": 365,
+    "window_days": [
+     -365,
+     365
+    ]
+   },
+   {
+    "came_true": 813,
+    "hit_ci": [
+     0.4156,
+     0.4607
+    ],
+    "hit_rate": 0.438,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 0.92,
+     "lift": 0.86,
+     "lo": 0.81
+    },
+    "lift_random_days": {
+     "hi": 1.13,
+     "lift": 1.0,
+     "lo": 0.89
+    },
+    "median_lead_days": 286.0,
+    "org_level": {
+     "matched_org_rate": 0.5095,
+     "n": 630,
+     "random_day_rate": 0.4517,
+     "signal_rate": 0.454
+    },
+    "predictions": 1856,
+    "share_of_tenders_caught": 0.603,
+    "tenders_caught": 3561,
+    "tenders_in_scope": 5905,
+    "value": 548,
+    "window_days": [
+     -365,
+     548
+    ]
+   },
+   {
+    "came_true": 838,
+    "hit_ci": [
+     0.4526,
+     0.4992
+    ],
+    "hit_rate": 0.4759,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 0.88,
+     "lift": 0.83,
+     "lo": 0.78
+    },
+    "lift_random_days": null,
+    "median_lead_days": 332.5,
+    "org_level": {
+     "matched_org_rate": 0.5746,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 1761,
+    "share_of_tenders_caught": 0.6513,
+    "tenders_caught": 3846,
+    "tenders_in_scope": 5905,
+    "value": 730,
+    "window_days": [
+     -365,
+     730
+    ]
+   },
+   {
+    "came_true": 600,
+    "hit_ci": [
+     0.5208,
+     0.5798
+    ],
+    "hit_rate": 0.5505,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 0.82,
+     "lift": 0.77,
+     "lo": 0.72
+    },
+    "lift_random_days": null,
+    "median_lead_days": 433.0,
+    "org_level": {
+     "matched_org_rate": 0.7185,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 1090,
+    "share_of_tenders_caught": 0.7229,
+    "tenders_caught": 4269,
+    "tenders_in_scope": 5905,
+    "value": 1095,
+    "window_days": [
+     -365,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 902,
+    "hit_ci": [
+     0.3217,
+     0.3577
+    ],
+    "hit_rate": 0.3395,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.04,
+     "lift": 0.97,
+     "lo": 0.9
+    },
+    "lift_random_days": {
+     "hi": 1.09,
+     "lift": 1.01,
+     "lo": 0.94
+    },
+    "median_lead_days": 196.0,
+    "org_level": {
+     "matched_org_rate": 0.3526,
+     "n": 2656,
+     "random_day_rate": 0.3357,
+     "signal_rate": 0.3392
+    },
+    "predictions": 2657,
+    "share_of_tenders_caught": 0.4218,
+    "tenders_caught": 2491,
+    "tenders_in_scope": 5905,
+    "value": 180,
+    "window_days": [
+     -365,
+     180
+    ]
+   },
+   {
+    "came_true": 1059,
+    "hit_ci": [
+     0.3801,
+     0.4173
+    ],
+    "hit_rate": 0.3986,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 0.97,
+     "lift": 0.91,
+     "lo": 0.86
+    },
+    "lift_random_days": {
+     "hi": 1.06,
+     "lift": 0.99,
+     "lo": 0.92
+    },
+    "median_lead_days": 234.0,
+    "org_level": {
+     "matched_org_rate": 0.4386,
+     "n": 2330,
+     "random_day_rate": 0.4035,
+     "signal_rate": 0.3974
+    },
+    "predictions": 2657,
+    "share_of_tenders_caught": 0.5172,
+    "tenders_caught": 3054,
+    "tenders_in_scope": 5905,
+    "value": 365,
+    "window_days": [
+     -365,
+     365
+    ]
+   },
+   {
+    "came_true": 838,
+    "hit_ci": [
+     0.4526,
+     0.4992
+    ],
+    "hit_rate": 0.4759,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 0.88,
+     "lift": 0.83,
+     "lo": 0.78
+    },
+    "lift_random_days": null,
+    "median_lead_days": 332.5,
+    "org_level": {
+     "matched_org_rate": 0.5746,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 1761,
+    "share_of_tenders_caught": 0.6513,
+    "tenders_caught": 3846,
+    "tenders_in_scope": 5905,
+    "value": 730,
+    "window_days": [
+     -365,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how far after the anniversary we still wait"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 0.99, interval 0.92 to 1.06, a lift of 1.5 is ruled out"
+ ],
+ "window_days": [
+  -365,
+  365
+ ]
+}

@@ -1,0 +1,797 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.2051,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 2.04,
+   "lift": 1.09,
+   "lo": 0.59
+  },
+  "lift_vs_random_days": {
+   "hi": 1.09,
+   "lift": 0.64,
+   "lo": 0.38
+  },
+  "matched_orgs_same_days": 0.1872,
+  "matched_orgs_used": 18,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.3234,
+  "same_orgs_window_before": 0.4231,
+  "signals_compared": 78
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "78 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "21%, 95% interval 13% to 31% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 0.64 (95% interval 0.38 to 1.09) over a baseline of 32%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.09 (95% interval 0.59 to 2.04) over a baseline of 19%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 392.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2020-02-13: before 23% (9 of 39), after 18% (7 of 39)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 223662,
+  "extra": {
+   "added": 222664,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4oc-uk-calls-titles.jsonl",
+   "from": "2014-12-17",
+   "tenders": 222664,
+   "to": "2026-11-26"
+  },
+  "from": "2014-12-17",
+  "notices": 4720359,
+  "to": "2026-11-26"
+ },
+ "coverage": {
+  "caught": 26,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 2
+  },
+  "missed": 5810,
+  "period": [
+   "2018-05-25",
+   "2026-11-26"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "GBR"
+   ]
+  },
+  "share_caught": 0.0045,
+  "tenders_in_scope": 5836
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2018-05-25",
+   "happened": "no matching tender in the corpus by 2021-05-24",
+   "identifier": null,
+   "organisation": "Bournemouth Christchurch and Poole Council",
+   "url": "https://www.legislation.gov.uk/uksi/2018/648/made",
+   "what": "Reorganisation area Dorset + Bournemouth, Christchurch and Poole (2 new councils): Order made 2018-05-25, vesting day 2019-04-01. Predicted: a payroll or HR system call from an old or the new council."
+  },
+  {
+   "date": "2020-02-13",
+   "happened": "no matching tender in the corpus by 2023-02-12",
+   "identifier": null,
+   "organisation": "North Northamptonshire Council",
+   "url": "https://www.legislation.gov.uk/uksi/2020/156/made",
+   "what": "Reorganisation area North + West Northamptonshire (2 new councils): Order made 2020-02-13, vesting day 2021-04-01. Predicted: a banking services call from an old or the new council."
+  },
+  {
+   "date": "2022-03-17",
+   "happened": "no matching tender in the corpus by 2025-03-16",
+   "identifier": null,
+   "organisation": "Cumbria County Council",
+   "url": "https://www.legislation.gov.uk/uksi/2022/331/made",
+   "what": "Reorganisation area Cumberland + Westmorland and Furness (2 new councils): Order made 2022-03-17, vesting day 2023-04-01. Predicted: a cash collection call from an old or the new council."
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-26",
+   "notice": "FTS-112244-2026",
+   "tender": "Provision of Advocacy Services for Adults and Children",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112244-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "FTS-112327-2026",
+   "tender": "26096 Clinical Waste Collection, Treatment and Disposal for Cambridgeshire County and District Councils",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112327-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "FTS-112086-2026",
+   "tender": "Housing and economic needs evidence for the Surrey Heath Local Plan Review",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112086-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Dorset County Council",
+    "date": "2018-10-25",
+    "days_after_signal": 153,
+    "in_viran_dataset": false,
+    "notice": "CF-a0e72b5d-cf65-4faf-9861-79eb6b554416",
+    "tender": "Dorset Council 2018 Insurance Services Tender",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/a0e72b5d-cf65-4faf-9861-79eb6b554416"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Structural Changes Order is made for an area, expect one call for competition for each 'bought once per body' contract from an old council or the new council of that area within 36 months of the day the Order was made. Window closes 2021-05-24.",
+   "saw": {
+    "date": "2018-05-25",
+    "identifier": null,
+    "organisation": "Bournemouth Christchurch and Poole Council",
+    "url": "https://www.legislation.gov.uk/uksi/2018/648/made",
+    "what": "Reorganisation area Dorset + Bournemouth, Christchurch and Poole (2 new councils): Order made 2018-05-25, vesting day 2019-04-01. Predicted: a insurance or insurance broker call from an old or the new council."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "North Northamptonshire Council",
+    "date": "2022-02-03",
+    "days_after_signal": 721,
+    "in_viran_dataset": false,
+    "notice": "CF-b6ce8d26-1fdb-4198-8775-c2cc1f4a8131",
+    "tender": "NNC - Treasury Management Consultancy Service",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/b6ce8d26-1fdb-4198-8775-c2cc1f4a8131"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Structural Changes Order is made for an area, expect one call for competition for each 'bought once per body' contract from an old council or the new council of that area within 36 months of the day the Order was made. Window closes 2023-02-12.",
+   "saw": {
+    "date": "2020-02-13",
+    "identifier": null,
+    "organisation": "North Northamptonshire Council",
+    "url": "https://www.legislation.gov.uk/uksi/2020/156/made",
+    "what": "Reorganisation area North + West Northamptonshire (2 new councils): Order made 2020-02-13, vesting day 2021-04-01. Predicted: a treasury advice call from an old or the new council."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Homes in Sedgemoor",
+    "date": "2023-03-03",
+    "days_after_signal": 351,
+    "in_viran_dataset": false,
+    "notice": "CF-6ee74fb3-39ea-4aa0-8a06-5c66e67ec9d7",
+    "tender": "Homes In Sedgemoor Tender for External Auditors",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/6ee74fb3-39ea-4aa0-8a06-5c66e67ec9d7"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Structural Changes Order is made for an area, expect one call for competition for each 'bought once per body' contract from an old council or the new council of that area within 36 months of the day the Order was made. Window closes 2025-03-16.",
+   "saw": {
+    "date": "2022-03-17",
+    "identifier": null,
+    "organisation": "Somerset County Council",
+    "url": "https://www.legislation.gov.uk/uksi/2022/329/made",
+    "what": "Reorganisation area Somerset Council: Order made 2022-03-17, vesting day 2023-04-01. Predicted: a internal or external audit call from an old or the new council."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Somerset Council",
+    "date": "2023-10-23",
+    "days_after_signal": 585,
+    "in_viran_dataset": false,
+    "notice": "CF-c3dc24d6-8f69-4d69-b637-897ccd32df36",
+    "tender": "Somerset Council Waste Collection ITT",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/c3dc24d6-8f69-4d69-b637-897ccd32df36"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Structural Changes Order is made for an area, expect one call for competition for each 'bought once per body' contract from an old council or the new council of that area within 36 months of the day the Order was made. Window closes 2025-03-16.",
+   "saw": {
+    "date": "2022-03-17",
+    "identifier": null,
+    "organisation": "Somerset County Council",
+    "url": "https://www.legislation.gov.uk/uksi/2022/329/made",
+    "what": "Reorganisation area Somerset Council: Order made 2022-03-17, vesting day 2023-04-01. Predicted: a waste collection call from an old or the new council."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Cumbria County Council",
+    "date": "2022-08-08",
+    "days_after_signal": 144,
+    "in_viran_dataset": false,
+    "notice": "CF-9690efa0-8042-4152-83eb-b11f999a0e33",
+    "tender": "Request for Quote for Cumberland Council Banking Services",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/9690efa0-8042-4152-83eb-b11f999a0e33"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Structural Changes Order is made for an area, expect one call for competition for each 'bought once per body' contract from an old council or the new council of that area within 36 months of the day the Order was made. Window closes 2025-03-16.",
+   "saw": {
+    "date": "2022-03-17",
+    "identifier": null,
+    "organisation": "Cumbria County Council",
+    "url": "https://www.legislation.gov.uk/uksi/2022/331/made",
+    "what": "Reorganisation area Cumberland + Westmorland and Furness (2 new councils): Order made 2022-03-17, vesting day 2023-04-01. Predicted: a banking services call from an old or the new council."
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 16,
+  "ci95": [
+   0.1304,
+   0.3075
+  ],
+  "of": 78,
+  "rate": 0.2051
+ },
+ "id": "orgchg-gbr-unitary-kit-area",
+ "idea": "The same kit, counted for the whole reorganisation area: a predecessor often tenders for the new council before vesting day, so the buyer name can be an old council.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 4,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 4,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 6,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 2,
+    "to": null
+   }
+  ],
+  "median": 392.0,
+  "n": 16,
+  "p10": 145.5,
+  "p25": 185.2,
+  "p75": 595.8,
+  "p90": 746.0,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 78,
+   "rate": 0.4231,
+   "with_matching_tender": 33
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 23,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 7,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 7,
+  "resolved": 7
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 7,
+   "hit_ci": [
+    0.0898,
+    0.3267
+   ],
+   "hit_rate": 0.1795,
+   "lift_random_days": {
+    "hi": 1.0,
+    "lift": 0.47,
+    "lo": 0.22
+   },
+   "median_lead_days": 351.0,
+   "predictions": 39
+  },
+  "before": {
+   "came_true": 9,
+   "hit_ci": [
+    0.1265,
+    0.3834
+   ],
+   "hit_rate": 0.2308,
+   "lift_random_days": {
+    "hi": 1.97,
+    "lift": 0.92,
+    "lo": 0.43
+   },
+   "median_lead_days": 482.0,
+   "predictions": 39
+  },
+  "cut_date": "2020-02-13",
+  "holds": false,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Structural Changes Order is made for an area, expect one call for competition for each 'bought once per body' contract from an old council or the new council of that area within 36 months of the day the Order was made.",
+ "signal_file": "lab/signals/orgchg-gbr-unitary-kit-area.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2018-05-25",
+  "in_file": 91,
+  "last": "2026-03-09",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "7 Orders = 7 areas x 13 kit items = 91 events; organisation = all old councils and the new councils of the area (aliases).",
+  "scoreable": 78,
+  "usable": 91
+ },
+ "source": {
+  "how_dated": "the \"Made\" date printed at the head of each Order; the vesting day (1 April) is read from the Order text",
+  "name": "legislation.gov.uk: Structural Changes Orders (statutory instruments), title search feed",
+  "url": "https://www.legislation.gov.uk/uksi?title=structural%20changes"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "England: a Structural Changes Order -> the kit contracts of the whole area (old councils and new council together)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.0529,
+     0.1895
+    ],
+    "hit_rate": 0.1026,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.53,
+     "lift": 1.02,
+     "lo": 0.41
+    },
+    "lift_random_days": {
+     "hi": 2.33,
+     "lift": 0.96,
+     "lo": 0.39
+    },
+    "median_lead_days": 174.5,
+    "org_level": {
+     "matched_org_rate": 0.1,
+     "n": 78,
+     "random_day_rate": 0.1073,
+     "signal_rate": 0.1026
+    },
+    "predictions": 78,
+    "share_of_tenders_caught": 0.0021,
+    "tenders_caught": 12,
+    "tenders_in_scope": 5836,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 14,
+    "hit_ci": [
+     0.11,
+     0.279
+    ],
+    "hit_rate": 0.1795,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.36,
+     "lift": 1.18,
+     "lo": 0.59
+    },
+    "lift_random_days": {
+     "hi": 1.63,
+     "lift": 0.87,
+     "lo": 0.46
+    },
+    "median_lead_days": 305.0,
+    "org_level": {
+     "matched_org_rate": 0.1513,
+     "n": 78,
+     "random_day_rate": 0.2081,
+     "signal_rate": 0.1795
+    },
+    "predictions": 78,
+    "share_of_tenders_caught": 0.0036,
+    "tenders_caught": 21,
+    "tenders_in_scope": 5836,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 16,
+    "hit_ci": [
+     0.1304,
+     0.3075
+    ],
+    "hit_rate": 0.2051,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.42,
+     "lift": 1.26,
+     "lo": 0.65
+    },
+    "lift_random_days": {
+     "hi": 1.38,
+     "lift": 0.78,
+     "lo": 0.45
+    },
+    "median_lead_days": 392.0,
+    "org_level": {
+     "matched_org_rate": 0.1615,
+     "n": 78,
+     "random_day_rate": 0.2638,
+     "signal_rate": 0.2051
+    },
+    "predictions": 78,
+    "share_of_tenders_caught": 0.0041,
+    "tenders_caught": 24,
+    "tenders_in_scope": 5836,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 16,
+    "hit_ci": [
+     0.1304,
+     0.3075
+    ],
+    "hit_rate": 0.2051,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.04,
+     "lift": 1.09,
+     "lo": 0.59
+    },
+    "lift_random_days": {
+     "hi": 1.09,
+     "lift": 0.64,
+     "lo": 0.38
+    },
+    "median_lead_days": 392.0,
+    "org_level": {
+     "matched_org_rate": 0.1872,
+     "n": 78,
+     "random_day_rate": 0.3234,
+     "signal_rate": 0.2051
+    },
+    "predictions": 78,
+    "share_of_tenders_caught": 0.0045,
+    "tenders_caught": 26,
+    "tenders_in_scope": 5836,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 18,
+    "hit_ci": [
+     0.1513,
+     0.3356
+    ],
+    "hit_rate": 0.2308,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.11,
+     "lift": 1.16,
+     "lo": 0.64
+    },
+    "lift_random_days": {
+     "hi": 1.1,
+     "lift": 0.67,
+     "lo": 0.41
+    },
+    "median_lead_days": 457.5,
+    "org_level": {
+     "matched_org_rate": 0.1974,
+     "n": 76,
+     "random_day_rate": 0.3575,
+     "signal_rate": 0.2368
+    },
+    "predictions": 78,
+    "share_of_tenders_caught": 0.0051,
+    "tenders_caught": 30,
+    "tenders_in_scope": 5836,
+    "value": 1278,
+    "window_days": [
+     0,
+     1278
+    ]
+   },
+   {
+    "came_true": 19,
+    "hit_ci": [
+     0.1619,
+     0.3494
+    ],
+    "hit_rate": 0.2436,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.17,
+     "lift": 1.21,
+     "lo": 0.68
+    },
+    "lift_random_days": {
+     "hi": 0.79,
+     "lift": 0.49,
+     "lo": 0.3
+    },
+    "median_lead_days": 482.0,
+    "org_level": {
+     "matched_org_rate": 0.2,
+     "n": 65,
+     "random_day_rate": 0.5104,
+     "signal_rate": 0.2462
+    },
+    "predictions": 78,
+    "share_of_tenders_caught": 0.0053,
+    "tenders_caught": 31,
+    "tenders_in_scope": 5836,
+    "value": 1460,
+    "window_days": [
+     0,
+     1460
+    ]
+   },
+   {
+    "came_true": 11,
+    "hit_ci": [
+     0.1654,
+     0.4378
+    ],
+    "hit_rate": 0.2821,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.47,
+     "lift": 1.19,
+     "lo": 0.57
+    },
+    "lift_random_days": null,
+    "median_lead_days": 510.0,
+    "org_level": {
+     "matched_org_rate": 0.2359,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 39,
+    "share_of_tenders_caught": 0.0065,
+    "tenders_caught": 38,
+    "tenders_in_scope": 5836,
+    "value": 2190,
+    "window_days": [
+     0,
+     2190
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 14,
+    "hit_ci": [
+     0.11,
+     0.279
+    ],
+    "hit_rate": 0.1795,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.36,
+     "lift": 1.18,
+     "lo": 0.59
+    },
+    "lift_random_days": {
+     "hi": 1.63,
+     "lift": 0.87,
+     "lo": 0.46
+    },
+    "median_lead_days": 305.0,
+    "org_level": {
+     "matched_org_rate": 0.1513,
+     "n": 78,
+     "random_day_rate": 0.2081,
+     "signal_rate": 0.1795
+    },
+    "predictions": 78,
+    "share_of_tenders_caught": 0.0036,
+    "tenders_caught": 21,
+    "tenders_in_scope": 5836,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 16,
+    "hit_ci": [
+     0.1304,
+     0.3075
+    ],
+    "hit_rate": 0.2051,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.04,
+     "lift": 1.09,
+     "lo": 0.59
+    },
+    "lift_random_days": {
+     "hi": 1.09,
+     "lift": 0.64,
+     "lo": 0.38
+    },
+    "median_lead_days": 392.0,
+    "org_level": {
+     "matched_org_rate": 0.1872,
+     "n": 78,
+     "random_day_rate": 0.3234,
+     "signal_rate": 0.2051
+    },
+    "predictions": 78,
+    "share_of_tenders_caught": 0.0045,
+    "tenders_caught": 26,
+    "tenders_in_scope": 5836,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 19,
+    "hit_ci": [
+     0.1619,
+     0.3494
+    ],
+    "hit_rate": 0.2436,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.17,
+     "lift": 1.21,
+     "lo": 0.68
+    },
+    "lift_random_days": {
+     "hi": 0.79,
+     "lift": 0.49,
+     "lo": 0.3
+    },
+    "median_lead_days": 482.0,
+    "org_level": {
+     "matched_org_rate": 0.2,
+     "n": 65,
+     "random_day_rate": 0.5104,
+     "signal_rate": 0.2462
+    },
+    "predictions": 78,
+    "share_of_tenders_caught": 0.0053,
+    "tenders_caught": 31,
+    "tenders_in_scope": 5836,
+    "value": 1460,
+    "window_days": [
+     0,
+     1460
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long after the Order we wait for the kit call"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 0.64, interval 0.38 to 1.09, a lift of 1.5 is ruled out"
+ ],
+ "window_days": [
+  0,
+  1095
+ ]
+}

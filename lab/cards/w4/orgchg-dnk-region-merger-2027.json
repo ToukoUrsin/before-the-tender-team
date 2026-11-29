@@ -1,0 +1,692 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.6667,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 7.29,
+   "lift": 1.67,
+   "lo": 0.38
+  },
+  "lift_vs_random_days": {
+   "hi": 74.52,
+   "lift": 5.0,
+   "lo": 0.34
+  },
+  "matched_orgs_same_days": 0.3333,
+  "matched_orgs_used": 10,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.0,
+  "same_orgs_window_before": 0.0,
+  "signals_compared": 3
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "3 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "67%, 95% interval 21% to 94% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 5.00 (95% interval 0.34 to 74.52) over a baseline of 0%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.67 (95% interval 0.38 to 7.29) over a baseline of 33%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 131.5 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-06-11: before 67% (2 of 3), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 64,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 3,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 18,
+  "period": [
+   "2025-06-11",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "DNK"
+   ]
+  },
+  "share_caught": 0.1429,
+  "tenders_in_scope": 21
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2025-06-11",
+   "happened": "no matching tender in the corpus by 2026-06-11",
+   "identifier": "45778290",
+   "organisation": "Det forberedende Regionsråd for Region Østdanmark",
+   "url": "https://www.ism.dk/nyheder/2025/juni/folketinget-vedtager-lovpakke-om-den-stoerste-reform-af-sundhedsvaesnet-i-20-aar",
+   "what": "Folketinget passed the first law package of the health reform on 11 June 2025: Region Hovedstaden and Region Sjælland become Region Østdanmark on 1 January 2027"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825567-2026",
+   "tender": "Utensilier til fleksibel endoskopi, delaftale 17",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825567-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "ted:823483-2026",
+   "tender": "Udbud af Utensilier til fleksibel endoskopi",
+   "url": "https://ted.europa.eu/en/notice/-/detail/823483-2026"
+  },
+  {
+   "date": "2026-11-13",
+   "notice": "ted:790080-2026",
+   "tender": "Pædagogiske vikarer til  Socialområdet i  Region Østdanmark",
+   "url": "https://ted.europa.eu/en/notice/-/detail/790080-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Region Hovedstaden",
+    "date": "2025-10-03",
+    "days_after_signal": 114,
+    "in_viran_dataset": false,
+    "notice": "ted:650493-2025",
+    "tender": "Udbud af kontrakt om drift og udvikling af netværksinfrastruktur",
+    "url": "https://ted.europa.eu/en/notice/-/detail/650493-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the law merging two regions is passed, expect calls for tenders from the merging regions that name the new region (Østdanmark) within 540 days. Window closes 2026-06-11.",
+   "saw": {
+    "date": "2025-06-11",
+    "identifier": "29190623",
+    "organisation": "Region Hovedstaden",
+    "url": "https://www.ism.dk/nyheder/2025/juni/folketinget-vedtager-lovpakke-om-den-stoerste-reform-af-sundhedsvaesnet-i-20-aar",
+    "what": "Folketinget passed the first law package of the health reform on 11 June 2025: Region Hovedstaden and Region Sjælland become Region Østdanmark on 1 January 2027"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Region Hovedstaden",
+    "date": "2025-11-07",
+    "days_after_signal": 149,
+    "in_viran_dataset": false,
+    "notice": "ted:740163-2025",
+    "tender": "Bruger- og Adgangsstyring",
+    "url": "https://ted.europa.eu/en/notice/-/detail/740163-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the law merging two regions is passed, expect calls for tenders from the merging regions that name the new region (Østdanmark) within 540 days. Window closes 2026-06-11.",
+   "saw": {
+    "date": "2025-06-11",
+    "identifier": "29190658",
+    "organisation": "Region Sjælland",
+    "url": "https://www.ism.dk/nyheder/2025/juni/folketinget-vedtager-lovpakke-om-den-stoerste-reform-af-sundhedsvaesnet-i-20-aar",
+    "what": "Folketinget passed the first law package of the health reform on 11 June 2025: Region Hovedstaden and Region Sjælland become Region Østdanmark on 1 January 2027"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 2,
+  "ci95": [
+   0.2077,
+   0.9385
+  ],
+  "of": 3,
+  "rate": 0.6667
+ },
+ "id": "orgchg-dnk-region-merger-2027",
+ "idea": "Once the law merging two Danish regions is passed, the two regions start tendering jointly for the new region well before it legally exists.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 2,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 131.5,
+  "n": 2,
+  "p10": 117.5,
+  "p25": 122.8,
+  "p75": 140.2,
+  "p90": 145.5,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 3,
+   "rate": 0.0,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 3,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 2,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 1,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 3,
+  "resolved": 3
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    null,
+    null
+   ],
+   "hit_rate": null,
+   "lift_random_days": null,
+   "median_lead_days": null,
+   "predictions": 0
+  },
+  "before": {
+   "came_true": 2,
+   "hit_ci": [
+    0.2077,
+    0.9385
+   ],
+   "hit_rate": 0.6667,
+   "lift_random_days": {
+    "hi": 74.52,
+    "lift": 5.0,
+    "lo": 0.34
+   },
+   "median_lead_days": 131.5,
+   "predictions": 3
+  },
+  "cut_date": "2025-06-11",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If the law merging two regions is passed, expect calls for tenders from the merging regions that name the new region (Østdanmark) within 540 days.",
+ "signal_file": "lab/signals/orgchg-dnk-region-merger-2027.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2025-06-11",
+  "in_file": 3,
+  "last": "2025-06-11",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "the one regional merger in the law: both predecessor regions and the preparatory council of the new region (3 organisations)",
+  "scoreable": 3,
+  "usable": 3
+ },
+ "source": {
+  "how_dated": "date of the Folketing vote, as printed on the ministry's press release (11-06-2025)",
+  "name": "Indenrigs- og Sundhedsministeriet press release on the Folketing vote; Folketinget",
+  "url": "https://www.ism.dk/nyheder/2025/juni/folketinget-vedtager-lovpakke-om-den-stoerste-reform-af-sundhedsvaesnet-i-20-aar"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": "Østdanmark"
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Denmark: health reform law (11 June 2025) -> tenders for the coming Region Østdanmark",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.5615
+    ],
+    "hit_rate": 0.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 20.44,
+     "lift": 0.71,
+     "lo": 0.02
+    },
+    "lift_random_days": {
+     "hi": 14.63,
+     "lift": 0.59,
+     "lo": 0.02
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.0667,
+     "n": 3,
+     "random_day_rate": 0.1155,
+     "signal_rate": 0.0
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 21,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.2077,
+     0.9385
+    ],
+    "hit_rate": 0.6667,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 13.25,
+     "lift": 2.27,
+     "lo": 0.39
+    },
+    "lift_random_days": {
+     "hi": 23.44,
+     "lift": 3.0,
+     "lo": 0.38
+    },
+    "median_lead_days": 131.5,
+    "org_level": {
+     "matched_org_rate": 0.2,
+     "n": 3,
+     "random_day_rate": 0.1111,
+     "signal_rate": 0.6667
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.0952,
+    "tenders_caught": 2,
+    "tenders_in_scope": 21,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.2077,
+     0.9385
+    ],
+    "hit_rate": 0.6667,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 13.25,
+     "lift": 2.27,
+     "lo": 0.39
+    },
+    "lift_random_days": {
+     "hi": 74.52,
+     "lift": 5.0,
+     "lo": 0.34
+    },
+    "median_lead_days": 131.5,
+    "org_level": {
+     "matched_org_rate": 0.2,
+     "n": 3,
+     "random_day_rate": 0.0,
+     "signal_rate": 0.6667
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.0952,
+    "tenders_caught": 2,
+    "tenders_in_scope": 21,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.2077,
+     0.9385
+    ],
+    "hit_rate": 0.6667,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 7.29,
+     "lift": 1.67,
+     "lo": 0.38
+    },
+    "lift_random_days": {
+     "hi": 74.52,
+     "lift": 5.0,
+     "lo": 0.34
+    },
+    "median_lead_days": 131.5,
+    "org_level": {
+     "matched_org_rate": 0.3333,
+     "n": 3,
+     "random_day_rate": 0.0,
+     "signal_rate": 0.6667
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.1429,
+    "tenders_caught": 3,
+    "tenders_in_scope": 21,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.4385,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.81,
+     "lift": 1.3,
+     "lo": 0.6
+    },
+    "lift_random_days": {
+     "hi": 96.07,
+     "lift": 7.0,
+     "lo": 0.51
+    },
+    "median_lead_days": 149.0,
+    "org_level": {
+     "matched_org_rate": 0.7333,
+     "n": 3,
+     "random_day_rate": 0.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.3333,
+    "tenders_caught": 7,
+    "tenders_in_scope": 21,
+    "value": 452,
+    "window_days": [
+     0,
+     452
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 1.0,
+    "tenders_caught": 21,
+    "tenders_in_scope": 21,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 1.0,
+    "tenders_caught": 21,
+    "tenders_in_scope": 21,
+    "value": 810,
+    "window_days": [
+     0,
+     810
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.2077,
+     0.9385
+    ],
+    "hit_rate": 0.6667,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 13.25,
+     "lift": 2.27,
+     "lo": 0.39
+    },
+    "lift_random_days": {
+     "hi": 23.44,
+     "lift": 3.0,
+     "lo": 0.38
+    },
+    "median_lead_days": 131.5,
+    "org_level": {
+     "matched_org_rate": 0.2,
+     "n": 3,
+     "random_day_rate": 0.1111,
+     "signal_rate": 0.6667
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.0952,
+    "tenders_caught": 2,
+    "tenders_in_scope": 21,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.2077,
+     0.9385
+    ],
+    "hit_rate": 0.6667,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 7.29,
+     "lift": 1.67,
+     "lo": 0.38
+    },
+    "lift_random_days": {
+     "hi": 74.52,
+     "lift": 5.0,
+     "lo": 0.34
+    },
+    "median_lead_days": 131.5,
+    "org_level": {
+     "matched_org_rate": 0.3333,
+     "n": 3,
+     "random_day_rate": 0.0,
+     "signal_rate": 0.6667
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.1429,
+    "tenders_caught": 3,
+    "tenders_in_scope": 21,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 1.0,
+    "tenders_caught": 21,
+    "tenders_in_scope": 21,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long after the law we wait for the first tender naming the new region"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (3 scoreable signals (need 30))",
+  "fails: beats the same organisations on random days (lift 5.00 (95% interval 0.34 to 74.52) over a baseline of 0%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.67 (95% interval 0.38 to 7.29) over a baseline of 33%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2025-06-11: before 67% (2 of 3), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

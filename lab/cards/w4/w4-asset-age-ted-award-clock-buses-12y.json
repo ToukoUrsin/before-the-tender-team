@@ -1,0 +1,888 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 0.3524,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 0.82,
+   "lift": 0.73,
+   "lo": 0.65
+  },
+  "lift_vs_random_days": {
+   "hi": 1.16,
+   "lift": 1.01,
+   "lo": 0.88
+  },
+  "matched_orgs_same_days": 0.4848,
+  "matched_orgs_used": 483,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.3495,
+  "same_orgs_window_before": 0.3634,
+  "signals_compared": 718
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "806 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "35%, 95% interval 32% to 38% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.01 (95% interval 0.88 to 1.16) over a baseline of 35%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 0.73 (95% interval 0.65 to 0.82) over a baseline of 48%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 249.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-09-11: before 33% (187 of 564), after 38% (93 of 242)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 6238,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 681,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 8
+  },
+  "missed": 748,
+  "period": [
+   "2021-01-04",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "AUT",
+    "BEL",
+    "BGR",
+    "CHE",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DNK",
+    "EST",
+    "ESP",
+    "FIN",
+    "FRA",
+    "GBR",
+    "GRC",
+    "HRV",
+    "HUN",
+    "IRL",
+    "ITA",
+    "LTU",
+    "LUX",
+    "LVA",
+    "NLD",
+    "NOR",
+    "POL",
+    "PRT",
+    "ROU",
+    "SWE",
+    "SVN",
+    "SVK"
+   ]
+  },
+  "share_caught": 0.4766,
+  "tenders_in_scope": 1429
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-01-04",
+   "happened": "no matching tender in the corpus by 2023-01-04",
+   "identifier": null,
+   "organisation": "Communauté d'agglomération de Pau Pyrénées",
+   "url": "https://ted.europa.eu/en/notice/-/detail/2035-2010",
+   "what": "buses (award notice of 2010-01-04, CPV 34121100)"
+  },
+  {
+   "date": "2022-02-01",
+   "happened": "no matching tender in the corpus by 2024-02-01",
+   "identifier": null,
+   "organisation": "Javni Holding Ljubljana; d.o.o.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/39857-2011",
+   "what": "buses (award notice of 2011-02-01, CPV 34121100)"
+  },
+  {
+   "date": "2023-07-04",
+   "happened": "no matching tender in the corpus by 2025-07-03",
+   "identifier": null,
+   "organisation": "DB FuhrparkService GmbH",
+   "url": "https://ted.europa.eu/en/notice/-/detail/210300-2012",
+   "what": "buses (award notice of 2012-07-03, CPV 34121500)"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-26",
+   "notice": "ted:823016-2026",
+   "tender": "Dodávka 8 ks elektrobusů pro MHD Písek",
+   "url": "https://ted.europa.eu/en/notice/-/detail/823016-2026"
+  },
+  {
+   "date": "2026-11-25",
+   "notice": "ted:820318-2026",
+   "tender": "Nákup 11 kloubových elektrobusů",
+   "url": "https://ted.europa.eu/en/notice/-/detail/820318-2026"
+  },
+  {
+   "date": "2026-11-24",
+   "notice": "ted:816375-2026",
+   "tender": "Zakup i dostawa dwóch sztuk miejskich autobusów elektrycznych",
+   "url": "https://ted.europa.eu/en/notice/-/detail/816375-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Universitatea de Stiinte Agronomice si Medicina Veterinara din Bucuresti",
+    "date": "2022-05-25",
+    "days_after_signal": 114,
+    "in_viran_dataset": false,
+    "notice": "ted:279194-2022",
+    "tender": "Autocar nou cu motor Euro VI si min 57 de locuri",
+    "url": "https://ted.europa.eu/en/notice/-/detail/279194-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's TED award notice shows it bought buses, expect its call for the same class (same first five CPV digits) within one year either side of the 12th anniversary of that award. Window closes 2024-01-31.",
+   "saw": {
+    "date": "2022-01-31",
+    "identifier": null,
+    "organisation": "Universitatea de Stiinte Agronomice si Medicina Veterinara Bucuresti",
+    "url": "https://ted.europa.eu/en/notice/-/detail/36336-2011",
+    "what": "buses (award notice of 2011-01-31, CPV 34121000)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "HofBus GmbH",
+    "date": "2024-02-13",
+    "days_after_signal": 609,
+    "in_viran_dataset": false,
+    "notice": "ted:91183-2024",
+    "tender": "Busbeschaffung 2024",
+    "url": "https://ted.europa.eu/en/notice/-/detail/91183-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's TED award notice shows it bought buses, expect its call for the same class (same first five CPV digits) within one year either side of the 12th anniversary of that award. Window closes 2024-06-13.",
+   "saw": {
+    "date": "2022-06-14",
+    "identifier": null,
+    "organisation": "HofBus GmbH",
+    "url": "https://ted.europa.eu/en/notice/-/detail/191399-2011",
+    "what": "buses (award notice of 2011-06-14, CPV 34121100)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Dopravní podnik měst Chomutova a Jirkova a.s.",
+    "date": "2023-04-26",
+    "days_after_signal": 43,
+    "in_viran_dataset": false,
+    "notice": "ted:246740-2023",
+    "tender": "Dodávka autobusů pro Dopravní podnik měst Chomutova a Jirkova a. s.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/246740-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's TED award notice shows it bought buses, expect its call for the same class (same first five CPV digits) within one year either side of the 12th anniversary of that award. Window closes 2025-03-13.",
+   "saw": {
+    "date": "2023-03-14",
+    "identifier": null,
+    "organisation": "Dopravní podnik měst Chomutova a Jirkova",
+    "url": "https://ted.europa.eu/en/notice/-/detail/95485-2012",
+    "what": "buses (award notice of 2012-03-13, CPV 34121200)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "DOPRAVNÍ PODNIK měst Mostu a Litvínova, a.s.",
+    "date": "2024-10-30",
+    "days_after_signal": 454,
+    "in_viran_dataset": false,
+    "notice": "ted:661177-2024",
+    "tender": "Dodávka zájezdového autobusu",
+    "url": "https://ted.europa.eu/en/notice/-/detail/661177-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's TED award notice shows it bought buses, expect its call for the same class (same first five CPV digits) within one year either side of the 12th anniversary of that award. Window closes 2025-08-02.",
+   "saw": {
+    "date": "2023-08-03",
+    "identifier": null,
+    "organisation": "DOPRAVNÍ PODNIK měst Mostu a Litvínova; a. s.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/258683-2012",
+    "what": "buses (award notice of 2012-08-02, CPV 34121400)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "SUN S.p.A.",
+    "date": "2024-12-27",
+    "days_after_signal": 249,
+    "in_viran_dataset": false,
+    "notice": "ted:796035-2024",
+    "tender": "2/2024 - FORNITURA DI N. 2 AUTOSNODATI URBANI, CLASSE I, 18 METRI CIRCA, A PIANALE INTEGRALMENTE RIBASSATO, ALIMENTATI A METANO, DESTINATI AL TRASPORTO PUBBLICO LOCALE",
+    "url": "https://ted.europa.eu/en/notice/-/detail/796035-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer's TED award notice shows it bought buses, expect its call for the same class (same first five CPV digits) within one year either side of the 12th anniversary of that award. Window closes 2026-04-22.",
+   "saw": {
+    "date": "2024-04-22",
+    "identifier": null,
+    "organisation": "Sun S.p.A.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/134427-2013",
+    "what": "Lotto 1 - CIG 4817662C70 - Autobus urbani metri 15 (award notice of 2013-04-22, CPV 34121400)"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 280,
+  "ci95": [
+   0.3153,
+   0.3809
+  ],
+  "of": 806,
+  "rate": 0.3474
+ },
+ "id": "w4-asset-age-ted-award-clock-buses-12y",
+ "idea": "The buyer's own award notice is the birth certificate of the asset: 12 years later it is due for replacement.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 6,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 13,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 40,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 43,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 90,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 88,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 249.0,
+  "n": 280,
+  "p10": 43.9,
+  "p25": 117.8,
+  "p75": 454.2,
+  "p90": 609.1,
+  "share_30_days_or_more": 0.932,
+  "share_90_days_or_more": 0.793
+ },
+ "leakage": {
+  "hits_within_7_days": 6,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 377,
+   "rate": 0.3634,
+   "with_matching_tender": 137
+  },
+  "share_hits_within_7_days": 0.021,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 1123,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 353,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 454,
+  "by_key_words": 65,
+  "by_name_inside_name": 93,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "Przedsiębiorstwo Komunikacji Autobusowej Sp. z o.o"
+    ],
+    "org": "Przedsiębiorstwo Komunikacji Autobusowej Spółka z o.o."
+   },
+   {
+    "matched": [
+     "cté Agglomération Pays Voironnais",
+     "cté d'agglomération du Pays de Gex",
+     "cté d'agglomération du Pays de Vannes"
+    ],
+    "org": "Cté d'Agglomération du Pays de Lorient"
+   },
+   {
+    "matched": [
+     "Kommunale Fuhrparkservice Potsdam GmbH"
+    ],
+    "org": "DB FuhrparkService GmbH"
+   },
+   {
+    "matched": [
+     "communaute agglomeration bourges plus",
+     "communauté d'agglomération Bourges Plu",
+     "Communauté d'agglomération Bourges Plus"
+    ],
+    "org": "Communauté d'agglomération de Bourg en Bresse"
+   },
+   {
+    "matched": [
+     "Communauté d'Agglomération Villefranche Beaujolais Saone",
+     "Communauté d'agglomération Villefranche Beaujolais Saône: https://www.marches-publics.info"
+    ],
+    "org": "Communauté d'agglomération de Villefranche"
+   },
+   {
+    "matched": [
+     "Eusko Trenbideak Ferrocarriles Vascos, S. A. — EuskoTrenbideak FF. CC. Vascos, S.A.U.",
+     "Eusko Trenbideak Ferrocarriles Vascos, S.A. - EuskoTrenbideak FFCC Vascos, S.A.U.",
+     "Sociedad Pública Eusko Trenbideak Ferrocarriles Vascos, S. A. Unipersonal"
+    ],
+    "org": "Eusko Trenbideak-Ferrocarriles Vascos; S.A.U."
+   },
+   {
+    "matched": [
+     "régie départementale des transports de Haute-Garonne",
+     "Régie départementale des transports de la Haute-Garonne",
+     "REGIE DEPARTEMENTALE DES TRANSPORTS DES ARDENNES (RDTA)"
+    ],
+    "org": "Régie départemental des Transports 62"
+   },
+   {
+    "matched": [
+     "régie départementale des transports de Haute-Garonne",
+     "Régie départementale des transports de la Haute-Garonne",
+     "REGIE DEPARTEMENTALE DES TRANSPORTS DES ARDENNES (RDTA)"
+    ],
+    "org": "Régie départementale transports Landes"
+   }
+  ],
+  "not_found_examples": [
+   "Chambéry métropole",
+   "Jászkun Volán Zrt.",
+   "Zala Volán Zrt.",
+   "MZK Piła Sp. z o. o.",
+   "SITA S.p.A.",
+   "ČSAD BUS Uherské Hradiště a.s.",
+   "Excmo. Ayuntamiento de Martos",
+   "Bundesfinanzdirektion Südwest Referat RF 5",
+   "V.V.M De Lijn",
+   "SIBAT",
+   "OVPS - Oberelbische Verkehrsgesellschaft Pirna-Sebnitz mbH",
+   "KRODOS BUS a.s.",
+   "SITAS - Syndicat intercommunal des transports de l'agglomération spinalienne",
+   "Omnibus Müller GmbH und Co. KG",
+   "Gestione trasporti metropolitani SpA"
+  ],
+  "not_found_in_corpus": 241,
+  "organisations": 853,
+  "resolved": 612
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 93,
+   "hit_ci": [
+    0.3253,
+    0.4469
+   ],
+   "hit_rate": 0.3843,
+   "lift_random_days": {
+    "hi": 1.19,
+    "lift": 0.96,
+    "lo": 0.77
+   },
+   "median_lead_days": 235.0,
+   "predictions": 242
+  },
+  "before": {
+   "came_true": 187,
+   "hit_ci": [
+    0.294,
+    0.3714
+   ],
+   "hit_rate": 0.3316,
+   "lift_random_days": {
+    "hi": 1.25,
+    "lift": 1.04,
+    "lo": 0.87
+   },
+   "median_lead_days": 262.0,
+   "predictions": 564
+  },
+  "cut_date": "2023-09-11",
+  "holds": false,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a buyer's TED award notice shows it bought buses, expect its call for the same class (same first five CPV digits) within one year either side of the 12th anniversary of that award.",
+ "signal_file": "lab/signals/w4-asset-age-ted-award-clock-buses-12y.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": 0,
+  "first": "2021-01-04",
+  "in_file": 1123,
+  "last": "2024-11-27",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every TED award notice with a winner, supplies or works, main CPV in 34121, whose 12-year anniversary falls between 2022-01-01 and 2025-11-27; one event per buyer, class and award year",
+  "scoreable": 806,
+  "usable": 1123
+ },
+ "source": {
+  "date_late_by_days": 0,
+  "how_dated": "event date = the day the alert is issued, one year before the anniversary of the award; the award notice itself (date in the event text) was public years earlier, so this date is a safe upper bound",
+  "name": "TED contract award notices 2006-2023 (Commission TED CSV open data) ",
+  "url": "https://data.europa.eu/data/datasets/ted-csv"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "34121"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": 5,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Asset age from the buyer's own past award: buses, 12 years on",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 211,
+    "hit_ci": [
+     0.2326,
+     0.2932
+    ],
+    "hit_rate": 0.2618,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 0.97,
+     "lift": 0.83,
+     "lo": 0.71
+    },
+    "lift_random_days": {
+     "hi": 1.13,
+     "lift": 0.96,
+     "lo": 0.82
+    },
+    "median_lead_days": 183.0,
+    "org_level": {
+     "matched_org_rate": 0.3198,
+     "n": 806,
+     "random_day_rate": 0.2723,
+     "signal_rate": 0.2618
+    },
+    "predictions": 806,
+    "share_of_tenders_caught": 0.3079,
+    "tenders_caught": 440,
+    "tenders_in_scope": 1429,
+    "value": 90,
+    "window_days": [
+     -365,
+     90
+    ]
+   },
+   {
+    "came_true": 237,
+    "hit_ci": [
+     0.2636,
+     0.3264
+    ],
+    "hit_rate": 0.294,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 0.9,
+     "lift": 0.78,
+     "lo": 0.68
+    },
+    "lift_random_days": {
+     "hi": 1.13,
+     "lift": 0.98,
+     "lo": 0.84
+    },
+    "median_lead_days": 206.0,
+    "org_level": {
+     "matched_org_rate": 0.3832,
+     "n": 806,
+     "random_day_rate": 0.3012,
+     "signal_rate": 0.294
+    },
+    "predictions": 806,
+    "share_of_tenders_caught": 0.3548,
+    "tenders_caught": 507,
+    "tenders_in_scope": 1429,
+    "value": 180,
+    "window_days": [
+     -365,
+     180
+    ]
+   },
+   {
+    "came_true": 262,
+    "hit_ci": [
+     0.2936,
+     0.3582
+    ],
+    "hit_rate": 0.3251,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 0.86,
+     "lift": 0.76,
+     "lo": 0.67
+    },
+    "lift_random_days": {
+     "hi": 1.15,
+     "lift": 1.0,
+     "lo": 0.87
+    },
+    "median_lead_days": 230.0,
+    "org_level": {
+     "matched_org_rate": 0.436,
+     "n": 797,
+     "random_day_rate": 0.326,
+     "signal_rate": 0.3262
+    },
+    "predictions": 806,
+    "share_of_tenders_caught": 0.4101,
+    "tenders_caught": 586,
+    "tenders_in_scope": 1429,
+    "value": 272,
+    "window_days": [
+     -365,
+     272
+    ]
+   },
+   {
+    "came_true": 280,
+    "hit_ci": [
+     0.3153,
+     0.3809
+    ],
+    "hit_rate": 0.3474,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 0.82,
+     "lift": 0.73,
+     "lo": 0.65
+    },
+    "lift_random_days": {
+     "hi": 1.16,
+     "lift": 1.01,
+     "lo": 0.88
+    },
+    "median_lead_days": 249.0,
+    "org_level": {
+     "matched_org_rate": 0.4848,
+     "n": 718,
+     "random_day_rate": 0.3495,
+     "signal_rate": 0.3524
+    },
+    "predictions": 806,
+    "share_of_tenders_caught": 0.4766,
+    "tenders_caught": 681,
+    "tenders_in_scope": 1429,
+    "value": 365,
+    "window_days": [
+     -365,
+     365
+    ]
+   },
+   {
+    "came_true": 252,
+    "hit_ci": [
+     0.3402,
+     0.4134
+    ],
+    "hit_rate": 0.3761,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 0.75,
+     "lift": 0.67,
+     "lo": 0.59
+    },
+    "lift_random_days": {
+     "hi": 1.17,
+     "lift": 0.95,
+     "lo": 0.78
+    },
+    "median_lead_days": 291.5,
+    "org_level": {
+     "matched_org_rate": 0.5751,
+     "n": 284,
+     "random_day_rate": 0.3946,
+     "signal_rate": 0.3768
+    },
+    "predictions": 670,
+    "share_of_tenders_caught": 0.5738,
+    "tenders_caught": 820,
+    "tenders_in_scope": 1429,
+    "value": 548,
+    "window_days": [
+     -365,
+     548
+    ]
+   },
+   {
+    "came_true": 244,
+    "hit_ci": [
+     0.3739,
+     0.453
+    ],
+    "hit_rate": 0.4129,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 0.72,
+     "lift": 0.64,
+     "lo": 0.58
+    },
+    "lift_random_days": null,
+    "median_lead_days": 342.0,
+    "org_level": {
+     "matched_org_rate": 0.6561,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 591,
+    "share_of_tenders_caught": 0.6746,
+    "tenders_caught": 964,
+    "tenders_in_scope": 1429,
+    "value": 730,
+    "window_days": [
+     -365,
+     730
+    ]
+   },
+   {
+    "came_true": 192,
+    "hit_ci": [
+     0.4163,
+     0.5119
+    ],
+    "hit_rate": 0.4638,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 0.66,
+     "lift": 0.59,
+     "lo": 0.53
+    },
+    "lift_random_days": null,
+    "median_lead_days": 406.5,
+    "org_level": {
+     "matched_org_rate": 0.8024,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 414,
+    "share_of_tenders_caught": 0.7656,
+    "tenders_caught": 1094,
+    "tenders_in_scope": 1429,
+    "value": 1095,
+    "window_days": [
+     -365,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 237,
+    "hit_ci": [
+     0.2636,
+     0.3264
+    ],
+    "hit_rate": 0.294,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 0.9,
+     "lift": 0.78,
+     "lo": 0.68
+    },
+    "lift_random_days": {
+     "hi": 1.13,
+     "lift": 0.98,
+     "lo": 0.84
+    },
+    "median_lead_days": 206.0,
+    "org_level": {
+     "matched_org_rate": 0.3832,
+     "n": 806,
+     "random_day_rate": 0.3012,
+     "signal_rate": 0.294
+    },
+    "predictions": 806,
+    "share_of_tenders_caught": 0.3548,
+    "tenders_caught": 507,
+    "tenders_in_scope": 1429,
+    "value": 180,
+    "window_days": [
+     -365,
+     180
+    ]
+   },
+   {
+    "came_true": 280,
+    "hit_ci": [
+     0.3153,
+     0.3809
+    ],
+    "hit_rate": 0.3474,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 0.82,
+     "lift": 0.73,
+     "lo": 0.65
+    },
+    "lift_random_days": {
+     "hi": 1.16,
+     "lift": 1.01,
+     "lo": 0.88
+    },
+    "median_lead_days": 249.0,
+    "org_level": {
+     "matched_org_rate": 0.4848,
+     "n": 718,
+     "random_day_rate": 0.3495,
+     "signal_rate": 0.3524
+    },
+    "predictions": 806,
+    "share_of_tenders_caught": 0.4766,
+    "tenders_caught": 681,
+    "tenders_in_scope": 1429,
+    "value": 365,
+    "window_days": [
+     -365,
+     365
+    ]
+   },
+   {
+    "came_true": 244,
+    "hit_ci": [
+     0.3739,
+     0.453
+    ],
+    "hit_rate": 0.4129,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 0.72,
+     "lift": 0.64,
+     "lo": 0.58
+    },
+    "lift_random_days": null,
+    "median_lead_days": 342.0,
+    "org_level": {
+     "matched_org_rate": 0.6561,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 591,
+    "share_of_tenders_caught": 0.6746,
+    "tenders_caught": 964,
+    "tenders_in_scope": 1429,
+    "value": 730,
+    "window_days": [
+     -365,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how far after the anniversary we still wait"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 1.01, interval 0.88 to 1.16, a lift of 1.5 is ruled out"
+ ],
+ "window_days": [
+  -365,
+  365
+ ]
+}

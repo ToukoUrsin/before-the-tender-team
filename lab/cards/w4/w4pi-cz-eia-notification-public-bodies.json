@@ -1,0 +1,784 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.1488,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 566.2,
+   "lift": 53.57,
+   "lo": 5.07
+  },
+  "lift_vs_random_days": {
+   "hi": 1.57,
+   "lift": 1.0,
+   "lo": 0.64
+  },
+  "matched_orgs_same_days": 0.0008,
+  "matched_orgs_used": 179,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.1481,
+  "same_orgs_window_before": 0.0865,
+  "signals_compared": 215
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "250 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "15%, 95% interval 11% to 20% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.00 (95% interval 0.64 to 1.57) over a baseline of 15%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 53.57 (95% interval 5.07 to 566.20) over a baseline of 0.1%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 406.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-06-09: before 13% (23 of 175), after 19% (14 of 75)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 19872,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 154,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 6
+  },
+  "missed": 9828,
+  "period": [
+   "2021-01-04",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "CZE"
+   ]
+  },
+  "share_caught": 0.0154,
+  "tenders_in_scope": 9982
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-03-24",
+   "happened": "no matching tender in the corpus by 2023-03-24",
+   "identifier": "HKK1014",
+   "organisation": "Ředitelství silnic a dálnic s. p.",
+   "url": "https://portal.cenia.cz/eiasea/detail/EIA_HKK1014?lang=cs",
+   "what": "I/11 Severní tangenta Hradec Králové - změny záměru"
+  },
+  {
+   "date": "2021-01-11",
+   "happened": "no matching tender in the corpus by 2023-01-11",
+   "identifier": "MZP504",
+   "organisation": "Ředitelství silnic a dálnic s. p.",
+   "url": "https://portal.cenia.cz/eiasea/detail/EIA_MZP504?lang=cs",
+   "what": "Modernizace Emulzní a modifikační stanice"
+  },
+  {
+   "date": "2024-03-08",
+   "happened": "no matching tender in the corpus by 2026-03-08",
+   "identifier": "PLK2051",
+   "organisation": "Ředitelství silnic a dálnic s. p.",
+   "url": "https://portal.cenia.cz/eiasea/detail/EIA_PLK2051?lang=cs",
+   "what": "Mobilní betonárna Přimda"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824771-2026",
+   "tender": "I/45 Krnov - západní obchvat",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824771-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825006-2026",
+   "tender": "Stavba č. 43496 P+R DEPO Hostivař; stavební práce",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825006-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825037-2026",
+   "tender": "„Transformace příspěvkové organizace Domov Na zámečku Rokytnice – objekt Přerov, Pod Skalkou \na\nStředisko sociální prevence Olomouc – pobočka Přerov“",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825037-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Královéhradecký kraj",
+    "date": "2021-10-11",
+    "days_after_signal": 67,
+    "in_viran_dataset": false,
+    "notice": "ted:512561-2021",
+    "tender": "„II/298 Opočno, obchvat - II. etapa“ v rámci projektu „Rozšíření strategické průmyslové zóny Solnice - Kvasiny a zlepšení veřejné infrastruktury v Královéhradeckém regionu“",
+    "url": "https://ted.europa.eu/en/notice/-/detail/512561-2021"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Czech state, regional or municipal body has the step 'EIA notification published (oznámení záměru)' published in the EIA register, expect its call for tenders for design/engineering (CPV 71) or works (CPV 45) naming the same project within 730 days. Window closes 2023-08-05.",
+   "saw": {
+    "date": "2021-08-05",
+    "identifier": "HKK1032",
+    "organisation": "Královéhradecký kraj",
+    "url": "https://portal.cenia.cz/eiasea/detail/EIA_HKK1032?lang=cs",
+    "what": "Rozšíření strategické průmyslové zóny Solnice – Kvasiny, část Solnice – jih"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Město Bučovice",
+    "date": "2025-03-14",
+    "days_after_signal": 679,
+    "in_viran_dataset": false,
+    "notice": "ted:167438-2025",
+    "tender": "„V 00826 – projektová dokumentace pro provedení stavby – Areál UP Bučovice\"",
+    "url": "https://ted.europa.eu/en/notice/-/detail/167438-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Czech state, regional or municipal body has the step 'EIA notification published (oznámení záměru)' published in the EIA register, expect its call for tenders for design/engineering (CPV 71) or works (CPV 45) naming the same project within 730 days. Window closes 2025-05-04.",
+   "saw": {
+    "date": "2023-05-05",
+    "identifier": "JHM1727",
+    "organisation": "Město Bučovice",
+    "url": "https://portal.cenia.cz/eiasea/detail/EIA_JHM1727?lang=cs",
+    "what": "Areál UP Bučovice"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Správa železnic, státní organizace",
+    "date": "2025-02-18",
+    "days_after_signal": 406,
+    "in_viran_dataset": false,
+    "notice": "ted:107327-2025",
+    "tender": "Rekonstrukce traťového úseku Chomutov (mimo) – Kadaň-Prunéřov (včetně)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/107327-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Czech state, regional or municipal body has the step 'EIA notification published (oznámení záměru)' published in the EIA register, expect its call for tenders for design/engineering (CPV 71) or works (CPV 45) naming the same project within 730 days. Window closes 2026-01-08.",
+   "saw": {
+    "date": "2024-01-09",
+    "identifier": "OV4230",
+    "organisation": "Správa železnic, státní organizace",
+    "url": "https://portal.cenia.cz/eiasea/detail/EIA_OV4230?lang=cs",
+    "what": "Rekonstrukce traťového úseku Chomutov (mimo) – Kadaň – Prunéřov (včetně)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Pražská developerská společnost, příspěvková organizace",
+    "date": "2024-11-11",
+    "days_after_signal": 180,
+    "in_viran_dataset": false,
+    "notice": "ted:683822-2024",
+    "tender": "VÝBĚR ZPRACOVATELE PROJEKTOVÉ DOKUMENTACE K PROJEKTU\nDOLNÍ POČERNICE – PROJEKT 2; INVESTIČNÍ AKCE PDS Č. 0045900",
+    "url": "https://ted.europa.eu/en/notice/-/detail/683822-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Czech state, regional or municipal body has the step 'EIA notification published (oznámení záměru)' published in the EIA register, expect its call for tenders for design/engineering (CPV 71) or works (CPV 45) naming the same project within 730 days. Window closes 2026-05-15.",
+   "saw": {
+    "date": "2024-05-15",
+    "identifier": "PHA1215",
+    "organisation": "Pražská developerská společnost, příspěvková organizace",
+    "url": "https://portal.cenia.cz/eiasea/detail/EIA_PHA1215?lang=cs",
+    "what": "Dolní Počernice - Projekt 1"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Obec Zvole",
+    "date": "2026-04-14",
+    "days_after_signal": 537,
+    "in_viran_dataset": false,
+    "notice": "ted:251805-2026",
+    "tender": "Základní škola Zvole - projektové práce",
+    "url": "https://ted.europa.eu/en/notice/-/detail/251805-2026"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Czech state, regional or municipal body has the step 'EIA notification published (oznámení záměru)' published in the EIA register, expect its call for tenders for design/engineering (CPV 71) or works (CPV 45) naming the same project within 730 days. Window closes 2026-10-24.",
+   "saw": {
+    "date": "2024-10-24",
+    "identifier": "STC2734",
+    "organisation": "Obec Zvole",
+    "url": "https://portal.cenia.cz/eiasea/detail/EIA_STC2734?lang=cs",
+    "what": "Nová základní škola ve Zvoli"
+   }
+  }
+ ],
+ "family": "w4-permits-infra",
+ "hit_rate": {
+  "came_true": 37,
+  "ci95": [
+   0.1093,
+   0.1973
+  ],
+  "of": 250,
+  "rate": 0.148
+ },
+ "id": "w4pi-cz-eia-notification-public-bodies",
+ "idea": "When a Czech public body's project reaches the step 'EIA notification published (oznámení záměru)' in the national EIA register, its tender for the design or the works of that named project follows.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 1,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 5,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 4,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 6,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 21,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 406.0,
+  "n": 37,
+  "p10": 73.6,
+  "p25": 180.0,
+  "p75": 537.0,
+  "p90": 685.0,
+  "share_30_days_or_more": 0.973,
+  "share_90_days_or_more": 0.838
+ },
+ "leakage": {
+  "hits_within_7_days": 1,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 104,
+   "rate": 0.0865,
+   "with_matching_tender": 9
+  },
+  "share_hits_within_7_days": 0.027,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 71,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 19,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 121,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 140,
+  "resolved": 140
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 14,
+   "hit_ci": [
+    0.1146,
+    0.2893
+   ],
+   "hit_rate": 0.1867,
+   "lift_random_days": {
+    "hi": 3.38,
+    "lift": 1.58,
+    "lo": 0.74
+   },
+   "median_lead_days": 326.0,
+   "predictions": 75
+  },
+  "before": {
+   "came_true": 23,
+   "hit_ci": [
+    0.0892,
+    0.1895
+   ],
+   "hit_rate": 0.1314,
+   "lift_random_days": {
+    "hi": 1.37,
+    "lift": 0.78,
+    "lo": 0.45
+   },
+   "median_lead_days": 450.0,
+   "predictions": 175
+  },
+  "cut_date": "2023-06-09",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Czech state, regional or municipal body has the step 'EIA notification published (oznámení záměru)' published in the EIA register, expect its call for tenders for design/engineering (CPV 71) or works (CPV 45) naming the same project within 730 days.",
+ "signal_file": "lab/signals/w4pi-cz-eia-notification-public-bodies.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-01-04",
+  "in_file": 381,
+  "last": "2026-11-26",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every procedure in the register changed since 2020-01-01 (4,859 detail pages read, of 23,031 in the register), kept when the proponent's company number (IČO) is a buyer number in TED 2021-2026 and the step is dated 2021-01-01 or later; hits and non-hits alike; private companies that once published on TED are in (source label 'company or other'); THIS FILE: only proponents classed by name as state, regional or municipal bodies (road, rail, waterway and river-basin agencies, regions, municipalities and their companies, hospitals, transport companies); the class was fixed before looking at outcomes",
+  "scoreable": 250,
+  "usable": 381
+ },
+ "source": {
+  "how_dated": "date the step was posted on the official board of the affected region, as shown in the register (field 'Datum zveřejnění ...'); where that field is empty, the upload timestamp of the step's document in the register",
+  "name": "Informační systém EIA (CENIA / Ministry of the Environment)",
+  "url": "https://portal.cenia.cz/eiasea/view/eia100_cr"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "45",
+   "71"
+  ],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Czechia: EIA notification published (oznámení záměru) by a state, regional or municipal body, then the design or works tender for the same named project",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 12,
+    "hit_ci": [
+     0.0194,
+     0.0581
+    ],
+    "hit_rate": 0.0338,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 197.41,
+     "lift": 17.86,
+     "lo": 1.62
+    },
+    "lift_random_days": {
+     "hi": 1.17,
+     "lift": 0.59,
+     "lo": 0.3
+    },
+    "median_lead_days": 79.0,
+    "org_level": {
+     "matched_org_rate": 0.0006,
+     "n": 355,
+     "random_day_rate": 0.0583,
+     "signal_rate": 0.0338
+    },
+    "predictions": 355,
+    "share_of_tenders_caught": 0.0033,
+    "tenders_caught": 33,
+    "tenders_in_scope": 9982,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 21,
+    "hit_ci": [
+     0.0435,
+     0.0985
+    ],
+    "hit_rate": 0.0658,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 330.35,
+     "lift": 30.71,
+     "lo": 2.86
+    },
+    "lift_random_days": {
+     "hi": 1.19,
+     "lift": 0.7,
+     "lo": 0.41
+    },
+    "median_lead_days": 180.0,
+    "org_level": {
+     "matched_org_rate": 0.0006,
+     "n": 319,
+     "random_day_rate": 0.0943,
+     "signal_rate": 0.0658
+    },
+    "predictions": 319,
+    "share_of_tenders_caught": 0.0069,
+    "tenders_caught": 69,
+    "tenders_in_scope": 9982,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 36,
+    "hit_ci": [
+     0.0947,
+     0.1735
+    ],
+    "hit_rate": 0.129,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 551.8,
+     "lift": 52.14,
+     "lo": 4.93
+    },
+    "lift_random_days": {
+     "hi": 1.45,
+     "lift": 0.95,
+     "lo": 0.62
+    },
+    "median_lead_days": 354.5,
+    "org_level": {
+     "matched_org_rate": 0.0007,
+     "n": 279,
+     "random_day_rate": 0.1361,
+     "signal_rate": 0.129
+    },
+    "predictions": 279,
+    "share_of_tenders_caught": 0.0123,
+    "tenders_caught": 123,
+    "tenders_in_scope": 9982,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 37,
+    "hit_ci": [
+     0.1093,
+     0.1973
+    ],
+    "hit_rate": 0.148,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 566.2,
+     "lift": 53.57,
+     "lo": 5.07
+    },
+    "lift_random_days": {
+     "hi": 1.57,
+     "lift": 1.0,
+     "lo": 0.64
+    },
+    "median_lead_days": 406.0,
+    "org_level": {
+     "matched_org_rate": 0.0008,
+     "n": 215,
+     "random_day_rate": 0.1481,
+     "signal_rate": 0.1488
+    },
+    "predictions": 250,
+    "share_of_tenders_caught": 0.0154,
+    "tenders_caught": 154,
+    "tenders_in_scope": 9982,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 38,
+    "hit_ci": [
+     0.125,
+     0.2224
+    ],
+    "hit_rate": 0.1681,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 580.57,
+     "lift": 55.0,
+     "lo": 5.21
+    },
+    "lift_random_days": {
+     "hi": 1.51,
+     "lift": 0.72,
+     "lo": 0.35
+    },
+    "median_lead_days": 500.5,
+    "org_level": {
+     "matched_org_rate": 0.0009,
+     "n": 81,
+     "random_day_rate": 0.1728,
+     "signal_rate": 0.1235
+    },
+    "predictions": 226,
+    "share_of_tenders_caught": 0.019,
+    "tenders_caught": 190,
+    "tenders_in_scope": 9982,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 40,
+    "hit_ci": [
+     0.1505,
+     0.2609
+    ],
+    "hit_rate": 0.2,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 609.53,
+     "lift": 57.86,
+     "lo": 5.49
+    },
+    "lift_random_days": null,
+    "median_lead_days": 644.0,
+    "org_level": {
+     "matched_org_rate": 0.001,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 200,
+    "share_of_tenders_caught": 0.0257,
+    "tenders_caught": 257,
+    "tenders_in_scope": 9982,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 25,
+    "hit_ci": [
+     0.1636,
+     0.3222
+    ],
+    "hit_rate": 0.2336,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 827.15,
+     "lift": 51.0,
+     "lo": 3.14
+    },
+    "lift_random_days": null,
+    "median_lead_days": 825.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 107,
+    "share_of_tenders_caught": 0.0358,
+    "tenders_caught": 357,
+    "tenders_in_scope": 9982,
+    "value": 1642,
+    "window_days": [
+     0,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 21,
+    "hit_ci": [
+     0.0435,
+     0.0985
+    ],
+    "hit_rate": 0.0658,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 330.35,
+     "lift": 30.71,
+     "lo": 2.86
+    },
+    "lift_random_days": {
+     "hi": 1.19,
+     "lift": 0.7,
+     "lo": 0.41
+    },
+    "median_lead_days": 180.0,
+    "org_level": {
+     "matched_org_rate": 0.0006,
+     "n": 319,
+     "random_day_rate": 0.0943,
+     "signal_rate": 0.0658
+    },
+    "predictions": 319,
+    "share_of_tenders_caught": 0.0069,
+    "tenders_caught": 69,
+    "tenders_in_scope": 9982,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 37,
+    "hit_ci": [
+     0.1093,
+     0.1973
+    ],
+    "hit_rate": 0.148,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 566.2,
+     "lift": 53.57,
+     "lo": 5.07
+    },
+    "lift_random_days": {
+     "hi": 1.57,
+     "lift": 1.0,
+     "lo": 0.64
+    },
+    "median_lead_days": 406.0,
+    "org_level": {
+     "matched_org_rate": 0.0008,
+     "n": 215,
+     "random_day_rate": 0.1481,
+     "signal_rate": 0.1488
+    },
+    "predictions": 250,
+    "share_of_tenders_caught": 0.0154,
+    "tenders_caught": 154,
+    "tenders_in_scope": 9982,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 40,
+    "hit_ci": [
+     0.1505,
+     0.2609
+    ],
+    "hit_rate": 0.2,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 609.53,
+     "lift": 57.86,
+     "lo": 5.49
+    },
+    "lift_random_days": null,
+    "median_lead_days": 644.0,
+    "org_level": {
+     "matched_org_rate": 0.001,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 200,
+    "share_of_tenders_caught": 0.0257,
+    "tenders_caught": 257,
+    "tenders_in_scope": 9982,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: beats the same organisations on random days (lift 1.00 (95% interval 0.64 to 1.57) over a baseline of 15%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

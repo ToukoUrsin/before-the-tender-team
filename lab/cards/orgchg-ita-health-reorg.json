@@ -1,0 +1,811 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 2.92,
+   "lift": 1.49,
+   "lo": 0.76
+  },
+  "lift_vs_random_days": {
+   "hi": 3.01,
+   "lift": 1.51,
+   "lo": 0.76
+  },
+  "matched_orgs_same_days": 0.64,
+  "matched_orgs_used": 54,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.628,
+  "same_orgs_window_before": 0.0,
+  "signals_compared": 5
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "5 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "100%, 95% interval 57% to 100% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.51 (95% interval 0.76 to 3.01) over a baseline of 63%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.49 (95% interval 0.76 to 2.92) over a baseline of 64%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 274.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2022-08-11: before 100% (5 of 5), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 91669,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 41,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 224,
+  "period": [
+   "2020-09-24",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "ITA"
+   ]
+  },
+  "share_caught": 0.1547,
+  "tenders_in_scope": 265
+ },
+ "demand": "both",
+ "example_signals_without_tender": [],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-26",
+   "notice": "ted:820813-2026",
+   "tender": "Allestimento e completamento della nuova centrale di sterilizzazione presso il nuovo Ospedale di Campiglione di Fermo",
+   "url": "https://ted.europa.eu/en/notice/-/detail/820813-2026"
+  },
+  {
+   "date": "2026-11-25",
+   "notice": "ted:819946-2026",
+   "tender": "Procedura aperta, in modalità telematica, finalizzata alla stipula, a lotto unico, di un accordo quadro per l'acquisizione e l'installazione di n. 3 Autoclavi (+ 1 opzionale) per le esigenze della U.O.C. Centrale di Sterilizzazione del PO di Fano e per la fornitura del sistema di tracciabilità per i Presidi AST PU (fasc. 2025/2042).",
+   "url": "https://ted.europa.eu/en/notice/-/detail/819946-2026"
+  },
+  {
+   "date": "2026-11-24",
+   "notice": "ted:816680-2026",
+   "tender": "Procedura aperta in modalità telematica, suddivisa in lotti, per l’affidamento del servizio di cattura/trasporto cani vaganti e/o randagi e del servizio di primo soccorso veterinario negli ambiti territoriali delle ASL della Sardegna",
+   "url": "https://ted.europa.eu/en/notice/-/detail/816680-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "A.S.T. di Ascoli Piceno",
+    "date": "2023-05-12",
+    "days_after_signal": 274,
+    "in_viran_dataset": false,
+    "notice": "ted:284021-2023",
+    "tender": "affidamento in concessione del servizio di gestione dei bar interni all'A.S.T. di Ascoli Piceno con attività di rivendita di giornali e periodici e fornitura e gestione di distributori automatici di",
+    "url": "https://ted.europa.eu/en/notice/-/detail/284021-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a regional law founds a new health body, expect that body's first call for tenders on TED within 365 days of the start date written in the law. Window closes 2024-01-01.",
+   "saw": {
+    "date": "2022-08-11",
+    "identifier": null,
+    "organisation": "Azienda Sanitaria Territoriale di Ascoli Piceno",
+    "url": "https://www.grusol.it/informazioni/08-08-22_1.PDF",
+    "what": "New health body founded by regional law; predecessor: ASUR Marche (+ AO Ospedali Riuniti Marche Nord); start 2023-01-01"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "AST MACERATA",
+    "date": "2023-04-04",
+    "days_after_signal": 236,
+    "in_viran_dataset": false,
+    "notice": "ted:199867-2023",
+    "tender": "Procedura aperta per fornitura in service di emogasanalizzatori con relativo materiale di consumo e sistema di gestione informatica per AST Macerata.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/199867-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a regional law founds a new health body, expect that body's first call for tenders on TED within 365 days of the start date written in the law. Window closes 2024-01-01.",
+   "saw": {
+    "date": "2022-08-11",
+    "identifier": null,
+    "organisation": "Azienda Sanitaria Territoriale di Macerata",
+    "url": "https://www.grusol.it/informazioni/08-08-22_1.PDF",
+    "what": "New health body founded by regional law; predecessor: ASUR Marche (+ AO Ospedali Riuniti Marche Nord); start 2023-01-01"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Azienda Sanitaria Territoriale di Ancona - in qualità di soggetto avvalso del Soggetto Aggregatore",
+    "date": "2023-05-26",
+    "days_after_signal": 288,
+    "in_viran_dataset": false,
+    "notice": "ted:313444-2023",
+    "tender": "PROCEDURA APERTA PER FORNITURA E RELATIVI SERVIZI, TRAMITE ACCORDI QUADRO, DI OSSIGENOTERAPIA E VENTILOTERAPIA PER LE NECESSITA’ DELLA REGIONE MARCHE",
+    "url": "https://ted.europa.eu/en/notice/-/detail/313444-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a regional law founds a new health body, expect that body's first call for tenders on TED within 365 days of the start date written in the law. Window closes 2024-01-01.",
+   "saw": {
+    "date": "2022-08-11",
+    "identifier": null,
+    "organisation": "Azienda Sanitaria Territoriale di Ancona",
+    "url": "https://www.grusol.it/informazioni/08-08-22_1.PDF",
+    "what": "New health body founded by regional law; predecessor: ASUR Marche (+ AO Ospedali Riuniti Marche Nord); start 2023-01-01"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Azienda Sanitaria Territoriale di fermo",
+    "date": "2023-03-06",
+    "days_after_signal": 207,
+    "in_viran_dataset": false,
+    "notice": "ted:134842-2023",
+    "tender": "procedura aperta ex art. 60 D.lgs. 50/2016, espletata in modalità telematica, finalizzata all’affidamento dei servizi di guardia attiva medica pediatrica per le esigenze dell’AST di Fermo",
+    "url": "https://ted.europa.eu/en/notice/-/detail/134842-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a regional law founds a new health body, expect that body's first call for tenders on TED within 365 days of the start date written in the law. Window closes 2024-01-01.",
+   "saw": {
+    "date": "2022-08-11",
+    "identifier": null,
+    "organisation": "Azienda Sanitaria Territoriale di Fermo",
+    "url": "https://www.grusol.it/informazioni/08-08-22_1.PDF",
+    "what": "New health body founded by regional law; predecessor: ASUR Marche (+ AO Ospedali Riuniti Marche Nord); start 2023-01-01"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Azienda Sanitaria Territoriale (AST) Pesaro e Urbino",
+    "date": "2023-12-08",
+    "days_after_signal": 484,
+    "in_viran_dataset": false,
+    "notice": "ted:742803-2023",
+    "tender": "Procedura aperta, in modalità telematica, finalizzata all’affidamento suddiviso in lotti del servizio medico ed infermieristico per la copertura di turni presso le UOC di questa AST e la Casa Circonda",
+    "url": "https://ted.europa.eu/en/notice/-/detail/742803-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a regional law founds a new health body, expect that body's first call for tenders on TED within 365 days of the start date written in the law. Window closes 2024-01-01.",
+   "saw": {
+    "date": "2022-08-11",
+    "identifier": null,
+    "organisation": "Azienda Sanitaria Territoriale di Pesaro e Urbino",
+    "url": "https://www.grusol.it/informazioni/08-08-22_1.PDF",
+    "what": "New health body founded by regional law; predecessor: ASUR Marche (+ AO Ospedali Riuniti Marche Nord); start 2023-01-01"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 5,
+  "ci95": [
+   0.5655,
+   1.0
+  ],
+  "of": 5,
+  "rate": 1.0
+ },
+ "id": "orgchg-ita-health-reorg",
+ "idea": "When a regional law abolishes a health body and founds new ones, the new bodies must tender under their own name; the law names them and their start date months ahead.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 4,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 1,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 274.0,
+  "n": 5,
+  "p10": 218.6,
+  "p25": 236.0,
+  "p75": 288.0,
+  "p90": 405.6,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 5,
+   "rate": 0.0,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 10,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 1,
+  "by_key_words": 4,
+  "by_name_inside_name": 0,
+  "by_national_id": 8,
+  "key_word_examples": [
+   {
+    "matched": [
+     "Cipnes-Gallura",
+     "Consorzio di Bonifica della Gallura",
+     "Consorzio Industriale Nord Est Sardegna - Gallura"
+    ],
+    "org": "ASL n. 2 della Gallura"
+   },
+   {
+    "matched": [
+     "Cipnes-Gallura",
+     "Consorzio di Bonifica della Gallura",
+     "Consorzio Industriale Nord Est Sardegna - Gallura"
+    ],
+    "org": "ASL n. 2 della Gallura"
+   },
+   {
+    "matched": [
+     "unione comuni della valle del pardu e dei tacchi ogliastra meridionale"
+    ],
+    "org": "ASL n. 4 dell'Ogliastra"
+   },
+   {
+    "matched": [
+     "unione comuni della valle del pardu e dei tacchi ogliastra meridionale"
+    ],
+    "org": "ASL n. 4 dell'Ogliastra"
+   },
+   {
+    "matched": [
+     "ARES Sardegna/ASSL MEDIO CAMPIDANO"
+    ],
+    "org": "ASL n. 6 del Medio Campidano"
+   },
+   {
+    "matched": [
+     "ARES Sardegna/ASSL MEDIO CAMPIDANO"
+    ],
+    "org": "ASL n. 6 del Medio Campidano"
+   },
+   {
+    "matched": [
+     "Azienda Ospedaliero Universiataria di Cagliari"
+    ],
+    "org": "ASL n. 8 di Cagliari"
+   },
+   {
+    "matched": [
+     "Azienda Ospedaliero Universiataria di Cagliari"
+    ],
+    "org": "ASL n. 8 di Cagliari"
+   }
+  ],
+  "not_found_examples": [
+   "ASL n. 3 di Nuoro",
+   "ASL n. 5 di Oristano"
+  ],
+  "not_found_in_corpus": 2,
+  "organisations": 15,
+  "resolved": 13
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    null,
+    null
+   ],
+   "hit_rate": null,
+   "lift_random_days": null,
+   "median_lead_days": null,
+   "predictions": 0
+  },
+  "before": {
+   "came_true": 5,
+   "hit_ci": [
+    0.5655,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 3.01,
+    "lift": 1.51,
+    "lo": 0.76
+   },
+   "median_lead_days": 274.0,
+   "predictions": 5
+  },
+  "cut_date": "2022-08-11",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a regional law founds a new health body, expect that body's first call for tenders on TED within 365 days of the start date written in the law.",
+ "signal_file": "lab/signals/w4/orgchg-ita-health-reorg.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2020-09-24",
+  "in_file": 15,
+  "last": "2025-12-13",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 15 bodies founded by these three laws (5 AST in Marche, ARES + 8 ASL in Sardinia, ATS Liguria), hits and misses. Other Italian reorganisations of 2021-2026 (Azienda Zero in Piemonte, Lazio, Calabria) are not in the file: their law dates were not read.",
+  "scoreable": 5,
+  "usable": 15
+ },
+ "source": {
+  "how_dated": "publication date of the law in the regional bulletin, read from the bulletin",
+  "name": "Regional official bulletins: BUR Marche n. 68 of 11 Aug 2022 (LR 19/2022), BURAS n. 58 of 24 Sep 2020 (LR 24/2020), BUR Liguria n. 16 of 13 Dec 2025 (LR 18/2025)",
+  "url": "https://buras.regione.sardegna.it/custom/frontend/viewInsertion.xhtml?insertionId=a496b497-dbd3-4917-9e95-231426a266a3"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Italy: a regional law reorganises the health service (Marche 2022, Sardinia 2020, Liguria 2025) -> first call of each new body",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0968,
+     0.7
+    ],
+    "hit_rate": 0.3333,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.69,
+     "lift": 0.76,
+     "lo": 0.21
+    },
+    "lift_random_days": {
+     "hi": 5.12,
+     "lift": 1.16,
+     "lo": 0.26
+    },
+    "median_lead_days": 154.5,
+    "org_level": {
+     "matched_org_rate": 0.4667,
+     "n": 6,
+     "random_day_rate": 0.2771,
+     "signal_rate": 0.3333
+    },
+    "predictions": 6,
+    "share_of_tenders_caught": 0.0151,
+    "tenders_caught": 4,
+    "tenders_in_scope": 265,
+    "value": 92,
+    "window_days": [
+     0,
+     92
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.4365,
+     0.9699
+    ],
+    "hit_rate": 0.8333,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 3.03,
+     "lift": 1.41,
+     "lo": 0.66
+    },
+    "lift_random_days": {
+     "hi": 4.51,
+     "lift": 1.79,
+     "lo": 0.71
+    },
+    "median_lead_days": 236.0,
+    "org_level": {
+     "matched_org_rate": 0.5667,
+     "n": 6,
+     "random_day_rate": 0.4286,
+     "signal_rate": 0.8333
+    },
+    "predictions": 6,
+    "share_of_tenders_caught": 0.0906,
+    "tenders_caught": 24,
+    "tenders_in_scope": 265,
+    "value": 183,
+    "window_days": [
+     0,
+     183
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.4365,
+     0.9699
+    ],
+    "hit_rate": 0.8333,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.79,
+     "lift": 1.34,
+     "lo": 0.64
+    },
+    "lift_random_days": {
+     "hi": 3.57,
+     "lift": 1.56,
+     "lo": 0.68
+    },
+    "median_lead_days": 236.0,
+    "org_level": {
+     "matched_org_rate": 0.6,
+     "n": 6,
+     "random_day_rate": 0.5056,
+     "signal_rate": 0.8333
+    },
+    "predictions": 6,
+    "share_of_tenders_caught": 0.1245,
+    "tenders_caught": 33,
+    "tenders_in_scope": 265,
+    "value": 274,
+    "window_days": [
+     0,
+     274
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.5655,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.92,
+     "lift": 1.49,
+     "lo": 0.76
+    },
+    "lift_random_days": {
+     "hi": 3.01,
+     "lift": 1.51,
+     "lo": 0.76
+    },
+    "median_lead_days": 274.0,
+    "org_level": {
+     "matched_org_rate": 0.64,
+     "n": 5,
+     "random_day_rate": 0.628,
+     "signal_rate": 1.0
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.1547,
+    "tenders_caught": 41,
+    "tenders_in_scope": 265,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.5655,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.23,
+     "lift": 1.28,
+     "lo": 0.73
+    },
+    "lift_random_days": {
+     "hi": 4.0,
+     "lift": 1.78,
+     "lo": 0.79
+    },
+    "median_lead_days": 274.0,
+    "org_level": {
+     "matched_org_rate": 0.76,
+     "n": 5,
+     "random_day_rate": 0.5195,
+     "signal_rate": 1.0
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.2377,
+    "tenders_caught": 63,
+    "tenders_in_scope": 265,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.5655,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.9,
+     "lift": 1.17,
+     "lo": 0.72
+    },
+    "lift_random_days": null,
+    "median_lead_days": 274.0,
+    "org_level": {
+     "matched_org_rate": 0.84,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.2906,
+    "tenders_caught": 77,
+    "tenders_in_scope": 265,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.5655,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.63,
+     "lift": 1.08,
+     "lo": 0.71
+    },
+    "lift_random_days": null,
+    "median_lead_days": 274.0,
+    "org_level": {
+     "matched_org_rate": 0.92,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.5283,
+    "tenders_caught": 140,
+    "tenders_in_scope": 265,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.4365,
+     0.9699
+    ],
+    "hit_rate": 0.8333,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 3.03,
+     "lift": 1.41,
+     "lo": 0.66
+    },
+    "lift_random_days": {
+     "hi": 4.51,
+     "lift": 1.79,
+     "lo": 0.71
+    },
+    "median_lead_days": 236.0,
+    "org_level": {
+     "matched_org_rate": 0.5667,
+     "n": 6,
+     "random_day_rate": 0.4286,
+     "signal_rate": 0.8333
+    },
+    "predictions": 6,
+    "share_of_tenders_caught": 0.0906,
+    "tenders_caught": 24,
+    "tenders_in_scope": 265,
+    "value": 183,
+    "window_days": [
+     0,
+     183
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.5655,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.92,
+     "lift": 1.49,
+     "lo": 0.76
+    },
+    "lift_random_days": {
+     "hi": 3.01,
+     "lift": 1.51,
+     "lo": 0.76
+    },
+    "median_lead_days": 274.0,
+    "org_level": {
+     "matched_org_rate": 0.64,
+     "n": 5,
+     "random_day_rate": 0.628,
+     "signal_rate": 1.0
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.1547,
+    "tenders_caught": 41,
+    "tenders_in_scope": 265,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.5655,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.9,
+     "lift": 1.17,
+     "lo": 0.72
+    },
+    "lift_random_days": null,
+    "median_lead_days": 274.0,
+    "org_level": {
+     "matched_org_rate": 0.84,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.2906,
+    "tenders_caught": 77,
+    "tenders_in_scope": 265,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long after the start date we wait for the first call"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (5 scoreable signals (need 30))",
+  "fails: beats the same organisations on random days (lift 1.51 (95% interval 0.76 to 3.01) over a baseline of 63%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.49 (95% interval 0.76 to 2.92) over a baseline of 64%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2022-08-11: before 100% (5 of 5), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

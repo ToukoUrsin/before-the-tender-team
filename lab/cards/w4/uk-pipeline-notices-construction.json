@@ -1,0 +1,774 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": null,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.24,
+   "lift": 1.18,
+   "lo": 1.12
+  },
+  "lift_vs_random_days": null,
+  "matched_orgs_same_days": 0.7104,
+  "matched_orgs_used": 132,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": null,
+  "same_orgs_window_before": null,
+  "signals_compared": 0
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "947 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "12%, 95% interval 9.9% to 14% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "5 of 213 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: no baseline could be computed (organisations not found in the corpus, no complete tender list, or a window so long that no random day lies outside the signal's own window)",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "2.3% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 127.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-05-23: before 12% (84 of 709), after 12% (28 of 238)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 6438,
+  "extra": {
+   "added": 66788,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/uk-fts-notices.jsonl",
+   "from": "2025-02-24",
+   "tenders": 66788,
+   "to": "2026-11-26"
+  },
+  "from": "2025-02-24",
+  "notices": 4720359,
+  "to": "2026-11-26"
+ },
+ "coverage": {
+  "caught": 182,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 10
+  },
+  "missed": 2382,
+  "period": [
+   "2025-04-02",
+   "2026-11-26"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "GBR"
+   ]
+  },
+  "share_caught": 0.071,
+  "tenders_in_scope": 2564
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2025-04-02",
+   "happened": "no matching tender in the corpus by 2026-04-02",
+   "identifier": "OCDS-H6VHTK-04FC19",
+   "organisation": "Ashfield District Council",
+   "url": "https://www.find-tender.service.gov.uk/Notice/012564-2025",
+   "what": "Communal Heating Installation Works | CPV 45300000"
+  },
+  {
+   "date": "2025-05-21",
+   "happened": "no matching tender in the corpus by 2026-05-21",
+   "identifier": "OCDS-H6VHTK-051BBD",
+   "organisation": "Peabody Trust",
+   "url": "https://www.find-tender.service.gov.uk/Notice/024207-2025",
+   "what": "PE0703 - Estate Cleaning Services for Area North East London and Area South London | CPV 45452000 90910000 90911000 90911100 90911200 90911300"
+  },
+  {
+   "date": "2025-05-23",
+   "happened": "no matching tender in the corpus by 2026-05-23",
+   "identifier": "OCDS-H6VHTK-052442",
+   "organisation": "Harrogate and District NHS Foundation Trust",
+   "url": "https://www.find-tender.service.gov.uk/Notice/026876-2025",
+   "what": "Refurbishment of Same Day Emergency Care (SDEC) and Maxillio-Facial Departments | CPV 45215000"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-26",
+   "notice": "FTS-112286-2026",
+   "tender": "Refurbishment Works to Block of Flats on Jenner and College Road Barry to Achieve PAS2035 Standards",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112286-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "FTS-112312-2026",
+   "tender": "Large Complex Works & Voids - Midlands & South Central",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112312-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "FTS-112333-2026",
+   "tender": "Refurbishment of Craigton Point Light",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112333-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Herefordshire Council",
+    "date": "2025-07-18",
+    "days_after_signal": 64,
+    "in_viran_dataset": false,
+    "notice": "FTS-041276-2025",
+    "tender": "Principal Contractor for construction and development of land at Ross Enterprise Park",
+    "url": "https://www.find-tender.service.gov.uk/Notice/041276-2025"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a buyer publishes a pipeline notice for construction works, expect a Find a Tender tender notice (UK4) with the same procurement identifier within 365 days. Window closes 2026-05-15.",
+   "saw": {
+    "date": "2025-05-15",
+    "identifier": "OCDS-H6VHTK-05141D",
+    "organisation": "Herefordshire Council",
+    "url": "https://www.find-tender.service.gov.uk/Notice/021639-2025",
+    "what": "Principal Contractor for construction and development of land at Ross Enterprise Park | CPV 45000000"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Essex County Council",
+    "date": "2025-11-24",
+    "days_after_signal": 188,
+    "in_viran_dataset": false,
+    "notice": "FTS-076514-2025",
+    "tender": "Total Facilities Management",
+    "url": "https://www.find-tender.service.gov.uk/Notice/076514-2025"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a buyer publishes a pipeline notice for construction works, expect a Find a Tender tender notice (UK4) with the same procurement identifier within 365 days. Window closes 2026-05-20.",
+   "saw": {
+    "date": "2025-05-20",
+    "identifier": "OCDS-H6VHTK-05195F",
+    "organisation": "Essex County Council",
+    "url": "https://www.find-tender.service.gov.uk/Notice/023442-2025",
+    "what": "Total Facilities Management | CPV 45260000 45300000 45400000 50700000 79993000"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Beyond Housing Limited",
+    "date": "2025-09-25",
+    "days_after_signal": 126,
+    "in_viran_dataset": false,
+    "notice": "FTS-059779-2025",
+    "tender": "External Wall Finishes Tender",
+    "url": "https://www.find-tender.service.gov.uk/Notice/059779-2025"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a buyer publishes a pipeline notice for construction works, expect a Find a Tender tender notice (UK4) with the same procurement identifier within 365 days. Window closes 2026-05-22.",
+   "saw": {
+    "date": "2025-05-22",
+    "identifier": "OCDS-H6VHTK-051D4B",
+    "organisation": "Beyond Housing Limited",
+    "url": "https://www.find-tender.service.gov.uk/Notice/024698-2025",
+    "what": "External Wall Finishes Tender | CPV 45400000"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "London Borough of Camden",
+    "date": "2025-06-17",
+    "days_after_signal": 25,
+    "in_viran_dataset": false,
+    "notice": "FTS-033062-2025",
+    "tender": "West Kentish Town Estate Phase 1 Works",
+    "url": "https://www.find-tender.service.gov.uk/Notice/033062-2025"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a buyer publishes a pipeline notice for construction works, expect a Find a Tender tender notice (UK4) with the same procurement identifier within 365 days. Window closes 2026-05-23.",
+   "saw": {
+    "date": "2025-05-23",
+    "identifier": "OCDS-H6VHTK-05217E",
+    "organisation": "London Borough of Camden",
+    "url": "https://www.find-tender.service.gov.uk/Notice/025982-2025",
+    "what": "West Kentish Town Estate Phase 1 Works | CPV 45000000"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "ENVIRONMENT AGENCY",
+    "date": "2026-03-16",
+    "days_after_signal": 297,
+    "in_viran_dataset": false,
+    "notice": "FTS-023315-2026",
+    "tender": "Collaborative Delivery Framework 2",
+    "url": "https://www.find-tender.service.gov.uk/Notice/023315-2026"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a buyer publishes a pipeline notice for construction works, expect a Find a Tender tender notice (UK4) with the same procurement identifier within 365 days. Window closes 2026-05-23.",
+   "saw": {
+    "date": "2025-05-23",
+    "identifier": "OCDS-H6VHTK-052024",
+    "organisation": "ENVIRONMENT AGENCY",
+    "url": "https://www.find-tender.service.gov.uk/Notice/025598-2025",
+    "what": "Collaborative Delivery Framework 2 | CPV 45220000 71300000 71310000 71320000 71510000 71520000 715210"
+   }
+  }
+ ],
+ "family": "w4-plans-europe",
+ "hit_rate": {
+  "came_true": 112,
+  "ci95": [
+   0.0992,
+   0.1404
+  ],
+  "of": 947,
+  "rate": 0.1183
+ },
+ "id": "uk-pipeline-notices-construction",
+ "idea": "UK buyers must publish a pipeline notice for each planned contract over GBP 2m; for building and civil works the tender notice later appears under the same procurement identifier.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 2,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 11,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 28,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 39,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 32,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 127.0,
+  "n": 112,
+  "p10": 25.2,
+  "p25": 64.0,
+  "p75": 188.5,
+  "p90": 298.8,
+  "share_30_days_or_more": 0.884,
+  "share_90_days_or_more": 0.634
+ },
+ "leakage": {
+  "hits_within_7_days": 1,
+  "identifier_in_a_call_on_or_before_signal": 5,
+  "identifier_in_a_notice_on_or_before_signal": 75,
+  "identifier_only_in_awards_or_prior_notices": 125,
+  "identifier_seen_in_a_call": 213,
+  "identifier_seen_in_any_notice": 338,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 0,
+   "rate": null,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.009,
+  "share_not_ahead": 0.023,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 213,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 5,
+  "tender_on_or_before_signal_only": 5
+ },
+ "organisations": {
+  "by_exact_name": 324,
+  "by_key_words": 1,
+  "by_name_inside_name": 1,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "Oxford City Housing (Development) Ltd",
+     "Oxford City CouncilOxford City Housing (Development) Ltd)"
+    ],
+    "org": "OXFORD CITY HOUSING (DEVELOPMENT) LIMITED"
+   }
+  ],
+  "not_found_examples": [
+   "WESTCO PROPERTIES LIMITED",
+   "Thame Town Council"
+  ],
+  "not_found_in_corpus": 2,
+  "organisations": 328,
+  "resolved": 326
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 28,
+   "hit_ci": [
+    0.0827,
+    0.1648
+   ],
+   "hit_rate": 0.1176,
+   "lift_random_days": null,
+   "median_lead_days": 88.0,
+   "predictions": 238
+  },
+  "before": {
+   "came_true": 84,
+   "hit_ci": [
+    0.0967,
+    0.1443
+   ],
+   "hit_rate": 0.1185,
+   "lift_random_days": null,
+   "median_lead_days": 133.0,
+   "predictions": 709
+  },
+  "cut_date": "2025-05-23",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a buyer publishes a pipeline notice for construction works, expect a Find a Tender tender notice (UK4) with the same procurement identifier within 365 days.",
+ "signal_file": "lab/signals/uk-pipeline-notices-construction.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2025-04-02",
+  "in_file": 1647,
+  "last": "2026-11-26",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Every UK1 pipeline notice whose first CPV code starts with 45 (construction works), hits and non-hits, 2025-02-26 to 2026-11-26. Subset of uk-pipeline-notices-all.",
+  "scoreable": 947,
+  "usable": 1647
+ },
+ "source": {
+  "how_dated": "datePublished of the first UK1 notice of the procurement (OCID), as recorded in the register",
+  "name": "Find a Tender pipeline notices (UK1), from the OCDS bulk files of the Open Contracting Data Registry (publication 41)",
+  "url": "https://www.find-tender.service.gov.uk/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "45"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "UK: pipeline notices, construction works (Find a Tender UK1, main CPV 45)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 77,
+    "hit_ci": [
+     0.0383,
+     0.0592
+    ],
+    "hit_rate": 0.0476,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.23,
+     "lift": 1.16,
+     "lo": 1.09
+    },
+    "lift_random_days": {
+     "hi": 1.12,
+     "lift": 1.05,
+     "lo": 1.0
+    },
+    "median_lead_days": 42.0,
+    "org_level": {
+     "matched_org_rate": 0.5294,
+     "n": 1611,
+     "random_day_rate": 0.5836,
+     "signal_rate": 0.6151
+    },
+    "predictions": 1616,
+    "share_of_tenders_caught": 0.0328,
+    "tenders_caught": 84,
+    "tenders_in_scope": 2564,
+    "value": 90,
+    "window_days": [
+     1,
+     90
+    ]
+   },
+   {
+    "came_true": 122,
+    "hit_ci": [
+     0.0672,
+     0.0944
+    ],
+    "hit_rate": 0.0798,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.24,
+     "lift": 1.18,
+     "lo": 1.12
+    },
+    "lift_random_days": {
+     "hi": 1.06,
+     "lift": 1.01,
+     "lo": 0.97
+    },
+    "median_lead_days": 78.0,
+    "org_level": {
+     "matched_org_rate": 0.6272,
+     "n": 1521,
+     "random_day_rate": 0.7302,
+     "signal_rate": 0.7396
+    },
+    "predictions": 1529,
+    "share_of_tenders_caught": 0.0554,
+    "tenders_caught": 142,
+    "tenders_in_scope": 2564,
+    "value": 180,
+    "window_days": [
+     1,
+     180
+    ]
+   },
+   {
+    "came_true": 110,
+    "hit_ci": [
+     0.0946,
+     0.1344
+    ],
+    "hit_rate": 0.1129,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.23,
+     "lift": 1.17,
+     "lo": 1.11
+    },
+    "lift_random_days": {
+     "hi": 1.02,
+     "lift": 0.95,
+     "lo": 0.89
+    },
+    "median_lead_days": 100.0,
+    "org_level": {
+     "matched_org_rate": 0.6875,
+     "n": 353,
+     "random_day_rate": 0.8494,
+     "signal_rate": 0.8074
+    },
+    "predictions": 974,
+    "share_of_tenders_caught": 0.0655,
+    "tenders_caught": 168,
+    "tenders_in_scope": 2564,
+    "value": 272,
+    "window_days": [
+     1,
+     272
+    ]
+   },
+   {
+    "came_true": 112,
+    "hit_ci": [
+     0.0992,
+     0.1404
+    ],
+    "hit_rate": 0.1183,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.24,
+     "lift": 1.18,
+     "lo": 1.12
+    },
+    "lift_random_days": null,
+    "median_lead_days": 127.0,
+    "org_level": {
+     "matched_org_rate": 0.7104,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 947,
+    "share_of_tenders_caught": 0.071,
+    "tenders_caught": 182,
+    "tenders_in_scope": 2564,
+    "value": 365,
+    "window_days": [
+     1,
+     365
+    ]
+   },
+   {
+    "came_true": 114,
+    "hit_ci": [
+     0.1051,
+     0.148
+    ],
+    "hit_rate": 0.125,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.23,
+     "lift": 1.18,
+     "lo": 1.12
+    },
+    "lift_random_days": null,
+    "median_lead_days": 135.5,
+    "org_level": {
+     "matched_org_rate": 0.7403,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 912,
+    "share_of_tenders_caught": 0.0737,
+    "tenders_caught": 189,
+    "tenders_in_scope": 2564,
+    "value": 452,
+    "window_days": [
+     1,
+     452
+    ]
+   },
+   {
+    "came_true": 112,
+    "hit_ci": [
+     0.1142,
+     0.161
+    ],
+    "hit_rate": 0.1359,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.18,
+     "lift": 1.13,
+     "lo": 1.08
+    },
+    "lift_random_days": null,
+    "median_lead_days": 160.5,
+    "org_level": {
+     "matched_org_rate": 0.7751,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 824,
+    "share_of_tenders_caught": 0.0792,
+    "tenders_caught": 203,
+    "tenders_in_scope": 2564,
+    "value": 540,
+    "window_days": [
+     1,
+     540
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.0807,
+    "tenders_caught": 207,
+    "tenders_in_scope": 2564,
+    "value": 810,
+    "window_days": [
+     1,
+     810
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 122,
+    "hit_ci": [
+     0.0672,
+     0.0944
+    ],
+    "hit_rate": 0.0798,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.24,
+     "lift": 1.18,
+     "lo": 1.12
+    },
+    "lift_random_days": {
+     "hi": 1.06,
+     "lift": 1.01,
+     "lo": 0.97
+    },
+    "median_lead_days": 78.0,
+    "org_level": {
+     "matched_org_rate": 0.6272,
+     "n": 1521,
+     "random_day_rate": 0.7302,
+     "signal_rate": 0.7396
+    },
+    "predictions": 1529,
+    "share_of_tenders_caught": 0.0554,
+    "tenders_caught": 142,
+    "tenders_in_scope": 2564,
+    "value": 180,
+    "window_days": [
+     1,
+     180
+    ]
+   },
+   {
+    "came_true": 112,
+    "hit_ci": [
+     0.0992,
+     0.1404
+    ],
+    "hit_rate": 0.1183,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.24,
+     "lift": 1.18,
+     "lo": 1.12
+    },
+    "lift_random_days": null,
+    "median_lead_days": 127.0,
+    "org_level": {
+     "matched_org_rate": 0.7104,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 947,
+    "share_of_tenders_caught": 0.071,
+    "tenders_caught": 182,
+    "tenders_in_scope": 2564,
+    "value": 365,
+    "window_days": [
+     1,
+     365
+    ]
+   },
+   {
+    "came_true": 112,
+    "hit_ci": [
+     0.1142,
+     0.161
+    ],
+    "hit_rate": 0.1359,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.18,
+     "lift": 1.13,
+     "lo": 1.08
+    },
+    "lift_random_days": null,
+    "median_lead_days": 160.5,
+    "org_level": {
+     "matched_org_rate": 0.7751,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 824,
+    "share_of_tenders_caught": 0.0792,
+    "tenders_caught": 203,
+    "tenders_in_scope": 2564,
+    "value": 540,
+    "window_days": [
+     1,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender notice"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: hit rate (12%, 95% interval 9.9% to 14% (lower end must reach 10%))"
+ ],
+ "window_days": [
+  1,
+  365
+ ]
+}

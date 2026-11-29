@@ -1,0 +1,789 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.093,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 21.75,
+   "lift": 6.11,
+   "lo": 1.72
+  },
+  "lift_vs_random_days": {
+   "hi": 79.03,
+   "lift": 13.08,
+   "lo": 2.17
+  },
+  "matched_orgs_same_days": 0.0128,
+  "matched_orgs_used": 13,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.0044,
+  "same_orgs_window_before": 0.0058,
+  "signals_compared": 172
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "172 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "9.3%, 95% interval 5.8% to 15% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 13.08 (95% interval 2.17 to 79.03) over a baseline of 0.4%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 6.11 (95% interval 1.72 to 21.75) over a baseline of 1.3%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 192.5 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-01-01: before 9.3% (16 of 172), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 122,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 19,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 4,
+  "period": [
+   "2024-01-01",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "DEU"
+   ]
+  },
+  "share_caught": 0.8261,
+  "tenders_in_scope": 23
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-01-01",
+   "happened": "no matching tender in the corpus by 2025-01-01",
+   "identifier": null,
+   "organisation": "Stadt Berlin",
+   "url": "https://www.gesetze-im-internet.de/wpg/__4.html",
+   "what": "City with 3,685,265 inhabitants; Wärmeplanungsgesetz in force 1 Jan 2024, heat plan due 30 Jun 2026; no heat-plan call found before 2024"
+  },
+  {
+   "date": "2024-01-01",
+   "happened": "no matching tender in the corpus by 2025-01-01",
+   "identifier": null,
+   "organisation": "Stadt Remscheid",
+   "url": "https://www.gesetze-im-internet.de/wpg/__4.html",
+   "what": "City with 113,828 inhabitants; Wärmeplanungsgesetz in force 1 Jan 2024, heat plan due 30 Jun 2026; no heat-plan call found before 2024"
+  },
+  {
+   "date": "2024-01-01",
+   "happened": "no matching tender in the corpus by 2025-01-01",
+   "identifier": null,
+   "organisation": "Stadt Fulda",
+   "url": "https://www.gesetze-im-internet.de/wpg/__4.html",
+   "what": "City with 65,434 inhabitants; Wärmeplanungsgesetz in force 1 Jan 2024, heat plan due 30 Jun 2028; no heat-plan call found before 2024"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-08-14",
+   "notice": "ted:564560-2026",
+   "tender": "Konzession für den Betrieb eines Fernwärmeversorgungsnetzes",
+   "url": "https://ted.europa.eu/en/notice/-/detail/564560-2026"
+  },
+  {
+   "date": "2025-08-19",
+   "notice": "ted:539584-2025",
+   "tender": "Transformationsplan Nahwaermenetz Neckardole VS Schwenningen Ost 28.04.2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/539584-2025"
+  },
+  {
+   "date": "2025-05-13",
+   "notice": "ted:303262-2025",
+   "tender": "Transformationsplanung Nahwaermenetz VS Villingen 22.01.2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/303262-2025"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Stadt Münster",
+    "date": "2024-07-08",
+    "days_after_signal": 189,
+    "in_viran_dataset": false,
+    "notice": "ted:406145-2024",
+    "tender": "Erstellung einer kommunalen Wärmeplanung (kWP) / Energienutzungsplanung (ENP) für die Stadt Münster",
+    "url": "https://ted.europa.eu/en/notice/-/detail/406145-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a German city over 50,000 inhabitants has no heat-plan call when the Wärmeplanungsgesetz takes effect on 1 Jan 2024, expect its call for municipal heat planning within 366 days. Window closes 2025-01-01.",
+   "saw": {
+    "date": "2024-01-01",
+    "identifier": null,
+    "organisation": "Stadt Münster",
+    "url": "https://www.gesetze-im-internet.de/wpg/__4.html",
+    "what": "City with 308,258 inhabitants; Wärmeplanungsgesetz in force 1 Jan 2024, heat plan due 30 Jun 2026; no heat-plan call found before 2024"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Magistrat der Universitätsstadt Marburg",
+    "date": "2024-04-15",
+    "days_after_signal": 105,
+    "in_viran_dataset": false,
+    "notice": "ted:221645-2024",
+    "tender": "Kommunale Wärmeplanung der Universitätsstadt Marburg",
+    "url": "https://ted.europa.eu/en/notice/-/detail/221645-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a German city over 50,000 inhabitants has no heat-plan call when the Wärmeplanungsgesetz takes effect on 1 Jan 2024, expect its call for municipal heat planning within 366 days. Window closes 2025-01-01.",
+   "saw": {
+    "date": "2024-01-01",
+    "identifier": null,
+    "organisation": "Stadt Marburg",
+    "url": "https://www.gesetze-im-internet.de/wpg/__4.html",
+    "what": "City with 73,544 inhabitants; Wärmeplanungsgesetz in force 1 Jan 2024, heat plan due 30 Jun 2028; no heat-plan call found before 2024"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Stadt Gelsenkirchen",
+    "date": "2024-09-09",
+    "days_after_signal": 252,
+    "in_viran_dataset": false,
+    "notice": "ted:541128-2024",
+    "tender": "Gemeinsamer Wärmeplan für Bottrop, Gelsenkirchen und Gladbeck, 45875 Gelsenkirchen",
+    "url": "https://ted.europa.eu/en/notice/-/detail/541128-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a German city over 50,000 inhabitants has no heat-plan call when the Wärmeplanungsgesetz takes effect on 1 Jan 2024, expect its call for municipal heat planning within 366 days. Window closes 2025-01-01.",
+   "saw": {
+    "date": "2024-01-01",
+    "identifier": null,
+    "organisation": "Stadt Bottrop",
+    "url": "https://www.gesetze-im-internet.de/wpg/__4.html",
+    "what": "City with 118,535 inhabitants; Wärmeplanungsgesetz in force 1 Jan 2024, heat plan due 30 Jun 2026; no heat-plan call found before 2024"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Stadtverwaltung Zwickau, Umweltbüro",
+    "date": "2024-03-20",
+    "days_after_signal": 79,
+    "in_viran_dataset": false,
+    "notice": "ted:167569-2024",
+    "tender": "Kommunale Wärmeplanung Zwickau",
+    "url": "https://ted.europa.eu/en/notice/-/detail/167569-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a German city over 50,000 inhabitants has no heat-plan call when the Wärmeplanungsgesetz takes effect on 1 Jan 2024, expect its call for municipal heat planning within 366 days. Window closes 2025-01-01.",
+   "saw": {
+    "date": "2024-01-01",
+    "identifier": null,
+    "organisation": "Stadt Zwickau",
+    "url": "https://www.gesetze-im-internet.de/wpg/__4.html",
+    "what": "City with 87,410 inhabitants; Wärmeplanungsgesetz in force 1 Jan 2024, heat plan due 30 Jun 2028; no heat-plan call found before 2024"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Landeshauptstadt Saarbrücken, Amt für Klima- und Umweltschutz",
+    "date": "2024-09-30",
+    "days_after_signal": 273,
+    "in_viran_dataset": false,
+    "notice": "ted:585071-2024",
+    "tender": "Erstellung einer Kommunalen Wärmeplanung für die Landeshauptstadt Saarbrücken",
+    "url": "https://ted.europa.eu/en/notice/-/detail/585071-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a German city over 50,000 inhabitants has no heat-plan call when the Wärmeplanungsgesetz takes effect on 1 Jan 2024, expect its call for municipal heat planning within 366 days. Window closes 2025-01-01.",
+   "saw": {
+    "date": "2024-01-01",
+    "identifier": null,
+    "organisation": "Stadt Saarbrücken",
+    "url": "https://www.gesetze-im-internet.de/wpg/__4.html",
+    "what": "City with 182,971 inhabitants; Wärmeplanungsgesetz in force 1 Jan 2024, heat plan due 30 Jun 2026; no heat-plan call found before 2024"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 16,
+  "ci95": [
+   0.0581,
+   0.1458
+  ],
+  "of": 172,
+  "rate": 0.093
+ },
+ "id": "law-de-wpg-in-force",
+ "idea": "The heat-plan tenders came in the year the law took effect, not in the year before the deadline: a city without a heat-plan tender when the law starts tenders within 12 months.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 3,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 3,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 10,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 192.5,
+  "n": 16,
+  "p10": 83.5,
+  "p25": 132.8,
+  "p75": 252.0,
+  "p90": 285.5,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 0.812
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 172,
+   "rate": 0.0058,
+   "with_matching_tender": 1
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 18,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 167,
+  "by_key_words": 0,
+  "by_name_inside_name": 5,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "Stadt Hamburg",
+   "Stadt Lübeck",
+   "Stadt Tübingen",
+   "Stadt Unna",
+   "Stadt Greifswald",
+   "Stadt Stralsund"
+  ],
+  "not_found_in_corpus": 6,
+  "organisations": 178,
+  "resolved": 172
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    null,
+    null
+   ],
+   "hit_rate": null,
+   "lift_random_days": null,
+   "median_lead_days": null,
+   "predictions": 0
+  },
+  "before": {
+   "came_true": 16,
+   "hit_ci": [
+    0.0581,
+    0.1458
+   ],
+   "hit_rate": 0.093,
+   "lift_random_days": {
+    "hi": 79.03,
+    "lift": 13.08,
+    "lo": 2.17
+   },
+   "median_lead_days": 192.5,
+   "predictions": 172
+  },
+  "cut_date": "2024-01-01",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a German city over 50,000 inhabitants has no heat-plan call when the Wärmeplanungsgesetz takes effect on 1 Jan 2024, expect its call for municipal heat planning within 366 days.",
+ "signal_file": "lab/signals/law-de-wpg-in-force.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2024-01-01",
+  "in_file": 178,
+  "last": "2024-01-01",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 178 of the 195 German cities over 50,000 inhabitants (Destatis list, population 31 Dec 2024) with no heat-plan call found before 1 Jan 2024; 17 that had tendered in 2023 are left out by rule",
+  "scoreable": 172,
+  "usable": 178
+ },
+ "source": {
+  "how_dated": "day the law took effect, 1 Jan 2024",
+  "name": "Wärmeplanungsgesetz (in force 1 Jan 2024) § 4 + Destatis city list",
+  "url": "https://www.gesetze-im-internet.de/wpg/__4.html"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": "w(ä|ae)rmeplan"
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Germany: cities over 50,000 after the heat planning law took effect (1 Jan 2024)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.0059,
+     0.05
+    ],
+    "hit_rate": 0.0174,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 134.51,
+     "lift": 7.0,
+     "lo": 0.36
+    },
+    "lift_random_days": {
+     "hi": 19.72,
+     "lift": 2.68,
+     "lo": 0.36
+    },
+    "median_lead_days": 79.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 172,
+     "random_day_rate": 0.0047,
+     "signal_rate": 0.0174
+    },
+    "predictions": 172,
+    "share_of_tenders_caught": 0.1739,
+    "tenders_caught": 4,
+    "tenders_in_scope": 23,
+    "value": 92,
+    "window_days": [
+     0,
+     92
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.0161,
+     0.074
+    ],
+    "hit_rate": 0.0349,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 229.0,
+     "lift": 13.0,
+     "lo": 0.74
+    },
+    "lift_random_days": {
+     "hi": 22.23,
+     "lift": 4.02,
+     "lo": 0.73
+    },
+    "median_lead_days": 96.5,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 172,
+     "random_day_rate": 0.0065,
+     "signal_rate": 0.0349
+    },
+    "predictions": 172,
+    "share_of_tenders_caught": 0.3043,
+    "tenders_caught": 7,
+    "tenders_in_scope": 23,
+    "value": 183,
+    "window_days": [
+     0,
+     183
+    ]
+   },
+   {
+    "came_true": 14,
+    "hit_ci": [
+     0.0491,
+     0.132
+    ],
+    "hit_rate": 0.0814,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 482.34,
+     "lift": 29.0,
+     "lo": 1.74
+    },
+    "lift_random_days": {
+     "hi": 78.35,
+     "lift": 12.21,
+     "lo": 1.9
+    },
+    "median_lead_days": 187.5,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 172,
+     "random_day_rate": 0.004,
+     "signal_rate": 0.0814
+    },
+    "predictions": 172,
+    "share_of_tenders_caught": 0.7391,
+    "tenders_caught": 17,
+    "tenders_in_scope": 23,
+    "value": 274,
+    "window_days": [
+     0,
+     274
+    ]
+   },
+   {
+    "came_true": 16,
+    "hit_ci": [
+     0.0581,
+     0.1458
+    ],
+    "hit_rate": 0.093,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 21.75,
+     "lift": 6.11,
+     "lo": 1.72
+    },
+    "lift_random_days": {
+     "hi": 79.03,
+     "lift": 13.08,
+     "lo": 2.17
+    },
+    "median_lead_days": 192.5,
+    "org_level": {
+     "matched_org_rate": 0.0128,
+     "n": 172,
+     "random_day_rate": 0.0044,
+     "signal_rate": 0.093
+    },
+    "predictions": 172,
+    "share_of_tenders_caught": 0.8261,
+    "tenders_caught": 19,
+    "tenders_in_scope": 23,
+    "value": 366,
+    "window_days": [
+     0,
+     366
+    ]
+   },
+   {
+    "came_true": 17,
+    "hit_ci": [
+     0.0626,
+     0.1526
+    ],
+    "hit_rate": 0.0988,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 0.27,
+     "lift": 0.17,
+     "lo": 0.11
+    },
+    "lift_random_days": {
+     "hi": 129.85,
+     "lift": 17.5,
+     "lo": 2.36
+    },
+    "median_lead_days": 196.0,
+    "org_level": {
+     "matched_org_rate": 0.5953,
+     "n": 172,
+     "random_day_rate": 0.0029,
+     "signal_rate": 0.0988
+    },
+    "predictions": 172,
+    "share_of_tenders_caught": 0.913,
+    "tenders_caught": 21,
+    "tenders_in_scope": 23,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 17,
+    "hit_ci": [
+     0.0626,
+     0.1526
+    ],
+    "hit_rate": 0.0988,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 0.27,
+     "lift": 0.17,
+     "lo": 0.11
+    },
+    "lift_random_days": {
+     "hi": 71.34,
+     "lift": 12.38,
+     "lo": 2.15
+    },
+    "median_lead_days": 196.0,
+    "org_level": {
+     "matched_org_rate": 0.6035,
+     "n": 168,
+     "random_day_rate": 0.005,
+     "signal_rate": 0.0952
+    },
+    "predictions": 172,
+    "share_of_tenders_caught": 0.9565,
+    "tenders_caught": 22,
+    "tenders_in_scope": 23,
+    "value": 731,
+    "window_days": [
+     0,
+     731
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 1.0,
+    "tenders_caught": 23,
+    "tenders_in_scope": 23,
+    "value": 1096,
+    "window_days": [
+     0,
+     1096
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.0161,
+     0.074
+    ],
+    "hit_rate": 0.0349,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 229.0,
+     "lift": 13.0,
+     "lo": 0.74
+    },
+    "lift_random_days": {
+     "hi": 22.23,
+     "lift": 4.02,
+     "lo": 0.73
+    },
+    "median_lead_days": 96.5,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 172,
+     "random_day_rate": 0.0065,
+     "signal_rate": 0.0349
+    },
+    "predictions": 172,
+    "share_of_tenders_caught": 0.3043,
+    "tenders_caught": 7,
+    "tenders_in_scope": 23,
+    "value": 183,
+    "window_days": [
+     0,
+     183
+    ]
+   },
+   {
+    "came_true": 16,
+    "hit_ci": [
+     0.0581,
+     0.1458
+    ],
+    "hit_rate": 0.093,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 21.75,
+     "lift": 6.11,
+     "lo": 1.72
+    },
+    "lift_random_days": {
+     "hi": 79.03,
+     "lift": 13.08,
+     "lo": 2.17
+    },
+    "median_lead_days": 192.5,
+    "org_level": {
+     "matched_org_rate": 0.0128,
+     "n": 172,
+     "random_day_rate": 0.0044,
+     "signal_rate": 0.093
+    },
+    "predictions": 172,
+    "share_of_tenders_caught": 0.8261,
+    "tenders_caught": 19,
+    "tenders_in_scope": 23,
+    "value": 366,
+    "window_days": [
+     0,
+     366
+    ]
+   },
+   {
+    "came_true": 17,
+    "hit_ci": [
+     0.0626,
+     0.1526
+    ],
+    "hit_rate": 0.0988,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 0.27,
+     "lift": 0.17,
+     "lo": 0.11
+    },
+    "lift_random_days": {
+     "hi": 71.34,
+     "lift": 12.38,
+     "lo": 2.15
+    },
+    "median_lead_days": 196.0,
+    "org_level": {
+     "matched_org_rate": 0.6035,
+     "n": 168,
+     "random_day_rate": 0.005,
+     "signal_rate": 0.0952
+    },
+    "predictions": 172,
+    "share_of_tenders_caught": 0.9565,
+    "tenders_caught": 22,
+    "tenders_in_scope": 23,
+    "value": 731,
+    "window_days": [
+     0,
+     731
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long after the law took effect we wait"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: hit rate (9.3%, 95% interval 5.8% to 15% (lower end must reach 10%))",
+  "fails: holds after the cut date (cut 2024-01-01: before 9.3% (16 of 172), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  366
+ ]
+}

@@ -1,0 +1,811 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.1176,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 18.91,
+   "lift": 5.0,
+   "lo": 1.32
+  },
+  "lift_vs_random_days": {
+   "hi": 0.87,
+   "lift": 0.47,
+   "lo": 0.25
+  },
+  "matched_orgs_same_days": 0.0196,
+  "matched_orgs_used": 174,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.2558,
+  "same_orgs_window_before": 0.4835,
+  "signals_compared": 102
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "102 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "12%, 95% interval 6.9% to 19% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 0.47 (95% interval 0.25 to 0.87) over a baseline of 26%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 5.00 (95% interval 1.32 to 18.91) over a baseline of 2.0%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 158.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-05-14: before 14% (10 of 71), after 6.5% (2 of 31)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 20170,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 28,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 184
+  },
+  "missed": 8582,
+  "period": [
+   "2021-04-09",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "DNK"
+   ]
+  },
+  "share_caught": 0.0033,
+  "tenders_in_scope": 8610
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2025-07-16",
+   "happened": "no matching tender in the corpus by 2026-07-16",
+   "identifier": "KLFU 25/05371",
+   "organisation": "Skatteforvaltningen",
+   "url": "https://klfu.naevneneshus.dk/afgoerelse/20f1e0c0-9ca2-44c2-b4c5-d38c808a103d",
+   "what": "complaint dismissed: Kontrakt om produktion og levering af nummerplader og tilknyttede ydelser"
+  },
+  {
+   "date": "2024-03-08",
+   "happened": "no matching tender in the corpus by 2025-03-08",
+   "identifier": "KLFU 24/01634",
+   "organisation": "Staten- og Kommunernes Indkøbsservice (SKI)",
+   "url": "https://klfu.naevneneshus.dk/afgoerelse/74b35367-0bee-4a23-8198-4ee7857bae37",
+   "what": "violation found, no annulment: Elevatorservice"
+  },
+  {
+   "date": "2022-06-23",
+   "happened": "no matching tender in the corpus by 2023-06-23",
+   "identifier": "KLFU 22/03178",
+   "organisation": "Udenrigsministeriet",
+   "url": "https://klfu.naevneneshus.dk/afgoerelse/af3b2934-a180-461b-8df9-0d013085745e",
+   "what": "complaint dismissed: kabling og adgangssikring"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824870-2026",
+   "tender": "40400.201/40400.202   Røgind – Brejningvej samt Brejningvej – Nygade, Udbygning af rute 15 Ringkøbing – Herning (genudbud)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824870-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825400-2026",
+   "tender": "Genudbud - Udbud af Procedurepakker: Neurologi, Røntgen og Radiologi samt Mamma- og Plastikkirurgi.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825400-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825479-2026",
+   "tender": "Udstyr til farmakogenetik",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825479-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Region Midtjylland",
+    "date": "2021-06-02",
+    "days_after_signal": 44,
+    "in_viran_dataset": false,
+    "notice": "ted:275753-2021",
+    "tender": "Udbud af uniformer til præhospitalet",
+    "url": "https://ted.europa.eu/en/notice/-/detail/275753-2021"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If Klagenævnet for Udbud does not annul the award (complaint dismissed, or a violation found without annulment), a new call from the same buyer for the same object within 365 days is not expected (control class). Window closes 2022-04-19.",
+   "saw": {
+    "date": "2021-04-19",
+    "identifier": "KLFU 20/14198",
+    "organisation": "Region Hovedstaden og Region Midtjylland",
+    "url": "https://klfu.naevneneshus.dk/afgoerelse/9af3032d-b556-473d-abf6-5e9b2d7fd6f2",
+    "what": "violation found, no annulment: arbejdsbeklædning til akutbe- redskabet"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Norddjurs Kommune",
+    "date": "2022-09-28",
+    "days_after_signal": 300,
+    "in_viran_dataset": false,
+    "notice": "ted:529683-2022",
+    "tender": "Levering af Rottebekæmpelse  til Rebild, Mariagerfjord, Norddjurs og Viborg Kommuner,  under Jysk Fællesindkøb",
+    "url": "https://ted.europa.eu/en/notice/-/detail/529683-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If Klagenævnet for Udbud does not annul the award (complaint dismissed, or a violation found without annulment), a new call from the same buyer for the same object within 365 days is not expected (control class). Window closes 2022-12-02.",
+   "saw": {
+    "date": "2021-12-02",
+    "identifier": "KLFU 21/04501",
+    "organisation": "Jammerbugt Kommune",
+    "url": "https://klfu.naevneneshus.dk/afgoerelse/0fff5522-c34c-4499-b234-38ea698790b3",
+    "what": "complaint dismissed: Kommunal rottebekæmpelse - Jammerbugt Kommune"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "DR",
+    "date": "2022-11-04",
+    "days_after_signal": 37,
+    "in_viran_dataset": false,
+    "notice": "ted:611349-2022",
+    "tender": "Quality of Experience (QoE) Solution including related services",
+    "url": "https://ted.europa.eu/en/notice/-/detail/611349-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If Klagenævnet for Udbud does not annul the award (complaint dismissed, or a violation found without annulment), a new call from the same buyer for the same object within 365 days is not expected (control class). Window closes 2023-09-28.",
+   "saw": {
+    "date": "2022-09-28",
+    "identifier": "KLFU 22/02442",
+    "organisation": "DR",
+    "url": "https://klfu.naevneneshus.dk/afgoerelse/4c6b7c4c-e91a-4b51-95de-d0756613875f",
+    "what": "complaint dismissed: ”Service, Operation and Maintenance of DR FM/AM/DAB Broadcasting Networks including related Site Infrastructure Support”"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Nexel A/S",
+    "date": "2023-11-03",
+    "days_after_signal": 269,
+    "in_viran_dataset": false,
+    "notice": "ted:670730-2023",
+    "tender": "Dynamisk indkøbssystem - Anskaffelse af elektrikerydelser inden for 0,4 kV og 10 kV elforsyningsarbejde",
+    "url": "https://ted.europa.eu/en/notice/-/detail/670730-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If Klagenævnet for Udbud does not annul the award (complaint dismissed, or a violation found without annulment), a new call from the same buyer for the same object within 365 days is not expected (control class). Window closes 2024-02-07.",
+   "saw": {
+    "date": "2023-02-07",
+    "identifier": "KLFU 22/14551",
+    "organisation": "Nexel A/S",
+    "url": "https://klfu.naevneneshus.dk/afgoerelse/d299fec4-0190-44c6-bf46-626a41b6ce2f",
+    "what": "complaint dismissed: indkøb af kabelskabe (type 1 kabelskabe og type 2 kabelskabe)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Vejle Kommune",
+    "date": "2023-08-16",
+    "days_after_signal": 105,
+    "in_viran_dataset": false,
+    "notice": "ted:499152-2023",
+    "tender": "Levering af fødevarer til Vejle Kommune",
+    "url": "https://ted.europa.eu/en/notice/-/detail/499152-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If Klagenævnet for Udbud does not annul the award (complaint dismissed, or a violation found without annulment), a new call from the same buyer for the same object within 365 days is not expected (control class). Window closes 2024-05-02.",
+   "saw": {
+    "date": "2023-05-03",
+    "identifier": "KLFU 22/14557",
+    "organisation": "Vejle Kommune",
+    "url": "https://klfu.naevneneshus.dk/afgoerelse/abda5f16-03d6-4df1-8e89-c2cc1c1f9c88",
+    "what": "complaint dismissed: Rengøringsservice - Vejle Kommune"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 12,
+  "ci95": [
+   0.0686,
+   0.1945
+  ],
+  "of": 102,
+  "rate": 0.1176
+ },
+ "id": "frt-dk-klfu-dismissed",
+ "idea": "Control: the award stands.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 1,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 4,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 1,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 6,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 158.0,
+  "n": 12,
+  "p10": 37.7,
+  "p25": 64.2,
+  "p75": 276.8,
+  "p90": 309.0,
+  "share_30_days_or_more": 0.917,
+  "share_90_days_or_more": 0.583
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 91,
+   "rate": 0.4835,
+   "with_matching_tender": 44
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 23,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 41,
+  "by_key_words": 2,
+  "by_name_inside_name": 20,
+  "by_national_id": 35,
+  "key_word_examples": [
+   {
+    "matched": [
+     "I/S Vestforbrænding",
+     "I/S Vestforbrænding og datterselskaber",
+     "Vestforbrænding"
+    ],
+    "org": "IS Vestforbrænding"
+   },
+   {
+    "matched": [
+     "Rejsekort and Rejseplan A/S",
+     "Rejsekort & Rejseplan A/S"
+    ],
+    "org": "Rejsekort og Rejseplan A/S"
+   }
+  ],
+  "not_found_examples": [
+   "Region Hovedstadens Akutberedskab"
+  ],
+  "not_found_in_corpus": 1,
+  "organisations": 99,
+  "resolved": 98
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 2,
+   "hit_ci": [
+    0.0179,
+    0.2072
+   ],
+   "hit_rate": 0.0645,
+   "lift_random_days": {
+    "hi": 0.89,
+    "lift": 0.24,
+    "lo": 0.07
+   },
+   "median_lead_days": 273.0,
+   "predictions": 31
+  },
+  "before": {
+   "came_true": 10,
+   "hit_ci": [
+    0.0783,
+    0.2402
+   ],
+   "hit_rate": 0.1408,
+   "lift_random_days": {
+    "hi": 1.25,
+    "lift": 0.62,
+    "lo": 0.31
+   },
+   "median_lead_days": 96.0,
+   "predictions": 71
+  },
+  "cut_date": "2024-05-14",
+  "holds": false,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If Klagenævnet for Udbud does not annul the award (complaint dismissed, or a violation found without annulment), a new call from the same buyer for the same object within 365 days is not expected (control class).",
+ "signal_file": "lab/signals/frt-dk-klfu-dismissed.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-04-09",
+  "in_file": 134,
+  "last": "2026-11-25",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "All 134 published rulings of this class, 2021-04-09 to 2026-11-25; 34 more have no readable object and are left out. object_regex = the most distinctive word stem of the object (or of the original notice title) if rare in the country's TED calls, else any two of its three most distinctive stems. ",
+  "scoreable": 102,
+  "usable": 134
+ },
+ "source": {
+  "how_dated": "published_date of the ruling on the board's portal (API https://klfu.naevneneshus.dk/api/Search)",
+  "name": "Klagenævnet for Udbud (Danish Complaints Board for Public Procurement), published rulings",
+  "url": "https://klfu.naevneneshus.dk/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Denmark: Complaints Board dismisses the complaint or finds a violation without annulment (control class)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.0222,
+     0.1008
+    ],
+    "hit_rate": 0.048,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 107.95,
+     "lift": 9.29,
+     "lo": 0.8
+    },
+    "lift_random_days": {
+     "hi": 1.53,
+     "lift": 0.6,
+     "lo": 0.23
+    },
+    "median_lead_days": 51.5,
+    "org_level": {
+     "matched_org_rate": 0.0016,
+     "n": 125,
+     "random_day_rate": 0.0831,
+     "signal_rate": 0.048
+    },
+    "predictions": 125,
+    "share_of_tenders_caught": 0.0013,
+    "tenders_caught": 11,
+    "tenders_in_scope": 8610,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.0283,
+     0.1146
+    ],
+    "hit_rate": 0.0579,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 49.65,
+     "lift": 6.82,
+     "lo": 0.94
+    },
+    "lift_random_days": {
+     "hi": 1.01,
+     "lift": 0.44,
+     "lo": 0.19
+    },
+    "median_lead_days": 59.0,
+    "org_level": {
+     "matched_org_rate": 0.005,
+     "n": 121,
+     "random_day_rate": 0.1358,
+     "signal_rate": 0.0579
+    },
+    "predictions": 121,
+    "share_of_tenders_caught": 0.002,
+    "tenders_caught": 17,
+    "tenders_in_scope": 8610,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.0488,
+     0.1553
+    ],
+    "hit_rate": 0.0885,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 37.97,
+     "lift": 7.0,
+     "lo": 1.29
+    },
+    "lift_random_days": {
+     "hi": 0.89,
+     "lift": 0.45,
+     "lo": 0.23
+    },
+    "median_lead_days": 96.0,
+    "org_level": {
+     "matched_org_rate": 0.0088,
+     "n": 113,
+     "random_day_rate": 0.2015,
+     "signal_rate": 0.0885
+    },
+    "predictions": 113,
+    "share_of_tenders_caught": 0.0027,
+    "tenders_caught": 23,
+    "tenders_in_scope": 8610,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 12,
+    "hit_ci": [
+     0.0686,
+     0.1945
+    ],
+    "hit_rate": 0.1176,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 18.91,
+     "lift": 5.0,
+     "lo": 1.32
+    },
+    "lift_random_days": {
+     "hi": 0.87,
+     "lift": 0.47,
+     "lo": 0.25
+    },
+    "median_lead_days": 158.0,
+    "org_level": {
+     "matched_org_rate": 0.0196,
+     "n": 102,
+     "random_day_rate": 0.2558,
+     "signal_rate": 0.1176
+    },
+    "predictions": 102,
+    "share_of_tenders_caught": 0.0033,
+    "tenders_caught": 28,
+    "tenders_in_scope": 8610,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 13,
+    "hit_ci": [
+     0.08,
+     0.2159
+    ],
+    "hit_rate": 0.134,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 13.19,
+     "lift": 4.09,
+     "lo": 1.27
+    },
+    "lift_random_days": {
+     "hi": 0.82,
+     "lift": 0.46,
+     "lo": 0.26
+    },
+    "median_lead_days": 211.0,
+    "org_level": {
+     "matched_org_rate": 0.0289,
+     "n": 97,
+     "random_day_rate": 0.2997,
+     "signal_rate": 0.134
+    },
+    "predictions": 97,
+    "share_of_tenders_caught": 0.0034,
+    "tenders_caught": 29,
+    "tenders_in_scope": 8610,
+    "value": 452,
+    "window_days": [
+     0,
+     452
+    ]
+   },
+   {
+    "came_true": 13,
+    "hit_ci": [
+     0.0864,
+     0.2316
+    ],
+    "hit_rate": 0.1444,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 11.1,
+     "lift": 3.65,
+     "lo": 1.2
+    },
+    "lift_random_days": {
+     "hi": 0.74,
+     "lift": 0.42,
+     "lo": 0.24
+    },
+    "median_lead_days": 246.0,
+    "org_level": {
+     "matched_org_rate": 0.0356,
+     "n": 90,
+     "random_day_rate": 0.3507,
+     "signal_rate": 0.1444
+    },
+    "predictions": 90,
+    "share_of_tenders_caught": 0.0037,
+    "tenders_caught": 32,
+    "tenders_in_scope": 8610,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 16,
+    "hit_ci": [
+     0.1397,
+     0.3268
+    ],
+    "hit_rate": 0.2192,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 9.88,
+     "lift": 3.67,
+     "lo": 1.36
+    },
+    "lift_random_days": {
+     "hi": 0.71,
+     "lift": 0.35,
+     "lo": 0.17
+    },
+    "median_lead_days": 284.5,
+    "org_level": {
+     "matched_org_rate": 0.0548,
+     "n": 38,
+     "random_day_rate": 0.55,
+     "signal_rate": 0.1842
+    },
+    "predictions": 73,
+    "share_of_tenders_caught": 0.005,
+    "tenders_caught": 43,
+    "tenders_in_scope": 8610,
+    "value": 810,
+    "window_days": [
+     0,
+     810
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.0283,
+     0.1146
+    ],
+    "hit_rate": 0.0579,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 49.65,
+     "lift": 6.82,
+     "lo": 0.94
+    },
+    "lift_random_days": {
+     "hi": 1.01,
+     "lift": 0.44,
+     "lo": 0.19
+    },
+    "median_lead_days": 59.0,
+    "org_level": {
+     "matched_org_rate": 0.005,
+     "n": 121,
+     "random_day_rate": 0.1358,
+     "signal_rate": 0.0579
+    },
+    "predictions": 121,
+    "share_of_tenders_caught": 0.002,
+    "tenders_caught": 17,
+    "tenders_in_scope": 8610,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 12,
+    "hit_ci": [
+     0.0686,
+     0.1945
+    ],
+    "hit_rate": 0.1176,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 18.91,
+     "lift": 5.0,
+     "lo": 1.32
+    },
+    "lift_random_days": {
+     "hi": 0.87,
+     "lift": 0.47,
+     "lo": 0.25
+    },
+    "median_lead_days": 158.0,
+    "org_level": {
+     "matched_org_rate": 0.0196,
+     "n": 102,
+     "random_day_rate": 0.2558,
+     "signal_rate": 0.1176
+    },
+    "predictions": 102,
+    "share_of_tenders_caught": 0.0033,
+    "tenders_caught": 28,
+    "tenders_in_scope": 8610,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 13,
+    "hit_ci": [
+     0.0864,
+     0.2316
+    ],
+    "hit_rate": 0.1444,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 11.1,
+     "lift": 3.65,
+     "lo": 1.2
+    },
+    "lift_random_days": {
+     "hi": 0.74,
+     "lift": 0.42,
+     "lo": 0.24
+    },
+    "median_lead_days": 246.0,
+    "org_level": {
+     "matched_org_rate": 0.0356,
+     "n": 90,
+     "random_day_rate": 0.3507,
+     "signal_rate": 0.1444
+    },
+    "predictions": 90,
+    "share_of_tenders_caught": 0.0037,
+    "tenders_caught": 32,
+    "tenders_in_scope": 8610,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the new call"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 0.47, interval 0.25 to 0.87, a lift of 1.5 is ruled out"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

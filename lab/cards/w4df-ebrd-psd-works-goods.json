@@ -1,0 +1,914 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.8,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 2.02,
+   "lift": 1.73,
+   "lo": 1.48
+  },
+  "lift_vs_random_days": {
+   "hi": 3.95,
+   "lift": 3.13,
+   "lo": 2.48
+  },
+  "matched_orgs_same_days": 0.4611,
+  "matched_orgs_used": 468,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.254,
+  "same_orgs_window_before": 0.3022,
+  "signals_compared": 225
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "374 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "29%, 95% interval 25% to 34% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "28 of 201 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 3.13 (95% interval 2.48 to 3.95) over a baseline of 25%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "9.0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 337.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2022-12-07: before 30% (79 of 262), after 26% (29 of 112)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 559928,
+  "extra": {
+   "added": 4166,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4df-ecepp.jsonl",
+   "from": "2015-07-27",
+   "tenders": 4166,
+   "to": "2026-11-27"
+  },
+  "from": "2015-07-27",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 198,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 20
+  },
+  "missed": 4211,
+  "period": [
+   "2019-01-10",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "ALB",
+    "ARM",
+    "AZE",
+    "BEN",
+    "BGR",
+    "BIH",
+    "BLR",
+    "CYP",
+    "EGY",
+    "EST",
+    "GEO",
+    "GRC",
+    "HRV",
+    "JOR",
+    "KAZ",
+    "KGZ",
+    "LBN",
+    "LTU",
+    "LVA",
+    "MAR",
+    "MDA",
+    "MKD",
+    "MNE",
+    "MNG",
+    "NGA",
+    "POL",
+    "PSE",
+    "ROU",
+    "SRB",
+    "SVN",
+    "TJK",
+    "TUN",
+    "TUR",
+    "UKR",
+    "UZB",
+    "XKX",
+    "ZZZ"
+   ]
+  },
+  "share_caught": 0.0449,
+  "tenders_in_scope": 4409
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-10-24",
+   "happened": "no matching tender in the corpus by 2026-10-24",
+   "identifier": "EBRD-55677-WG",
+   "organisation": "Ministry of Health of Mongolia",
+   "url": "https://www.ebrd.com/home/work-with-us/projects/psd/55677.html",
+   "what": "National Cardiovascular Centre [Municipal Infrastructure; status Signed; total cost USD 54,809,000.00]"
+  },
+  {
+   "date": "2022-11-22",
+   "happened": "no matching tender in the corpus by 2024-11-21",
+   "identifier": "EBRD-53923-WG",
+   "organisation": "Environmental and Social Information",
+   "url": "https://www.ebrd.com/home/work-with-us/projects/psd/53923.html",
+   "what": "14.4 million loan to Aquatim in Romania [Municipal Infrastructure; status Disbursing; total cost EUR 239,400,000.00]"
+  },
+  {
+   "date": "2020-10-09",
+   "happened": "no matching tender in the corpus by 2022-10-09",
+   "identifier": "EBRD-52115-WG",
+   "organisation": "WATER AND SEWAGE COMPANY OF THE CITY OF BURGAS",
+   "url": "https://www.ebrd.com/home/work-with-us/projects/psd/52115.html",
+   "what": "ESIF: Burgas Water Project [Municipal Infrastructure; status Completed; total cost EUR 82,351,575.00]"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825748-2026",
+   "tender": "Réalisation des travaux d’entretien de la chaussée des autoroutes de contournement de Rabat et Casablanca-Had Soualem ainsi que les échangeurs d’El Jadida Sud et de Jorf Lasfar",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825748-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826730-2026",
+   "tender": "2026-ESO-1325-10/0,4 kV 1000 kVA trifaziai alyviniai galios transformatoriai su atšakų perjungikliu",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826730-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826806-2026",
+   "tender": "Motor electric CR 47144",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826806-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Simple, Jalal-Abad Municipal Enterprise Vodokanal",
+    "date": "2020-09-25",
+    "days_after_signal": 536,
+    "in_viran_dataset": false,
+    "notice": "ecepp:12120119",
+    "tender": "Kyrgyz Republic: Procurement of water meters and other equipment",
+    "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=12120119"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the EBRD discloses a project summary document for a state-sector project, expect the first works or goods tender notice (invitation for tenders, prequalification or proposals) quoting that EBRD project number on the ECEPP portal within 730 days. Window closes 2021-04-07.",
+   "saw": {
+    "date": "2019-04-08",
+    "identifier": "EBRD-47896-WG",
+    "organisation": "Jalal-Abad Municipal Enterprise Vodokanal",
+    "url": "https://www.ebrd.com/home/work-with-us/projects/psd/47896.html",
+    "what": "KR Water Framework:Jalal-Abad Water II Sub-Project [Municipal Infrastructure; status Repaying; total cost ]"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Minskavtodorcentre RUE",
+    "date": "2020-08-05",
+    "days_after_signal": 330,
+    "in_viran_dataset": false,
+    "notice": "ecepp:10832389",
+    "tender": "Belarus: Rehabilitation of regional bridges (Tender 1)",
+    "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=10832389"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the EBRD discloses a project summary document for a state-sector project, expect the first works or goods tender notice (invitation for tenders, prequalification or proposals) quoting that EBRD project number on the ECEPP portal within 730 days. Window closes 2021-09-09.",
+   "saw": {
+    "date": "2019-09-10",
+    "identifier": "EBRD-51090-WG",
+    "organisation": "Minskavtodorcentre RUE",
+    "url": "https://www.ebrd.com/home/work-with-us/projects/psd/51090.html",
+    "what": "Regional Bridges and M3 Road Rehabilitation [Transport; status Disbursing; total cost EUR 326,529,984.00]"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "JSC Almaty Power Plants",
+    "date": "2022-10-27",
+    "days_after_signal": 104,
+    "in_viran_dataset": false,
+    "notice": "ecepp:22589464",
+    "tender": "Kazakhstan: Modernisation of the Combined Heat and Power Plant 2 (CHP-2) in Almaty with conversion from coal to gas",
+    "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=22589464"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the EBRD discloses a project summary document for a state-sector project, expect the first works or goods tender notice (invitation for tenders, prequalification or proposals) quoting that EBRD project number on the ECEPP portal within 730 days. Window closes 2024-07-14.",
+   "saw": {
+    "date": "2022-07-15",
+    "identifier": "EBRD-52821-WG",
+    "organisation": "JSC Almaty Power Plants",
+    "url": "https://www.ebrd.com/home/work-with-us/projects/psd/52821.html",
+    "what": "GrCF2 W2 Almaty CHP Modernisation [Energy; status Repaying; total cost KZT 324,118,371,968.00]"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Road Department Fund of the Ministry of Territorial Administration and Infrastructure of Republic of Armenia",
+    "date": "2025-12-23",
+    "days_after_signal": 666,
+    "in_viran_dataset": false,
+    "notice": "ecepp:40303855",
+    "tender": "Armenia: Construction of 24-km Southern section of Sisian - Kajaran road",
+    "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=40303855"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the EBRD discloses a project summary document for a state-sector project, expect the first works or goods tender notice (invitation for tenders, prequalification or proposals) quoting that EBRD project number on the ECEPP portal within 730 days. Window closes 2026-02-25.",
+   "saw": {
+    "date": "2024-02-26",
+    "identifier": "EBRD-51293-WG",
+    "organisation": "Road Department Fund of the Ministry of Territorial Administration and Infrastructure of Republic of Armenia",
+    "url": "https://www.ebrd.com/home/work-with-us/projects/psd/51293.html",
+    "what": "North-South Corridor (Sisian-Kajaran) Road Project [Transport; status Disbursing; total cost EUR 447,000,000.00]"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "JSC \"Pavlodar Tram Management Company\"",
+    "date": "2024-08-08",
+    "days_after_signal": 38,
+    "in_viran_dataset": false,
+    "notice": "ecepp:31641866",
+    "tender": "Kazakhstan: Procurement of up to 25 modern energy-efficient trams",
+    "url": "https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=31641866"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the EBRD discloses a project summary document for a state-sector project, expect the first works or goods tender notice (invitation for tenders, prequalification or proposals) quoting that EBRD project number on the ECEPP portal within 730 days. Window closes 2026-07-01.",
+   "saw": {
+    "date": "2024-07-01",
+    "identifier": "EBRD-55163-WG",
+    "organisation": "JSC \"Pavlodar Tram Management Company\"",
+    "url": "https://www.ebrd.com/home/work-with-us/projects/psd/55163.html",
+    "what": "Pavlodar Tram Phase II [Municipal Infrastructure; status Cancelled; total cost EUR 15,900,000.00]"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 108,
+  "ci95": [
+   0.2452,
+   0.3367
+  ],
+  "of": 374,
+  "rate": 0.2888
+ },
+ "id": "w4df-ebrd-psd-works-goods",
+ "idea": "When the EBRD publishes the summary of a public-sector project, the client will tender the works or goods on the EBRD client portal and quote the project number.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 1,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 7,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 14,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 15,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 23,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 48,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 337.0,
+  "n": 108,
+  "p10": 52.7,
+  "p25": 107.8,
+  "p75": 537.0,
+  "p90": 666.6,
+  "share_30_days_or_more": 0.954,
+  "share_90_days_or_more": 0.796
+ },
+ "leakage": {
+  "hits_within_7_days": 1,
+  "identifier_in_a_call_on_or_before_signal": 28,
+  "identifier_in_a_notice_on_or_before_signal": 54,
+  "identifier_only_in_awards_or_prior_notices": 68,
+  "identifier_seen_in_a_call": 201,
+  "identifier_seen_in_any_notice": 269,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 225,
+   "rate": 0.3022,
+   "with_matching_tender": 68
+  },
+  "share_hits_within_7_days": 0.009,
+  "share_not_ahead": 0.09,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 201,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 28,
+  "tender_on_or_before_signal_only": 18
+ },
+ "organisations": {
+  "by_exact_name": 225,
+  "by_key_words": 19,
+  "by_name_inside_name": 5,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "Communal Enterprise \"Miskavtotrans\"of Ternopil City Council",
+     "Ternopil City Council",
+     "Ternopilmiskteplokomunenergo CE"
+    ],
+    "org": "CITY OF TERNOPIL"
+   },
+   {
+    "matched": [
+     "AB „Ignitis grupė“",
+     "Ignitis grupės paslaugų centras, UAB",
+     "UAB „Ignitis grupės paslaugų centras“"
+    ],
+    "org": "IGNITIS GRUPE AB"
+   },
+   {
+    "matched": [
+     "AD Elektrani na Severna Makedonija (ESM)",
+     "AD Elektrani na Severna Makedonija - Skopje",
+     "Repeat Tendering, Elektrani na Severna Makedonija (ESM)"
+    ],
+    "org": "ELEKTRANI NA SEVERNA MAKEDONIJA AD"
+   },
+   {
+    "matched": [
+     "European Commission, Directorate-General for Communication (COMM), Representation in Romania, COMM.DGA1.C.BC - Bucharest",
+     "Military Unit 02550 Bucharest",
+     "Ministry of National Defense-Military Unit 02550 Bucharest"
+    ],
+    "org": "CITY OF BUCHAREST"
+   },
+   {
+    "matched": [
+     "JSC Kazakhstan Temir Zholy"
+    ],
+    "org": "KAZAKHSTAN TEMIR ZHOLY NATIONAL COMPANY JSC"
+   },
+   {
+    "matched": [
+     "Department of Capital Construction of the Executive Committee of Kryvyi Rih City Council on behalf of Kryvyi Rih City Council",
+     "Department of Capital Construction of the Executive Committee of the Kryvyi Rih City Council on behalf of Kryvyi Rih City Council"
+    ],
+    "org": "CITY OF KRYVYI RIH"
+   },
+   {
+    "matched": [
+     "State Enterprise District Heating Company of Dushanbe",
+     "State Unitary Enterprise Dushanbe District Heating"
+    ],
+    "org": "DISTRICT HEATING COMPANY OF THE CITY OF DUSHANBE"
+   },
+   {
+    "matched": [
+     "EBRD project 51773 client",
+     "EBRD project 50488 client",
+     "EBRD project 50034 client"
+    ],
+    "org": "EBRD client, project 48530"
+   }
+  ],
+  "not_found_examples": [
+   "BOSNIA AND HERZEGOVINA SOVEREIGN",
+   "MONTENEGRO SOVEREIGN",
+   "JP Ceste Federacije Bosne i Hercegovine",
+   "RAILWAYS PASSENGER COMPANY OF THE REPUBLIC OF MONTENEGRO",
+   "TAJIKISTAN SOVEREIGN",
+   "MEPSO AD",
+   "PORT AUTONOME DE COTONOU",
+   "City of Zivinice",
+   "CITY OF KYIV",
+   "CITY OF DNIPRO",
+   "MOLDOVA SOVEREIGN",
+   "OFFICE NATIONAL DE L ELECTRICITE ET DE L EAU POTABLE",
+   "OFFICE NATIONAL DES AEROPORTS",
+   "REGION OF CASABLANCA-SETTAT",
+   "CITY OF KHARKIV"
+  ],
+  "not_found_in_corpus": 86,
+  "organisations": 335,
+  "resolved": 249
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 29,
+   "hit_ci": [
+    0.1868,
+    0.3471
+   ],
+   "hit_rate": 0.2589,
+   "lift_random_days": {
+    "hi": 12.63,
+    "lift": 6.64,
+    "lo": 3.49
+   },
+   "median_lead_days": 479.0,
+   "predictions": 112
+  },
+  "before": {
+   "came_true": 79,
+   "hit_ci": [
+    0.2492,
+    0.3596
+   ],
+   "hit_rate": 0.3015,
+   "lift_random_days": {
+    "hi": 3.22,
+    "lift": 2.52,
+    "lo": 1.97
+   },
+   "median_lead_days": 321.0,
+   "predictions": 262
+  },
+  "cut_date": "2022-12-07",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If the EBRD discloses a project summary document for a state-sector project, expect the first works or goods tender notice (invitation for tenders, prequalification or proposals) quoting that EBRD project number on the ECEPP portal within 730 days.",
+ "signal_file": "lab/signals/w4/w4df-ebrd-psd-works-goods.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2019-01-10",
+  "in_file": 485,
+  "last": "2026-11-11",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 485 state-sector investment projects whose PSD was disclosed 2019-01-01 to 2026-11-27 (export of 24 Nov 2026); hits and non-hits",
+  "scoreable": 374,
+  "usable": 485
+ },
+ "source": {
+  "how_dated": "\"Publication date\" of the PSD in the export; where the PSD page shows a later \"Disclosure date\", that later date",
+  "name": "EBRD project summary documents (PSD), full export projectsData.csv",
+  "url": "https://www.ebrd.com/content/dam/ebrd_dxp/projectsData.csv"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "EBRD: project summary document -> first works or goods tender on ECEPP with the same project number",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 43,
+    "hit_ci": [
+     0.0698,
+     0.123
+    ],
+    "hit_rate": 0.0931,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.26,
+     "lift": 2.44,
+     "lo": 1.83
+    },
+    "lift_random_days": {
+     "hi": 3.18,
+     "lift": 2.39,
+     "lo": 1.8
+    },
+    "median_lead_days": 71.0,
+    "org_level": {
+     "matched_org_rate": 0.174,
+     "n": 278,
+     "random_day_rate": 0.1781,
+     "signal_rate": 0.4281
+    },
+    "predictions": 462,
+    "share_of_tenders_caught": 0.0111,
+    "tenders_caught": 49,
+    "tenders_in_scope": 4409,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 68,
+    "hit_ci": [
+     0.1258,
+     0.1943
+    ],
+    "hit_rate": 0.157,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.75,
+     "lift": 2.21,
+     "lo": 1.78
+    },
+    "lift_random_days": {
+     "hi": 3.46,
+     "lift": 2.71,
+     "lo": 2.13
+    },
+    "median_lead_days": 148.5,
+    "org_level": {
+     "matched_org_rate": 0.2765,
+     "n": 262,
+     "random_day_rate": 0.2252,
+     "signal_rate": 0.6145
+    },
+    "predictions": 433,
+    "share_of_tenders_caught": 0.0234,
+    "tenders_caught": 103,
+    "tenders_in_scope": 4409,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 90,
+    "hit_ci": [
+     0.1873,
+     0.2691
+    ],
+    "hit_rate": 0.2256,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.3,
+     "lift": 1.92,
+     "lo": 1.61
+    },
+    "lift_random_days": {
+     "hi": 3.81,
+     "lift": 3.01,
+     "lo": 2.38
+    },
+    "median_lead_days": 261.0,
+    "org_level": {
+     "matched_org_rate": 0.3788,
+     "n": 241,
+     "random_day_rate": 0.241,
+     "signal_rate": 0.7303
+    },
+    "predictions": 399,
+    "share_of_tenders_caught": 0.0324,
+    "tenders_caught": 143,
+    "tenders_in_scope": 4409,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 108,
+    "hit_ci": [
+     0.2452,
+     0.3367
+    ],
+    "hit_rate": 0.2888,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.02,
+     "lift": 1.73,
+     "lo": 1.48
+    },
+    "lift_random_days": {
+     "hi": 3.95,
+     "lift": 3.13,
+     "lo": 2.48
+    },
+    "median_lead_days": 337.0,
+    "org_level": {
+     "matched_org_rate": 0.4611,
+     "n": 225,
+     "random_day_rate": 0.254,
+     "signal_rate": 0.8
+    },
+    "predictions": 374,
+    "share_of_tenders_caught": 0.0449,
+    "tenders_caught": 198,
+    "tenders_in_scope": 4409,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 123,
+    "hit_ci": [
+     0.3144,
+     0.4165
+    ],
+    "hit_rate": 0.3639,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.9,
+     "lift": 1.65,
+     "lo": 1.43
+    },
+    "lift_random_days": {
+     "hi": 4.0,
+     "lift": 3.18,
+     "lo": 2.53
+    },
+    "median_lead_days": 453.0,
+    "org_level": {
+     "matched_org_rate": 0.5196,
+     "n": 207,
+     "random_day_rate": 0.2687,
+     "signal_rate": 0.8599
+    },
+    "predictions": 338,
+    "share_of_tenders_caught": 0.0569,
+    "tenders_caught": 251,
+    "tenders_in_scope": 4409,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 119,
+    "hit_ci": [
+     0.3371,
+     0.4459
+    ],
+    "hit_rate": 0.3902,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.76,
+     "lift": 1.54,
+     "lo": 1.34
+    },
+    "lift_random_days": {
+     "hi": 4.27,
+     "lift": 3.34,
+     "lo": 2.61
+    },
+    "median_lead_days": 427.0,
+    "org_level": {
+     "matched_org_rate": 0.5716,
+     "n": 185,
+     "random_day_rate": 0.2623,
+     "signal_rate": 0.8811
+    },
+    "predictions": 305,
+    "share_of_tenders_caught": 0.0678,
+    "tenders_caught": 299,
+    "tenders_in_scope": 4409,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 98,
+    "hit_ci": [
+     0.3925,
+     0.5249
+    ],
+    "hit_rate": 0.4579,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.33,
+     "lift": 1.19,
+     "lo": 1.07
+    },
+    "lift_random_days": {
+     "hi": 4.59,
+     "lift": 3.14,
+     "lo": 2.14
+    },
+    "median_lead_days": 486.0,
+    "org_level": {
+     "matched_org_rate": 0.7644,
+     "n": 60,
+     "random_day_rate": 0.3025,
+     "signal_rate": 0.9667
+    },
+    "predictions": 214,
+    "share_of_tenders_caught": 0.0941,
+    "tenders_caught": 415,
+    "tenders_in_scope": 4409,
+    "value": 1642,
+    "window_days": [
+     0,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 68,
+    "hit_ci": [
+     0.1258,
+     0.1943
+    ],
+    "hit_rate": 0.157,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.75,
+     "lift": 2.21,
+     "lo": 1.78
+    },
+    "lift_random_days": {
+     "hi": 3.46,
+     "lift": 2.71,
+     "lo": 2.13
+    },
+    "median_lead_days": 148.5,
+    "org_level": {
+     "matched_org_rate": 0.2765,
+     "n": 262,
+     "random_day_rate": 0.2252,
+     "signal_rate": 0.6145
+    },
+    "predictions": 433,
+    "share_of_tenders_caught": 0.0234,
+    "tenders_caught": 103,
+    "tenders_in_scope": 4409,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 108,
+    "hit_ci": [
+     0.2452,
+     0.3367
+    ],
+    "hit_rate": 0.2888,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.02,
+     "lift": 1.73,
+     "lo": 1.48
+    },
+    "lift_random_days": {
+     "hi": 3.95,
+     "lift": 3.13,
+     "lo": 2.48
+    },
+    "median_lead_days": 337.0,
+    "org_level": {
+     "matched_org_rate": 0.4611,
+     "n": 225,
+     "random_day_rate": 0.254,
+     "signal_rate": 0.8
+    },
+    "predictions": 374,
+    "share_of_tenders_caught": 0.0449,
+    "tenders_caught": 198,
+    "tenders_in_scope": 4409,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 119,
+    "hit_ci": [
+     0.3371,
+     0.4459
+    ],
+    "hit_rate": 0.3902,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.76,
+     "lift": 1.54,
+     "lo": 1.34
+    },
+    "lift_random_days": {
+     "hi": 4.27,
+     "lift": 3.34,
+     "lo": 2.61
+    },
+    "median_lead_days": 427.0,
+    "org_level": {
+     "matched_org_rate": 0.5716,
+     "n": 185,
+     "random_day_rate": 0.2623,
+     "signal_rate": 0.8811
+    },
+    "predictions": 305,
+    "share_of_tenders_caught": 0.0678,
+    "tenders_caught": 299,
+    "tenders_in_scope": 4409,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: the code is not in tenders before the signal (28 of 201 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 3.13 (95% interval 2.48 to 3.95) over a baseline of 25%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

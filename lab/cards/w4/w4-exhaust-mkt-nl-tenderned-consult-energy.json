@@ -1,0 +1,803 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.2143,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 5.65,
+   "lift": 1.76,
+   "lo": 0.55
+  },
+  "lift_vs_random_days": {
+   "hi": 3.13,
+   "lift": 1.15,
+   "lo": 0.42
+  },
+  "matched_orgs_same_days": 0.1143,
+  "matched_orgs_used": 90,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.1843,
+  "same_orgs_window_before": 0.0455,
+  "signals_compared": 28
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "28 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "21%, 95% interval 10% to 40% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.15 (95% interval 0.42 to 3.13) over a baseline of 18%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.76 (95% interval 0.55 to 5.65) over a baseline of 11%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 151.5 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-02-01: before 11% (2 of 18), after 40% (4 of 10)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 56559,
+  "extra": {
+   "added": 3955,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4-exhaust-mkt-nl-tenderned.jsonl",
+   "from": "2021-01-07",
+   "tenders": 3955,
+   "to": "2026-11-27"
+  },
+  "from": "2021-01-07",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 13,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 19
+  },
+  "missed": 5865,
+  "period": [
+   "2021-02-02",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "NLD"
+   ]
+  },
+  "share_caught": 0.0022,
+  "tenders_in_scope": 5878
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-02-02",
+   "happened": "no matching tender in the corpus by 2022-02-02",
+   "identifier": "TN-299356",
+   "organisation": "Gemeente Venlo",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/218555",
+   "what": "Marktverkenning Zonnepanelen Particuliere Daken | CPV 09330000 09331000"
+  },
+  {
+   "date": "2022-03-03",
+   "happened": "no matching tender in the corpus by 2023-03-03",
+   "identifier": "TN-350425",
+   "organisation": "Gemeente Tilburg",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/253867",
+   "what": "Laadinfra zero emissie voertuigen BAT gemeente Tilburg/ Zero-emission vehicle charging infrastructure for BAT, Municipality of Tilburg | CPV 09332000"
+  },
+  {
+   "date": "2023-03-01",
+   "happened": "no matching tender in the corpus by 2024-02-29",
+   "identifier": "TN-398906",
+   "organisation": "Maastricht Aachen Airport Beheer & Infrastructuur B.V.",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/289987",
+   "what": "Marktconsultatie Project Zonnepark Maastricht Aachen Airport | CPV 09330000 09331000"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826047-2026",
+   "tender": "Assessments",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826047-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:827070-2026",
+   "tender": "Inwinning inrichtingskenmerken Brabantse infrastructuur",
+   "url": "https://ted.europa.eu/en/notice/-/detail/827070-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:827184-2026",
+   "tender": "Reinigen en inspecteren riolering en reinigen gemalen",
+   "url": "https://ted.europa.eu/en/notice/-/detail/827184-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Centraal Orgaan opvang asielzoekers (COA)",
+    "date": "2024-05-22",
+    "days_after_signal": 111,
+    "in_viran_dataset": false,
+    "notice": "ted:300309-2024",
+    "tender": "Duurzame Elektriciteit en Gas",
+    "url": "https://ted.europa.eu/en/notice/-/detail/300309-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Dutch buyer publishes a market consultation on TenderNed, expect a contract notice from the same buyer with the same first three CPV digits (on TenderNed or TED) within 365 days. Window closes 2025-01-31.",
+   "saw": {
+    "date": "2024-02-01",
+    "identifier": "TN-449947",
+    "organisation": "Centraal Orgaan opvang asielzoekers (COA)",
+    "url": "https://www.tenderned.nl/aankondigingen/overzicht/324684",
+    "what": "Marktconsultatie aanbesteding Elektriciteit | CPV 09310000"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Gemeente Eindhoven",
+    "date": "2024-07-17",
+    "days_after_signal": 127,
+    "in_viran_dataset": false,
+    "notice": "ted:430170-2024",
+    "tender": "Meetdiensten",
+    "url": "https://ted.europa.eu/en/notice/-/detail/430170-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Dutch buyer publishes a market consultation on TenderNed, expect a contract notice from the same buyer with the same first three CPV digits (on TenderNed or TED) within 365 days. Window closes 2025-03-12.",
+   "saw": {
+    "date": "2024-03-12",
+    "identifier": "TN-456541",
+    "organisation": "Gemeente Eindhoven",
+    "url": "https://www.tenderned.nl/aankondigingen/overzicht/329004",
+    "what": "Marktconsultatie: Meetdiensten, gemeente Eindhoven | CPV 65500000 71314200 71334000"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Gemeente Eindhoven",
+    "date": "2025-06-11",
+    "days_after_signal": 176,
+    "in_viran_dataset": false,
+    "notice": "ted:374318-2025",
+    "tender": "Dienstverlening Warmtenet Meerhoven",
+    "url": "https://ted.europa.eu/en/notice/-/detail/374318-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Dutch buyer publishes a market consultation on TenderNed, expect a contract notice from the same buyer with the same first three CPV digits (on TenderNed or TED) within 365 days. Window closes 2025-12-17.",
+   "saw": {
+    "date": "2024-12-17",
+    "identifier": "TN-500013",
+    "organisation": "Gemeente Eindhoven",
+    "url": "https://www.tenderned.nl/aankondigingen/overzicht/361508",
+    "what": "Dienstverlening warmtenet Meerhoven te Eindhoven | CPV 65400000"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Avans Hogeschool te Tilburg",
+    "date": "2025-03-03",
+    "days_after_signal": 49,
+    "in_viran_dataset": false,
+    "notice": "ted:138287-2025",
+    "tender": "Duurzame Elektriciteit en Verduurzaamd Aardgas 2026 - 2029",
+    "url": "https://ted.europa.eu/en/notice/-/detail/138287-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Dutch buyer publishes a market consultation on TenderNed, expect a contract notice from the same buyer with the same first three CPV digits (on TenderNed or TED) within 365 days. Window closes 2026-01-13.",
+   "saw": {
+    "date": "2025-01-13",
+    "identifier": "TN-505698",
+    "organisation": "Avans Hogeschool te Tilburg",
+    "url": "https://www.tenderned.nl/aankondigingen/overzicht/363595",
+    "what": "Marktconsultatie Duurzame Energie (elektriciteit + aardgas) | CPV 09000000"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Waterschap Drents Overijsselse Delta",
+    "date": "2025-10-14",
+    "days_after_signal": 243,
+    "in_viran_dataset": false,
+    "notice": "ted:674184-2025",
+    "tender": "Levering en teruglevering van elektriciteit ten behoeve van  Waterschap Drents Overijsselse Delta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/674184-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Dutch buyer publishes a market consultation on TenderNed, expect a contract notice from the same buyer with the same first three CPV digits (on TenderNed or TED) within 365 days. Window closes 2026-02-13.",
+   "saw": {
+    "date": "2025-02-13",
+    "identifier": "TN-511530",
+    "organisation": "Waterschap Drents Overijsselse Delta",
+    "url": "https://www.tenderned.nl/aankondigingen/overzicht/367655",
+    "what": "Elektriciteitscontract locatie RWZI Kampen inclusief productie-installaties (Zon en Wind) | CPV 09310000"
+   }
+  }
+ ],
+ "family": "market-consultation",
+ "hit_rate": {
+  "came_true": 6,
+  "ci95": [
+   0.1021,
+   0.3954
+  ],
+  "of": 28,
+  "rate": 0.2143
+ },
+ "id": "w4-exhaust-mkt-nl-tenderned-consult-energy",
+ "idea": "A Dutch buyer that publishes a market consultation (marktconsultatie) on TenderNed is writing a specification; the contract notice of the same buyer in the same CPV group follows. Before March 2025 these notices were national only and never reached TED.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 1,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 3,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 2,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 151.5,
+  "n": 6,
+  "p10": 80.0,
+  "p25": 115.0,
+  "p75": 226.2,
+  "p90": 286.0,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 0.833
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 22,
+   "rate": 0.0455,
+   "with_matching_tender": 1
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 17,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 28,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 28,
+  "resolved": 28
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 4,
+   "hit_ci": [
+    0.1682,
+    0.6873
+   ],
+   "hit_rate": 0.4,
+   "lift_random_days": {
+    "hi": 5.8,
+    "lift": 1.66,
+    "lo": 0.47
+   },
+   "median_lead_days": 151.5,
+   "predictions": 10
+  },
+  "before": {
+   "came_true": 2,
+   "hit_ci": [
+    0.031,
+    0.328
+   ],
+   "hit_rate": 0.1111,
+   "lift_random_days": {
+    "hi": 3.25,
+    "lift": 0.73,
+    "lo": 0.16
+   },
+   "median_lead_days": 220.0,
+   "predictions": 18
+  },
+  "cut_date": "2024-02-01",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Dutch buyer publishes a market consultation on TenderNed, expect a contract notice from the same buyer with the same first three CPV digits (on TenderNed or TED) within 365 days.",
+ "signal_file": "lab/signals/w4-exhaust-mkt-nl-tenderned-consult-energy.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-02-02",
+  "in_file": 41,
+  "last": "2026-11-12",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "FILTERED VARIANT of the full list: sector energy: 41 of 5182 signals. Sector by CPV division of the first CPV code (medical 33, lab 38, construction 45+71, it 48+72, transport 34+60, energy 09+65, other = the rest or no code). Every market consultation dossier (kenmerk) on TenderNed with a first publication from 2021-01-01 to 2026-11-27, all sectors, hits and non-hits. source = TenderNed publication code (SF01 and EF04: national pre-2025 forms; EFE1: eForms E1 since 2025, part of which also appears on TED). cpv = main CPV from the publication detail.",
+  "scoreable": 28,
+  "usable": 41
+ },
+ "source": {
+  "how_dated": "publicatieDatum of the first publication of the consultation dossier",
+  "name": "TenderNed open publication API, publication type MAC (marktconsultatie); no key",
+  "url": "https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties?publicatieType=MAC"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": 3,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Netherlands: market consultations on TenderNed (national notices, 2021 to 2026) (energy only)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0048,
+     0.1382
+    ],
+    "hit_rate": 0.027,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 9.19,
+     "lift": 1.0,
+     "lo": 0.11
+    },
+    "lift_random_days": {
+     "hi": 4.38,
+     "lift": 0.61,
+     "lo": 0.08
+    },
+    "median_lead_days": 49.0,
+    "org_level": {
+     "matched_org_rate": 0.027,
+     "n": 37,
+     "random_day_rate": 0.0534,
+     "signal_rate": 0.027
+    },
+    "predictions": 37,
+    "share_of_tenders_caught": 0.0007,
+    "tenders_caught": 4,
+    "tenders_in_scope": 5878,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.0482,
+     0.2733
+    ],
+    "hit_rate": 0.1212,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 5.69,
+     "lift": 1.45,
+     "lo": 0.37
+    },
+    "lift_random_days": {
+     "hi": 3.68,
+     "lift": 1.07,
+     "lo": 0.31
+    },
+    "median_lead_days": 119.0,
+    "org_level": {
+     "matched_org_rate": 0.0788,
+     "n": 33,
+     "random_day_rate": 0.1129,
+     "signal_rate": 0.1212
+    },
+    "predictions": 33,
+    "share_of_tenders_caught": 0.0015,
+    "tenders_caught": 9,
+    "tenders_in_scope": 5878,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.0709,
+     0.3263
+    ],
+    "hit_rate": 0.1613,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 6.53,
+     "lift": 1.77,
+     "lo": 0.48
+    },
+    "lift_random_days": {
+     "hi": 3.41,
+     "lift": 1.12,
+     "lo": 0.37
+    },
+    "median_lead_days": 127.0,
+    "org_level": {
+     "matched_org_rate": 0.0839,
+     "n": 31,
+     "random_day_rate": 0.1424,
+     "signal_rate": 0.1613
+    },
+    "predictions": 31,
+    "share_of_tenders_caught": 0.002,
+    "tenders_caught": 12,
+    "tenders_in_scope": 5878,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.1021,
+     0.3954
+    ],
+    "hit_rate": 0.2143,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 5.65,
+     "lift": 1.76,
+     "lo": 0.55
+    },
+    "lift_random_days": {
+     "hi": 3.13,
+     "lift": 1.15,
+     "lo": 0.42
+    },
+    "median_lead_days": 151.5,
+    "org_level": {
+     "matched_org_rate": 0.1143,
+     "n": 28,
+     "random_day_rate": 0.1843,
+     "signal_rate": 0.2143
+    },
+    "predictions": 28,
+    "share_of_tenders_caught": 0.0022,
+    "tenders_caught": 13,
+    "tenders_in_scope": 5878,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.1317,
+     0.4468
+    ],
+    "hit_rate": 0.2593,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 5.05,
+     "lift": 1.74,
+     "lo": 0.6
+    },
+    "lift_random_days": {
+     "hi": 2.7,
+     "lift": 1.1,
+     "lo": 0.45
+    },
+    "median_lead_days": 176.0,
+    "org_level": {
+     "matched_org_rate": 0.1407,
+     "n": 27,
+     "random_day_rate": 0.2337,
+     "signal_rate": 0.2593
+    },
+    "predictions": 27,
+    "share_of_tenders_caught": 0.0024,
+    "tenders_caught": 14,
+    "tenders_in_scope": 5878,
+    "value": 452,
+    "window_days": [
+     0,
+     452
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.137,
+     0.4608
+    ],
+    "hit_rate": 0.2692,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.96,
+     "lift": 1.47,
+     "lo": 0.55
+    },
+    "lift_random_days": {
+     "hi": 2.76,
+     "lift": 1.13,
+     "lo": 0.46
+    },
+    "median_lead_days": 176.0,
+    "org_level": {
+     "matched_org_rate": 0.1769,
+     "n": 26,
+     "random_day_rate": 0.2371,
+     "signal_rate": 0.2692
+    },
+    "predictions": 26,
+    "share_of_tenders_caught": 0.0027,
+    "tenders_caught": 16,
+    "tenders_in_scope": 5878,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.1181,
+     0.4879
+    ],
+    "hit_rate": 0.2632,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.74,
+     "lift": 1.0,
+     "lo": 0.37
+    },
+    "lift_random_days": {
+     "hi": 2.04,
+     "lift": 0.56,
+     "lo": 0.15
+    },
+    "median_lead_days": 329.0,
+    "org_level": {
+     "matched_org_rate": 0.2632,
+     "n": 10,
+     "random_day_rate": 0.4,
+     "signal_rate": 0.2
+    },
+    "predictions": 19,
+    "share_of_tenders_caught": 0.0034,
+    "tenders_caught": 20,
+    "tenders_in_scope": 5878,
+    "value": 810,
+    "window_days": [
+     0,
+     810
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.0482,
+     0.2733
+    ],
+    "hit_rate": 0.1212,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 5.69,
+     "lift": 1.45,
+     "lo": 0.37
+    },
+    "lift_random_days": {
+     "hi": 3.68,
+     "lift": 1.07,
+     "lo": 0.31
+    },
+    "median_lead_days": 119.0,
+    "org_level": {
+     "matched_org_rate": 0.0788,
+     "n": 33,
+     "random_day_rate": 0.1129,
+     "signal_rate": 0.1212
+    },
+    "predictions": 33,
+    "share_of_tenders_caught": 0.0015,
+    "tenders_caught": 9,
+    "tenders_in_scope": 5878,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.1021,
+     0.3954
+    ],
+    "hit_rate": 0.2143,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 5.65,
+     "lift": 1.76,
+     "lo": 0.55
+    },
+    "lift_random_days": {
+     "hi": 3.13,
+     "lift": 1.15,
+     "lo": 0.42
+    },
+    "median_lead_days": 151.5,
+    "org_level": {
+     "matched_org_rate": 0.1143,
+     "n": 28,
+     "random_day_rate": 0.1843,
+     "signal_rate": 0.2143
+    },
+    "predictions": 28,
+    "share_of_tenders_caught": 0.0022,
+    "tenders_caught": 13,
+    "tenders_in_scope": 5878,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.137,
+     0.4608
+    ],
+    "hit_rate": 0.2692,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.96,
+     "lift": 1.47,
+     "lo": 0.55
+    },
+    "lift_random_days": {
+     "hi": 2.76,
+     "lift": 1.13,
+     "lo": 0.46
+    },
+    "median_lead_days": 176.0,
+    "org_level": {
+     "matched_org_rate": 0.1769,
+     "n": 26,
+     "random_day_rate": 0.2371,
+     "signal_rate": 0.2692
+    },
+    "predictions": 26,
+    "share_of_tenders_caught": 0.0027,
+    "tenders_caught": 16,
+    "tenders_in_scope": 5878,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the contract notice"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (28 scoreable signals (need 30))",
+  "fails: beats the same organisations on random days (lift 1.15 (95% interval 0.42 to 3.13) over a baseline of 18%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.76 (95% interval 0.55 to 5.65) over a baseline of 11%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

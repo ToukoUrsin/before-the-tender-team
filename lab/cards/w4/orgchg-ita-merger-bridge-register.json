@@ -1,0 +1,682 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.2,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 3.84,
+   "lift": 1.28,
+   "lo": 0.43
+  },
+  "lift_vs_random_days": {
+   "hi": 4.67,
+   "lift": 1.0,
+   "lo": 0.21
+  },
+  "matched_orgs_same_days": 0.2,
+  "matched_orgs_used": 74,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.2,
+  "same_orgs_window_before": 0.1111,
+  "signals_compared": 10
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "19 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "26%, 95% interval 12% to 49% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.00 (95% interval 0.21 to 4.67) over a baseline of 20%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.28 (95% interval 0.43 to 3.84) over a baseline of 20%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 367.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-04-24: before 38% (5 of 13), after 0% (0 of 6); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 221866,
+  "extra": {
+   "added": 130197,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4oc-it-anac-open-calls.jsonl",
+   "from": "2022-01-01",
+   "tenders": 130197,
+   "to": "2026-10-30"
+  },
+  "from": "2022-01-01",
+  "notices": 4720359,
+  "to": "2026-10-30"
+ },
+ "coverage": {
+  "caught": 9,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 3
+  },
+  "missed": 3334,
+  "period": [
+   "2022-01-01",
+   "2026-10-30"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "ITA"
+   ]
+  },
+  "share_caught": 0.0027,
+  "tenders_in_scope": 3343
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2023-02-10",
+   "happened": "no matching tender in the corpus by 2025-02-09",
+   "identifier": "9652423770",
+   "organisation": "AZIENDA SANITARIA TERRITORIALE DI ASCOLI PICENO",
+   "url": "https://dettaglio-cig.anticorruzione.it/cig/9652423770",
+   "what": "Direct award or prolongation in the ANAC contract register tied to the buyer's own reorganisation (inherited contract of a dissolved predecessor): Vaccines (technical prolongation of a lot of the dissolved regional agency tender) (GARA ASUR VACCINI DET 519/ 2019 LOTT O21 ZOSTAVAX - PROROGA TECNICA)"
+  },
+  {
+   "date": "2023-12-22",
+   "happened": "no matching tender in the corpus by 2025-12-21",
+   "identifier": "A0547BEF00",
+   "organisation": "AZIENDA SANITARIA UNIVERSITARIA FRIULI CENTRALE",
+   "url": "https://dettaglio-cig.anticorruzione.it/cig/A0547BEF00",
+   "what": "Direct award or prolongation in the ANAC contract register tied to the buyer's own reorganisation (inherited contract of a dissolved predecessor): Catering service of the former hospital and former agency (ID09SE075_SERVIZIO DI RISTORAZIONE EX AOU ED EX AAS4 (ESTENSIONE CSRE VIA GERVASUTTA) DAL 01/0"
+  },
+  {
+   "date": "2024-06-18",
+   "happened": "no matching tender in the corpus by 2026-06-18",
+   "identifier": "B219FF32C7",
+   "organisation": "AZIENDA SANITARIA UNIVERSITARIA FRIULI CENTRALE",
+   "url": "https://dettaglio-cig.anticorruzione.it/cig/B219FF32C7",
+   "what": "Direct award or prolongation in the ANAC contract register tied to the buyer's own reorganisation (inherited contract of a dissolved predecessor): Maintenance of ambulance chairs and stretchers (former agency) (PC18SER02 | SERVIZIO DI MANUTENZIONE SEDIE E BARELLE IN DOTAZIONE AI MEZZI DI SOCCORSO DE"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-10-29",
+   "notice": "anac:BD8D9985F2",
+   "tender": "GARA A PROCEDURA APERTA PER LA FORNITURA DI DIVISE E CALZATURE PER LE NECESSITÀ DEL PERSONALE GUARDIAPARCO",
+   "url": "https://dettaglio-cig.anticorruzione.it/cig/BD8D9985F2"
+  },
+  {
+   "date": "2026-10-28",
+   "notice": "ted:748696-2026",
+   "tender": "Microinfusori per insulina integrato o integrabile a sensore per il monitoraggio glicemico in continuo con algoritmo di modulazione dell'insulina  basale (sistema a rilascio automatizzato dell'insulina) e correlato materiale di consumo. 2^ edizione",
+   "url": "https://ted.europa.eu/en/notice/-/detail/748696-2026"
+  },
+  {
+   "date": "2026-10-27",
+   "notice": "anac:BD83D0C62F",
+   "tender": "FC26SER124| AVVISO DI INDAGINE DI MERCATO PER L'INDIVIDUAZIONE DI OPERATORI ECONOMICI QUALIFICATI DA INVITARE ALLA PROCEDURA NEGOZIATA SENZA BANDO, AI SENSI DELL'ART. 50, COMMA 1, LETT. E) DEL D.LGS. N. 36/2023 S.M.I., PER L'AFFIDAMENTO DEL SERVIZIO DI SOCCORSO MEDIANTE ALLARME MOBILE PER GLI OPERATORI DI ASU FC PER UN PERIODO DI 36 (TRENTASEI) MESI.",
+   "url": "https://dettaglio-cig.anticorruzione.it/cig/BD83D0C62F"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "ESTAR (ENTE DI SUPPORTO TECNICO AMMINISTRATIVO REGIONALE)",
+    "date": "2023-01-03",
+    "days_after_signal": 367,
+    "in_viran_dataset": false,
+    "notice": "anac:943115969C",
+    "tender": "FORNITURA DI MATERIALE PER STERILIZZAZIONE PER LE AZIENDE SANITARIE E OSPEDALIERO UNIVERSITARIE DELLA REGIONE TOSCANA",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/943115969C"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an Italian buyer registers a prolongation or bridge contract for a service or supply contract (not an IT system) whose object names its own merger, founding, the transfer of the task or the dissolved predecessor, expect an open call from the same buyer or the named central body for the same object within 730 days. Window closes 2024-01-01.",
+   "saw": {
+    "date": "2022-01-01",
+    "identifier": "90427243E9",
+    "organisation": "AZIENDA USL TOSCANA NORD OVEST",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/90427243E9",
+    "what": "Direct award or prolongation in the ANAC contract register tied to the buyer's own reorganisation (inherited contract of a dissolved predecessor): Sterilisation service for the former local health unit, awaiting the regional tender (PROROGA SERVIZIO DI STERILIZZAZIONE PER LA EX USL 12 PROROGA NELLE "
+   }
+  },
+  {
+   "happened": {
+    "buyer": "AZIENDA ZERO",
+    "date": "2023-11-28",
+    "days_after_signal": 433,
+    "in_viran_dataset": false,
+    "notice": "anac:A02D9A71A2",
+    "tender": "PROCEDURA APERTA TELEMATICA PER LA GESTIONE DEI VETTORI ENERGETICI DEGLI IMPIANTI DELLE AZIENDE SANITARIE DELLA REGIONE DEL VENETO (G.V.E.).",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/A02D9A71A2"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an Italian buyer registers a prolongation or bridge contract for a service or supply contract (not an IT system) whose object names its own merger, founding, the transfer of the task or the dissolved predecessor, expect an open call from the same buyer or the named central body for the same object within 730 days. Window closes 2024-09-20.",
+   "saw": {
+    "date": "2022-09-21",
+    "identifier": "94158594A7",
+    "organisation": "AZIENDA ULSS 9 SCALIGERA",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/94158594A7",
+    "what": "Direct award or prolongation in the ANAC contract register tied to the buyer's own reorganisation (inherited contract of a dissolved predecessor): Energy / heat service for the sites of a former agency, awaiting the regional central contract (PROSECUZIONE DEL SERVIZIO CONSIP MIES 2 PER OSPEDALE S.BO"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "AZIENDA UNITA SANITARIA LOCALE UMBRIA N. 2",
+    "date": "2023-06-30",
+    "days_after_signal": 78,
+    "in_viran_dataset": false,
+    "notice": "anac:9910202D64",
+    "tender": "SERVIZI DI ASSISTENZA RESIDENZIALE, SEMIRESIDENZIALE E DOMICILIARE DESTINATI A DIVERSE TIPOLOGIE DI UTENTI DELL'AZIENDA USL UMBRIA 2",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/9910202D64"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an Italian buyer registers a prolongation or bridge contract for a service or supply contract (not an IT system) whose object names its own merger, founding, the transfer of the task or the dissolved predecessor, expect an open call from the same buyer or the named central body for the same object within 730 days. Window closes 2025-04-12.",
+   "saw": {
+    "date": "2023-04-13",
+    "identifier": "97598735FC",
+    "organisation": "AZIENDA UNITA SANITARIA LOCALE UMBRIA N. 2",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/97598735FC",
+    "what": "Direct award or prolongation in the ANAC contract register tied to the buyer's own reorganisation (inherited contract of a dissolved predecessor): Social and health care services for users of the former local agency territory (SERVIZI SOCIO SANITARI DI ASSISTENZA RESIDENZIALE, SEMIRESIDENZIALE E DOM"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "AZIENDA SANITARIA UNIVERSITARIA FRIULI CENTRALE",
+    "date": "2025-07-04",
+    "days_after_signal": 687,
+    "in_viran_dataset": false,
+    "notice": "anac:B783556773",
+    "tender": "FC24SER039 | PROCEDURA APERTA PER L'AFFIDAMENTO DEL SERVIZIO DI TRASPORTO DI PAZIENTI IN TRATTAMENTO DIALITICO DELL'AZIENDA SANITARIA UNIVERSITARIA FRIULI CENTRALE PER UN PERIODO DI 36 MESI.",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/B783556773"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an Italian buyer registers a prolongation or bridge contract for a service or supply contract (not an IT system) whose object names its own merger, founding, the transfer of the task or the dissolved predecessor, expect an open call from the same buyer or the named central body for the same object within 730 days. Window closes 2025-08-16.",
+   "saw": {
+    "date": "2023-08-17",
+    "identifier": "A00465E272",
+    "organisation": "AZIENDA SANITARIA UNIVERSITARIA FRIULI CENTRALE",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/A00465E272",
+    "what": "Direct award or prolongation in the ANAC contract register tied to the buyer's own reorganisation (inherited contract of a dissolved predecessor): Transport of dialysis patients (convention of the former agency) (SERVIZIO DI TRASPORTO DI PAZIENTI IN TRATTAMENTO DIALITICO PRESSO LE STRUTTURE OSPEDALI"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "AZIENDA REGIONALE DELLA SALUTE REGIONE SARDEGNA",
+    "date": "2025-01-15",
+    "days_after_signal": 309,
+    "in_viran_dataset": false,
+    "notice": "anac:B4FBF0B867",
+    "tender": "AFFIDAMENTO DEL SERVIZIO DI SOMMINISTRAZIONE DI PRESTAZIONI DI LAVORO – A TEMPO DETERMINATO - DI PERSONALE APPARTENENTE A RUOLI E PROFILI PROFESSIONALI DIVERSI PER LE ESIGENZE DELLE AZIENDE DEL SSR",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/B4FBF0B867"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an Italian buyer registers a prolongation or bridge contract for a service or supply contract (not an IT system) whose object names its own merger, founding, the transfer of the task or the dissolved predecessor, expect an open call from the same buyer or the named central body for the same object within 730 days. Window closes 2026-03-12.",
+   "saw": {
+    "date": "2024-03-12",
+    "identifier": "B0C5610F3B",
+    "organisation": "AZIENDA SOCIO SANITARIA LOCALE N. 4 DELL'OGLIASTRA",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/B0C5610F3B",
+    "what": "Direct award or prolongation in the ANAC contract register tied to the buyer's own reorganisation (inherited contract of a dissolved predecessor): Temporary agency work for the local agencies and the regional agency (former single agency contract) (SERVIZIO DI SOMMINISTRAZIONE DI PRESTAZIONI DI LAVO"
+   }
+  }
+ ],
+ "family": "org-change",
+ "hit_rate": {
+  "came_true": 5,
+  "ci95": [
+   0.1181,
+   0.4879
+  ],
+  "of": 19,
+  "rate": 0.2632
+ },
+ "id": "orgchg-ita-merger-bridge-register",
+ "idea": "The same sentence as in the TED bridge signal, looked for in the Italian contract register (ANAC CIG open data): a 'proroga' or bridge contract whose object text names the buyer's own merger, founding or the transfer of the task, or the dissolved predecessor whose contract is carried on.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 1,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 1,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 3,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 367.0,
+  "n": 5,
+  "p10": 170.4,
+  "p25": 309.0,
+  "p75": 433.0,
+  "p90": 585.4,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 0.8
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 9,
+   "rate": 0.1111,
+   "with_matching_tender": 1
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 7,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 7,
+  "by_key_words": 0,
+  "by_name_inside_name": 1,
+  "by_national_id": 10,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 18,
+  "resolved": 18
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    0.0,
+    0.3903
+   ],
+   "hit_rate": 0.0,
+   "lift_random_days": {
+    "hi": 43.7,
+    "lift": 1.0,
+    "lo": 0.02
+   },
+   "median_lead_days": null,
+   "predictions": 6
+  },
+  "before": {
+   "came_true": 5,
+   "hit_ci": [
+    0.1771,
+    0.6448
+   ],
+   "hit_rate": 0.3846,
+   "lift_random_days": {
+    "hi": 3.45,
+    "lift": 1.0,
+    "lo": 0.29
+   },
+   "median_lead_days": 367.0,
+   "predictions": 13
+  },
+  "cut_date": "2024-04-24",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If an Italian buyer registers a prolongation or bridge contract for a service or supply contract (not an IT system) whose object names its own merger, founding, the transfer of the task or the dissolved predecessor, expect an open call from the same buyer or the named central body for the same object within 730 days.",
+ "signal_file": "lab/signals/orgchg-ita-merger-bridge-register.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2022-01-01",
+  "in_file": 32,
+  "last": "2026-09-28",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "All 7,602,106 CIG rows of the monthly files 2022-01 to 2026-11 scanned; 136,353 have a prolongation word, 4,105 also a reorganisation word, 257 unique buyer and object texts after a strict filter, all read by hand. 32 events (buyer and contract, dated at the first prolongation): 8 give the buyer's own reorganisation, founding or the transfer of the task as the reason, 24 prolong a contract that names the dissolved predecessor without giving the reorganisation as the reason. Supplier mergers, supplier change-overs, archive and housing 'riordino' jobs and derived CIGs dropped. The object field is a title, not a justification, so most bridge awards made for this reason do not say so here.",
+  "scoreable": 19,
+  "usable": 32
+ },
+ "source": {
+  "how_dated": "Publication date of the CIG record (data_pubblicazione); for a contract prolonged several times, the first prolongation",
+  "name": "ANAC open data, CIG records (dati.anticorruzione.it): object text of the procedure (oggetto_gara) of direct awards and negotiated procedures",
+  "url": "https://dati.anticorruzione.it/opendata/dataset/cig"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Italy: a prolongation in the ANAC contract register tied to the buyer's own reorganisation",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.1328,
+     0.5313
+    ],
+    "hit_rate": 0.2941,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 3.76,
+     "lift": 1.28,
+     "lo": 0.43
+    },
+    "lift_random_days": {
+     "hi": 4.56,
+     "lift": 1.0,
+     "lo": 0.22
+    },
+    "median_lead_days": 367.0,
+    "org_level": {
+     "matched_org_rate": 0.2235,
+     "n": 9,
+     "random_day_rate": 0.2222,
+     "signal_rate": 0.2222
+    },
+    "predictions": 17,
+    "share_of_tenders_caught": 0.0027,
+    "tenders_caught": 9,
+    "tenders_in_scope": 3343,
+    "value": [
+     "service or maintenance contract"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.1181,
+     0.4879
+    ],
+    "hit_rate": 0.2632,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 3.84,
+     "lift": 1.28,
+     "lo": 0.43
+    },
+    "lift_random_days": {
+     "hi": 4.67,
+     "lift": 1.0,
+     "lo": 0.21
+    },
+    "median_lead_days": 367.0,
+    "org_level": {
+     "matched_org_rate": 0.2,
+     "n": 10,
+     "random_day_rate": 0.2,
+     "signal_rate": 0.2
+    },
+    "predictions": 19,
+    "share_of_tenders_caught": 0.0027,
+    "tenders_caught": 9,
+    "tenders_in_scope": 3343,
+    "value": [
+     "service or maintenance contract",
+     "supply contract"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.1255,
+     0.4647
+    ],
+    "hit_rate": 0.2609,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 4.45,
+     "lift": 1.51,
+     "lo": 0.51
+    },
+    "lift_random_days": {
+     "hi": 4.76,
+     "lift": 1.0,
+     "lo": 0.21
+    },
+    "median_lead_days": 338.0,
+    "org_level": {
+     "matched_org_rate": 0.1652,
+     "n": 11,
+     "random_day_rate": 0.1818,
+     "signal_rate": 0.1818
+    },
+    "predictions": 23,
+    "share_of_tenders_caught": 0.003,
+    "tenders_caught": 10,
+    "tenders_in_scope": 3343,
+    "value": [
+     "service or maintenance contract",
+     "supply contract",
+     "IT system"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.1328,
+     0.5313
+    ],
+    "hit_rate": 0.2941,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 3.76,
+     "lift": 1.28,
+     "lo": 0.43
+    },
+    "lift_random_days": {
+     "hi": 4.56,
+     "lift": 1.0,
+     "lo": 0.22
+    },
+    "median_lead_days": 367.0,
+    "org_level": {
+     "matched_org_rate": 0.2235,
+     "n": 9,
+     "random_day_rate": 0.2222,
+     "signal_rate": 0.2222
+    },
+    "predictions": 17,
+    "share_of_tenders_caught": 0.0027,
+    "tenders_caught": 9,
+    "tenders_in_scope": 3343,
+    "value": [
+     "service or maintenance contract"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.1181,
+     0.4879
+    ],
+    "hit_rate": 0.2632,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 3.84,
+     "lift": 1.28,
+     "lo": 0.43
+    },
+    "lift_random_days": {
+     "hi": 4.67,
+     "lift": 1.0,
+     "lo": 0.21
+    },
+    "median_lead_days": 367.0,
+    "org_level": {
+     "matched_org_rate": 0.2,
+     "n": 10,
+     "random_day_rate": 0.2,
+     "signal_rate": 0.2
+    },
+    "predictions": 19,
+    "share_of_tenders_caught": 0.0027,
+    "tenders_caught": 9,
+    "tenders_in_scope": 3343,
+    "value": [
+     "service or maintenance contract",
+     "supply contract"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.1255,
+     0.4647
+    ],
+    "hit_rate": 0.2609,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 4.45,
+     "lift": 1.51,
+     "lo": 0.51
+    },
+    "lift_random_days": {
+     "hi": 4.76,
+     "lift": 1.0,
+     "lo": 0.21
+    },
+    "median_lead_days": 338.0,
+    "org_level": {
+     "matched_org_rate": 0.1652,
+     "n": 11,
+     "random_day_rate": 0.1818,
+     "signal_rate": 0.1818
+    },
+    "predictions": 23,
+    "share_of_tenders_caught": 0.003,
+    "tenders_caught": 10,
+    "tenders_in_scope": 3343,
+    "value": [
+     "service or maintenance contract",
+     "supply contract",
+     "IT system"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "keep only the strictest source",
+   "fewer_misses": "add the looser sources",
+   "knob": "source",
+   "label": "what kind of contract was prolonged or topped up"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (19 scoreable signals (need 30))",
+  "fails: beats the same organisations on random days (lift 1.00 (95% interval 0.21 to 4.67) over a baseline of 20%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.28 (95% interval 0.43 to 3.84) over a baseline of 20%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2024-04-24: before 38% (5 of 13), after 0% (0 of 6); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

@@ -1,0 +1,830 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.0145,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 54.15,
+   "lift": 12.37,
+   "lo": 2.82
+  },
+  "lift_vs_random_days": {
+   "hi": 1.34,
+   "lift": 0.79,
+   "lo": 0.46
+  },
+  "matched_orgs_same_days": 0.0009,
+  "matched_orgs_used": 138,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.0185,
+  "same_orgs_window_before": 0.0174,
+  "signals_compared": 1588
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "1588 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "1.5%, 95% interval 1.0% to 2.2% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 0.79 (95% interval 0.46 to 1.34) over a baseline of 1.8%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 12.37 (95% interval 2.82 to 54.15) over a baseline of 0.1%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 123.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-09-20: before 1.4% (16 of 1180), after 1.7% (7 of 408)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 24851,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 53,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 77
+  },
+  "missed": 7594,
+  "period": [
+   "2020-07-31",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "IRL"
+   ]
+  },
+  "share_caught": 0.0069,
+  "tenders_in_scope": 7647
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-01-04",
+   "happened": "no matching tender in the corpus by 2022-01-04",
+   "identifier": null,
+   "organisation": "Department of Finance",
+   "url": "https://www.lobbying.ie/return/64369",
+   "what": "Lobbying return 64369: Matters involving public funds / Finance; object stems: rental, allowab, expense"
+  },
+  {
+   "date": "2022-09-21",
+   "happened": "no matching tender in the corpus by 2023-09-21",
+   "identifier": null,
+   "organisation": "Department of Environment, Climate and Communications",
+   "url": "https://www.lobbying.ie/return/89703",
+   "what": "Lobbying return 89703: Legislation / Environment; object stems: desired, convey, taxes"
+  },
+  {
+   "date": "2024-08-26",
+   "happened": "no matching tender in the corpus by 2025-08-26",
+   "identifier": null,
+   "organisation": "Department of Housing, Local Government and Heritage",
+   "url": "https://www.lobbying.ie/return/112527",
+   "what": "Lobbying return 112527: Public policy or programme / Energy and Natural Resources; object stems: fresh, athlone, regards"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824601-2026",
+   "tender": "Canteen and Catering Services Marlborough Street Dublin 1 Department of Education",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824601-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825429-2026",
+   "tender": "Multiparty Framework Agreement for the provision of professional construction consultancy services",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825429-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826130-2026",
+   "tender": "Multi-Party Framework of Work Contractors for delivery of road infrastructure associated with Housing Activation in County Wexford Initial Project Ballynagee Link Road, Wexford Town",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826130-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Department of Agriculture Food and the Marine",
+    "date": "2023-06-14",
+    "days_after_signal": 268,
+    "in_viran_dataset": false,
+    "notice": "ted:352723-2023",
+    "tender": "Training required to participate in the Suckler Carbon Efficiency Programme (SCEP) 2023 under the CAP 2023 - 2027",
+    "url": "https://ted.europa.eu/en/notice/-/detail/352723-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a return on the Irish lobbying register names a procurement, tender, contract or purchase and lists public body B among the bodies lobbied, expect a call from B whose text contains at least two of the return's three most distinctive object words within 365 days of the return's publication. Window closes 2023-09-19.",
+   "saw": {
+    "date": "2022-09-19",
+    "identifier": null,
+    "organisation": "Department of Agriculture, Food and the Marine",
+    "url": "https://www.lobbying.ie/return/87838",
+    "what": "Lobbying return 87838: Public policy or programme / Finance; object stems: farmers, aquacul, suckler"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Department of Transport",
+    "date": "2023-10-20",
+    "days_after_signal": 30,
+    "in_viran_dataset": false,
+    "notice": "ted:635581-2023",
+    "tender": "Request for Tender for the Provision of Air Accident Investigation Insurance",
+    "url": "https://ted.europa.eu/en/notice/-/detail/635581-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a return on the Irish lobbying register names a procurement, tender, contract or purchase and lists public body B among the bodies lobbied, expect a call from B whose text contains at least two of the return's three most distinctive object words within 365 days of the return's publication. Window closes 2024-09-19.",
+   "saw": {
+    "date": "2023-09-20",
+    "identifier": null,
+    "organisation": "Department of Transport",
+    "url": "https://www.lobbying.ie/return/99968",
+    "what": "Lobbying return 99968: Legislation / Transport; object stems: search, rescue, pilots"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Department of Agriculture Food and the Marine",
+    "date": "2025-05-21",
+    "days_after_signal": 123,
+    "in_viran_dataset": false,
+    "notice": "ted:327670-2025",
+    "tender": "Recruitment Services",
+    "url": "https://ted.europa.eu/en/notice/-/detail/327670-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a return on the Irish lobbying register names a procurement, tender, contract or purchase and lists public body B among the bodies lobbied, expect a call from B whose text contains at least two of the return's three most distinctive object words within 365 days of the return's publication. Window closes 2026-01-18.",
+   "saw": {
+    "date": "2025-01-18",
+    "identifier": null,
+    "organisation": "Department of Agriculture, Food and the Marine",
+    "url": "https://www.lobbying.ie/return/118848",
+    "what": "Lobbying return 118848: Matters involving public funds / Agriculture; object stems: farmers, slurry, agricul"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Clare County Council",
+    "date": "2025-10-22",
+    "days_after_signal": 159,
+    "in_viran_dataset": false,
+    "notice": "ted:694956-2025",
+    "tender": "Cliffs of Moher, Coastal Walk Trail Maintenance, Repair and Replacement Works",
+    "url": "https://ted.europa.eu/en/notice/-/detail/694956-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a return on the Irish lobbying register names a procurement, tender, contract or purchase and lists public body B among the bodies lobbied, expect a call from B whose text contains at least two of the return's three most distinctive object words within 365 days of the return's publication. Window closes 2026-05-16.",
+   "saw": {
+    "date": "2025-05-16",
+    "identifier": null,
+    "organisation": "Clare County Council",
+    "url": "https://www.lobbying.ie/return/123499",
+    "what": "Lobbying return 123499: Public policy or programme / Agriculture; object stems: moher, cliffs, compuls"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Department of Climate Energy and the Environment",
+    "date": "2025-10-01",
+    "days_after_signal": 9,
+    "in_viran_dataset": false,
+    "notice": "ted:640573-2025",
+    "tender": "Fisheries Liaison Services for National Offshore Renewable Energy Designated Maritime Area Plan (National ORE DMAP)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/640573-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a return on the Irish lobbying register names a procurement, tender, contract or purchase and lists public body B among the bodies lobbied, expect a call from B whose text contains at least two of the return's three most distinctive object words within 365 days of the return's publication. Window closes 2026-09-22.",
+   "saw": {
+    "date": "2025-09-22",
+    "identifier": null,
+    "organisation": "Department of Climate, Energy and the Environment",
+    "url": "https://www.lobbying.ie/return/129823",
+    "what": "Lobbying return 129823: Public policy or programme / Marine; object stems: offshor, renewab, payment"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 23,
+  "ci95": [
+   0.0097,
+   0.0216
+  ],
+  "of": 1588,
+  "rate": 0.0145
+ },
+ "id": "w4s-lobby-ie-procurement-text",
+ "idea": "A lobbying return says someone talked to public body B about a purchase; B should publish a call for that thing.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 2,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 4,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 5,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 7,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 5,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 123.0,
+  "n": 23,
+  "p10": 10.0,
+  "p25": 32.0,
+  "p75": 166.5,
+  "p90": 269.6,
+  "share_30_days_or_more": 0.826,
+  "share_90_days_or_more": 0.522
+ },
+ "leakage": {
+  "hits_within_7_days": 1,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 1324,
+   "rate": 0.0174,
+   "with_matching_tender": 23
+  },
+  "share_hits_within_7_days": 0.043,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 57,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 68,
+  "by_key_words": 5,
+  "by_name_inside_name": 2,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "Dept of Children & Youth Affairs"
+    ],
+    "org": "Department of Children and Youth Affairs"
+   },
+   {
+    "matched": [
+     "Department of Communications, Climate Action and Environment"
+    ],
+    "org": "Department of Climate Action, Communication Networks and Transport"
+   },
+   {
+    "matched": [
+     "Department of Further and Higher Education Research Innovation and Science"
+    ],
+    "org": "Department of Further and Higher Education, Innovation and Science"
+   },
+   {
+    "matched": [
+     "Department of Agriculture, Food and Marine",
+     "Department of Agriculture Food and the Marine",
+     "The Department of Agriculture, Food and the Marine"
+    ],
+    "org": "Department of Agriculture and the Marine"
+   },
+   {
+    "matched": [
+     "Competition and Consumer Protection Commission (CCPC)",
+     "The Competition and Consumer Protection Commission"
+    ],
+    "org": "Competition & Consumer Protection Commission"
+   }
+  ],
+  "not_found_examples": [
+   "Department of Arts, Heritage, Regional, Rural & Gaeltacht Affairs",
+   "Department of Arts, Heritage and the Gaeltacht",
+   "Department of Communications, Energy and Natural Resources",
+   "Department of Jobs, Enterprise and Innovation",
+   "Department of Environment, Community and Local Government"
+  ],
+  "not_found_in_corpus": 5,
+  "organisations": 80,
+  "resolved": 75
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 7,
+   "hit_ci": [
+    0.0083,
+    0.035
+   ],
+   "hit_rate": 0.0172,
+   "lift_random_days": {
+    "hi": 2.97,
+    "lift": 1.07,
+    "lo": 0.39
+   },
+   "median_lead_days": 123.0,
+   "predictions": 408
+  },
+  "before": {
+   "came_true": 16,
+   "hit_ci": [
+    0.0084,
+    0.0219
+   ],
+   "hit_rate": 0.0136,
+   "lift_random_days": {
+    "hi": 1.32,
+    "lift": 0.71,
+    "lo": 0.38
+   },
+   "median_lead_days": 68.5,
+   "predictions": 1180
+  },
+  "cut_date": "2024-09-20",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a return on the Irish lobbying register names a procurement, tender, contract or purchase and lists public body B among the bodies lobbied, expect a call from B whose text contains at least two of the return's three most distinctive object words within 365 days of the return's publication.",
+ "signal_file": "lab/signals/w4s-lobby-ie-procurement-text.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2020-07-31",
+  "in_file": 1992,
+  "last": "2026-11-09",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every non-nil return published 1 Jul 2020 to 27 Nov 2026 whose \"specific details\" or \"intended results\" match the procurement word list, one event per public body lobbied (Oireachtas members excluded); 1992 events from 941 returns",
+  "scoreable": 1588,
+  "usable": 1992
+ },
+ "source": {
+  "how_dated": "\"Date Published\" of the return (the day the return went on the public register), not the day of the contact",
+  "name": "Ireland Register of Lobbying (lobbying.ie), returns export",
+  "url": "https://www.lobbying.ie/app/home/search"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Ireland: lobbying return naming a purchase, contract or tender",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 13,
+    "hit_ci": [
+     0.0042,
+     0.0123
+    ],
+    "hit_rate": 0.0072,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 126.57,
+     "lift": 15.0,
+     "lo": 1.78
+    },
+    "lift_random_days": {
+     "hi": 2.67,
+     "lift": 1.21,
+     "lo": 0.55
+    },
+    "median_lead_days": 30.0,
+    "org_level": {
+     "matched_org_rate": 0.0002,
+     "n": 1805,
+     "random_day_rate": 0.0059,
+     "signal_rate": 0.0072
+    },
+    "predictions": 1805,
+    "share_of_tenders_caught": 0.0029,
+    "tenders_caught": 22,
+    "tenders_in_scope": 7647,
+    "value": 92,
+    "window_days": [
+     0,
+     92
+    ]
+   },
+   {
+    "came_true": 20,
+    "hit_ci": [
+     0.0072,
+     0.0171
+    ],
+    "hit_rate": 0.0111,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 92.72,
+     "lift": 15.77,
+     "lo": 2.68
+    },
+    "lift_random_days": {
+     "hi": 2.1,
+     "lift": 1.12,
+     "lo": 0.6
+    },
+    "median_lead_days": 63.0,
+    "org_level": {
+     "matched_org_rate": 0.0004,
+     "n": 1803,
+     "random_day_rate": 0.0098,
+     "signal_rate": 0.0111
+    },
+    "predictions": 1803,
+    "share_of_tenders_caught": 0.0048,
+    "tenders_caught": 37,
+    "tenders_in_scope": 7647,
+    "value": 183,
+    "window_days": [
+     0,
+     183
+    ]
+   },
+   {
+    "came_true": 24,
+    "hit_ci": [
+     0.0095,
+     0.0208
+    ],
+    "hit_rate": 0.014,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 68.11,
+     "lift": 14.41,
+     "lo": 3.05
+    },
+    "lift_random_days": {
+     "hi": 1.8,
+     "lift": 1.03,
+     "lo": 0.59
+    },
+    "median_lead_days": 75.5,
+    "org_level": {
+     "matched_org_rate": 0.0007,
+     "n": 1709,
+     "random_day_rate": 0.0136,
+     "signal_rate": 0.014
+    },
+    "predictions": 1709,
+    "share_of_tenders_caught": 0.0061,
+    "tenders_caught": 47,
+    "tenders_in_scope": 7647,
+    "value": 274,
+    "window_days": [
+     0,
+     274
+    ]
+   },
+   {
+    "came_true": 23,
+    "hit_ci": [
+     0.0097,
+     0.0216
+    ],
+    "hit_rate": 0.0145,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 54.15,
+     "lift": 12.37,
+     "lo": 2.82
+    },
+    "lift_random_days": {
+     "hi": 1.34,
+     "lift": 0.79,
+     "lo": 0.46
+    },
+    "median_lead_days": 123.0,
+    "org_level": {
+     "matched_org_rate": 0.0009,
+     "n": 1588,
+     "random_day_rate": 0.0185,
+     "signal_rate": 0.0145
+    },
+    "predictions": 1588,
+    "share_of_tenders_caught": 0.0069,
+    "tenders_caught": 53,
+    "tenders_in_scope": 7647,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 29,
+    "hit_ci": [
+     0.0145,
+     0.0297
+    ],
+    "hit_rate": 0.0208,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 81.28,
+     "lift": 17.35,
+     "lo": 3.7
+    },
+    "lift_random_days": {
+     "hi": 1.25,
+     "lift": 0.78,
+     "lo": 0.48
+    },
+    "median_lead_days": 159.0,
+    "org_level": {
+     "matched_org_rate": 0.0009,
+     "n": 1392,
+     "random_day_rate": 0.0269,
+     "signal_rate": 0.0208
+    },
+    "predictions": 1395,
+    "share_of_tenders_caught": 0.0085,
+    "tenders_caught": 65,
+    "tenders_in_scope": 7647,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 28,
+    "hit_ci": [
+     0.0163,
+     0.0337
+    ],
+    "hit_rate": 0.0235,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 65.0,
+     "lift": 15.0,
+     "lo": 3.46
+    },
+    "lift_random_days": {
+     "hi": 1.13,
+     "lift": 0.68,
+     "lo": 0.4
+    },
+    "median_lead_days": 269.0,
+    "org_level": {
+     "matched_org_rate": 0.0012,
+     "n": 984,
+     "random_day_rate": 0.0349,
+     "signal_rate": 0.0234
+    },
+    "predictions": 1192,
+    "share_of_tenders_caught": 0.0103,
+    "tenders_caught": 79,
+    "tenders_in_scope": 7647,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 31,
+    "hit_ci": [
+     0.0254,
+     0.0505
+    ],
+    "hit_rate": 0.0359,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 52.07,
+     "lift": 13.7,
+     "lo": 3.6
+    },
+    "lift_random_days": null,
+    "median_lead_days": 510.0,
+    "org_level": {
+     "matched_org_rate": 0.0021,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 864,
+    "share_of_tenders_caught": 0.014,
+    "tenders_caught": 107,
+    "tenders_in_scope": 7647,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 20,
+    "hit_ci": [
+     0.0072,
+     0.0171
+    ],
+    "hit_rate": 0.0111,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 92.72,
+     "lift": 15.77,
+     "lo": 2.68
+    },
+    "lift_random_days": {
+     "hi": 2.1,
+     "lift": 1.12,
+     "lo": 0.6
+    },
+    "median_lead_days": 63.0,
+    "org_level": {
+     "matched_org_rate": 0.0004,
+     "n": 1803,
+     "random_day_rate": 0.0098,
+     "signal_rate": 0.0111
+    },
+    "predictions": 1803,
+    "share_of_tenders_caught": 0.0048,
+    "tenders_caught": 37,
+    "tenders_in_scope": 7647,
+    "value": 183,
+    "window_days": [
+     0,
+     183
+    ]
+   },
+   {
+    "came_true": 23,
+    "hit_ci": [
+     0.0097,
+     0.0216
+    ],
+    "hit_rate": 0.0145,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 54.15,
+     "lift": 12.37,
+     "lo": 2.82
+    },
+    "lift_random_days": {
+     "hi": 1.34,
+     "lift": 0.79,
+     "lo": 0.46
+    },
+    "median_lead_days": 123.0,
+    "org_level": {
+     "matched_org_rate": 0.0009,
+     "n": 1588,
+     "random_day_rate": 0.0185,
+     "signal_rate": 0.0145
+    },
+    "predictions": 1588,
+    "share_of_tenders_caught": 0.0069,
+    "tenders_caught": 53,
+    "tenders_in_scope": 7647,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 28,
+    "hit_ci": [
+     0.0163,
+     0.0337
+    ],
+    "hit_rate": 0.0235,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 65.0,
+     "lift": 15.0,
+     "lo": 3.46
+    },
+    "lift_random_days": {
+     "hi": 1.13,
+     "lift": 0.68,
+     "lo": 0.4
+    },
+    "median_lead_days": 269.0,
+    "org_level": {
+     "matched_org_rate": 0.0012,
+     "n": 984,
+     "random_day_rate": 0.0349,
+     "signal_rate": 0.0234
+    },
+    "predictions": 1192,
+    "share_of_tenders_caught": 0.0103,
+    "tenders_caught": 79,
+    "tenders_in_scope": 7647,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the call"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 0.79, interval 0.46 to 1.34, a lift of 1.5 is ruled out",
+  "almost never followed by a tender: 1.5% of 1588, interval tops out at 2.2%"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

@@ -1,0 +1,804 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.1724,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 26.31,
+   "lift": 7.59,
+   "lo": 2.19
+  },
+  "lift_vs_random_days": {
+   "hi": 7.25,
+   "lift": 3.13,
+   "lo": 1.35
+  },
+  "matched_orgs_same_days": 0.019,
+  "matched_orgs_used": 231,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.0522,
+  "same_orgs_window_before": 0.1121,
+  "signals_compared": 116
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "116 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "17%, 95% interval 11% to 25% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 3.13 (95% interval 1.35 to 7.25) over a baseline of 5.2%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 7.59 (95% interval 2.19 to 26.31) over a baseline of 1.9%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 41.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-04-15: before 17% (14 of 82), after 18% (6 of 34)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 91139,
+  "extra": {
+   "added": 122355,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4dt-frnl-tenderned.jsonl",
+   "from": "2022-01-01",
+   "tenders": 122355,
+   "to": "2026-11-28"
+  },
+  "from": "2022-01-01",
+  "notices": 4720359,
+  "to": "2026-11-28"
+ },
+ "coverage": {
+  "caught": 108,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 59
+  },
+  "missed": 13606,
+  "period": [
+   "2023-01-19",
+   "2026-11-28"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "NLD"
+   ]
+  },
+  "share_caught": 0.0079,
+  "tenders_in_scope": 13714
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2023-01-19",
+   "happened": "no matching tender in the corpus by 2024-01-19",
+   "identifier": null,
+   "organisation": "Gemeente Haarlem",
+   "url": "https://openbesluitvorming.nl/api/entities/document:notubiz:gemeente:haarlem:12308082",
+   "what": "05  Bijlage 3  Aanbestedingsdocument Vervoerscapaciteit RegioRijder"
+  },
+  {
+   "date": "2024-05-14",
+   "happened": "no matching tender in the corpus by 2025-05-14",
+   "identifier": null,
+   "organisation": "Gemeente Katwijk",
+   "url": "https://openbesluitvorming.nl/api/entities/document:notubiz:gemeente:katwijk:14120186",
+   "what": "20230131 Aanbestedingsleidraad Nationaal Openbaar concessie frontoffice VVV kantoor def."
+  },
+  {
+   "date": "2025-03-27",
+   "happened": "no matching tender in the corpus by 2026-03-27",
+   "identifier": null,
+   "organisation": "Gemeente Drimmelen",
+   "url": "https://openbesluitvorming.nl/api/entities/document:ibabs:gemeente:drimmelen:c44c5dd8-edcf-4bd3-bb51-65da8be38c6c",
+   "what": "[2025005752] Overkoepelende inkoopstrategie Jeugd WBO"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-28",
+   "notice": "tn:451251",
+   "tender": "Raamovereenkomst Sporttoestellen",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/451251"
+  },
+  {
+   "date": "2026-11-28",
+   "notice": "tn:451220",
+   "tender": "Levering, plaatsing en onderhoud van Parkeerautomaten Gemeente Harderwijk",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/451220"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824991-2026",
+   "tender": "Sociaal medische advisering (SMA) gemeente Breda",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824991-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Gemeente Breda",
+    "date": "2024-02-14",
+    "days_after_signal": 314,
+    "in_viran_dataset": false,
+    "notice": "tn:326148",
+    "tender": "Open House - Beschermd Wonen regio Breda",
+    "url": "https://www.tenderned.nl/aankondigingen/overzicht/326148"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Dutch municipality, province or water board puts a tender strategy, purchasing strategy or tender documents for a named purchase on its council agenda, expect its call for tenders for that purchase (TenderNed or TED) within 365 days. Window closes 2024-04-05.",
+   "saw": {
+    "date": "2023-04-06",
+    "identifier": null,
+    "organisation": "Gemeente Breda",
+    "url": "https://openbesluitvorming.nl/api/entities/document:notubiz:gemeente:breda:12594754",
+    "what": "Inkoopdocument Open House Re-integratiedienstverlening"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "gemeente Nijmegen",
+    "date": "2024-11-28",
+    "days_after_signal": 2,
+    "in_viran_dataset": false,
+    "notice": "tn:358962",
+    "tender": "Leerroutes B1- en Zelfredzaamheidsroute Wet inburgering 2021",
+    "url": "https://www.tenderned.nl/aankondigingen/overzicht/358962"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Dutch municipality, province or water board puts a tender strategy, purchasing strategy or tender documents for a named purchase on its council agenda, expect its call for tenders for that purchase (TenderNed or TED) within 365 days. Window closes 2025-11-26.",
+   "saw": {
+    "date": "2024-11-26",
+    "identifier": null,
+    "organisation": "gemeente Nijmegen",
+    "url": "https://openbesluitvorming.nl/api/entities/document:ibabs:gemeente:nijmegen:996353cc-f3d8-4ed2-9e8a-72e3403e5a7b",
+    "what": "Bijlage 1 Aanbestedingsleidraad Inburgering Rijk van Nijmegen 2024"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "gemeente Doetinchem",
+    "date": "2025-02-24",
+    "days_after_signal": 39,
+    "in_viran_dataset": false,
+    "notice": "ted:120688-2025",
+    "tender": "SAS - procedure Ambulante Jeugdhulp ten behoeve van Sociaal Domein Achterhoek",
+    "url": "https://ted.europa.eu/en/notice/-/detail/120688-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Dutch municipality, province or water board puts a tender strategy, purchasing strategy or tender documents for a named purchase on its council agenda, expect its call for tenders for that purchase (TenderNed or TED) within 365 days. Window closes 2026-01-16.",
+   "saw": {
+    "date": "2025-01-16",
+    "identifier": null,
+    "organisation": "gemeente Doetinchem",
+    "url": "https://openbesluitvorming.nl/api/entities/document:gemeenteoplossingen:gemeente:doetinchem:48861",
+    "what": "2024-95 Inkoopstrategie jeugdhulp Wmo en wonen voor nieuwe inkoopprocedure en contracten per 1 januari 2026.pdf"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Gemeente Nederweert",
+    "date": "2025-02-28",
+    "days_after_signal": 3,
+    "in_viran_dataset": false,
+    "notice": "ted:136201-2025",
+    "tender": "Ambulante jeugdhulp en wonen Midden-Limburg 2026 en verder",
+    "url": "https://ted.europa.eu/en/notice/-/detail/136201-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Dutch municipality, province or water board puts a tender strategy, purchasing strategy or tender documents for a named purchase on its council agenda, expect its call for tenders for that purchase (TenderNed or TED) within 365 days. Window closes 2026-02-25.",
+   "saw": {
+    "date": "2025-02-25",
+    "identifier": null,
+    "organisation": "Gemeente Roermond",
+    "url": "https://openbesluitvorming.nl/api/entities/document:ibabs:gemeente:roermond:3c66db15-9ee0-4176-bb4a-3cd806377041",
+    "what": "BW voorstel - inkoopstrategie en documenten ambulante jeugdhulp en wonen 2026 en verder"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Gemeente Heerlen",
+    "date": "2025-11-13",
+    "days_after_signal": 156,
+    "in_viran_dataset": false,
+    "notice": "tn:400898",
+    "tender": "Uitvoeringsopdracht voor het Heerlense sport- en beweegstimuleringsprogramma",
+    "url": "https://www.tenderned.nl/aankondigingen/overzicht/400898"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Dutch municipality, province or water board puts a tender strategy, purchasing strategy or tender documents for a named purchase on its council agenda, expect its call for tenders for that purchase (TenderNed or TED) within 365 days. Window closes 2026-06-10.",
+   "saw": {
+    "date": "2025-06-10",
+    "identifier": null,
+    "organisation": "Gemeente Heerlen",
+    "url": "https://openbesluitvorming.nl/api/entities/document:ibabs:gemeente:heerlen:1f8746dd-17ba-4ae5-80b0-05391cd7b429",
+    "what": "Bijlage 1 Aanbestedingsleidraad Heerlense sport- en beweegstimuleringsprogramma 0.1__573971__"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 20,
+  "ci95": [
+   0.1145,
+   0.2514
+  ],
+  "of": 116,
+  "rate": 0.1724
+ },
+ "id": "w4dt-frnl-nl-procurement-strategy",
+ "idea": "If a Dutch municipality, province or water board puts a tender strategy, purchasing strategy or tender documents for a named purchase on its council agenda, expect its call for tenders for that purchase (TenderNed or TED) within 365 days.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 7,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 2,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 3,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 3,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 5,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 41.0,
+  "n": 20,
+  "p10": 2.9,
+  "p25": 3.0,
+  "p75": 170.2,
+  "p90": 314.9,
+  "share_30_days_or_more": 0.55,
+  "share_90_days_or_more": 0.4
+ },
+ "leakage": {
+  "hits_within_7_days": 7,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 116,
+   "rate": 0.1121,
+   "with_matching_tender": 13
+  },
+  "share_hits_within_7_days": 0.35,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 42,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 115,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "Gemeente Bodegravenreeuwijk",
+   "Gemeente Vlieland"
+  ],
+  "not_found_in_corpus": 2,
+  "organisations": 117,
+  "resolved": 115
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 6,
+   "hit_ci": [
+    0.0835,
+    0.3351
+   ],
+   "hit_rate": 0.1765,
+   "lift_random_days": {
+    "hi": 13.69,
+    "lift": 3.1,
+    "lo": 0.7
+   },
+   "median_lead_days": 86.5,
+   "predictions": 34
+  },
+  "before": {
+   "came_true": 14,
+   "hit_ci": [
+    0.1045,
+    0.2664
+   ],
+   "hit_rate": 0.1707,
+   "lift_random_days": {
+    "hi": 7.74,
+    "lift": 2.92,
+    "lo": 1.1
+   },
+   "median_lead_days": 41.0,
+   "predictions": 82
+  },
+  "cut_date": "2025-04-15",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Dutch municipality, province or water board puts a tender strategy, purchasing strategy or tender documents for a named purchase on its council agenda, expect its call for tenders for that purchase (TenderNed or TED) within 365 days.",
+ "signal_file": "lab/signals/w4dt-frnl-nl-procurement-strategy.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2023-01-19",
+  "in_file": 211,
+  "last": "2026-11-19",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every document found by full-text search for the Dutch tender words (aanbestedingsstrategie, inkoopstrategie, aanbesteden, aanbesteding, uitvraag, marktbenadering, aanbestedingsprocedure, gunning, gunningsbesluit) 2023-01-01 to 2026-11-28 whose TITLE carries the word, classed strategy by fixed rules on the title before any tender was looked at (561 titles; 228 had no usable object word and were left out; repeats of the same body and object were merged to the first date: 211 events). Titles about questions, motions, policy, evaluation, results or land sales are left out.",
+  "scoreable": 116,
+  "usable": 211
+ },
+ "source": {
+  "how_dated": "the later of two dates read from the record of each document: the date of the meeting or decision list it is attached to, and the latest day the file can have been put on line (its own last-change date; for Notubiz files also the last-change date of any file with a higher running number). Files added to an old meeting long afterwards therefore get the later date. Where the record has no file date (about a third of iBabs records) the meeting date is used; each event says which in date_how.",
+  "name": "openbesluitvorming.nl search API (council information systems of Dutch municipalities, provinces and water boards: iBabs, Notubiz, GemeenteOplossingen, Parlaeus), open data",
+  "url": "https://openbesluitvorming.nl/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Netherlands: council paper fixing the tender strategy or tender documents",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 18,
+    "hit_ci": [
+     0.0697,
+     0.1649
+    ],
+    "hit_rate": 0.1084,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 51.59,
+     "lift": 10.88,
+     "lo": 2.3
+    },
+    "lift_random_days": {
+     "hi": 14.86,
+     "lift": 4.98,
+     "lo": 1.67
+    },
+    "median_lead_days": 5.5,
+    "org_level": {
+     "matched_org_rate": 0.0072,
+     "n": 166,
+     "random_day_rate": 0.0194,
+     "signal_rate": 0.1084
+    },
+    "predictions": 166,
+    "share_of_tenders_caught": 0.0046,
+    "tenders_caught": 63,
+    "tenders_in_scope": 13714,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 23,
+    "hit_ci": [
+     0.1096,
+     0.2298
+    ],
+    "hit_rate": 0.1608,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 53.27,
+     "lift": 12.37,
+     "lo": 2.87
+    },
+    "lift_random_days": {
+     "hi": 20.91,
+     "lift": 6.88,
+     "lo": 2.26
+    },
+    "median_lead_days": 19.0,
+    "org_level": {
+     "matched_org_rate": 0.0098,
+     "n": 143,
+     "random_day_rate": 0.0204,
+     "signal_rate": 0.1608
+    },
+    "predictions": 143,
+    "share_of_tenders_caught": 0.0066,
+    "tenders_caught": 90,
+    "tenders_in_scope": 13714,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 20,
+    "hit_ci": [
+     0.0973,
+     0.2163
+    ],
+    "hit_rate": 0.1471,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 26.41,
+     "lift": 7.59,
+     "lo": 2.18
+    },
+    "lift_random_days": {
+     "hi": 9.44,
+     "lift": 3.78,
+     "lo": 1.51
+    },
+    "median_lead_days": 29.0,
+    "org_level": {
+     "matched_org_rate": 0.0162,
+     "n": 136,
+     "random_day_rate": 0.0362,
+     "signal_rate": 0.1471
+    },
+    "predictions": 136,
+    "share_of_tenders_caught": 0.007,
+    "tenders_caught": 96,
+    "tenders_in_scope": 13714,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 20,
+    "hit_ci": [
+     0.1145,
+     0.2514
+    ],
+    "hit_rate": 0.1724,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 26.31,
+     "lift": 7.59,
+     "lo": 2.19
+    },
+    "lift_random_days": {
+     "hi": 7.25,
+     "lift": 3.13,
+     "lo": 1.35
+    },
+    "median_lead_days": 41.0,
+    "org_level": {
+     "matched_org_rate": 0.019,
+     "n": 116,
+     "random_day_rate": 0.0522,
+     "signal_rate": 0.1724
+    },
+    "predictions": 116,
+    "share_of_tenders_caught": 0.0079,
+    "tenders_caught": 108,
+    "tenders_in_scope": 13714,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 18,
+    "hit_ci": [
+     0.1135,
+     0.2594
+    ],
+    "hit_rate": 0.1748,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 17.52,
+     "lift": 5.61,
+     "lo": 1.79
+    },
+    "lift_random_days": {
+     "hi": 5.76,
+     "lift": 2.55,
+     "lo": 1.13
+    },
+    "median_lead_days": 53.0,
+    "org_level": {
+     "matched_org_rate": 0.0272,
+     "n": 103,
+     "random_day_rate": 0.0656,
+     "signal_rate": 0.1748
+    },
+    "predictions": 103,
+    "share_of_tenders_caught": 0.0087,
+    "tenders_caught": 119,
+    "tenders_in_scope": 13714,
+    "value": 452,
+    "window_days": [
+     0,
+     452
+    ]
+   },
+   {
+    "came_true": 19,
+    "hit_ci": [
+     0.1411,
+     0.3095
+    ],
+    "hit_rate": 0.2135,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 18.28,
+     "lift": 5.91,
+     "lo": 1.91
+    },
+    "lift_random_days": {
+     "hi": 5.98,
+     "lift": 2.69,
+     "lo": 1.21
+    },
+    "median_lead_days": 63.0,
+    "org_level": {
+     "matched_org_rate": 0.0315,
+     "n": 88,
+     "random_day_rate": 0.0767,
+     "signal_rate": 0.2159
+    },
+    "predictions": 89,
+    "share_of_tenders_caught": 0.009,
+    "tenders_caught": 124,
+    "tenders_in_scope": 13714,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 13,
+    "hit_ci": [
+     0.1437,
+     0.3635
+    ],
+    "hit_rate": 0.2364,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 10.03,
+     "lift": 3.46,
+     "lo": 1.19
+    },
+    "lift_random_days": {
+     "hi": 10.7,
+     "lift": 1.67,
+     "lo": 0.26
+    },
+    "median_lead_days": 213.0,
+    "org_level": {
+     "matched_org_rate": 0.0618,
+     "n": 11,
+     "random_day_rate": 0.0909,
+     "signal_rate": 0.1818
+    },
+    "predictions": 55,
+    "share_of_tenders_caught": 0.0097,
+    "tenders_caught": 133,
+    "tenders_in_scope": 13714,
+    "value": 810,
+    "window_days": [
+     0,
+     810
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 23,
+    "hit_ci": [
+     0.1096,
+     0.2298
+    ],
+    "hit_rate": 0.1608,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 53.27,
+     "lift": 12.37,
+     "lo": 2.87
+    },
+    "lift_random_days": {
+     "hi": 20.91,
+     "lift": 6.88,
+     "lo": 2.26
+    },
+    "median_lead_days": 19.0,
+    "org_level": {
+     "matched_org_rate": 0.0098,
+     "n": 143,
+     "random_day_rate": 0.0204,
+     "signal_rate": 0.1608
+    },
+    "predictions": 143,
+    "share_of_tenders_caught": 0.0066,
+    "tenders_caught": 90,
+    "tenders_in_scope": 13714,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 20,
+    "hit_ci": [
+     0.1145,
+     0.2514
+    ],
+    "hit_rate": 0.1724,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 26.31,
+     "lift": 7.59,
+     "lo": 2.19
+    },
+    "lift_random_days": {
+     "hi": 7.25,
+     "lift": 3.13,
+     "lo": 1.35
+    },
+    "median_lead_days": 41.0,
+    "org_level": {
+     "matched_org_rate": 0.019,
+     "n": 116,
+     "random_day_rate": 0.0522,
+     "signal_rate": 0.1724
+    },
+    "predictions": 116,
+    "share_of_tenders_caught": 0.0079,
+    "tenders_caught": 108,
+    "tenders_in_scope": 13714,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 19,
+    "hit_ci": [
+     0.1411,
+     0.3095
+    ],
+    "hit_rate": 0.2135,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 18.28,
+     "lift": 5.91,
+     "lo": 1.91
+    },
+    "lift_random_days": {
+     "hi": 5.98,
+     "lift": 2.69,
+     "lo": 1.21
+    },
+    "median_lead_days": 63.0,
+    "org_level": {
+     "matched_org_rate": 0.0315,
+     "n": 88,
+     "random_day_rate": 0.0767,
+     "signal_rate": 0.2159
+    },
+    "predictions": 89,
+    "share_of_tenders_caught": 0.009,
+    "tenders_caught": 124,
+    "tenders_in_scope": 13714,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PROVEN",
+ "warnings": [],
+ "why": [
+  "passes every fixed threshold"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

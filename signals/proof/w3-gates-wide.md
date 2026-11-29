@@ -1,6 +1,15 @@
 # Route B, wider: who must say yes before the purchase (wave 3)
 
-Status: WORK IN PROGRESS, last update 18:28 UTC, 28 Nov 2026. Every number below was counted; "running" means no number yet. Pairs file: w3-gates-wide-pairs.csv (same columns as the proof table), 1917 pairs at this update.
+Status: FINAL for this wave, written 23:30 UTC, 28 Nov 2026. Every number below was counted. Web search stopped at 20:37 UTC (the budget ran out); everything after that used direct fetches of known official addresses. Pairs file: w3-gates-wide-pairs.csv (same columns as the proof table), 3285 pairs.
+
+## The result in six lines
+
+1. 117 gates measured the same way, in 9 countries and 10 sectors. 3,285 verified pairs (a signal with its date and link, a later tender with its link); every tender end was re-checked live on 28 Nov 2026 (2,493 pairs on TED, 784 other tender addresses).
+2. Early and well above baseline: a yes for ONE named project or item. Parliament's budget line for a Finnish road or rail project (20 of 37 followed by a tender within 12 months, 30 of 37 so far; 5 of 37 in the 12 months before; median 204 days). A funder's dated grant decision for one item (Bavarian fire vehicles: 60 of 84 within 12 months, 3 of 84 before, median 153.5 days; German electric-bus grant list: 71 of 151 within 9 months, 19 of 151 before, median 125 days). The buyer's own tender calendar with a case number (Rijkswaterstaat: 58 of 224 within 12 months, 6 of 224 before, median 210 days).
+3. Nearly certain but only days ahead: the decision that starts the procurement (Helsinki: 53 of 70, median 9 days).
+4. Not early: the last yes in a chain (final permit, payment list, "may start construction"), lists dated only by a printed start date, and forecasts that can be joined by name only.
+5. The same gate has to be tested funder by funder: the fire-vehicle grant works in Hessen (22 of 58 after, 4 of 58 before) and Bavaria, not in Rheinland-Pfalz (9 of 22 after, 9 of 22 before).
+6. 90 of the gates in one picture, after against before: /bulk2/runs/prompthack-viran/work/w3-gates-wide/img/gates_after_vs_before.png. Every dead trace is under "Dead or weak, and why".
 
 ## The idea in one paragraph
 
@@ -8,7 +17,7 @@ Many purchases carry no shared identifier before the tender. But almost every pu
 
 ## What we learned (short)
 
-1. The best gates are the ones parliament or the government takes for ONE NAMED PROJECT: Finnish state budget authorisation lines (30 of 37 followed by a tender, median 204 days early, baseline 5 of 37), Danish construction acts (12 of 13, median 171 days), Norwegian Storting road votes (7 of 7, median 121 days), the Pentagon construction budget list (41 of 132 within 24 months against 5 of 132 before, median 338 days).
+1. The best gates are the ones parliament or the government takes for ONE NAMED PROJECT: Finnish state budget authorisation lines (30 of 37 followed by a tender so far, 20 of 37 within 12 months, against 5 of 37 in the 12 months before; median 204 days early), Danish construction acts (12 of 13, median 171 days), Norwegian Storting road votes (7 of 7, median 121 days), the Pentagon construction budget list (39 of 132 within 24 months against 5 of 132 before, median 338 days).
 2. The yes that sits closest to the tender ("start the procurement", "approve the tender terms") is nearly certain but short: median 9 days in Helsinki (53 of 70 followed), 15 days in 18 other Finnish decision systems (23 of 67). It is a last-fortnight alarm, not an early signal. In 62 smaller municipal systems the same item title is NOT early (16 of 216 after against 37 of 256 before).
 3. The early municipal gate is the needs assessment or project plan: measured twice on two sets of decision systems (16 and 62 systems; one municipality is in both), 35 of 210 and 39 of 318 works tenders within two years (17% and 12%) against 9% and 4% before, median 261 and 193 days.
 4. Several gates that look perfect on paper come AFTER the tender in practice, because buyers tender "subject to approval": Helsinki building project plans (as many works tenders before the approval as after), Danish Finance Committee documents (tender first in 12 of 46), the Swedish "may start construction" list (9 of 25 before, 9 of 25 after). The earlier step in the same chain is the real signal (needs assessment, "may prepare" list, budget line).
@@ -25,6 +34,22 @@ Many purchases carry no shared identifier before the tender. But almost every pu
 15. A yearly plan of multi-year projects is an account list, not a clock. The Army Corps of Engineers work plan names every funded water project, but a tender naming the project is as likely in the year before the list as in the year after (35 against 36 of 109). Timing sits only in the lines that announce a contract ("Award a construction contract for Phase 2 dredging"): 12 of 43 got their first advert afterwards, a median of 223 days later, while 5 were already advertised, among them the three largest dam contracts.
 16. Defence is not closed: the Danish defence purchasing agency publishes each January one line per planned purchase with the tender year and a value band. Of 360 lines in the 2024 and 2025 plans, 80 were followed by a tender naming the same purchase (46 within 12 months, median 312 days), against 22 with such a tender in the year before; the plan had named 46 of the agency's 117 new tender procedures of the following 12 months. There is no shared number, so the join is by name, read by hand.
 17. Watch the display step, not the final approval, also outside Finland. On complete lists for German rail, Dutch water boards and German power lines the final decision comes when the tender is often already out (German grid: 2 of 34 followed, 16 of 34 already out), while the earlier step, when the draft goes on public display, leads: German power-line sections 13 of 29 followed within 12 months against 75 of 484 for other sections (median 127 days), Dutch water board draft plans 12 of 116 against 26 of 580 (median 122 days).
+18. "Start the procurement" is not always only days ahead: it depends on the body. In Finland that board item came 5 to 18 days before the notice. In the City of Stockholm traffic committee 37 of 43 such decisions were followed by the named tender within 12 months, a median 117 days ahead (1 of 42 had it in the year before); in Region Stockholm's transport committee 20 of 31, 56 days. In Stockholm's social, elderly-care and labour-market committees the same item is followed within about a week. So the lead is a property of the committee, and it has to be measured per committee.
+19. The owner's board says yes before the parliament pays. For Norwegian hospital buildings the regional health authority's approval of the concept report was followed by a named tender in 5 of 9 projects within 12 months and 9 of 9 within 24 (0 of 8 in the year before, median 306 days); the state budget loan line for the same projects came when the tender was already out in 4 of 10. Licences are a different matter: of 150 grid licences to Norwegian regional grid companies none was followed by a named tender within 12 months.
+20. Where the buyer announces the date itself, the date can be checked. The US Department of Homeland Security forecast gave a planned solicitation date for every planned contract. For Coast Guard cutter repairs, 105 of 274 forecast lines were followed by the solicitation naming the same cutter, repair type and fiscal year (18 were already out), a median 186 days after the line was first seen; the real date was a median 27 days after the announced one and within 90 days in 79 of 105. For the other 3,174 lines only 101 could be tied to a solicitation by title, and those came a median 103 days late: orders on existing contracts are never advertised.
+21. The lender says yes late. The European Investment Bank publishes each project the day its appraisal starts, with the buyer and the object. Of 22 projects of public buyers that name an object, 12 had the tender for it out or awarded before that day and only 4 got their first tender after it (median 257 days); two of those four tenders came out at or before the loan signature. A lender page is a good description of a project and a poor early warning.
+22. The planner's yes is the best all-round lead where it is published with a number. Five buyer calendars were dated by old copies and joined to the later notice: Rijkswaterstaat 58 of 224 lines within 12 months (6 before), Dutch state buildings 38 of 133 (5 before), Trafikverket 216 of 1,384 (71 before), Norwegian medicine tenders 18 of 23 (0 before), Norwegian road contracts 10 of 25 (1 before); leads of 190 to 315 days. The buyer's own certainty label is the filter: Trafikverket "Decided" lines 133 of 516 against 15 of 400 for "Very preliminary"; Dutch building lines marked sure 20 of 36. Dates slip late, not early: a median 16 days (Trafikverket) to 69 days past the quarter (Dutch buildings).
+23. A grant list is early only where the project cannot start without the money. The EU's lists of transport projects selected for a grant name beneficiary, object and amount. Of 53 projects of public buyers in three lists, 23 had a new tender naming the object in the 12 months after the list and 21 in the 12 months before: no lift. The list was the first public trace for 10 (median 210.5 days ahead): study and planning grants (5 of 7) and small ports' shore power. For the works grants of the national rail builders it was never first (0 of 17); the buyer applies for a purchase it has already started.
+24. A buyer's forecast is a lead under two conditions: its date is still ahead, and the line carries a code the tender repeats. Six more United States agency forecasts were dated by archived copies. Federal-lands road projects carry a project code: 17 of 35 forward lines got their solicitation within 12 months (median 108 days, a median 4 days after the announced quarter), against 17 of 177 stale lines. Without a code the same department's other lines tie to a tender by name in fewer than 2 of 100 cases, NASA in 19 of 439, State in 6 of 834, Education in 2 of 307. The Energy list is no forecast at all: it lists running contracts, and 94 of its lines already had their solicitation out against 19 followed.
+25. In the United States the environmental review brackets a federal building project with two dated notices in the Federal Register, and only the first is early. The notice that the review starts: of 35 such notices of federal builders (October 2018 to mid 2024), 18 were followed by a first solicitation naming the facility, a median 631.5 days later; 12 had one within 24 months after against 2 in the 24 months before. The record of decision that ends the review is no lead: of 27 decisions, 12 projects were already under tender before it, a new tender came within 12 months after 8 and within 12 months before 9. Of 14 projects with both notices and a tender, 9 were tendered before the decision. The buyer tenders while the review is still running. A first measurement on a tender extract that was thin before October 2022 had read 14 of 25 and none before; the full archive corrected it.
+26. A list is a signal only from the day it is public. The member states' lists of EU-funded projects print a project start date, and counted from that date they look early (North Rhine-Westphalia municipalities: 22 of 125 after, 5 before). Counted from the day the line was provably public they lag: Sachsen-Anhalt 6 of 303 after and 16 before, Portugal 67 of 1,968 after and 60 before; the printed start is a median 277 and 219 days before the line appears. What holds up is the funder's dated decision notice (one Finnish regional council: 7 of 73 within 24 months, 2 before, median 289 days) and Portuguese water and waste utilities (15 of 82 after, 7 before). The 385 pairs dated only by a printed start date are kept out of the pairs file.
+27. An outside reviewer's yes is public late. Norway makes every large state project pass an external quality assurance (KS2) before parliament votes the money, and one public list carries all reports with their upload dates. But the public, redacted report is released months after it is written, and by then the client's advisers are often already bought: of 17 projects, 7 had a tender naming the project within 12 months after the upload, 5 had one before it; for projects from 2024 on it is 5 of 10 after against 3 of 10 before. Where it does lead is state road projects: the works tender came 24 and 46 days after the report was public, with nothing before. The concept review years earlier (KS1) names the project 1 to 2 years ahead but only 3 of 19 concepts have reached a tender so far.
+28. A funder's yes for one building phase is no signal when the buyer never stops building. Bavaria publishes which hospital building phases its cabinet admits (1 to 5 years ahead) and which enter the yearly programme. Measured per hospital site, tenders are as common before as after: programme entry 18 of 32 after and 15 of 32 before, cabinet list 10 of 20 after and 12 of 20 before. Trade notices do not name the phase, and the design team is bought before the cabinet decides. The same kind of list works where the buyer buys once (electric buses, school broadband), not where it runs a permanent building site.
+29. A grant that must come before the order is a clean signal for vehicles. German budget law forbids a municipality to start a subsidised purchase before the grant is decided. Hessen publishes each fire-vehicle grant the day it is handed over, with the vehicle type: 22 of 58 releases were followed within 12 months by a tender for that type from that municipality, 4 of 58 had one before; of the 2024 releases 16 of 26 are followed so far and none was tendered before. The same ministry's complete yearly list comes out after the grant year and is late (12 of 55 and 18 of 62 already tendered). For fire stations the same grant is no signal: the design is bought years earlier.
+30. The fire-vehicle grant holds in a second state, and breaks where the funder stops publishing. Two Bavarian district governments (Unterfranken, Niederbayern) published one release per grant: 60 of 84 were followed within 12 months by a tender for that vehicle type from that municipality (median 153.5 days), 3 of 84 had one before; for engines above the EU threshold 58 of 73. Three releases on one day became one tender for three engines four months later. The releases of 2021 and 2022 give the same picture under a looser rule (any fire-vehicle tender of that municipality): 122 of 205 after, 24 of 205 before. But the releases end in mid-2024 and five of seven district governments never published them. The same kind of funder's road grants run the other way: Oberfranken announces them when building has begun (20 of 69 releases say so themselves).
+31. A third state does not confirm it, so the grant gate has to be tested funder by funder. Rheinland-Pfalz also published one release per fire-vehicle grant (2020 and 2021): 9 of 22 grantees tendered a fire vehicle in the 12 months after, 9 of 22 in the 12 months before. 18 of the 22 grants were handed over in two December weeks. The same ministry's grants for named buildings run the same way (9 of 38 after, 8 of 38 before). The budget rule is national; the moment the funder goes public is not.
+32. A planner's list can come from a third party that wants buyers to buy together. To pool fire-vehicle purchases, the Thüringen interior ministry publishes a table of which municipality, county or state office wants to tender which vehicle in which year. Of the 38 rows public by September 2024, 13 were followed within 24 months by a tender for that vehicle type from that body (median 323 days), 5 had one in the 12 months before. For rows planned for 2024 or 2025 it is 6 of 14 within 12 months against 2 of 14 before, and the state's own purchases (15 crew vans, 2 dive-unit vehicles, 22 crew vans, command vehicles) each came in the year the table gave. Small sample (38 rows), and the page keeps no history: the dates come from archived captures.
+33. A funder's yes can sit between the tender and the award. In Bavaria a municipality may not award a school building contract before the grant is decided unless the district government consents to an early start; the Oberpfalz district government publishes each consent. Of the 8 projects above the EU works threshold, 7 had a tender naming the building within 12 months after the consent (median 112 days), but 5 already had one out before it: the main works are tendered first and the consent is fetched in time for the award. The signal is early only for the later trades (roofing, windows, lifts, sports floors, equipment), which followed in every one of the 7. Small sample (25 projects; the 17 below the threshold never reach TED).
 
 ## Four worked examples, both ends linked
 
@@ -37,7 +62,24 @@ Many purchases carry no shared identifier before the tender. But almost every pu
 3. A regulator's approval (Finland, construction). On 2024-01-31 the transport agency approved the plan to rebuild road 92 at the Karigasniemi bridge. https://vayliensuunnittelu.fi/s/tm3b/hyvaksymispaatos → the works tender came 603 days later, on 2025-09-25. https://ted.europa.eu/en/notice/-/detail/626846-2025
 4. A ministry's budget-year list (United States, health). By 2023-04-06 the Veterans Affairs budget volume listed "Correct Reusable Medical Equipment Storage", Columbia, Missouri, as number 13 of the maintenance projects approved for the 2024 budget year. http://web.archive.org/web/20230406032246/https://www.va.gov/budget/docs/summary/fy2024-va-budget-volume-iv-construction-long-range-capital-plan-and-appendix.pdf → the tender under the same name, with project number 589A4-24-101, came 806 days later, on 2025-06-20. https://sam.gov/opp/827d18b498b14982afee3cbb3b54454f/view
 
-Pictures: img/gates_after_vs_before.png (all gates on one page), img/de-ebus-grant-list-2025-page1-1.png (the bus grant list), img/us-va-fy2024-budget-year-maintenance-list-page-235.png (the Veterans Affairs list), img/us-milcon-c1-fy2025-page-mountain-home-cdc-211.png (the Pentagon list), all under /bulk2/runs/prompthack-viran/work/w3-gates-wide/.
+Pictures: img/gates_after_vs_before.png (all gates on one page), img/cases_timeline.png (seven verified cases on one time line, from the yes to the tender), img/de-ebus-grant-list-2025-page1-1.png (the bus grant list), img/us-va-fy2024-budget-year-maintenance-list-page-235.png (the Veterans Affairs list), img/us-milcon-c1-fy2025-page-mountain-home-cdc-211.png (the Pentagon list), all under /bulk2/runs/prompthack-viran/work/w3-gates-wide/.
+
+## One verified pair in each of the ten sectors
+
+Each row is one pair from the pairs file; both links were fetched live. The last column is the measured rate of that gate against its baseline (full row in the table below).
+
+| Sector | Gate | The published yes | Date | Tender | Date | Days early | Gate: after; baseline |
+|---|---|---|---|---|---|---|---|
+| transport | 29 | Finland: the transport agency approves the road plan for Highway 12, Uusikylä to Tillola. https://vayliensuunnittelu.fi/s/mmv6/hyvaksymispaatos | 2024-06-26 | works tender for the same stretch, TED 483381-2025. https://ted.europa.eu/en/notice/-/detail/483381-2025 | 2025-07-24 | 393 | 25 of 174 within 12 months; other dates 29 of 518 |
+| vehicles | 111 | Germany (Bavaria): the district government releases the grant for a rescue fire engine to Gädheim. https://www.regierung.unterfranken.bayern.de/presse/pressemitteilungen/archiv/2023/099/index.html | 2023-05-30 | one tender for three engines, with two neighbours that got the same grant the same day, TED 580796-2023. https://ted.europa.eu/en/notice/-/detail/580796-2023 | 2023-09-27 | 120 | 60 of 84 within 12 months; 3 of 84 before |
+| construction | 50 | Germany: the Bundestag budget committee list names the sports hall in Warberg (Samtgemeinde Nord-Elm). https://web.archive.org/web/20221219091553/https://www.bmwsb.bund.de/SharedDocs/downloads/Webs/BMWSB/DE/veroeffentlichungen/pm-kurzmeldung/projektliste-sjk-2022.pdf | 2022-12-16 | tender for the design of the replacement hall, TED 494548-2023. https://ted.europa.eu/en/notice/-/detail/494548-2023 | 2023-08-14 | 241 | 2022 round 81 of 148 so far; 2023 round 21 of 68 within 437 days against 4 of 68 before |
+| health | 76 | Norway: the regional health authority board approves the concept for the emergency building at Sørlandet Hospital. https://www.helse-sorost.no/4ac408/siteassets/documents/styret/styremoter/2023/1122/134-2023-sorlandet-sykehus-hf---konseptfase-for-akuttbygg-kristiansand.pdf | 2023-11-22 | turnkey contract for that building, TED 518494-2024. https://ted.europa.eu/en/notice/-/detail/518494-2024 | 2024-08-29 | 281 | 5 of 9 within 12 months, 9 of 9 within 24; 0 of 8 before |
+| IT | 53 | Germany (Bavaria): the broadband funding register shows the market consultation of Neuhof a.d. Zenn. http://web.archive.org/web/20231002021502/https://www.schnelles-internet.bayern.de/ext_data/BBZ_Veroff_Links_GigabitTable.html | 2023-10-02 | tender for the network operator, TED 256586-2024. https://ted.europa.eu/en/notice/-/detail/256586-2024 | 2024-04-30 | 211 | 250 of 619 so far; 147 of 762 without a fresh consultation |
+| energy | 43 | Denmark: the state grid company's project list moves the 132 kV line Lolland and South Zealand phase 2 to "under establishment". https://www.energinet.dk/media/oa2n0acw/lup22-appendiks-h-projektliste-el-842392411.pdf | 2022-05-24 | tender for the submarine and land cable of that line, TED 509782-2023. https://ted.europa.eu/en/notice/-/detail/509782-2023 | 2023-08-23 | 456 | 10 of 78 within 24 months; "possible projects" 0 of 82 |
+| defence | 12 | United States: the Pentagon budget list names the Parachute Survival Training Facility at Joint Base Lewis-McChord. https://web.archive.org/web/20240311210124/https://comptroller.defense.gov/Portals/45/Documents/defbudget/FY2025/FY2025_c1.pdf | 2024-03-11 | pre-solicitation notice under the same name, SAM.gov. https://sam.gov/opp/f8adfaa47300484ba690ef2a1584e7e3/view | 2024-07-19 | 130 | 26 of 132 within 12 months; 5 of 132 before |
+| water | 31 | Finland: the regional state agency grants the permit for a fishway at the Saarikoski dam, Iisalmi. https://ytietopalvelu.lvv.fi/fi-FI/lupa/asia/2241251 | 2023-02-08 | works tender for the fishway, Hilma. https://www.hankintailmoitukset.fi/fi/public/procurement/93412/notice/138788/overview | 2023-10-20 | 254 | 12 of 393 within 12 months; 3 of 1,965 on other dates |
+| education | 4 | Finland: the Rovaniemi board approves the needs assessment for the Neljäntuuli school. https://rovaniemi.cloudnc.fi/fi-FI/content/199476/23430 | 2023-06-15 | design-and-build tender for the school, TED 39673-2024. https://ted.europa.eu/en/notice/-/detail/39673-2024 | 2024-01-19 | 218 | 35 of 210 within 730 days; 18 of 204 before |
+| other | 25 | Estonia: the state shared service centre's plan for 2026 lists fish stock surveys of Lake Peipus for 2027 to 2029. https://pilv.rtk.ee/s/8aSQfM5F9ZC2Pji | 2026-03-10 | tender with the same title, TED 571769-2026. https://ted.europa.eu/en/notice/-/detail/571769-2026 | 2026-08-18 | 161 | above the EU threshold 17 of 127; 8 of 127 before |
 
 ## All gates measured
 
@@ -54,10 +96,10 @@ Pictures: img/gates_after_vs_before.png (all gates on one page), img/de-ebus-gra
 | 9 | Storting vote on one named state road project | Norway | transport | 7 projects | 7 of 7 any call; works 6 of 7 | 121 days | 1 of 7 | WORKS, short lead |
 | 10 | Finance Committee spending document (aktstykke) | Denmark | defence, IT, construction, education | 46 | 3 of 46 | 272 days (n=3) | 7 of 46, plus 5 already bought | MOSTLY DEAD |
 | 11 | Regional committee decision before a bus-traffic tender | Sweden | vehicles, transport | 7 contract areas | forward rate not measured | 68 days (n=4) | decision came after the tender in 3 of 7 | WEAK, short |
-| 12 | Pentagon budget list (C-1) names a construction project at a named base | United States | defence, construction, energy | 132 projects (FY2025 list) | 28 of 132 (21%) within 12 months; 41 of 132 (31%) within 24 months | 338 days | 5 of 132 (4%) in the 12 months before; wrong-base placebo 3 of 132 | WORKS |
+| 12 | Pentagon budget list (C-1) names a construction project at a named base | United States | defence, construction, energy | 132 projects (FY2025 list) | 26 of 132 (20%) within 12 months; 39 of 132 (30%) within 24 months | 338 days | 5 of 132 (4%) in the 12 months before; 2 more had been tendered 13 and 23 months before the list and were removed after a recheck on the full archive; wrong-base placebo 3 of 132 | WORKS |
 | 13 | Congress adds a construction project the Pentagon did not request (defence act table) | United States | defence, construction | 71 projects | 9 of 71 (13%) within 12 months; 13 of 71 (18%) within 24 months | 278 days (n=14) | 1 of 71 before; placebo 0 of 71 | WORKS, weaker |
 | 14 | Congress adds design money only | United States | defence | 72 projects | 5 of 72 (7%) within 24 months | 938 days (n=6) | placebo 4 of 72 | DEAD inside 2 years |
-| 15 | Interior Department repair-fund project list sent to Congress | United States | water, transport, construction | 137 projects | 16 of 137 (12%) within 24 months | 540 days | 3 of 137 before; placebo 0 of 137 | WORKS, slow, low coverage |
+| 15 | Interior Department repair-fund project list sent to Congress | United States | water, transport, construction | 137 projects | 15 of 137 (11%) within 24 months | 540 days | 3 of 137 before; 1 more was a bridge first tendered in 2020, removed after a recheck on the full archive; placebo 0 of 137 | WORKS, slow, low coverage |
 | 16 | County court approves "scheduled for advertisement" (Harris County, Texas) | United States | all | 438 job numbers | 434 of 438 (99%) by exact job number | 18 days to bid closing | not applicable (exact number) | DEAD as early warning: same fortnight |
 | 17 | City budget office gives a capital project its ID (New York City capital plan) | United States | water, transport, construction | 495 new IDs (three agencies that print the ID) | 62 of 495 (13%) within 24 months; water and sewer 32 of 154 (21%) | 392 days | 38 of 1,087 (3%) for IDs already years in the plan | WORKS, exact ID |
 | 18 | Board approves a needs assessment, project plan or street plan (replication in 62 more decision systems) | Finland (Espoo, Kuopio, Salo, Sipoo and 58 others) | construction, education, water | 318 decisions | 39 of 318 (12%) works tender within 730 days, read by hand | 193 days | 18 of 491 (4%) | WORKS, same size as gate 4 |
@@ -109,6 +151,57 @@ Pictures: img/gates_after_vs_before.png (all gates on one page), img/de-ebus-gra
 | 64 | Grid regulator's plan approval decision for the section | Germany | energy | 34 sections | 2 of 34 within 12 months (2 of 16 within 24) | 70.5 days | 16 of 34 tender already out; 68 of 569 for other sections | DEAD as a leading signal: the tender is out before the decision eight times as often as after |
 | 65 | State route decision published in the government gazette | Netherlands | transport | 6 decisions | 1 of 6 | 39 days (one case) | 1 of 6 tender already out; baseline not measured | TOO FEW: about two a year; a watch list, not a rate |
 | 66 | Federal motorway office plan approvals and screening findings | Germany | transport | 4 plan approval decisions (34 procedures on the list) | works tender 0 of 4; design tender 1 of 4; 2 screening findings followed by the works tender | 286 days (decision, one case); 266 and 339 days (screening) | 1 tender seen before the decision; baseline not measured | TOO SMALL AND YOUNG: the office took over in 2021 |
+| 67 | Committee decides to start a named procurement ("Upphandling" item) in a body that buys works and transport | Sweden (City of Stockholm traffic committee; Region Stockholm transport committee) | transport, construction | 62 and 31 decisions | 37 of 43 and 20 of 31 followed within 12 months by the tender naming the same contract | 117 and 56 days | 1 of 42 and 0 of 17 had the tender in the 12 months before | WORKS: the same step that gives only days in Finland gives two to four months here; the tender came first in 1 of 51 and 0 of 21 matched cases |
+| 68 | Same item in other City of Stockholm bodies | Sweden | education, water, other | schools 16, culture 19, water and waste company boards 16; social, elderly-care and labour-market committees 25, 15 and 9 | schools 8 of 11, culture 9 of 13, water and waste 9 of 16; social 11 of 20, elderly care 7 of 14, labour market 4 of 6 | 106, 41 and 158 days; social 7.5, elderly care 7.5, labour market 4.5 days | 1 of 11, 1 of 16, 3 of 11; eight service committees together 5 of 69 | WORKS for schools and water (months ahead); in the service committees true but NO LEAD, about a week. Lead depends on the body, so measure per committee |
+| 69 | Committee direction decision and implementation decision for one named building or sports facility | Sweden (City of Stockholm property and sports committees) | construction | 58 direction decisions (property committee) | direction 5 of 41 within 12 months (7 of 23 within 24); implementation 8 of 39; sports committee, both steps, 5 of 39 | 231, 121 and 197 days | 0 of 41; 2 of 51; 1 of 56 | WEAK but early: a long-range watch list. Land development (0 of 47), street investments (2 of 33) and the school building company (0 of 20) are dead |
+| 70 | Region's decisions on a hospital building (three steps) | Sweden (Region Stockholm) | health | 23 decisions | 8 of 21 within 12 months | 242 days | 4 of 17 in the 12 months before; the tender came first in 5 of 17 matched cases | WEAK: twice the baseline, one case in three already tendered |
+| 71 | County committee item that starts a procurement, read from the national public-records portal (eInnsyn) | Norway (Vestland county) | transport | 17 items | 8 of 11 within 12 months | 80 days | 2 of 8 before; the tender came first in 3 of 10 matched cases | WORKS, small sample |
+| 72 | Municipal council sets the cost frame of a building project | Norway (Fredrikstad) | construction | 16 decisions | 4 of 9 within 12 months | 200 days | 2 of 16 before | WEAK, small sample. The earlier steps are dead: "forprosjekt" 1 of 53, "konseptvalg" 1 of 43 |
+| 73 | City committee item "Udbud af ..." (tendering of ...) | Denmark (Copenhagen) | other | 13 items | 3 of 4 within 12 months | 112 days | 0 of 10 before | WORKS, very small sample; "Projektforslag" street projects 1 of 9 |
+| 74 | Grid operator files the plan documents of a power-line section with the regulator (the step just before the public display of row 63) | Germany | energy | 18 sections | 7 of 18 followed within 12 months by a tender naming the section; 10 of 18 later | 227 days (10 cases) | same sections, equal window before: 0 of 15, against 5 of 15 after | WORKS for TenneT and 50Hertz: a second, independent count of gate 63, about seven weeks earlier. The application step is too early (4 of 50), the corridor decision about four years early (0 of 6) |
+| 75 | Grid regulator approves the hydrogen core network: 110 named pipeline measures of seven operators (22 October 2024) | Germany | energy | 110 measures | 8 of 110 named tender within 12 months, 14 of 110 within 24; new-build lines due by 2028: 9 of 18 | 309 days (14 cases) | 5 of 110 in the 12 months before | WORKS only for new-build lines due soon; four of the operators have no notices in the mirror |
+| 76 | Regional health authority board approves the concept report of a hospital building | Norway | health | 9 projects | 5 of 9 named tender within 12 months, 9 of 9 within 24 | 306 days | 0 of 8 in the 12 months before; an earlier design tender in 2 of 9 | WORKS, small numbers: every approved project was tendered within two years |
+| 77 | State budget loan line for the same hospital projects | Norway | health | 10 loan lines | 4 of 10 followed within 12 months | 148 days (5 cases) | 4 of 10 tender already out | DEAD as an early signal: the owner's board (row 76) says yes before the parliament pays |
+| 78 | Energy regulator grants a grid licence to a regional grid company | Norway | energy | 150 licences | 0 of 150 followed by a named tender within 12 months; 2 of 150 later | 624 days (8 cases, counted from the tender side) | not built: no named tender in either window | DEAD in bulk: regional grid companies do not name the licensed line in TED notices |
+| 79 | The department's own forecast of planned contracts names a Coast Guard cutter repair (dry dock or dockside) with the planned solicitation date | United States | defence | 274 forecast lines (cutter, repair type, fiscal year) in six archived copies, April 2023 to June 2025 | 105 of 274 followed by the solicitation naming the same cutter, type and year (104 within 12 months); lines whose announced date was still ahead: 99 of 223 | 186 days | 18 of 274 solicitation already out; the neighbouring fiscal year that was not forecast: 21 of 281 against 112 of 238 | WORKS: the forecast had named 113 of the 207 cutter repair solicitations of the period; the real date is a median 27 days after the announced one, 79 of 105 within 90 days |
+| 80 | Same forecast, all other lines (IT, construction, services, aircraft and boat parts) | United States | IT, construction, defence, other | 3,174 lines | 101 followed by a solicitation naming the same requirement, after reading all 133 automatic matches by hand (85 within 12 months); new contracts of their own 78 of 1,235, orders on existing contract vehicles 23 of 1,939 | 149 days | automatic rule, not read by hand: 68 of 3,174 had the solicitation in the 12 months before (133 after); announced date still ahead: 77 after against 21 before of 1,614 | WEAK by title: orders on existing contract vehicles are never advertised and titles change; real date a median 103 days after the announced one. Use the forecast line itself as the lead |
+| 81 | Lender: project put under appraisal on the European Investment Bank project list | Germany, Finland, Sweden, Denmark, Estonia, Netherlands | transport, vehicles, energy, education, health, water | 35 projects of identifiable public buyers; 22 name an object | 4 of 22 followed by the first tender for the named object (3 within 12 months) | 257 days (4 pairs) | 12 of 22 had the tender for the named object out or awarded before the release; 6 of 22 none in the mirror; 13 programme loans not measurable | NOT EARLY for most: the lender is asked when the project is mature. Leads only for a later named part (third campus, works after design). The signature is no lead: 2 of 4 tenders came at or before it |
+| 82 | Buyer's tender calendar: Rijkswaterstaat purchasing plan, joined by the 8-digit case number | Netherlands | transport, water | 224 lines in 3 dated editions | 58 of 224 within 12 months (75 so far); lines marked European procedure 55 of 143 | 210 days | 6 of 224 had the notice in the 12 months before | WORKS, exact number: 33 of 74 inside the announced quarter, the late ones a median 68 days past it |
+| 83 | Buyer's tender calendar: Dutch state property agency building plan (incl. defence estates), joined by project number and stage | Netherlands | construction, defence | 133 lines in 4 editions | 38 of 133 within 12 months (64 so far); lines labelled "sure" or "fairly sure" 20 of 36 | 315 days | 5 of 133 before | WORKS, exact number; treat the quarter as "not before" (35 of 58 later, median 69 days) |
+| 84 | Buyer's tender calendar: Trafikverket procurement time plan, joined by near-identical title read by hand | Sweden | transport | 1,384 lines in 4 archived copies | 216 of 1,384 within 12 months (290 so far); status "Decided" 133 of 516, "Preliminary" 52 of 407, "Very preliminary" 15 of 400 | 190.5 days | automatic rule: 71 lines had the notice in the 12 months before (259 after) | WORKS for "Decided" lines: the notice comes a median 16 days after the announced month |
+| 85 | Buyer's tender calendar: Norwegian hospital purchasing body's plan for medicine tenders, joined by tender number | Norway | health | 23 lines with the date still ahead (one edition) | 18 of 23 within 12 months (19 so far) | 195 days | 0 of 23 before | WORKS, the most exact calendar measured: 11 of 19 within 7 days of the announced date. One edition only |
+| 86 | Buyer's tender calendar: Norwegian road administration's yearly list of contracts to be advertised | Norway | transport | 25 lines (2025 list) and 9 (2024 list) | 10 of 25 and 5 of 9 within 12 months; contracts of NOK 100 million or more 7 of 10 | 260 days | 1 of 25 and 0 of 9 before | WORKS for the large contracts; the announced month is not reliable |
+| 87 | Funder: EU list of transport projects selected for a grant (Connecting Europe Facility, three lists 2023 to 2024) | Finland, Estonia, Germany, Netherlands, Denmark, Sweden | transport, energy, construction | 53 projects of public buyers in three lists | 23 of 53 with a new tender naming the object within 12 months; the list is the first trace for 10 of 53 (8 within 12 months) | 210.5 days (10 projects) | 21 of 53 in the 12 months before; 24 of 53 had a tender or award naming the object before the list; 19 of 53 none in the mirror | NOT EARLY as a general gate: big builders tender before the answer. WORKS for study and planning grants (5 of 7 first tendered after) and small ports; 0 of 17 for works grants of the national rail builders |
+| 88 | Transportation department's forecast of planned contracts: a federal-lands road or bridge project, joined by the project code | United States | construction, transport | 244 coded lines in 13 archived copies (March 2023 to May 2025); 35 on the 2023 copies whose announced quarter was still ahead | 17 of 35 within 12 months (23 of 35 ever); all coded lines 39 of 244 within 12 months | 108 days | lines whose announced quarter was already over: 17 of 177 within 12 months and 48 already out; forward lines 2 of 35 already out | WORKS, exact code: one in two within a year, real date a median 4 days after the end of the announced quarter. The forecast had named 26 of the 65 coded road tenders of the following year |
+| 89 | Same forecast, all other lines (aviation, highway headquarters, road safety, transit), joined by name | United States | transport, IT, other | 1,087 lines | 18 followed after reading by hand (14 within 12 months); announced quarter still ahead: 7 of 197 within 12 months | 162 days | 19 of 1,087 already out | WEAK by title: fewer than 2 in 100 lines can be tied to a later solicitation by name |
+| 90 | NASA acquisition forecast, joined by name and contract acronym | United States | other, IT | 439 lines in two archived copies (2024, 2025) | 19 followed after reading (13 within 12 months); acronym lines with the quarter still ahead 4 of 42 within 12 months | 158 days | 37 of 439 already out; acronym lines with the quarter over 5 of 64 within 12 months | WEAK, mostly late: a line is news only while its quarter is ahead; real date a median 129 days after the announced quarter |
+| 91 | Energy department acquisition forecast, joined by name | United States | energy | 3,024 lines in 10 editions (June 2023 to May 2025) | 19 followed after reading (11 within 12 months) | 329 days | 94 of 3,024 already out | DEAD as a forecast: it is a list of running contracts with their end dates. The new solicitation comes a median 102 days before the listed contract ends |
+| 92 | State department procurement forecast, joined by name | United States | other, vehicles | 834 lines (two yearly sheets) | 6 followed after reading (5 within 12 months) | 117.5 days | 4 of 834 already out | NEAR DEAD by name: 6 of 834; all six came after the announced quarter (median 87.5 days late) |
+| 93 | Education department forecast, joined by name | United States | education | 307 lines (one sheet, January 2024) | 2 followed after reading | 111 days | 24 of 307 already out (23 match one solicitation of December 2023) | NEAR DEAD: only the two open tender lines (2 of 67) were followed |
+| 94 | Regulator: the environmental review of a federal building project starts (notice of intent in the Federal Register) | United States | defence, construction | 35 notices of federal builders naming a facility at a site, October 2018 to July 2024 | first solicitation naming the facility after the notice for 18 of 35 (5 within 12 months, 11 within 24 months); any such solicitation within 24 months after: 12 of 35 | 631.5 days | 2 of 35 had such a solicitation in the 24 months before (1 of 35 in the 12 months before, against 6 of 35 after) | WORKS, long lead. Measured on the full SAM.gov archive from October 2017; a market sounding under the same number comes a median 78 days before the solicitation in 7 of the 18 |
+| 95 | Regulator: the environmental review ends (record of decision in the Federal Register) | United States | defence, construction, health | 27 decisions of federal buyers naming a facility or purchase, July 2022 to September 2025 | first solicitation after the decision for 5 of 27; any new solicitation within 12 months after: 8 of 27 | 266 days (5 first solicitations) | 9 of 27 had a solicitation in the 12 months before; 12 of 27 were already under tender before the decision; 10 of 27 none found | NOT EARLY: the buyer tenders while the review runs. Of 14 projects with both notices and a tender, 9 were tendered before the decision |
+| 96 | Funder with EU money: dated funding notice of a Finnish regional council (meeting notice of the cooperation group) | Finland | construction, transport | 73 projects named in dated notices of one regional council | 4 of 73 within 12 months, 7 of 73 within 24 months | 247.5 days (289 at 24 months) | 2 of 73 had the tender before the notice | WORKS but thin: the only EU-money signal in Finland with a proven public date; municipal infrastructure is tendered 7 to 10 months later |
+| 97 | Funder with EU money: Finnish national list of EU-funded projects (EURA 2021), dated by the printed project start | Finland | construction, education, IT | 2,098 projects of public bodies | 66 of 2,098 within 12 months; municipalities 37 of 371 | 158.5 days from the printed start | 2 of 2,098 before the printed start | UPPER BOUND, not counted as pairs: the day the line became public is not proven |
+| 98 | Funder with EU money: Estonian list of supported projects, tender quotes the exact project number | Estonia | construction, IT, transport | 719 projects of public bodies | 12 of 719 within 12 months; projects of EUR 5 million and more 6 of 55 | 222 days from the printed start | none possible for an exact number; 2 of the 12 were tendered before the start | UPPER BOUND, not counted as pairs: no dated edition of the list exists |
+| 99 | Funder with EU money: Estonian list of supported projects, joined by rule | Estonia | construction, transport | 704 projects of buyers on TED | 13 of 704 within 12 months | 49 days from the printed start | 5 of 704 before | WEAK and undated: large road and rail tenders often come before the start date |
+| 100 | Funder with EU money: North Rhine-Westphalia list of EU-funded projects, dated by the printed project start | Germany | construction, energy | 593 projects of buyers on TED | 33 of 593 within 12 months; municipalities 22 of 125; projects of EUR 2 to 10 million 20 of 58 | 129 days from the printed start | 7 of 593 before (municipalities 5 of 125) | UPPER BOUND, not counted as pairs: only one edition of the list exists (August 2026), later than most of these tenders |
+| 101 | Funder with EU money: Portugal 2030 list of approved operations, dated by the upload of the edition that first shows the line | Portugal | water, construction, vehicles | 1,968 operations of buyers on TED | 67 of 1,968 within 12 months; water, waste and environment bodies 15 of 82 | 132 days | 60 of 1,968 in the 12 months before; water, waste and environment bodies 7 of 82 | NOT EARLY overall (3.4% after, 3.0% before). WORKS for water, waste and environment bodies (median 146 days) |
+| 102 | Funder with EU money: Sachsen-Anhalt list of EU-funded projects, seven dated editions | Germany | water, construction, education | 303 operations of buyers on TED | 6 of 303 within 12 months | 104.5 days | 16 of 303 in the 12 months before | DEAD as a lead: the tender is more than twice as likely before the line appears as after. The printed start date is a median 277 days before the line is public |
+| 103 | Funder with EU money: Danish list of supported projects | Denmark | construction | 51 projects of buyers on TED | 0 of 51 within 12 months; 2 of 20 within 24 months | 455 days (24 months) | 1 of 51 before | DEAD: too thin |
+| 104 | Independent reviewer: external quality assurance report before parliament votes the money (KS2), dated by the upload of the public report | Norway | transport, construction, IT, education | 17 named state projects | 7 of 17 within 12 months; a first tender (none before) 6 of 17 at any distance | 59.5 days (first tenders) | projects uploaded from 2024 on: 5 of 10 after against 3 of 10 before | WEAK: small numbers and a thin edge. Works at short notice for state road projects (works tender 24 and 46 days after, nothing before); for state buildings the client's advisers are bought before the report is public |
+| 105 | Independent reviewer: concept review years ahead (KS1), same list | Norway | transport, IT, construction, education | 19 named concepts | 1 of 19 within 12 months; 3 of 19 at any distance (319, 392, 569 days) | 392 days | 0 of 19 before | TOO EARLY for a 12-month window and thin: a 1 to 2 year watch signal |
+| 106 | Funder: Bavaria's yearly hospital building programme in the official gazette, projects marked as new entry | Germany | health, construction | 32 building phases (programmes 2023 to 2025) | 18 of 32 hospital sites with a works or design tender within 12 months | 50.5 days | 15 of 32 in the 12 months before; on the 16 entries with a full year on both sides 9 after, 8 before | NOT EARLY: a hospital that gets a new phase paid is already building, and trade notices do not name the phase |
+| 107 | Funder: Bavarian cabinet list that admits hospital projects to future programme years (1 to 5 years ahead); second measurement of gate 55 with a per-site rule on the 2024 and 2025 lists | Germany | health, construction | 20 building phases (lists of July 2024 and July 2025) | 10 of 20 hospital sites within 12 months | 32.5 days | 12 of 20 in the 12 months before | NOT EARLY per site: design teams are bought before the cabinet decides. Where a tender names the phase the lead is long (184 and 696 days), but only 2 such cases so far |
+| 108 | Funder: the state hands a municipality the grant decision for a named fire vehicle and publishes it the same day | Germany (Hessen) | vehicles | 58 press releases (Jan 2024 to Nov 2025) | 22 of 58 within 12 months (38%); 28 of 58 so far; releases of 2024: 16 of 26 so far | 142 days | 4 of 58 in the 12 months before; 0 of 26 for the 2024 releases | WORKS: the purchase may not start before the grant, and the release names the vehicle type the tender asks for |
+| 109 | Funder: yearly list of all fire-protection grants, published after the grant year | Germany (Hessen) | vehicles | 117 heavy vehicles (lists of 2024 and 2025 grants) | 24 of 55 within 12 months of the first list; 17 of 62 in the 262 days since the second | 203 days (first list) | 12 of 55 and 18 of 62 in the 12 months before | LATE: complete, but a third of the vehicles are out to tender before the list appears |
+| 110 | Funder: grant decision for building or extending a fire station (same press releases) | Germany (Hessen) | construction | 41 press releases | works tender 4 of 41 within 12 months; design tender 4 of 41 | too few | works 6 of 41 before; design 12 of 41 at any time before | NOT EARLY: the application needs a finished design, and the works are mostly below the EU threshold |
+| 111 | Funder: district government's grant decision for a named fire vehicle (one press release per grant) | Germany (Bavaria: Unterfranken, Niederbayern) | vehicles | 84 press releases, 5 Jan 2023 to 15 May 2024 | 60 of 84 (71%) within 12 months; vehicles above the EU threshold 58 of 73 (79%) | 153.5 days (middle half 97 to 239) | 3 of 84 before by the same rule; at most 9 of 84 counting every 2022 fire-vehicle tender of the same buyer | WORKS: a second state confirms gate 108 and is stronger; but the per-grant releases stop in mid-2024 and five of seven district governments publish none |
+| 112 | Funder: district government's road and bridge grant (one press release per grant) | Germany (Bavaria: Oberfranken) | transport | 69 press releases, 31 Mar 2023 to 2 Nov 2026 | not on TED (works below the EU threshold); loose rule in the federal notice service 2 of 25 | none | 20 of 69 releases say themselves that the works have begun or are finished; 5 of 69 announce a start; 1 of 25 tendered before by the loose rule | NOT EARLY: the road grant is announced when building has begun |
+| 113 | Same gate as 111 on the releases of 2021 and 2022, looser rule (any fire-vehicle tender of the municipality, because TED shows no vehicle type before 2023) | Germany (Bavaria: Unterfranken, Niederbayern) | vehicles | 205 press releases, 11 Jan 2021 to 23 Dec 2022 | 122 of 205 (60%) within 12 months; vehicles above the EU threshold 102 of 132 (77%) | 107.5 days (middle half 49 to 174) | 24 of 205 (12%) before; above the threshold 15 of 132 (11%) | WORKS: four years of releases, 289 in all, same picture |
+| 114 | Grant release for a named fire vehicle, third state, looser rule of gate 113 | Germany (Rheinland-Pfalz) | vehicles | 22 grantees in 18 press releases, 15 Dec 2020 to 14 Dec 2021 | 9 of 22 (41%) within 12 months | 102 days | 9 of 22 (41%) before | NOT EARLY: the ministry hands the grants over in year-end rounds, as often after the tender as before; per-grant releases ended in 2021, lump sum since 2025 |
+| 115 | Grant release for a named municipal building (Investitionsstock, sports facilities, flood reconstruction), at least 500,000 euros | Germany (Rheinland-Pfalz) | construction | 38 press releases, 1 Dec 2023 to 27 Nov 2025 | 9 of 38 (24%) within 12 months; at least 1 million euros 8 of 20 | 38 days to the first tender | 8 of 38 (21%) before; at least 1 million euros 6 of 20 | NOT EARLY: the design team is tendered before the grant; 25 of 38 never reach TED; 5 grants with a tender only after (20 to 133 days) |
+| 116 | Ministry table of planned fire-vehicle tenders: which body wants to tender which vehicle in which year | Germany (Thüringen) | vehicles | 38 rows public by 17 Sep 2024 (Internet Archive capture; page dated 11 Sep 2024) | 13 of 38 (34%) within 24 months, 8 of 38 within 12 months; rows planned for 2024 or 2025: 6 of 14 within 12 months, 9 of 14 within 24 | 323 days (24 months); 180.5 days (12 months) | 5 of 38 (13%) in the 12 months before; rows planned for 2024 or 2025: 2 of 14 | EARLY for rows with a near year, SMALL SAMPLE: the state's own rows came in the year the list gave (4 of 5 due by 2026); 3 matches are below the EU threshold and were found in the federal notice service |
+| 117 | Funder's consent to start a named school building before the grant decision (one press release per consent) | Germany (Bavaria: Oberpfalz) | education, construction | 28 releases on 25 school projects, 22 Mar 2023 to 14 Jun 2024; 8 projects above the EU works threshold | above the threshold 7 of 8 with a tender naming the building within 12 months after; all projects 7 of 25 | 112 days to the first tender after (6 to 293) | above the threshold 5 of 8 already had a tender for the building out in the 12 months before (4 works, 1 design); all projects 5 of 25; notice texts before January 2023 not read | NOT EARLY for the main works, EARLY for the later trades, SMALL SAMPLE: the consent is needed before the first contract is awarded, not before the tender; 17 smaller projects never reach TED and cannot be measured |
 
 "Floor" means the join is by title words only, so tenders bought through a central purchasing body or under another title are missed and the true share is higher.
 
@@ -162,19 +255,18 @@ Row numbers refer to the table above. "Not measured" means nobody in this lane c
 
 | Who says yes | What is published | Sectors | Measured here | Verdict in one line | Not measured (candidates) |
 |---|---|---|---|---|---|
-| Parliament or Congress, for one named project | budget line, construction act, vote, committee report | transport, defence, construction, energy | Finland 1, 38, 39; Denmark 6, 10; Norway 9; United States 12, 13, 14, 49 | The strongest kind: 53% to 100% followed, 4 to 11 months early. Committee papers on spending (Denmark 10) and design-only money (United States 14) are dead | Sweden and Germany budget committee decisions on named projects; Netherlands infrastructure programme decisions |
+| Parliament or Congress, for one named project | budget line, construction act, vote, committee report | transport, defence, construction, energy | Finland 1, 38, 39; Denmark 6, 10; Norway 9, 77; United States 12, 13, 14, 49 | The strongest kind: 53% to 100% followed, 4 to 11 months early. Committee papers on spending (Denmark 10) and design-only money (United States 14) are dead | Sweden and Germany budget committee decisions on named projects; Netherlands infrastructure programme decisions |
 | Government or ministry, by list | "may be prepared" list, repair-fund list, budget-year project list | transport, construction, health | Sweden 7, 8; United States 15, 33, 57 | Early lists work (36% in Sweden, 9% to 12% in the United States, 1.5 to 3 years early); the late list "may start" does not | Norway and Denmark state building programmes; Estonia state investment plan |
-| Funder, by list of grant recipients | dated list with recipient, object and amount | vehicles, energy, education, health, transport | Germany 28, 50, 51, 52, 54, 55 and the funder's step register 53; Finland 34, 35, 40, 41, 48; Norway 46; United States 47; Sweden 56 | The cleanest kind of the wave: 47% within nine months (German buses), 32% to 37% within two years (Finnish streets and sports halls). The first list (plan) works; the later payment list lags the tender | United States federal transit and school-bus grants (no single tender source for the recipients) |
-| Regulator or permit authority | plan approval, public display, water permit, environmental permit | construction, water, energy | Finland 29, 30, 31, 32; Denmark 43, 44; Germany 59, 60, 63, 64, 66; Netherlands 61, 62, 65 | Works where the applicant is a public buyer (27% for road and rail plans); rare where applicants are mostly private (6%); impact assessments are dead. Outside Finland the public display step leads (German power lines 45% within 12 months, Dutch water boards 10%) and the final decision is late | Building permits, expropriation permits; Swedish grid concessions (about six named tenders in four years, no list built) |
-| Municipal or regional board, early step | needs assessment, project plan, credit for preparation | education, health, construction, water, IT | Finland 4, 5, 18, 21; Germany 22; Netherlands 23 | 12% to 17% within two years in Finland, 7% in Germany, 3% in the Netherlands; 5 to 9 months early. Fails where buyers tender "subject to approval" (Helsinki buildings) | Sweden, Norway, Denmark and Estonia council decisions |
-| Municipal or regional board, last step | "start the procurement", "approve the terms", court approval to advertise | all | Finland 2, 3, 19, 20; United States 16 | Nearly certain (76% to 99%) but only 5 to 18 days ahead; in small municipalities not early at all | |
-| The buyer's own approved plan | procurement plan, capital plan | defence, IT, education, water | Estonia 24, 25; United States 17; Finland 36, 37, 42; Denmark 58 | Works for large rows (13% in 8.5 months, Estonia; 13% in two years, New York); yearly repeat buys add noise | Device rows in the other 16 Finnish wellbeing-county plans (most give one lump sum); the Swedish defence purchasing agency's plan (only the 2026 edition is online, no older copy) |
-| Independent reviewer | ICT review advice, letters to parliament on project phases | IT, defence | Netherlands 26, 27; Denmark 45 | Dead: the review comes after the tender or the buy goes through frameworks or government-to-government deals | |
+| Funder, by list of grant recipients | dated list with recipient, object and amount | vehicles, energy, education, health, transport | Germany 28, 50, 51, 52, 54, 55 and the funder's step register 53; Finland 34, 35, 40, 41, 48; Norway 46; United States 47; Sweden 56; European Union transport grants 87; lists of EU-funded projects 96 to 103 (Finland, Estonia, Germany, Portugal, Denmark); Germany (Hessen) 108, 109, 110; Germany (Bavaria) 111, 112 and the consent to start early 117; Germany (Rheinland-Pfalz) 114, 115 | The cleanest kind of the wave: 47% within nine months (German buses), 32% to 37% within two years (Finnish streets and sports halls). The first list (plan) works; the later payment list lags the tender. EU transport grant lists: no lift overall (23 of 53 after, 21 of 53 before), early only for study and planning grants and small ports. Member states' lists of EU-funded projects lag once dated by their real publication (Sachsen-Anhalt 6 of 303 after, 16 before); the funder's dated decision notice is the signal. Cleanest where the law forbids ordering before the grant and the funder publishes each grant the same day: Hessen fire vehicles 22 of 58 after, 4 of 58 before; the complete yearly list of the same grants is late. Bavaria confirms it (60 of 84 after, 3 of 84 before) for as long as the district governments published each grant; their road grants are announced after building starts | United States federal transit and school-bus grants (no single tender source for the recipients) |
+| Lender | project list with release date, board approval and signature (European Investment Bank) | transport, vehicles, energy, education, water | Germany, Finland, Sweden, Denmark, Estonia, Netherlands 81 | Late: 12 of 22 named objects already tendered, 4 after (median 257 days) | Nordic Investment Bank and Council of Europe Development Bank loan lists; KfW and Kommuninvest green-loan project lists; United States state revolving fund intended-use plans (water) |
+| Regulator or permit authority | plan approval, public display, water permit, environmental permit | construction, water, energy | Finland 29, 30, 31, 32; Denmark 43, 44; Germany 59, 60, 63, 64, 66, 74, 75; Netherlands 61, 62, 65; Norway 78; United States 94, 95 | Works where the applicant is a public buyer (27% for road and rail plans); rare where applicants are mostly private (6%); impact assessments are dead. Outside Finland the public display step leads (German power lines 45% within 12 months, Dutch water boards 10%) and the final decision is late. United States: the start of the environmental review leads (18 of 35, median 631.5 days; 12 within 24 months after against 2 before), its final decision does not (8 of 27 after, 9 before) | Building permits, expropriation permits; Swedish grid concessions (about six named tenders in four years, no list built) |
+| Municipal or regional board, early step | needs assessment, project plan, credit for preparation | education, health, construction, water, IT | Finland 4, 5, 18, 21; Germany 22; Netherlands 23; Sweden 69, 70; Norway 72, 76 | 12% to 17% within two years in Finland, 7% in Germany, 3% in the Netherlands; 5 to 9 months early. Fails where buyers tender "subject to approval" (Helsinki buildings) | Estonia council decisions; the other Swedish regions and Norwegian counties |
+| Municipal or regional board, last step | "start the procurement", "approve the terms", court approval to advertise | all | Finland 2, 3, 19, 20; United States 16; Sweden 67, 68; Norway 71; Denmark 73 | Nearly certain (76% to 99%) but only 5 to 18 days ahead in Finland; in small municipalities not early at all. In Stockholm the same step is two to four months early in the traffic, transport, school and water bodies (37 of 43, 20 of 31) and a week in the service committees | |
+| The buyer's own approved plan | procurement plan, capital plan | defence, IT, education, water, construction | Estonia 24, 25; United States 17, 79, 80, 88 to 93; Finland 36, 37, 42; Denmark 58; Netherlands 82, 83; Sweden 84; Norway 85, 86; Germany (Thüringen, a ministry table of what municipalities plan to tender) 116 | Works for large rows (13% in 8.5 months, Estonia; 13% in two years, New York); yearly repeat buys add noise. Tender calendars with a case or tender number are the cleanest: 26% to 78% within 12 months against 0% to 5% before, 190 to 315 days early, and the buyer's own certainty label sorts them. United States forecasts work where the line carries a code (road projects 17 of 35 within a year, cutter repairs 99 of 223) and fail by name (under 2 in 100) | Device rows in the other 16 Finnish wellbeing-county plans (most give one lump sum); the Swedish defence purchasing agency's plan (only the 2026 edition is online, no older copy); United States forecasts with no dated archive copy: Health and Human Services, the General Services Administration multi-agency forecast, Environmental Protection Agency, Labor |
+| Independent reviewer | ICT review advice, letters to parliament on project phases | IT, defence | Netherlands 26, 27; Denmark 45; Norway 104, 105 | Dead in the Netherlands and Denmark: the review comes after the tender or the buy goes through frameworks or government-to-government deals. Weak in Norway: the public report comes 24 to 46 days before the works tender of state road projects, but for buildings the advisers are already bought | |
 
 ## Running now
-- Municipal and regional board decisions in Sweden, Norway and Denmark (Stockholm investment steps, Region Stockholm, Oslo, Copenhagen): started 17:28 UTC, until 21:45 UTC. No result yet.
-- Energy networks and Norwegian hospitals: German power-line corridor decisions and plan approvals, Dutch energy projects under national coordination, Norwegian regional grid licences, German heat-network grants, Norwegian hospital loan approvals: started 18:00 UTC, until 22:30 UTC. No result yet.
-- Buyers' own tender calendars (Rijkswaterstaat, ProRail, Statens vegvesen, Sykehusinnkjøp, Trafikverket, Vejdirektoratet, Banedanmark and others; each line dated by an old archived copy): started 18:27 UTC, until 23:15 UTC. No result yet.
+- Nothing. All sub-lanes have finished.
 
 ## Dead or weak, and why
 - Helsinki project plan approval as an early signal: as many works tenders before as after (23 of 135 before, 24 of 126 after).
@@ -218,8 +310,22 @@ Row numbers refer to the table above. "Not measured" means nobody in this lane c
 - Germany, grid regulator's plan approval decision: 2 of 34 followed against 16 of 34 tendered before. Use the display step (gate 63). Amprion has 2 contract notices on TED in four years and no TransnetBW notice names a plan section (0 of 9 sections joined). Power lines approved by federal states carry only quarters, no days: not measured.
 - Netherlands, adopted water board plan: 7 of 314 followed, 7 already out. Big dike programmes and river restoration bundles: the alliance or design-and-build contract is tendered 246 to 819 days before the draft decision (four cases). Dutch tenders below the EU threshold are not in the mirror, so the Dutch rates are lower bounds.
 - Netherlands state route decisions (6 in the cohort, 1 followed) and the German federal motorway office (4 decisions, 0 followed by a works tender): too few for a rate.
-- Sweden, road and rail plan approval: no consolidated dated list found. Norway, quality assurance step and licence decisions: no open list found in the time. Germany, the federal participation portal where railway hearings moved in 2024: the project list needs a login. Not measured.
+- Sweden, road and rail plan approval: no consolidated dated list found. Norway, quality assurance step: the list was found and is measured as gates 104 and 105; the council that reviews smaller state IT projects (Digitaliseringsrådet) could not be fetched and is not measured. Germany, the federal participation portal where railway hearings moved in 2024: the project list needs a login. Not measured.
 - Sweden and Norway defence purchasing plans: Sweden publishes only the current edition (April 2026) and the archive has no older copy; Norway's yearly outlook could not be fetched. Not measured.
+- Sweden, City of Stockholm: land-development committee decisions (0 of 47 followed), street investment decisions (2 of 33, 3 of 80 before), school building company direction decisions (0 of 20), water company project decisions (0 of 23). Housing company boards: the tender came first in 15 of 27 matched cases (8 of 50 after against 10 of 60 before). Council readings of investment projects: the tender came first in 8 of 11 revised decisions.
+- Sweden, Region Stockholm transport committee planning, direction and renewed decisions: 1 of 10, 0 of 5 and 0 of 21 followed.
+- Norway, municipal "forprosjekt" (1 of 53) and "konseptvalg" (1 of 43) items in the public-records portal; Stavanger, Oslo districts and small Agder municipalities gave nothing to count. Denmark, Copenhagen "Projektforslag": 1 of 9. Aarhus sits behind a login: not measured.
+- Norway, grid licences from the energy regulator to regional grid companies: 0 of 150 followed by a named tender within 12 months, 2 of 150 later. Norway, state budget loan line for a hospital building: 4 of 10 followed, 4 of 10 already tendered.
+- Germany, power-line plan approval decision, second count on 56 sections: 4 followed within 12 months; in the mirrored window 15 of 53 had the tender before against 4 of 53 after. Same verdict as gate 64. Hydrogen core network: no notices in the mirror for four of the seven operators. German heat-network grants: no dated list of funded networks found, not measured. Dutch final decisions for national energy projects: 6 of 10 project-named tenders came before the decision.
+- Lender's project page (European Investment Bank): 12 of 22 named objects were tendered before the page appeared, 4 after; 13 programme loans not measurable. Loan signature: 2 of 4 tenders at or before it.
+- Buyer calendars with no dated old copy, so nothing to count: Banedanmark (live app only), Rijkswaterstaat June 2023 and all 2024 editions (files removed, never archived), Norwegian medicine plan editions before June 2025, Vejdirektoratet, SKI, ProRail, Statsbygg, Hansel, avropa.se (no dated copy found today; not proven absent). Norwegian hospital purchasing plan for non-medicine purchases: the page has said "being worked on" since 2023. Polish plan register: refused automated access, not measured.
+- EU transport grant list (Connecting Europe Facility) as a general gate: 23 of 53 projects had a new tender naming the object within 12 months after the list, 21 of 53 in the 12 months before; 24 of 53 were already under tender or awarded before the list. Works grants of the national rail builders: 0 of 17 first tendered after the list. The 2021-call list is older than the tender mirror; the 2023-call list could be parsed only in part (83 rows).
+- United States agency forecasts: the Energy department forecast is a list of expiring contracts (94 of 3,024 lines already out, 19 followed); State 6 of 834 and Education 2 of 307 followed by name; the incumbent contract number never joins a forecast line to the new solicitation (Transportation 1 of 244 lines, NASA 2 of 85, State 0 of 145, Energy 8 false hits of 3,024). No dated archive copies exist for the Health and Human Services, General Services Administration multi-agency, Environmental Protection Agency and Labor forecasts, so they could not be measured.
+- United States record of decision (end of the environmental review of a federal project): first solicitation after the decision for 5 of 27; 12 of 27 already under tender before it; within 12 months 8 of 27 after against 9 of 27 before. Dead as a lead; the notice that the review starts is the signal (gate 94).
+- EU lists of operations (the lists of all projects that got cohesion money): Sachsen-Anhalt lags (6 of 303 after, 16 before, on the proven publication date); Portugal overall is a coin flip (67 against 60 of 1,968); Estonia has no dated edition, so nothing can be shown public before the tender; Denmark 0 of 51 within 12 months. The Finnish, Estonian and North Rhine-Westphalian figures rest on a printed start date and are upper bounds. Not measured: the EU-wide Kohesio database (answers 403 from this box, home route not tried), Sweden (no export found), the Netherlands and Saxony (no single list found).
+- Bavarian road and bridge grants (gate 112, Oberfranken district government): NOT EARLY. 20 of 69 releases say themselves that the works have begun or are finished, 5 announce a start, 44 give no date; the works are below the EU threshold and not on TED. Bavarian fire-station grants: 1 of 30 releases has any fire-station building notice on TED, so not measurable there.
+- Rheinland-Pfalz ministry grants (gates 114, 115): NOT EARLY. Fire vehicles 9 of 22 after against 9 of 22 before; named buildings 9 of 38 against 8 of 38. County-road grants there: 27 releases, all from 2026 and none of 24 road numbers found in the notice service, so not measurable.
+- Bavarian consent to start a school building early (gate 117, Oberpfalz district government): NOT EARLY for the main works. 5 of the 8 projects above the EU threshold already had a tender for the building out before the consent (4 of them a works tender, 67 to 135 days before); the consent is needed for the award, not for the tender. It is early only for the later trades (7 of 8 projects, median 112 days). The 17 smaller projects are on no source we hold; the 9 releases of 2022 were not measured.
 
 ## Files
 - Pairs: w3-gates-wide-pairs.csv (this folder). Every row has the signal link, the tender link, both dates, the one-sentence join rule and what the live fetch of the signal page showed.
@@ -228,8 +334,28 @@ Row numbers refer to the table above. "Not measured" means nobody in this lane c
 - Scripts: fi/scripts/figates.py (matcher and the after-versus-before count), vayla.py and vayla2.py (budget line), build_fi_pairs.py (pairs and live check of signal links), merge_pairs.py.
 
 - Picture of all gates, after against before, with median lead: /bulk2/runs/prompthack-viran/work/w3-gates-wide/img/gates_after_vs_before.png (and .svg; drawn by img/make_gates_chart.py from img/gates_rows.json).
-- Live check of the tender ends: on 28 Nov 2026 every TED tender number in the pairs file was looked up in the TED search API (fi/scripts/ted_live_check_all.py and ted_live_check_delta.py): 1,486 of 1,486 pairs exist with the same publication date (last run 18:26 UTC). Of the first 1,135: 1,126 are contract notices (one of them a design contest notice), 7 are prior information notices used as the call for competition and 2 are qualification-system notices of a utility (Danish hydrogen network); of the 351 added since, 350 are contract notices (3 of them design contests, 3 for social and other specific services) and 1 is a prior information notice used as the call for competition. The two archived Danish defence plan PDFs of gate 58 answered 200 at 18:22 UTC. The 39 Veterans Affairs tender ends were fetched from the SAM.gov interface: 31 show the same title, 8 could not be fetched and rest on the public extract. The 25 lease tender ends of gate 49 were fetched the same way at 17:54 UTC: 25 of 25 show the same title, and all 25 committee resolution PDFs answer 200. The 15 Army Corps tender ends of gate 57 were fetched the same way at 18:10 UTC: 15 of 15 show the same title (one posting date differs by a day from the extract), and the three archived work plan PDFs answer 200. The 45 Finnish national notices of the funder sub-lane were looked up one by one in the national notice interface at 17:30 UTC: 45 of 45 exist with the same publication date and title.
+- Live check of the tender ends: on 28 Nov 2026 every TED tender number in the pairs file was looked up in the TED search API (fi/scripts/ted_live_check_all.py and ted_live_check_delta.py): 2,493 of 2,493 pairs exist with the same publication date (last run 23:25 UTC). Of the first 1,135: 1,126 are contract notices (one of them a design contest notice), 7 are prior information notices used as the call for competition and 2 are qualification-system notices of a utility (Danish hydrogen network); of the 351 added next, 350 are contract notices (3 of them design contests, 3 for social and other specific services) and 1 is a prior information notice used as the call for competition. The two archived Danish defence plan PDFs of gate 58 answered 200 at 18:22 UTC. The 39 Veterans Affairs tender ends were fetched from the SAM.gov interface: 31 show the same title, 8 could not be fetched and rest on the public extract. The 25 lease tender ends of gate 49 were fetched the same way at 17:54 UTC: 25 of 25 show the same title, and all 25 committee resolution PDFs answer 200. The 15 Army Corps tender ends of gate 57 were fetched the same way at 18:10 UTC: 15 of 15 show the same title (one posting date differs by a day from the extract), and the three archived work plan PDFs answer 200. The 45 Finnish national notices of the funder sub-lane were looked up one by one in the national notice interface at 17:30 UTC: 45 of 45 exist with the same publication date and title.
+- Live re-check of the other tender ends: on 28 Nov 2026 between 22:51 and 23:04 UTC every tender address that is not on TED (784 addresses: SAM.gov 531, the Finnish notice service Hilma 167, the New York City Record 88, the German federal notice service 2) was fetched again through each source's own data address, one request at a time per host (tendcheck/chk.py, live.json). All 784 answered 200. 772 show the publication date in the pairs file; 12 SAM.gov notices show the next calendar day (the source gives the time in UTC, the notice was posted in the US evening), so the file's lead is one day shorter for them, not longer.
+- Live re-check of the signal ends: on 28 Nov 2026 every distinct signal address in the pairs file (1,354 addresses on 121 hosts) was fetched again, one request at a time per host (sigcheck/chk.py, sig_live.json, sig_live_home.json, arch/). 1,223 answered 200 from a cloud machine (22:09 to 22:17 UTC). 36 more answered 200 through a home connection (the Finnish government, transport agency and ministry sites, the Doria archive and a Danish agency refuse cloud addresses). All 71 Internet Archive captures answered 200 (three after their address in the pairs file was corrected). 24 did not answer: the Cologne council system (21 addresses) and the Pohde decision system (3) returned an error page for every address at 22:29, 22:43 and 23:07 UTC, from the cloud and through a home connection; both were read with 200 earlier the same day. The Internet Archive holds a copy of 14 of the 21 Cologne addresses (capture dates in sigcheck/down/cdx.json). The 7 signal addresses of gate 117 were added after this pass and fetched at 23:25 UTC: all 200.
+
 - Live check of the signal ends by the lane lead: 109 signal addresses (up to 3 per gate, picked at random) were fetched on 28 Nov 2026 at 17:10 UTC (fi/scripts/signal_url_check.py): 100 answered 200. 6 Internet Archive addresses timed out then and answered 200 on a second try at 17:18 UTC. 3 Cologne council addresses answered 404: from 17:10 UTC the whole Cologne council system, start page included, answered 404 from this machine and from a second network (a site outage, not a block); the same pages answered 200 when the pairs were made earlier today.
+- The 206 tender ends of the homeland security forecast pairs (gates 79 and 80) were fetched live from the SAM.gov interface on 28 Nov 2026 at 18:42 UTC: 206 of 206 show the same title and a posted date within one day. The six archived forecast copies answered 200 at 18:43 UTC. Picture: /bulk2/runs/prompthack-viran/work/w3-gates-wide/img/us-dhs-forecast-cutter-announced-vs-real-date.png (announced against real solicitation date).
+- Lender gate (81): the 4 lender project pages answered 200 with the release date shown, fetched 28 Nov 2026 at 18:57 UTC; the 4 TED ends were confirmed live at 18:59 UTC.
+- Tender calendars (gates 82 to 86): all 465 TED ends confirmed live at 19:07 UTC. Pictures: /bulk2/runs/prompthack-viran/work/w3-gates-wide/img/pipes_tender_calendars_followed_within_12_months_vs_before.png (calendar line against baseline), /bulk2/runs/prompthack-viran/work/w3-gates-wide/img/pipes_tender_calendars_announced_date_vs_real_date.png (announced against real date), /bulk2/runs/prompthack-viran/work/w3-gates-wide/img/pipes_nl-rvb-inkoopplanning-oct-2024-page-4.png (what a calendar page looks like).
+- EU transport grant lists: cef/job/ (three list PDFs and parsed rows), cef/map.json, cef/scripts/, cef/pairs.csv; the three list PDFs and three news pages answered 200 on 28 Nov 2026 at 19:15 UTC.
+- Other United States forecasts (gates 88 to 93): usfc2/pairs.csv (115 pairs), usfc2/stats.json, usfc2/sam_verify.json and sam_history.json; every tender end was fetched live from the SAM.gov interface on 28 Nov 2026 and the true first notice of each solicitation was taken from its notice history (23 of 124 first dates moved earlier, 7 lines reclassified as already out); the 19 archived forecast copies answered 200. Picture: /bulk2/runs/prompthack-viran/work/w3-gates-wide/img/usfc2_forecast_lines_outcome.png.
+- Federal Register gates 94 and 95: all 30 SAM.gov tender ends and all 23 Federal Register notices were fetched live through their open interfaces at 19:47 UTC (usfr/vjob/v/); title and publication date match, posted dates match (one by a day: the interface gives the date in UTC).
+- SAM.gov coverage: the extract used by the United States gates 20, 49, 57, 79, 80 and 88 to 93 is complete only from 1 October 2022, so for signals dated before October 2023 their "tender already out before" counts are lower bounds. Gates 94 and 95 use the full archive (3,449,404 notices from October 2017, usfr/sam_full_slim.parquet, built from the public yearly archive files).
+- Recheck of every United States pair against the full archive (usfr/scripts/us_recheck.py, 19:52 UTC): of the 536 pairs whose tender is on SAM.gov, 522 solicitation numbers were found in the archive and none has a tender notice dated before its signal. For 15 pairs an earlier notice of the same solicitation number existed after the signal (a presolicitation 14 to 292 days before the notice first recorded); their tender date, link and lead were moved to that first notice, each fetched live (usfr/tender_first_fix.json). 7 more differ by one day (the interface dates in UTC). 14 road-forecast pairs carry no solicitation number and could not be rechecked.
+- Same recheck by project name (usfr/scripts/us_prior.py, read by hand, 19:56 UTC): for the 185 pairs of the budget, lease and work-plan gates the full archive was searched for an earlier tender of the same project under another solicitation number. 5 pairs were removed because the project had been tendered before the signal (usfr/drop_prior.json: Dam Neck radar support facilities 2021, the test and training center at Joint Base Elmendorf-Richardson January 2023, the Vertical Skills facility at Joint Base McGuire-Dix-Lakehurst March 2022, Ghiglione Bridge in Denali 2020, Lower Cape May Meadows February 2024). Gates 12 and 15 were recounted (26 of 132, was 28; 15 of 137, was 16). The design contracts of two veterans hospital projects were tendered before the list; their construction tenders stay as pairs.
+- Lists of EU-funded projects (gates 96 to 103): 178 pairs with a proven public signal date are in the pairs file (TED ends in the mirror, 17 Finnish national tender ends fetched live from the Hilma interface by the sub-lane). 385 further pairs dated only by a printed project start are in eufunds/pairs_start_date_only.csv and are not counted. Picture of start date against proven public date: /bulk2/runs/prompthack-viran/work/w3-gates-wide/img/eufunds_start_date_vs_proven_public_date_after_before.png
+- Norway, quality assurance reports (gates 104 and 105): 19 pairs; the 11 report files were fetched live from the NTNU server on 28 Nov 2026 at 20:05 UTC (all 200, PDF, Last-Modified equal to the upload date used as signal date); the 19 TED ends answered live with the same dates at 20:18 UTC. Scripts and the hand-read candidate list: /bulk2/runs/prompthack-viran/work/w3-gates-wide/noks/
+- Bavarian hospital programme (gates 106 and 107): 6 pairs; gazette issues and ministry press releases fetched live on 28 Nov 2026 between 20:10 and 20:15 UTC (all 200; issue dates and project lines seen); the 6 TED ends answered live at 20:18 UTC. Extract of 23,562 German hospital tender notices, scripts and the per-site counts: /bulk2/runs/prompthack-viran/work/w3-gates-wide/byhosp/ and /bulk2/runs/prompthack-viran/work/w3-gates-wide/defhosp/
+- Hessen fire-service grants (gates 108 to 110): 56 pairs; the ministry's press archive (1,474 releases, 589 opened) was crawled live on 28 Nov 2026 at 20:28 UTC from a cloud machine, the two yearly lists and the Karlsruhe annex at 20:23 UTC (all 200); the 56 TED ends answered live with the same dates at 20:35 UTC. Extracts of 16,668 German fire-vehicle notices and 6,073 fire-station building notices, the crawl and the join scripts: /bulk2/runs/prompthack-viran/work/w3-gates-wide/fwgrant/
+- Bavarian district-government grants (gates 111 to 113): 154 pairs; the press archives of the seven district governments were crawled live on 28 Nov 2026 from 20:42 to 20:45 UTC from a cloud machine (all release pages 200), the Niederbayern release dates re-read at 20:47 UTC; 11,661 German TED notices of 2020 to 2022 with fire-vehicle codes came from the TED search API at 20:47 UTC, 57,753 notices of Bavarian buyers from the federal notice service (oeffentlichevergabe.de) at 20:44 UTC. Crawl, signals with every match and scripts: /bulk2/runs/prompthack-viran/work/w3-gates-wide/bygrant/
+- Rheinland-Pfalz ministry grants (gates 114, 115): 5 pairs; the interior ministry's press archive (4,481 releases, 1,370 opened) was crawled live on 28 Nov 2026 from 21:03 to 21:48 UTC from a cloud machine, one request at a time (all 200); 10,778 notices of Rheinland-Pfalz buyers from the federal notice service at 21:05 UTC; tenders from the TED mirror. Crawl, signals with every match and scripts: /bulk2/runs/prompthack-viran/work/w3-gates-wide/rlpgrant/
+- Thüringen list of planned fire-vehicle tenders (gate 116): 13 pairs; the ministry page was read live on 28 Nov 2026 at 21:58 UTC through a home connection (200; cloud addresses get a captcha), its five Internet Archive captures at 21:59 UTC; tenders from the TED mirror (232 vehicle notices of the listed bodies) and the federal notice service (976 vehicle notices of Thüringen buyers, pulled 22:04 to 22:06 UTC; the 2 below-threshold tender ends fetched live as notice XML at 22:07 UTC, both 200). Captures, signals with every match and scripts: /bulk2/runs/prompthack-viran/work/w3-gates-wide/thplan/
+- Oberpfalz consents to start a school building early (gate 117): 7 pairs; press archive crawled on 28 Nov 2026 at 20:43 UTC, the seven releases fetched again at 23:25 UTC (all 200); tenders from the TED mirror (4,138 notices of the buyers, with descriptions), the TED search API (1,037 notices, 23:21 UTC) and the federal notice service (949 notices, pulled 23:12 to 23:19 UTC). Files under opfgrant/.
 
 ---
 
@@ -663,6 +789,9 @@ Written 28 Nov 2026 by the lane lead. Everything was fetched and counted today.
 ---
 
 ## Detail: United States
+
+**Correction of 28 Nov 2026, 19:56 UTC (lane lead).** The SAM.gov extract used below is complete only from 1 October 2022. All pairs of this lane were rechecked against the full archive from October 2017 (usfr/sam_full_slim.parquet). Four projects had been tendered before their list under another solicitation number and are no longer pairs: G/ATOR support facilities at Dam Neck (first solicitation 2021-07-02), Joint Integrated Test and Training Center at JBER (2023-01-31), Vertical Skills facility at Joint Base McGuire-Dix-Lakehurst (2022-03-31) and Ghiglione Bridge in Denali (2020-08-06). The FY2025 C-1 result becomes 26 of 132 within 12 months and 39 of 132 within 24 months (was 28 and 41); the FY2024 C-1 result 18 of 143 within 12 months and 26 within 24 months (was 19 and 27); the Interior list 15 of 137 within 24 months (was 16). The numbers in the text below are the first measurement.
+
 
 Written 2026-11-28 (UTC). Everything below was fetched and computed today. Organisations only.
 
@@ -1942,21 +2071,22 @@ Water projects of Rijkswaterstaat (KRW river restoration): 8 draft project decis
 
 ## Detail: municipal and regional boards in Sweden, Norway and Denmark
 
-Last updated 2026-11-28T18:20 UTC. All numbers below were counted from crawled meeting records and the TED mirror. Nothing is estimated. Where something was not counted it says "not measured".
+Last updated 2026-11-28T18:35 UTC. All numbers below were counted from crawled meeting records and the TED mirror. Nothing is estimated. Where something was not counted it says "not measured".
 
 ### Bottom line
 
 - The decision that works is the plain "start the procurement" item on a committee agenda. In the City of Stockholm traffic committee 37 of 43 such decisions were followed by the matching tender within 12 months (1 of 42 had the same thing tendered in the 12 months before), median 117 days ahead. In Region Stockholm's transport committee it was 20 of 31 (0 of 17 before), median 56 days. Copenhagen's "Udbud af ..." items: 3 of 4 (0 of 10 before), median 112 days, small sample. Vestland county (Norway): 8 of 11 (2 of 8 before), median 80 days.
 - Investment-stage decisions on one named building (direction decision, implementation decision) are earlier but hit far less often on TED: Stockholm property committee direction decisions 5 of 41 within 12 months and 7 of 23 within 24 months (0 of 41 before), median 231 days; Region Stockholm hospital-building decisions 8 of 21 within 12 months (4 of 17 before), median 242 days.
+- The same "Upphandling" item in the City's social, elderly-care and labour-market committees is true but gives no lead: the notice follows about a week after the meeting (eight service committees together: 38 of 68 followed, 5 of 69 before, median 8 days). Lead depends on the body, so measure it per committee.
 - Repeat readings of the same project in the city council or the executive board are not early: the tender is often already out (Stockholm council implementation decisions: 5 of 13 matched projects had the tender first).
-- Dead on TED: Stockholm land-development committee, Stockholm water company board, Stockholm school-building company direction decisions, Norwegian "forprosjekt" and "konseptvalg" items, Oslo district items, small Agder municipalities, Copenhagen "Projektforslag" street projects.
-- 216 verified pairs are in pairs.csv (DNK 6, NOR 26, SWE 184). Sectors: construction 76, transport 64, other 53, IT 14, water 2, energy 2, education 2, vehicles 2, health 1.
+- Dead on TED: Stockholm land-development committee, Stockholm water company investment decisions, Stockholm housing company boards (the tender is usually out first), Stockholm school-building company direction decisions, Norwegian "forprosjekt" and "konseptvalg" items, Oslo district items, small Agder municipalities, Copenhagen "Projektforslag" street projects.
+- 275 verified pairs are in pairs.csv (DNK 6, NOR 26, SWE 243). Sectors: construction 94, transport 71, other 56, IT 23, water 10, education 9, health 8, energy 2, vehicles 2.
 
 ### How it was measured
 
 1. Signal = one agenda item of a named council, board or committee, with the meeting date and a public URL. The whole list of items of one decision type was taken, not a sample of the ones that worked.
 2. Tender = the first call-for-competition notice of a procedure in the TED mirror (2023-01-02 to 2026-11-27) from the same buyer group. Prior information notices are not counted.
-3. Join = same buyer group and the tender title names the same contract, project or building as the agenda item. A script proposes candidates by rare shared title words inside the buyer group; every candidate within two years either side was read by hand (1,314 candidate pairs judged). Tenders the script missed because the wording differs were added by hand after reading the buyer's full tender list. The tables give both the script count and the hand-checked count.
+3. Join = same buyer group and the tender title names the same contract, project or building as the agenda item. A script proposes candidates by rare shared title words inside the buyer group; every candidate within two years either side was read by hand (1,950 candidate pairs judged). Tenders the script missed because the wording differs were added by hand after reading the buyer's full tender list. The tables give both the script count and the hand-checked count.
 4. Hit rate after: decisions old enough to follow (taken 2023-01-02 to 2025-11-27 for 12 months, to 2024-11-27 for 24 months) with a true tender 1 to 365 (or 730) days after.
 5. Baseline before: decisions taken from 2024-01-02 on (so that a full year of TED lies before them) with a true tender of the same object in the 365 days before or on the decision day. "Same decisions, after vs before" uses only decisions that have a full year on both sides.
 6. Lag: among decisions with any true tender within two years either side, how many had the first tender before the decision.
@@ -1969,7 +2099,7 @@ Limits that matter: TED only (national-only notices below EU thresholds are miss
 
 What it is: before a larger procurement is advertised, the responsible committee approves starting it (often also the tender documents). The item title names the contract.
 
-Who says yes: City of Stockholm committees (Trafiknämnden, Utbildningsnämnden, Kommunstyrelsen and others); Region Stockholm's Trafiknämnden (public transport, SL) and Regionstyrelsen (regional executive).
+Who says yes: City of Stockholm committees and company boards (31 bodies with decision items; Trafiknämnden, Utbildningsnämnden, Kulturnämnden, Socialnämnden, Kommunstyrelsen, Stockholm Vatten AB and others); Region Stockholm's Trafiknämnden (public transport, SL) and Regionstyrelsen (regional executive).
 
 Where it is public:
 - City of Stockholm, Trafiknämnden and Exploateringsnämnden: Insyn Sverige, https://insynsverige.se/stockholm-trafiknamnden/sammantrade?date=YYYY-MM-DD#agenda-N (one page per meeting, agenda items with number and title; date in the URL and heading).
@@ -1988,21 +2118,38 @@ Join: same city group or same region (org. no. 232100-0016, or Locum AB) and the
 | Micasa Fastigheter board (care housing) | 6 | 3/6 (script 3) | 0/2 | 0/5 | 3 vs 0 of 5 | 3 / 0 | 209 (32–280; n=3) | too few |
 | City of Stockholm, Fastighetsnämnden (bundled framework plans) | 14 | 1/9 (script 4) | 1/7 | 1/10 | 1 vs 1 of 8 | 3 / 1 | 85.5 (52–119; n=2) | DEAD |
 | Stockholms Hamn board ("Anmälan om upphandling") | 3 | 0/1 (script 0) | 0/0 | 2/3 | 0 vs 0 of 1 | 2 / 2 | no lead pair | DEAD, lagging |
-| Stockholm Vatten och Avfall board | 4 | 0/2 (script 0) | 0/0 | 0/4 | 0 vs 0 of 2 | 0 / 0 | no lead pair | DEAD |
-| City of Stockholm, all bodies except Trafiknämnden | 73 | 22/49 (script 27) | 12/31 | 5/51 | 15 vs 2 of 35 | 37 / 6 | 85 (40–148; n=31) | usable |
+| Stockholm Vatten AB and Stockholm Avfall AB boards ("Upphandlingsärende - ...") | 16 | 9/16 (script 12) | 8/15 | 3/11 | 6 vs 3 of 11 | 13 / 4 | 158 (26–267; n=9) | usable, but 4 of 13 lag |
+| City of Stockholm, Kulturnämnden (libraries, culture) | 19 | 9/13 (script 10) | 5/9 | 1/16 | 7 vs 1 of 10 | 11 / 1 | 41 (6–69; n=10) | USABLE, short lead |
+| City of Stockholm, Idrottsnämnden (sports) | 10 | 3/6 (script 3) | 1/3 | 0/10 | 3 vs 0 of 6 | 4 / 0 | 165 (146–297; n=4) | usable, few |
+| City of Stockholm, Socialnämnden | 25 | 11/20 (script 15) | 5/12 | 1/18 | 7 vs 1 of 13 | 15 / 1 | 7.5 (6–14; n=14) | true but NO LEAD (about a week) |
+| City of Stockholm, Äldrenämnden (elderly care) | 15 | 7/14 (script 8) | 4/9 | 3/10 | 4 vs 3 of 9 | 9 / 3 | 7.5 (6–9; n=6) | true but NO LEAD (about a week) |
+| City of Stockholm, Arbetsmarknadsnämnden | 9 | 4/6 (script 4) | 3/4 | 0/7 | 3 vs 0 of 5 | 6 / 0 | 4.5 (3–6; n=6) | true but NO LEAD (days) |
+| City of Stockholm, eight service committees together (social, elderly, culture, labour market, environment, sports, service, Järva district) | 88 | 38/68 (script 45) | 22/41 | 5/69 | 26 vs 5 of 50 | 49 / 5 | 8 (6–51; n=44) | hits, median lead 8 days |
+| Housing company boards (Stockholmshem, Svenska Bostäder, Familjebostäder) | 9 | 1/8 (script 4) | 1/6 | 3/9 | 1 vs 3 of 8 | 4 / 3 | 133 (133–133; n=1) | DEAD, lagging |
+| Stockholm Vatten och Avfall parent board | 1 | 0/1 (script 0) | 0/0 | 0/1 | 0 vs 0 of 1 | 0 / 0 | no lead pair | DEAD |
+| City of Stockholm, every body crawled | 246 | 106/184 (script 119) | 66/121 | 17/180 | 71 vs 13 of 132 | 153 / 19 | 68.5 (13–146; n=134) | usable; lead depends on the body |
+| City of Stockholm, all bodies except Trafiknämnden | 184 | 69/141 (script 87) | 42/94 | 16/138 | 47 vs 13 of 104 | 102 / 18 | 41.5 (7–126; n=84) | usable |
 | Region Stockholm, Trafiknämnden (public transport) | 31 | 20/31 (script 15) | 15/22 | 0/17 | 10 vs 0 of 17 | 21 / 0 | 56 (7–162; n=21) | USABLE |
 | Region Stockholm, Regionstyrelsen (central IT and services) | 15 | 9/15 (script 6) | 7/12 | 2/9 | 5 vs 2 of 9 | 14 / 7 | 6 (2–79; n=7) | mixed: half are later readings |
 | Region Stockholm, Fastighets- och servicenämnden | 2 | 0/2 (script 0) | 0/2 | not observable | not observable | 0 / 0 | no lead pair | too few |
 
-Reading the table: in the City traffic committee the script alone found 32 of the 37 hits; 5 were added by hand. Twelve script "before" matches were all different contracts with similar words (hand-cleaned to 1). 43 of the 50 measured leads are 30 days or more. In Region Stockholm's transport committee the lead splits in two: frameworks and systems are advertised 1 to 6 months later, while the large traffic contracts (E46, E47, E48, E49) were advertised 2 days after the decision, so there the decision is the last formality and gives no lead. Items titled "utan föregående annonsering", "direktupphandling", "tilldelningsbeslut" or "avbrytande" were left out of the cohort because they cannot lead to a call for competition. Regionstyrelsen reads the same large IT procurements two or three times (invitation to apply, then tender documents): 7 of its 14 matched decisions came after the first notice.
+Reading the table: in the City traffic committee the script counted 32 hits and the hand check 37 (wrong candidates removed, tenders with different wording added). Twelve script "before" matches were all different contracts with similar words (hand-cleaned to 1). 43 of the 50 measured leads are 30 days or more. In Region Stockholm's transport committee the lead splits in two: frameworks and systems are advertised 1 to 6 months later, while the large traffic contracts (E46, E47, E48, E49) were advertised 2 days after the decision, so there the decision is the last formality and gives no lead. Items titled "utan föregående annonsering", "direktupphandling", "tilldelningsbeslut" or "avbrytande" were left out of the cohort because they cannot lead to a call for competition. Regionstyrelsen reads the same large IT procurements two or three times (invitation to apply, then tender documents): 7 of its 14 matched decisions came after the first notice.
+
+The service committees behave differently from the traffic committee. In Socialnämnden, Äldrenämnden and Arbetsmarknadsnämnden the item is passed together with the finished tender documents and the notice is on TED a few days later: 11 of 20, 7 of 14 and 4 of 6 followed within 12 months, but the median lead is 7.5, 7.5 and 4.5 days. That confirms a tender, it does not warn of one. Kulturnämnden (median 41 days), Idrottsnämnden (median 165 days, 4 leads) and the Stockholm Vatten AB board (median 158 days, but 4 of 13 matched items had the tender first) give real lead. The script's "before" count in these committees (32 of 69) is almost all other contracts with shared words such as "lokalvård"; hand-cleaned it is 5 of 69.
 
 Worked examples (signal, then tender):
 - 2023-03-23, trafiknamnden: "Årsavtal för vinterväghållning och gaturenhållning av Farsta och Skarpnäck. Upphandling" https://insynsverige.se/stockholm-trafiknamnden/sammantrade?date=2023-03-23#agenda-19
-  then 2023-08-16, Trafikkontoret: "Farsta och Skarpnäck, Stockholms Stad, barmarksrenhållning och vinterväghållning i stadsdelarna." (TED 498159-2023) https://ted.europa.eu/en/notice/-/detail/498159-2023 — 146 days later.
+  then 2023-08-16, Stockholms stad, Trafikkontoret: "Farsta och Skarpnäck, Stockholms Stad, barmarksrenhållning och vinterväghållning i stadsdelarna." (TED 498159-2023) https://ted.europa.eu/en/notice/-/detail/498159-2023 — 146 days later.
 - 2025-02-13, trafiknamnden: "Drift och underhåll av offentlig belysning Innerstaden 2026-2032. Upphandling" https://insynsverige.se/stockholm-trafiknamnden/sammantrade?date=2025-02-13#agenda-14
-  then 2025-10-23, Trafikkontoret: "Drift och underhåll av offentlig belysning innerstaden 2026-2032" (TED 699745-2025) https://ted.europa.eu/en/notice/-/detail/699745-2025 — 252 days later.
+  then 2025-10-23, Stockholms stad, Trafikkontoret: "Drift och underhåll av offentlig belysning innerstaden 2026-2032" (TED 699745-2025) https://ted.europa.eu/en/notice/-/detail/699745-2025 — 252 days later.
 - 2024-01-25, utbildningsnamnden: "Upphandling av undervisningsmateriel för NO-undervisning" https://meetingspublic.stockholm.se/committees/utbildningsnamnden/mote-2024-01-25
-  then 2024-11-22, Utbildningsförvaltningen: "Upphandling av undervisningsmateriel för NO - undervisning, Stockholms stads grund - och gymnasieskolor" (TED 714741-2024) https://ted.europa.eu/en/notice/-/detail/714741-2024 — 302 days later.
+  then 2024-11-22, Stockholms stad, Utbildningsförvaltningen: "Upphandling av undervisningsmateriel för NO - undervisning, Stockholms stads grund - och gymnasieskolor" (TED 714741-2024) https://ted.europa.eu/en/notice/-/detail/714741-2024 — 302 days later.
+- 2023-10-03, kulturnamnden: "Upphandling av nytt verksamhetssystem för böcker, låntagare och boklogistik vid Stockholms stadsbibliotek" https://meetingspublic.stockholm.se/committees/kulturnamnden/mote-2023-10-03#id_68573
+  then 2024-01-22, Stockholms stad, Kulturförvaltningen: "Bibliotekssystem" (TED 43175-2024) https://ted.europa.eu/en/notice/-/detail/43175-2024 — 111 days later.
+- 2023-12-07, stockholm-vatten-ab: "Upphandlingsärende - Ramavtal för inköp av Polymer" https://meetingspublic.stockholm.se/committees/stockholm-vatten-ab/mote-2023-12-07#id_75546
+  then 2024-08-30, Stockholm Vatten AB: "Flytande polymer" (TED 520906-2024) https://ted.europa.eu/en/notice/-/detail/520906-2024 — 267 days later.
+- 2024-03-07, stockholm-vatten-ab: "Upphandlingsärende - Ramavtal projektledning" https://meetingspublic.stockholm.se/committees/stockholm-vatten-ab/mote-2024-03-07#id_62839
+  then 2024-06-07, Stockholm Vatten AB: "Ramavtal för projektledare" (TED 336867-2024) https://ted.europa.eu/en/notice/-/detail/336867-2024 — 92 days later.
 - 2023-04-25, Region Stockholm, Trafiknämnden: "Beslut om affärsinriktning samt att inleda upphandling av nytt biljettkontrollavtal" https://www.regionstockholm.se/demokrati-politik/protokoll-och-handlingar/hitta-politiska-sammantradeshandlingar/arkiv---leta-bland-aldre-handlingar/trafiknamndens-arkiv-for-moteshandlingar/?path=9198636bb0f94257881-2572a460f4fa6431948-7940b071b4d95079706-34b74e2713255556398
   then 2023-10-24, Region Stockholm, Trafiknämnden: "Ramavtal biljettkontrolltjänster" (TED 645252-2023) https://ted.europa.eu/en/notice/-/detail/645252-2023 — 182 days later.
 - 2023-10-24, Region Stockholm, Trafiknämnden: "Beslut om inledande av upphandling avseende ärendehanteringssystem för kundtjänst" https://www.regionstockholm.se/demokrati-politik/protokoll-och-handlingar/hitta-politiska-sammantradeshandlingar/arkiv---leta-bland-aldre-handlingar/trafiknamndens-arkiv-for-moteshandlingar/?path=9198636bb0f94257881-2572a460f4fa6431948-cdf2506a0b895079721-90dcf7d2bf036107519
@@ -2010,15 +2157,15 @@ Worked examples (signal, then tender):
 - 2024-09-17, Region Stockholm, Regionstyrelsen: "Centralt samordnad upphandling av läkemedelsbeställningssystem" https://www.regionstockholm.se/demokrati-politik/protokoll-och-handlingar/hitta-politiska-sammantradeshandlingar/arkiv---leta-bland-aldre-handlingar/regionstyrelsens-arkiv-for-moteshandlingar/?path=37fff5e1ae144286316-9ea8b5a3f42c7730781-349182a37a0a7730844-a1abe129c19b7252467
   then 2025-08-29, Region Stockholm - Fastighets- och servicenämnden/Serviceförvaltningen: "Regiongemensamt beställningssystem för läkemedel" (TED 565748-2025) https://ted.europa.eu/en/notice/-/detail/565748-2025 — 346 days later.
 
-What failed: the port company only reports procurements already started ("Anmälan om upphandling": 2 of 2 matched ones had the tender first). The water company board reports bundled lists of procurement decisions without contract names in the item title: 0 matches in 23 items across all steps. The property committee's "upphandling" items are yearly framework plans, not single contracts.
+What failed: the port company only reports procurements already started ("Anmälan om upphandling": 2 of 2 matched ones had the tender first). The parent water and waste company board (Stockholm Vatten och Avfall AB) carries almost no single-contract items (1 procurement item, no match); the contract-level items sit one level down, in the boards of Stockholm Vatten AB and Stockholm Avfall AB, and those were measured (table row above). Housing company boards mostly pass the procurement item after the notice is out (3 of 4 matched). 44 housekeeping items were removed from the cohorts before counting because they name no contract (delegation rules, half-yearly reports of decisions already taken, revised standard terms, "Nya ramavtalsupphandlingar" lists); they are listed in data/sthlm_signals_excluded_housekeeping.json. The property committee's "upphandling" items are yearly framework plans, not single contracts.
 
-Supplier rule: when a Stockholm city committee or Region Stockholm's transport committee lists "Upphandling" or "Beslut om inledande av upphandling" for a contract you can deliver, expect the tender on TED within about two to six months (median 117 days City traffic committee, 56 days Region transport committee) and start bid preparation that day; for the big traffic contracts the notice comes the same week.
+Supplier rule: when a Stockholm city committee or Region Stockholm's transport committee lists "Upphandling" or "Beslut om inledande av upphandling" for a contract you can deliver, expect the tender on TED within about two to six months (median 117 days City traffic committee, 56 days Region transport committee) and start bid preparation that day; for the big traffic contracts the notice comes the same week. In the social, elderly-care and labour-market committees the item only confirms a notice that follows within days; for lead use the traffic, education, culture, sports and water-company items.
 
 ### Gate 2. Sweden: staged investment decisions on one named project
 
 What it is: Swedish cities and regions decide investments in steps. City of Stockholm: utredningsbeslut (investigate), inriktningsbeslut (direction), genomförandebeslut (implement). Region Stockholm: inriktningsbeslut, planeringsbeslut, genomförandebeslut. Each is a dated agenda item naming one building or facility.
 
-Who says yes: the owning committee first (City: Fastighetsnämnden, Trafiknämnden, Exploateringsnämnden, company boards; Region: Fastighets- och servicenämnden for hospital buildings run by Locum AB, Trafiknämnden for depots and rail), then for large amounts the executive board and the council.
+Who says yes: the owning committee first (City: Fastighetsnämnden, Idrottsnämnden, Trafiknämnden, Exploateringsnämnden, company boards; Region: Fastighets- och servicenämnden for hospital buildings run by Locum AB, Trafiknämnden for depots and rail), then for large amounts the executive board and the council.
 
 Where public: same three sources as gate 1.
 
@@ -2027,20 +2174,32 @@ Join: same buyer group and the tender title names the same building, property na
 | Gate (body, step) | Decisions found | Followed by tender within 12 months (hand-checked; script count) | Within 24 months | Baseline: same object tendered in the 12 months BEFORE the decision | Same decisions, after vs before | Decisions with any true tender / of those the tender came first | Median lead days (quartiles; n) | Verdict |
 |---|---|---|---|---|---|---|---|---|
 | City FSN (property committee), utredningsbeslut | 48 | 0/40 (script 3) | 2/35 | 0/21 | 0 vs 0 of 14 | 3 / 1 | 520 (520–520; n=2) | too early for TED: 0 in 12 months |
-| City FSN, inriktningsbeslut | 58 | 5/41 (script 11) | 7/23 | 0/41 | 4 vs 0 of 26 | 11 / 0 | 231 (120–379; n=11) | USABLE as long-range watch |
-| City FSN, genomförandebeslut | 69 | 8/39 (script 13) | 4/19 | 2/51 | 7 vs 2 of 27 | 14 / 3 | 121 (34–237; n=11) | usable, some lag |
-| City FSN, revised decisions | 22 | 6/13 (script 8) | 5/10 | 0/13 | 3 vs 0 of 7 | 7 / 1 | 184.5 (132–237; n=6) | usable |
+| City FSN, inriktningsbeslut | 58 | 5/41 (script 10) | 7/23 | 0/41 | 4 vs 0 of 26 | 11 / 0 | 231 (120–379; n=11) | USABLE as long-range watch |
+| City FSN, genomförandebeslut | 69 | 8/39 (script 12) | 4/19 | 2/51 | 7 vs 2 of 27 | 14 / 3 | 121 (34–237; n=11) | usable, some lag |
+| City FSN, revised decisions | 22 | 6/13 (script 7) | 5/10 | 0/13 | 3 vs 0 of 7 | 7 / 1 | 184.5 (132–237; n=6) | usable |
 | City Trafiknämnden, inriktningsbeslut | 41 | 2/33 (script 3) | 1/28 | 0/27 | 2 vs 0 of 22 | 5 / 0 | 391 (288–424; n=5) | DEAD |
 | City Trafiknämnden, genomförandebeslut | 108 | 3/80 (script 12) | 2/51 | 0/67 | 2 vs 0 of 50 | 7 / 0 | 151 (15–218; n=7) | DEAD |
 | City Exploateringsnämnden, inriktningsbeslut | 78 | 0/47 (script 4) | 0/37 | 0/44 | 0 vs 0 of 26 | 0 / 0 | no lead pair | DEAD |
-| City Exploateringsnämnden, genomförandebeslut | 63 | 2/36 (script 13) | 3/26 | 0/43 | 1 vs 0 of 20 | 3 / 0 | 230 (92–546; n=3) | DEAD |
+| City Exploateringsnämnden, genomförandebeslut | 63 | 2/36 (script 12) | 3/26 | 0/43 | 1 vs 0 of 20 | 4 / 0 | 161 (92–546; n=4) | DEAD |
 | SISAB (school buildings) board, inriktningsbeslut | 28 | 0/20 (script 3) | 0/12 | 0/21 | 0 vs 0 of 15 | 0 / 0 | no lead pair | DEAD |
-| SISAB board, genomförandebeslut | 55 | 2/35 (script 4) | 1/16 | 0/38 | 1 vs 0 of 24 | 4 / 0 | 339.5 (308–440; n=4) | DEAD |
+| SISAB board, genomförandebeslut | 55 | 2/35 (script 3) | 1/16 | 0/38 | 1 vs 0 of 24 | 4 / 0 | 339.5 (308–440; n=4) | DEAD |
 | SISAB board, revised decisions | 17 | 5/15 (script 5) | 5/12 | 1/7 | 0 vs 1 of 6 | 8 / 1 | 213 (49–468; n=7) | weak |
 | Micasa board, genomförandebeslut | 12 | 0/7 (script 1) | 0/4 | 0/12 | 0 vs 0 of 7 | 2 / 2 | no lead pair | DEAD, lagging |
-| City executive board, genomförandebeslut (second reading) | 56 | 6/28 (script 8) | 3/12 | 3/52 | 6 vs 2 of 25 | 13 / 4 | 154 (41–196; n=9) | late reading |
+| City Idrottsnämnden (sports facilities), inriktningsbeslut | 27 | 1/19 (script 4) | 3/7 | 0/25 | 1 vs 0 of 17 | 6 / 0 | 249.5 (31–379; n=6) | usable as long-range watch |
+| City Idrottsnämnden, genomförandebeslut | 32 | 4/20 (script 4) | 2/6 | 1/31 | 4 vs 1 of 19 | 7 / 2 | 197 (197–272; n=5) | usable |
+| City Idrottsnämnden, both steps together | 59 | 5/39 (script 8) | 5/13 | 1/56 | 5 vs 1 of 36 | 13 / 2 | 197 (31–379; n=11) | USABLE as watch |
+| City executive board finance committee, "samråd inför inriktningsbeslut" (consultation before the direction decision) | 43 | 4/33 (script 8) | 5/24 | 0/29 | 2 vs 0 of 19 | 7 / 1 | 314 (134–488; n=6) | usable as long-range watch, low hit rate |
+| Housing company boards (Stockholmshem, Svenska Bostäder, Familjebostäder), inriktningsbeslut | 30 | 4/24 (script 4) | 1/5 | 6/27 | 4 vs 6 of 23 | 10 / 6 | 41 (41–41; n=4) | DEAD, lagging |
+| Housing company boards, genomförandebeslut | 41 | 4/26 (script 4) | 3/13 | 4/33 | 2 vs 1 of 18 | 17 / 9 | 63 (62–517; n=8) | DEAD, lagging |
+| Housing company boards, both steps together | 71 | 8/50 (script 8) | 4/18 | 10/60 | 6 vs 7 of 41 | 27 / 15 | 51.5 (41–302; n=12) | DEAD: before beats after |
+| Stockholm Vatten AB board, inriktningsbeslut (pipes, plants) | 31 | 0/23 (script 1) | 0/13 | 0/30 | 0 vs 0 of 22 | 0 / 0 | no lead pair | DEAD |
+| Stockholm Vatten AB board, genomförandebeslut | 31 | 0/22 (script 3) | 0/10 | 1/29 | 0 vs 0 of 20 | 1 / 1 | no lead pair | DEAD |
+| Stockholm Vatten AB board, revised decisions | 27 | 0/19 (script 3) | 0/14 | 0/23 | 0 vs 0 of 15 | 2 / 1 | 115 (115–115; n=1) | DEAD |
+| Stockholms Stadshus AB (group parent) board, inriktningsbeslut for subsidiaries | 24 | 2/15 (script 2) | 2/8 | 1/17 | 1 vs 1 of 11 | 3 / 1 | 98 (59–137; n=2) | weak |
+| Stockholms Stadshus AB board, genomförandebeslut for subsidiaries | 17 | 0/11 (script 1) | 1/7 | 1/13 | 0 vs 0 of 8 | 3 / 1 | 387.5 (247–528; n=2) | DEAD |
+| City executive board, genomförandebeslut (second reading) | 56 | 6/28 (script 7) | 3/12 | 4/52 | 6 vs 2 of 25 | 14 / 5 | 154 (41–196; n=9) | late reading |
 | City council, inriktningsbeslut (third reading) | 37 | 4/22 (script 5) | 2/11 | 3/28 | 4 vs 1 of 15 | 7 / 3 | 70.5 (46–205; n=4) | late reading |
-| City council, genomförandebeslut (third reading) | 54 | 6/27 (script 8) | 2/10 | 4/50 | 6 vs 2 of 24 | 13 / 5 | 144.5 (100–189; n=8) | late reading |
+| City council, genomförandebeslut (third reading) | 54 | 6/27 (script 7) | 2/10 | 4/50 | 6 vs 2 of 24 | 13 / 5 | 144.5 (100–189; n=8) | late reading |
 | City council, revised decisions | 55 | 3/37 (script 4) | 2/29 | 5/42 | 2 vs 2 of 27 | 11 / 8 | 109 (91–266; n=3) | DEAD, lagging |
 | Region FSN (hospital buildings), inriktningsbeslut | 8 | 2/7 (script 2) | 2/2 | 1/7 | 1 vs 1 of 6 | 5 / 1 | 433.5 (336–593; n=4) | usable, small |
 | Region FSN, planeringsbeslut | 6 | 2/5 (script 2) | 0/2 | 1/5 | 2 vs 1 of 4 | 4 / 1 | 61 (35–148; n=3) | usable, small |
@@ -2054,15 +2213,18 @@ Join: same buyer group and the tender title names the same building, property na
 
 Which step is usable: for city-owned buildings (sports halls, pools, office conversions) the property committee's direction decision is the earliest step that reliably names the later contract: all 11 matched decisions were ahead of the tender, by 120 to 379 days in the middle half. The implementation decision is closer (median 121 days) but in 3 of 14 matched cases the tender was already out. The investigation decision is too early for the 12-month window (0 of 40) and shows up only at 24 months (2 of 35). One project seen through all steps, Hagsätra ice and sports hall: investigation decision 2023-01-31, direction decision 2023-12-12, implementation decision 2024-06-18, works tender on TED 2024-07-04 (520, 205 and 16 days), and by the time the council voted on 2024-10-02 the tender was 90 days old.
 For Region Stockholm's hospital buildings the same pattern holds on a small sample: direction decisions 4 leads of 106 to 593 days and 1 lag; planning decisions lead by 35 to 148 days; at the implementation decision consultants and partnering contractors have often already been procured (3 of 8).
+The sports committee (Idrottsnämnden) orders the halls and pools that the property office then tenders, and its decisions behave like the property committee's: 5 of 39 followed within 12 months and 5 of 13 within 24, against 1 of 56 before; 2 of 13 matched decisions had the tender first; median lead 197 days. The executive board's finance committee logs a "consultation before the direction decision" for the largest projects; 7 of 43 such items could be tied to a tender, 1 of them lagging, median lead 314 days: early, but rare.
+The three municipal housing companies are the opposite case. Their boards pass direction and implementation decisions for named properties (pipe replacement, rebuilds, new blocks), the tenders do carry the property name, and yet the tender usually comes first: 15 of 27 matched decisions had the works tender out before the board decision, and the baseline beats the gate (10 of 60 tendered in the 12 months before, 8 of 50 in the 12 months after). These companies procure first and take the board decision when the bids are in.
+The Stockholm Vatten AB board passes many project decisions ("Projekt 410898 Utloppsledning ...") but none could be tied to a later TED tender by project name within 12 months (0 of 23 direction, 0 of 22 implementation decisions): pipe works are called off from frameworks or run by the land-development office.
 Street, land-development and school-company projects do not show on TED by project name: works are called off from framework agreements or built by private developers, so the tender title never carries the project name.
 
 Worked examples:
 - 2023-12-12, fastighetsnamnden: "Uppförande av Hagsätra is- och idrottshall på Hagsätra IP, del av Älvsjö 1:1. Inriktningsbeslut" https://meetingspublic.stockholm.se/committees/fastighetsnamnden/mote-2023-12-12#id_66416
-  then 2024-07-04, Fastighetskontoret: "Totalentreprenad Hagsätra IP- Nybyggnation av ishall och idrottshall" (TED 400237-2024) https://ted.europa.eu/en/notice/-/detail/400237-2024 — 205 days later.
+  then 2024-07-04, Stockholms stad, Fastighetskontoret: "Totalentreprenad Hagsätra IP- Nybyggnation av ishall och idrottshall" (TED 400237-2024) https://ted.europa.eu/en/notice/-/detail/400237-2024 — 205 days later.
 - 2024-11-26, fastighetsnamnden: "Ny idrottshall Akallahallen, del av Mariehamn 3. Inriktningsbeslut" https://meetingspublic.stockholm.se/committees/fastighetsnamnden/mote-2024-11-26#id_14225
-  then 2025-12-10, Fastighetskontoret: "Akallahallen, entreprenad för nybyggnad av idrottshall samt utveckling av Stenhagens bollplan" (TED 820945-2025) https://ted.europa.eu/en/notice/-/detail/820945-2025 — 379 days later.
+  then 2025-12-10, Stockholms stad, Fastighetskontoret: "Akallahallen, entreprenad för nybyggnad av idrottshall samt utveckling av Stenhagens bollplan" (TED 820945-2025) https://ted.europa.eu/en/notice/-/detail/820945-2025 — 379 days later.
 - 2025-04-22, fastighetsnamnden: "Teknisk upprustning av Klamparen 11. Genomförandebeslut" https://meetingspublic.stockholm.se/committees/fastighetsnamnden/mote-2025-04-22#id_277608
-  then 2025-07-15, Fastighetskontoret: "Ombyggnation och kontorsanpassning av fastigheten Klamparen 11 H9" (TED 459645-2025) https://ted.europa.eu/en/notice/-/detail/459645-2025 — 84 days later.
+  then 2025-07-15, Stockholms stad, Fastighetskontoret: "Ombyggnation och kontorsanpassning av fastigheten Klamparen 11 H9" (TED 459645-2025) https://ted.europa.eu/en/notice/-/detail/459645-2025 — 84 days later.
 - 2024-04-29, Region Stockholm, Fastighets- och servicenämnden: "Inriktningsbeslut avseende byggnad L9 vid Karolinska Universitetssjukhuset i Solna" https://www.regionstockholm.se/demokrati-politik/protokoll-och-handlingar/hitta-politiska-sammantradeshandlingar/arkiv---leta-bland-aldre-handlingar/fastighets--och-servicenamndens-arkiv/?path=55afb2f5d2fb5009846-a5023deeaebb7831305-2715dfb49c336411890-5de10cc5bf5d6874683
   then 2025-03-31, Locum AB: "Samverkansentreprenad för uppförande av ny byggnad L9 på Solna sjukhusområde." (TED 205004-2025) https://ted.europa.eu/en/notice/-/detail/205004-2025 — 336 days later.
 - 2023-10-24, Region Stockholm, Fastighets- och servicenämnden: "Genomförandebeslut avseende Södersjukhuset teknisk upprustning byggnad 01" https://www.regionstockholm.se/demokrati-politik/protokoll-och-handlingar/hitta-politiska-sammantradeshandlingar/arkiv---leta-bland-aldre-handlingar/fastighets--och-servicenamndens-arkiv/?path=55afb2f5d2fb5009846-7f120fb49ab36431852-32273743d72d5078131-3ed2a1224cbf6106634
@@ -2149,7 +2311,9 @@ Supplier rule: when a Copenhagen committee agenda carries "Udbud af <service>" o
 - Stockholm Exploateringsnämnden (land development), direction and implementation decisions: 0 of 47 and 2 of 36 within 12 months. The script proposed 13 hits for implementation decisions; 11 were other contracts in the same district. Housing is built by private developers and street works are called off from frameworks.
 - Stockholm Trafiknämnden investment decisions (street rebuilds): 2 of 33 and 3 of 80. Same reason: framework call-offs.
 - SISAB (school buildings company) direction decisions: 0 of 20. Works are bought through strategic partnering frameworks, not per-school tenders.
-- Stockholm Vatten och Avfall board: 0 matches in any step (23 items). Item titles are bundled reports of decisions.
+- Stockholm Vatten och Avfall parent board: 0 matches in any step (18 project items). Stockholm Vatten AB board investment decisions: 0 of 23 direction and 0 of 22 implementation decisions followed by a tender naming the project.
+- Stockholm housing company boards (Stockholmshem, Svenska Bostäder, Familjebostäder), investment decisions: 15 of 27 matched decisions came after the tender; before 10 of 60, after 8 of 50. Their "upphandling" items: 1 of 8 after, 3 of 9 before.
+- Stockholm social, elderly-care and labour-market committees "Upphandling" items: not dead as a join (the tender follows) but dead as a warning: median lead 7.5, 7.5 and 4.5 days.
 - Stockholms Hamn "Anmälan om upphandling": reports after the fact.
 - Stockholm council and executive board readings of investment projects: not early. Council implementation decisions 6 of 27 after against 4 of 50 before, and 5 of 13 matched projects had the tender first; council revised decisions 8 of 11 matched had the tender first.
 - Region Stockholm Trafiknämnden planning, direction and renewed implementation decisions (depots, rail vehicles, signalling): 1 of 10, 0 of 5, 0 of 21. Vehicles and signalling are bought on options and negotiated procedures; few of these projects appear in the TED mirror under the committee's name.
@@ -2160,14 +2324,14 @@ Supplier rule: when a Copenhagen committee agenda carries "Udbud af <service>" o
 ### Not measured
 
 - Göteborg, Malmö, Västra Götaland, Skåne; Danish regions; Aarhus (login wall); Oslo city council cases outside eInnsyn title search.
-- Further City of Stockholm bodies were crawled late (housing companies, district committees) but not evaluated.
+- City of Stockholm district committees other than Järva (the crawl was stopped part-way through Södermalm), and seven smaller bodies that were crawled but had no decision items of these types (planning committee, Stokab, housing agency, Kapellskär port, Kulturhuset Stadsteatern, Mässfastigheter, Globe Arena properties).
 - How many days before the meeting each agenda is posted.
 - National below-threshold notices (not in the TED mirror).
 - Karolinska University Hospital board: archive lists only "Protokoll / Handlingar" documents, no item titles, so no medical-equipment gate could be built. Medtech pairs written: 1 (regional imaging IT system).
 
 ### Files
 
-- /bulk2/runs/prompthack-viran/work/w3-gates-wide/nordmuni/pairs.csv (216 verified pairs; tender end from the TED mirror; signal URLs fetched live, status per row)
+- /bulk2/runs/prompthack-viran/work/w3-gates-wide/nordmuni/pairs.csv (275 verified pairs; tender end from the TED mirror; signal URLs fetched live, status per row)
 - /bulk2/runs/prompthack-viran/work/w3-gates-wide/nordmuni/data/ (signals, candidate matches, hand verdicts verdict.json, manual joins manual*.json, evaluation output *_eval.json)
 - /bulk2/runs/prompthack-viran/work/w3-gates-wide/nordmuni/scripts/ (crawlers, matcher match.py, evaluator evalgate.py)
 - /bulk2/runs/prompthack-viran/work/w3-gates-wide/img/nordmuni_gates.svg (after vs before per gate)
@@ -2253,11 +2417,11 @@ WEAK. As a list of accounts it is good (every funded Corps project with the amou
 ### Worked examples
 - Murrieta Creek, California. Plan line (FY 2024, public 2024-05-18): "Award Construction contract for Phase 2B", $39,334,000. http://web.archive.org/web/20240518120930/https://usace.contentdm.oclc.org/utils/getfile/collection/p16021coll6/id/2487 → presolicitation "Murrieta Creek, Phase 2B: Buried Riprap Bank Protection and Ecosystem Restoration" 2025-04-18, 335 days later. https://sam.gov/opp/e20eddae61244be6bdf60e31c6849b3a/view
 - Port of Nome, Alaska. Plan line (FY 2025, public 2025-05-16): "Award a construction contract for Phase 2 dredging", $25,000,000. http://web.archive.org/web/20250516023305/https://usace.contentdm.oclc.org/utils/getfile/collection/p16021coll6/id/2548 → presolicitation "Port of Nome Modification - Phase 2" 2026-11-17, 550 days later. https://sam.gov/opp/b4f0352db0c84e299a293f5562672335/view
-- Fort Pierce Beach, Florida. Plan line (FY 2024, public 2024-05-18): "Initiate and complete beach nourishment", $8,367,000 (same FY 2024 link) → solicitation "Fort Pierce Beach Renourishment St. Lucie County, Florida" 2024-12-20, 216 days later. https://sam.gov/opp/d65d321993d0464890464f0f9e161ec5/view
+- Fort Pierce Beach, Florida. Plan line (FY 2024, public 2024-05-18): "Initiate and complete beach nourishment", $8,367,000 (same FY 2024 link) → presolicitation "Fort Pierce Beach Renourishment 2025, St. Lucie County, Florida" 2024-12-06, 202 days later. https://sam.gov/opp/22e038c04f224c38be3aa13e3a7d09d0/view
 - The other way round: Rough River dam, Kentucky. Plan line (FY 2025, public 2025-05-16): "Award Rough River Dam Safety Modification Construction Contract", $283,719,000 → the presolicitation was already out on 2024-08-15, 274 days before the list. Not a pair.
 
 ### Pairs and checks
-15 pairs written (usace/pairs.csv): the 12 counted lines and 3 further clear cases outside the count (Lower Cape May Meadows 45 days, James Island 137 days, Absecon Island outfalls 285 days). All 15 tender ends were fetched from the SAM.gov interface at 18:10 UTC on 28 Nov 2026: 15 of 15 show the same title and posting date (one differs by a day between the extract and the live page). The three archive links answer 200.
+15 pairs written (usace/pairs.csv): the 12 counted lines and 3 further cases outside the count (Lower Cape May Meadows 45 days, James Island 137 days, Absecon Island outfalls 234 days). Correction of 28 Nov 2026, 19:56 UTC, from the full SAM.gov archive: Lower Cape May Meadows had a presolicitation on 2024-02-26, 82 days before the work plan, so it is not a pair and is left out of the merged pairs file (14 kept). All 15 tender ends were fetched from the SAM.gov interface at 18:10 UTC on 28 Nov 2026: 15 of 15 show the same title and posting date (one differs by a day between the extract and the live page). The three archive links answer 200.
 
 ### What failed or was not done
 - Other accounts of the work plan (operation and maintenance, investigations, Mississippi River) not measured.
@@ -2313,3 +2477,1588 @@ Tender side: the agency's 1,193 notices in the TED mirror, of which 273 are cont
 
 ### Files
 defplan/dl/dk2024.pdf, dk2025.pdf (archive copies); defplan/dkplans.json (parsed lines); defplan/fmi_notices.json (agency notices from the TED mirror); defplan/scripts/dkplan2.py (parser), build_dk.py (hand matches, counts, pairs); defplan/stats.json; defplan/pairs.csv (63 pairs: each matched line once, at the first plan that named it).
+
+---
+
+## Detail: energy networks (German power lines and hydrogen network, Norwegian grid licences) and Norwegian hospital approvals
+
+All numbers are measured from the files named. Tender side everywhere: TED mirror 2023-01-02 to 2026-11-27, first notice per procedure, kind = competition. A prior information notice does not count as the tender. `pairs.csv` holds 89 pairs (77 different tenders): 72 energy, 17 health; Germany 61, Norway 24, Netherlands 4.
+
+### Summary
+
+| Gate | Signals (n) | Followed by a named tender | Median lead | Baseline | Tender before signal | Verdict |
+|---|---|---|---|---|---|---|
+| DE power lines: plan documents filed (section 21 NABEG) | 18 | 7 of 18 in 12 months; 10 of 18 later | 227 d (n=10) | equal window before: 0 of 15; after: 5 of 15 | 0 of 18 | Works for TenneT and 50Hertz |
+| DE power lines: plan approval decision | 56 | 4 of 56 in 12 months; 8 later | 316 d (n=8) | before: 15 of 53; after: 4 of 53 | 17 of 58 | DEAD as early signal |
+| DE power lines: plan approval applied for | 50 | 4 of 50 in 12 months; 8 later | 450 d (n=8) | before: 2 of 49; after: 5 of 49 | 3 of 58 | Too early, thin |
+| DE power lines: corridor decision | 6 | 0 of 6 in 12 months | 1,467 d over all years (n=15) | 0 of 6 before | 0 of 8 | Not usable |
+| DE hydrogen core network approval | 110 measures | 8 of 110 in 12 months; 14 of 110 in 24 | 309 d (n=14) | 12 months before: 5 of 110 | 5 of 110 | Works for new-build lines of five operators |
+| NO hospitals: board approves concept report | 9 | 5 of 9 in 12 months; 9 of 9 in 24 | 306 d | 12 months before: 0 of 8 | earlier design tender in 2 of 9 | Works |
+| NO hospitals: state budget loan line | 10 | 4 of 10 in 12 months | 148 d (n=5) | 12 months before: 4 of 10 | 4 of 10 | DEAD as early signal |
+| NO grid: NVE licence to regional grid company | 150 | 0 of 150 in 12 months; 2 of 150 later | 624 d (n=8, tender view) | not built: no tender in either window | 3 of 14 named tenders | DEAD in bulk |
+| NL: final decisions, national energy projects | hit rate not measured | 4 of 10 checked notices came after | 198 to 610 d (n=4) | not measured | 6 of 10 | Thin, mostly DEAD |
+| DE heat networks (BEW funding) | none found | not measured | not measured | not measured | not measured | DEAD on the signal side |
+
+### Gate 1. Germany: Bundesnetzagentur steps per power line section
+
+**What the gate is.** A new extra-high-voltage line is written into federal law as a numbered project. For lines crossing state borders the Bundesnetzagentur says yes twice per section: to a corridor, then to the exact route (plan approval). In between, the grid company files the application (section 19 NABEG) and later the full plan documents (section 21 NABEG).
+
+**Where it is public.**
+- The list of projects is at https://www.netzausbau.de/Vorhaben/uebersicht/liste/liste.html; each project has its own page.
+- Each page has a table of sections with the quarter of every step, and a dated news list tagged per section and step.
+- There is no API; it is plain HTML. I parsed 135 pages: 300 sections on 87 pages and 1,047 news items (806 different).
+- Day dates come from the news list on the project page; the item page shows the text but no date.
+- State-run sections only have the quarter; I used the last day of the quarter and marked those rows.
+
+**Join.** The contract notice title or lot title names the same line and the same approval section. 32 notices were matched by hand after an automatic sweep; they cover 34 of 164 sections of TenneT, 50Hertz and TransnetBW (47 notice-section links).
+
+**How much buying is visible per project.**
+- There are 614 competition procedures: TenneT 357, 50Hertz 207, TransnetBW 48, Amprion 2.
+- 82 are qualification systems and 82 more have "framework" in the title. The big cable, converter and civil works packages go through those.
+- 143 of 614 (23%) name a line or project (automatic tag, not cleaned by hand).
+- Only 32 of 614 (5%) name a specific section: TenneT 22, 50Hertz 10, TransnetBW 0, Amprion 0.
+- These 32 buy site supervision, surveying, archaeology, species protection, landscaping, and for 50Hertz the line erection works.
+
+**Numbers** (cohort: 164 sections of the three companies).
+
+| Step | Signals in mirror | With 12 months follow-up | Hit in 12 months | Hit later | Tender already out before | Median lead |
+|---|---|---|---|---|---|---|
+| Plan documents filed | 18 | 18 | 7 (39%) | 10 | 0 of 18 | 227 d (n=10) |
+| Plan approval decision | 58 | 56 | 4 (7%) | 8 | 17 of 58 | 316 d (n=8) |
+| Plan approval applied for | 58 | 50 | 4 (8%) | 8 | 3 of 58 | 450 d (n=8) |
+| Corridor decision | 8 | 6 | 0 | 1 | 0 of 8 | 1,467 d over all years (n=15) |
+
+Baseline, same sections, equal window before and after the signal (6 to 12 months):
+- **Documents filed:** 15 signals; after 5, before 0. By company: TenneT 3 of 5, 50Hertz 2 of 3, TransnetBW 0 of 7.
+- **Plan approval:** 53 signals; after 4, before 15. Exact-day decisions only: 23 signals; after 2, before 11.
+- **Application:** 49 signals; after 5, before 2.
+- **Corridor:** 6 signals; 0 and 0.
+
+Seen from the tender (47 links):
+- The documents had been filed before the tender in 24 of 24 cases with a filing date (median 330 days earlier).
+- The plan approval came after the tender in 25 of 36 cases with a decision date.
+
+**Reading.** The yes itself is late. TenneT and 50Hertz tender a section's supervision, survey and erection contracts while the regulator is still examining the documents. The step that leads is the filing of the complete plan documents.
+
+**Worked examples.**
+1. SuedLink section B2 (TenneT). Documents filed, dated 2023-09-29: https://www.netzausbau.de/SharedDocs/Textbausteine/DE/RSS/2023/V0304-84_21erUnterlagen_B2.html. Site supervision tender, 2024-01-12: https://ted.europa.eu/en/notice/-/detail/23651-2024. Lead 105 days. Plan approval came 2025-02-26, 411 days after the tender.
+2. Netzanbindung Südharz, section South (50Hertz). Documents filed, listed 2023-12-31: https://www.netzausbau.de/SharedDocs/Textbausteine/DE/RSS/2024/V44-17-21erUnterlagen_Sued.html. The item sits in the 2024 folder, so it may have gone online a few days later. Line erection tender, 2024-03-21: https://ted.europa.eu/en/notice/-/detail/171035-2024. Lead 81 days. Approval came 2025-03-18.
+3. SuedOstLink section D1 (TenneT), the rarer case where the approval leads. Approval notice, 2025-07-25: https://www.netzausbau.de/SharedDocs/Textbausteine/DE/RSS/2025/V0505a-82-D1_PFabgeschlossen.html. Species protection tender, 2025-11-07: https://ted.europa.eu/en/notice/-/detail/741199-2025. Lead 105 days.
+
+**What failed.**
+- Plan approval as an early signal: DEAD. The tender comes first about four times as often (15 against 4).
+- Corridor decision: not usable, about four years early.
+- Amprion: DEAD. 113 sections on netzausbau.de, 2 competition notices in almost four years.
+- TransnetBW at section level: DEAD. Its notices name SuedLink only as a whole, or are qualification systems.
+
+**Rule.** When the Bundesnetzagentur posts that the plan documents for a TenneT or 50Hertz section are filed, expect that section's supervision, survey, archaeology or line erection tender in about 3 to 9 months. Do not wait for the plan approval.
+
+### Gate 2. Germany: Bundesnetzagentur approval of the hydrogen core network
+
+**What the gate is.** The gas transmission operators applied jointly for a national hydrogen pipeline network. The Bundesnetzagentur approved it on 2024-10-22: 9,040 km, 18.9 billion euro, each line a numbered measure with a responsible operator.
+
+**Where it is public.**
+- Page: https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Wasserstoff/Kernnetz/start.html (200, approval date stated).
+- Approval PDF with all measure IDs, dated 22.10.2024: https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Wasserstoff/_DL/Genehmigung.pdf?__blob=publicationFile.
+- Excel annexes on the same page give ID, name, operator, start and end place, length and planned commissioning date. I used new-build lines (annex 3), conversions (annex 4) and third-party lines (annex 2).
+- The draft list was already public on 2023-11-15 and the application on 2024-07-22. The approval is the yes; the list is an earlier hint.
+
+**Join.** The notice names the line by both end places of an approved measure of the same operator, or cites the measure ID. Three notices cite the ID outright, for example "Antrags-ID KLN008-01". The map was checked by hand: 14 measures, 24 notices after the approval. Three joins are weaker and flagged in the note column: Achim–Lehringen against measure Achim–Luttum, and two H2@Hochrhein notices.
+
+**Cohort.** 304 listed measures. 112 belong to the seven operators that publish notices: GASCADE, ONTRAS, Gasunie Deutschland, bayernets, terranets bw, Creos, badenovaNETZE. Two of those were rejected in the approval, leaving 110. All have 25 months of follow-up.
+
+**Numbers.**
+- Named tender within 12 months: 8 of 110 (7%). Within 24 months: 14 of 110 (13%); 13 without the weak Achim join.
+- New-build lines: 6 of 33 within 12 months, 12 of 33 within 24.
+- New-build lines planned in service by 2028: 9 of 18.
+- Conversions of existing gas pipes: 2 of 77.
+- Median lead to the first named tender: 309 days (n=14; range 237 to 555).
+- First tenders are planning-approval documents, geotechnical surveys and expert services. Main construction lots came at 470 to 616 days.
+- Baseline: 5 of 110 had a named tender in the 12 months before the approval. Three of those are the terranets gas pipeline SEL, built first for gas. Without them: 2 before, 8 after.
+- Per operator within 24 months: Creos 4 of 5, GASCADE 3 of 23, ONTRAS 3 of 31, Gasunie Deutschland 2 of 32, bayernets 1 of 13, badenovaNETZE 1 of 2, terranets bw 0 of 4.
+
+**Caveat.** Matching used the title, the first 600 characters of the description and a full-text search for measure IDs. Some named tenders may be missed.
+
+**Worked examples.**
+1. Measure KLN008-01 Rostock–Wrangelsburg (GASCADE), approved 2024-10-22 (PDF above). Geotechnical survey, 2025-07-10: https://ted.europa.eu/en/notice/-/detail/448630-2025 (+261 days). Pipeline construction lot 1, 2026-06-30: https://ted.europa.eu/en/notice/-/detail/446050-2026 (+616 days).
+2. Measure KLN063-01 Salzgitter–Wefensleben (ONTRAS). Expert services, 2025-11-05: https://ted.europa.eu/en/notice/-/detail/731007-2025 (+379 days). Civil and pipeline works, 2026-06-01: https://ted.europa.eu/en/notice/-/detail/374364-2026 (+587 days).
+3. Measure KLN023-01 Peine–Hallendorf (Gasunie Deutschland). General contractor works, 2026-04-30: https://ted.europa.eu/en/notice/-/detail/299439-2026 (+555 days).
+
+**What failed.**
+- Open Grid Europe, Thyssengas, Nowega, GTG Nord, Ferngas and Fluxys: DEAD. They have no notices in the mirror, so 192 of 304 measures cannot be followed. This includes 60 measures with no named operator and the city gas networks, which were not searched.
+- Conversions: DEAD (2 of 77).
+
+**Rule.** Take the approved list, keep new-build lines of GASCADE, ONTRAS, Gasunie Deutschland, bayernets and Creos due by 2028, and expect survey and planning tenders about 8 to 13 months after approval and pipe and construction lots at 16 to 20 months.
+
+### Gate 3. Norway: hospital buildings, board approval against the state budget loan line
+
+**What the gates are.** A health trust's building project needs two yeses. First the regional health authority board approves the concept report and asks the ministry for a loan. Then the state budget carries a loan line for the named project. The buyer is Sykehusbygg HF, sometimes Sykehusinnkjøp HF or the trust.
+
+**Where it is public.**
+- Board papers are PDFs on helse-sorost.no, helse-vest.no, helse-nord.no and helse-midt.no, with case number and meeting date on page 1. There is no API.
+- Helse Sør-Øst also publishes a four-monthly report on regional building projects that lists them by phase.
+- Loan lines are in the health ministry's budget proposal and the parliamentary committee report (PDF on stortinget.no). regjeringen.no returned 403, so the dated pages used are health authority, trust and broadcaster news items.
+- Loan promises are often announced days or weeks before budget day.
+
+**Join.** The notice title names the same hospital building project.
+
+**Board step (n=9 projects, first named competition notice after the approval).**
+
+| Project | Board date | First named tender | Lead |
+|---|---|---|---|
+| Akuttbygg Kristiansand | 2023-11-22 | 518494-2024 | +281 |
+| Kalnes radiation and somatic building | 2024-12-19 | 154209-2025 (turnkey 589761-2025 at +265) | +81 |
+| Ahus cancer and somatic building | 2024-12-19 | 585245-2025 | +263 |
+| Sunnaas stage 3 | 2024-06-21 | 69121-2026 | +588 |
+| Mjøssykehuset | 2025-04-10 (news date) | 688251-2026 | +544 |
+| Årstadhuset | 2024-01-10 | 816419-2025 | +699 |
+| Nye SUS stage 2, first phase | 2024-01-10 | 683543-2024 | +306 |
+| Nye UNN Åsgård | 2022-12-14 | 762102-2024 | +729 |
+| Senter for psykisk helse Øya | 2025-11-21 (news date) | 51433-2026 | +63 |
+
+- Within 12 months: 5 of 9. Within 24 months: 9 of 9. Median 306 days.
+- Baseline: 0 of 8 had a named tender in the 12 months before the approval. Åsgård's window predates the mirror.
+- Earlier named design tenders existed in 2 of 9 (Kalnes 2023, Øya 2023 from a paused round).
+- The cohort is hand-built from the last three budgets' loan lines, not a full register. Younger approvals without a tender yet are not in it, so the hit rate is an upper reading.
+- The Åsgård 2022 date was not fetched live (56 MB file). The pair written for it uses the board's 2024-11-27 go-ahead for the pre-project instead (+15 days).
+
+**Loan line (n=10 in three budgets).**
+- Turnkey tender already out before the promise: 4 of 10. Kristiansand 34 days, Kalnes 35, Ahus 37, Åsgård 239.
+- First named tender within 12 months after: 4 of 10 (Nye SUS +41, Sunnaas +107, Ålesund +148, Mjøssykehuset +356). The Ålesund one is only a moving-services framework; without it 3 of 10.
+- Later: 1 (Årstadhuset +428). None: 1 (Ila).
+- Median of the five positive leads: 148 days.
+- Baseline: 4 of 10 had the named tender in the 12 months before and 4 of 10 after, so no lift.
+- Budget days 2023-10-06 and 2024-10-07 were not fetched live; those rows are not in the pairs.
+
+**Reading.** The board's concept approval is the early gate. Sykehusbygg publishes the turnkey tender with a funding reservation between the board decision and the loan line.
+
+**Worked examples.**
+1. Kalnes: board case 143-2024, 2024-12-19 (PDF in summary item 9) → turnkey tender 2025-09-10, https://ted.europa.eu/en/notice/-/detail/589761-2025. Lead 265 days; loan line 2025-10-15.
+2. Kristiansand: board case 134-2023, 2023-11-22, https://www.helse-sorost.no/4ac408/siteassets/documents/styret/styremoter/2023/1122/134-2023-sorlandet-sykehus-hf---konseptfase-for-akuttbygg-kristiansand.pdf → turnkey tender 2024-08-29, https://ted.europa.eu/en/notice/-/detail/518494-2024. Lead 281 days; loan promise 2024-10-02.
+3. Sunnaas, where the loan line does lead: budget news 2025-10-15, https://www.helse-sorost.no/nyheter/fire-nye-byggeprosjekter-i-helse-sor-ost--pa-statsbudsjettet/ → turnkey tender 2026-01-30, https://ted.europa.eu/en/notice/-/detail/69121-2026. Lead 107 days; 588 days from the board step of 2024-06-21.
+
+**Rule.** When a regional health authority board approves a concept report and asks for a loan, expect the design or turnkey tender from Sykehusbygg HF within 3 to 10 months for Helse Sør-Øst projects and within two years elsewhere. Do not wait for the budget.
+
+### Gate 4. Norway: NVE licence to regional grid companies
+
+**What and where.** NVE grants the licence for every regional grid line and station. NVE has an open JSON list: https://www.nve.no/umbraco/api/license/getall?filterText=&type=A-1&pageNumber=1&pageSize=20000.
+- It returns 1,678 grid cases with title, applicant, municipality, stage and date; 1,237 are "licence granted".
+- Case pages are at https://www.nve.no/konsesjon/konsesjonssaker/konsesjonssak?id=<id>&type=A-1.
+- NVE also runs a dated licence news list at https://www.nve.no/nytt-fra-nve/nyheter-konsesjon/, but it covers only a selection.
+- The list's date is the latest decision. An amended licence overwrites the first date: the Tysse case shows 2026-04-28 though the licence dates from 2023-07-10.
+
+**Tender side.**
+- There are 90 first-notice competition procedures from 15 regional grid companies.
+- 15 name a grid project: Fagne 9, BKK 4, Indre Hordaland Kraftnett 1, Elinett 1 (not checked against NVE).
+- Elvia, Lnett, Arva and Tensio publish only frameworks, IT, vehicles and insurance. Glitre Nett, Lede, Linja and Mellom have no competition notices at all.
+
+**Numbers.**
+- 150 licences went to 25 regional grid companies between 2023-01-02 and 2025-11-27 (Elvia 60, Glitre Nett 13, Arva 11, Lnett 11 and others).
+- Followed by a project-named competition notice within 12 months: 0 of 150. Later: 2 of 150 (BKK Øygarden, Indre Hordaland Kraftnett Ulvik).
+- For the three companies that publish project notices: 11 licences, 0 within 12 months, 2 later.
+- Seen from the 14 checked notices: licence before the tender in 8, tender before the licence in 3, no licence case found in 3.
+- Leads where the licence came first: 54 to 1,574 days, median 624 (n=8).
+- Baseline: not built, because no licence had a named tender within 12 months on either side.
+
+**Worked examples.**
+1. BKK Øygarden: NVE news 2024-09-30, https://www.nve.no/nytt-fra-nve/nyheter-konsesjon/statnett-faar-loeyve-til-aa-byggje-oeygarden-transformatorstasjon-utanfor-bergen/ → turnkey tender 2026-06-30, https://ted.europa.eu/en/notice/-/detail/448421-2026. Lead 638 days.
+2. Ulvik transformer station: licence 2024-05-13, https://www.nve.no/konsesjon/konsesjonssaker/konsesjonssak?id=11915&type=A-1 → transformer tender 2025-10-16, https://ted.europa.eu/en/notice/-/detail/679781-2025. Lead 521 days.
+3. Counter-example, Fagne Fitjar–Tysnes: prequalification 2026-02-03, https://ted.europa.eu/en/notice/-/detail/77161-2026, came 98 days before the licence of 2026-05-12, https://www.nve.no/konsesjon/konsesjonssaker/konsesjonssak?id=20419&type=A-1.
+
+**Verdict.** DEAD as a bulk gate. Most regional grid companies publish nothing per project, and where they do the lead is one and a half to four years or the tender comes first. For BKK Øygarden the detail plan approval (2025-07-07) sat about 11 months before the tenders; that step was not measured in bulk.
+
+**Rule.** Only for Fagne and BKK: read the licence as "this project will be bought in the next one to three years", nothing sharper.
+
+### Gate 5. Netherlands: final decisions for national energy projects
+
+**What and where.** For national energy projects the ministry coordinates the siting plan and all permits. Each project has a page with a dated history at https://energietransitie.nl/energieprojecten/overzicht (204 project links, no API). The dates were read from the page history, written after the fact; the official gazette notices were not fetched.
+
+**Tender side.**
+- TenneT TSO B.V. and Gasunie have 240 first-notice competition procedures; 29 are qualification systems.
+- 24 (10%) name a project.
+- Line and station works run through qualification systems (line stringing, civil works for large line projects, substations, cables, 2GW converter stations), so the works are not visible per project.
+
+**Numbers.** Ten project-named notices were checked against their project page.
+- Four came after the final decision:
+  - Zuid-West 380 kV Oost logistics, +610 days from the siting plan of 2022-07-12.
+  - Zuid-West 380 kV Oost insulators, +198 days from the implementation decisions on display from 2024-06-01.
+  - Zuid-West 380 kV Oost road plates, +306 days from the same decisions.
+  - Nederwiek 2 land station site preparation, +509 days from the final decisions of 2024-05-02.
+- Six came before any final decision: two ordnance surveys, Veerse Meer monitoring, Krimpen–Beverwijk logistics, Nederwiek 3 land station site preparation, Hystock construction.
+- Hit rate per signal: not measured. The other 14 named notices were not checked.
+
+**Worked examples.**
+1. https://energietransitie.nl/energieprojecten/hoogspanningsverbinding-380-kv-zuid-west-oost (decisions on display from 2024-06-01) → https://ted.europa.eu/en/notice/-/detail/768796-2024 (2024-12-16, +198).
+2. Same page (siting plan 2022-07-12) → https://ted.europa.eu/en/notice/-/detail/151887-2024 (2024-03-13, +610).
+3. https://energietransitie.nl/energieprojecten/net-op-zee-nederwiek-2 (final decisions 2024-05-02) → https://ted.europa.eu/en/notice/-/detail/621072-2025 (2025-09-23, +509).
+
+**Verdict.** Thin and mostly DEAD on the tender side. Gasunie and Hynetwork were not measured per project.
+
+### Gate 6. Germany: heat network funding (BEW)
+
+DEAD on the signal side as far as checked. The BAFA programme page (fetched 2026-11-28, 200) offers only forms and calculation tools, and one web search found no dated list of funded networks. Hit rate, lead and baseline: not measured. The hydrogen core network (Gate 2) is the part of this candidate that has a public dated list.
+
+### Notes on method
+
+- A pair is a signal page fetched live (HTTP 200) with the date and object seen, and a first competition notice in the TED mirror on a later date. How each signal date is known is in the `signal_url_status` and `note` columns.
+- German power line pairs keep leads up to 1,095 days.
+- Pairs exist for the plan approval and application steps even though those gates are weak: they are the minority of sections where the signal did come first.
+- Some pairs share a tender: one tender can follow both the board step and the loan line, and one notice can cover several hydrogen measures (one row per notice).
+
+---
+
+## Detail: United States, homeland security forecast of planned contracts
+
+Last updated 2026-11-28 18:50 UTC. Every number below is counted by usfc/scripts/match2.py and build_usfc.py; nothing is estimated.
+
+### What the gate is
+Federal law makes every large agency publish a forecast of the contracts it plans to offer. The Department of Homeland Security kept its forecast in one open system: one line per planned contract with the component (Coast Guard, Customs and Border Protection, the emergency management agency and so on), a title, a description, the industry code, a value band, the contract type, and the date on which the solicitation is planned. The planner inside the agency has said "we will buy this, about then". A supplier who reads the line knows the purchase months before the solicitation exists.
+
+### Where it is public and how it is dated
+- The live system answered at https://apfs-cloud.dhs.gov/api/forecast/ (open JSON, no key). It was retired on 5 November 2026 and now shows a notice, so the measurement uses six copies kept by the Internet Archive: 2023-04-22, 2023-08-07, 2024-05-30, 2024-07-26, 2025-05-23 and 2025-06-11, for example http://web.archive.org/web/20240530010339/https://apfs-cloud.dhs.gov/api/forecast/ . All six answered 200 at 18:43 UTC.
+- 3,817 different forecast lines (by forecast number) are in the six copies. Contact fields were dropped on loading and are in no output.
+- Signal date = the date of the first archived copy that shows the line. This is conservative: the line's own "published" date is a median 40 days earlier, but only the archive proves what the public could see.
+
+### Tender side
+SAM.gov public extract of contract opportunities (table us/out/sam_all_slim.parquet), notices of the Department of Homeland Security, types Presolicitation, Solicitation and Combined Synopsis/Solicitation, first notice per solicitation number. All 206 tender ends of the pairs were fetched live from SAM.gov on 2026-11-28 (title and posted date seen, date within one day).
+
+### Gate A. Coast Guard cutter repairs (dry dock and dockside availabilities)
+Join, one sentence: same Coast Guard cutter name, same availability type (dry dock or dockside) and same fiscal year in the forecast line and in the Coast Guard solicitation title. Example: forecast "USCGC William Flores FY25 Dry Dock", solicitation "DRYDOCK: USCGC WILLIAM FLORES DRYDOCK FY25". The same repair often appears under several forecast numbers, so lines are counted once per cutter, type and year.
+
+| Measure | Count |
+|---|---|
+| Forecast lines (cutter, type, fiscal year) | 274 |
+| Followed by the solicitation after the signal date | 105 (104 within 12 months) |
+| Solicitation already out on the signal date | 18 |
+| No solicitation with that cutter, type and year | 151 |
+| Median lead, signal date to solicitation | 186 days |
+| Lines whose announced date was still ahead on the signal date | 223: 99 followed, 6 already out |
+| Lines whose announced date had already passed | 51: 6 followed, 12 already out |
+| By fiscal year (lines: followed / already out) | FY23 35: 5 / 6; FY24 104: 43 / 3; FY25 57: 24 / 8; FY26 77: 33 / 1 |
+| Real date minus announced date | median +27 days; 77 of 105 later than announced; 41 of 105 within 30 days; 79 of 105 within 90 days |
+| Value bands of the 105 | USD 1 to 2 million 49; 0.5 to 1 million 24; 2 to 5 million 18; 0.25 to 0.5 million 8; 5 to 10 million 4; larger 2 |
+
+Baselines.
+- Already out: 18 of 274 against 105 of 274 after. For lines with a future announced date 6 of 223 against 99 of 223.
+- Placebo year: take the same cutter and repair type but the neighbouring fiscal year that the forecast did not list. A solicitation with that year exists for 21 of 281 such placebo keys, against 112 of 238 for the forecast years (FY24 to FY26). The forecast line, not the mere existence of the cutter, predicts the solicitation.
+- Coverage from the tender side: of 207 Coast Guard cutter repair solicitations with a cutter, type and year in the title (May 2023 to June 2026), 113 had been named in an earlier archived forecast copy.
+- Of the 151 lines with no solicitation, 21 have a solicitation of the same cutter and type near the announced date whose title omits the year (3 more were already out). They are not counted and not in the pairs file.
+
+Why 151 lines have no match: the fiscal year 2023 lines were mostly already tendered or dropped when the first copy was taken (35 lines, 5 followed); the archive has only six copies, so a line can appear and be tendered between two copies; titles without a year; and repairs that were cancelled or moved to another year (not measured which).
+
+Verdict: WORKS. A ship repair yard that reads the forecast knows four in ten of these jobs about six months ahead, with the date right to within three months in 79 of 105 cases.
+
+Picture: /bulk2/runs/prompthack-viran/work/w3-gates-wide/img/us-dhs-forecast-cutter-announced-vs-real-date.png (how far the real solicitation date was from the announced one).
+
+### Gate B. All other forecast lines (IT, construction, services, aircraft and boat parts)
+Join: same component of the department, and the solicitation title names the same requirement as the forecast line. A script proposes matches (at least two shared title words including a rare one, most of both titles covered, and two rare words or the same industry code); every proposed match after the signal date was read by hand.
+
+| Measure | Count |
+|---|---|
+| Forecast lines (unique component and title, cutter repairs excluded) | 3,174 |
+| Automatic rule: solicitation within 24 months after / within 12 months before / none | 133 / 68 / 2,973 |
+| The 133 read by hand | 101 kept; 24 dropped as wrong or doubtful; 7 dropped as the same requirement forecast twice; 1 dropped because two lines pointed at one solicitation |
+| Kept, within 12 months | 85 of 101 |
+| Median lead (101) | 149 days |
+| Real date minus announced date (101) | median +103 days; 92 of 101 later than announced; 45 of 101 within 90 days |
+| Lines whose announced date was still ahead (1,614) | automatic: 77 after, 21 before; kept after hand reading: 60 |
+| Lines for a new contract of its own (1,235) | 78 kept; automatic "before" 49 |
+| Lines that are orders on an existing contract vehicle (1,939) | 23 kept; automatic "before" 19 |
+| Kept, by component | Coast Guard 62, Customs and Border Protection 10, headquarters 9, emergency management 7, immigration enforcement 4, transportation security 3, Secret Service 3, training centers 2, citizenship services 1 |
+
+The 68 "before" matches were not read by hand, so 68 is an upper bound for the baseline; the after count fell from 133 to 101 on reading.
+
+What was dropped by hand, as examples: "IT Market Place Order #14" matched to "Order #31" (a different order); a roof replacement matched to a fibre installation at the same centre; guard services matched to another state; construction inspection services matched to the construction solicitation itself; matches to a request for information, a draft solicitation or an option notice (not a tender).
+
+Verdict: WEAK by title. The forecast is real and early (median 149 days), but only 101 of 3,174 lines can be tied to a SAM.gov solicitation by title: orders on existing contract vehicles are not advertised on SAM.gov at all (23 of 1,939), and titles change between forecast and solicitation. Dates slip more than for ship repairs (median 103 days late). The forecast line is better used directly as the lead than as a predictor of a SAM.gov notice.
+
+### Three worked examples, both ends linked
+1. Cutter William Flores, dry dock, fiscal year 2025, USD 2 to 5 million. Forecast line F2024066033 seen in the copy of 2024-07-26, announced solicitation date 2025-01-16: http://web.archive.org/web/20240726154739/https://apfs-cloud.dhs.gov/api/forecast/ → solicitation "DRYDOCK: USCGC WILLIAM FLORES DRYDOCK FY25" posted 2025-01-21, 179 days later and 5 days after the announced date: https://sam.gov/opp/e8d4ad3ee9c54449ac1e2c0ba540a88e/view
+2. Cutter Isaac Mayo, dockside, fiscal year 2024. Forecast line F2023061602 seen in the copy of 2023-04-22, announced date 2024-04-25: http://web.archive.org/web/20230422123109/https://apfs-cloud.dhs.gov/api/forecast/ → solicitation "USCGC ISAAC MAYO DOCKSIDE REPAIR FY24" posted 2024-05-16, 390 days later and 21 days after the announced date: https://sam.gov/opp/3436a2761dcd4ef685f02396b167dbd1/view
+3. A new boat class, USD 50 to 100 million. Forecast line "Special Purpose Craft - Heavy Weather II (SPC-HWX II)" seen in the copy of 2024-05-30, announced date 2024-10-07: http://web.archive.org/web/20240530010339/https://apfs-cloud.dhs.gov/api/forecast/ → solicitation "Special Purpose Craft - Heavy Weather 2nd Generation (SPC-HWX II)" posted 2024-12-10, 194 days later: https://sam.gov/opp/20b9db431d4148a4b7d012732c8bf972/view
+Also: FEMA "Accessible Travel Trailers" (USD 50 to 100 million), copy of 2024-07-26 → solicitation 2024-09-12, 48 days: https://sam.gov/opp/ce87ae5855294f2c865d47200b56b069/view ; "Card Personalization System Technology Refreshment" (citizenship services, IT), copy of 2023-08-07 → 2024-09-17, 407 days: https://sam.gov/opp/2f1c1fe7032145d7836fc3e4e012c600/view
+
+### What failed
+- A first matcher on shared title words alone matched generic words ("dry dock", "spare parts", "FY") and was thrown away.
+- Orders on existing contract vehicles: 1,939 of the 3,174 other lines. They never become a SAM.gov solicitation, so on SAM.gov the gate is blind to them.
+- The live forecast was retired on 5 November 2026, so the gate now lives in the department's replacement system (not examined) and in the forecasts of other agencies (measured by a sister lane).
+- The archive kept only six copies in three years, so signal dates are late by up to several months and lines that came and went between copies are missing.
+
+### Rule a supplier can act on
+Read the agency's forecast every week and keep each line with its announced solicitation date. For repeating, named work (a named ship, a named building) expect the solicitation within about a month of the announced date; for everything else expect it about three months late.
+
+### Files
+usfc/dl/ (six archived copies), usfc/apfs_records.json (3,817 lines, no contact fields), usfc/cutter.json, usfc/general.json, usfc/hand_drops.json (the hand reading), usfc/stats.json, usfc/live_cache.json (SAM.gov live answers: date and title only), usfc/pairs.csv (206 pairs: 105 cutter repairs, 101 other requirements; sectors defence 139, other 43, IT 10, construction 7, education 3, vehicles 3, water 1), scripts in usfc/scripts/.
+
+---
+
+## Detail: the lender's project list (European Investment Bank)
+
+**What the trace is.** Before a public body can sign a large loan, the European Investment Bank publishes the project on its project list on the day the appraisal starts ("release date"), then the date of the board approval and of the signature. The page names the promoter (the buyer), the object, the cost and says whether EU tender rules apply.
+
+**Where it is public.** https://www.eib.org/en/projects/all/<project number>. The list behind it was read on 28 Nov 2026: 2,719 projects released 2021 to 2026, of which 538 in Finland, Sweden, Denmark, Estonia, Germany, the Netherlands and Norway. 99 of the 538 have a procurement note that points at the EU tender directives (Germany 50, Finland 20, Netherlands 12, Estonia 8, Sweden 7, Norway 1, Denmark 1).
+
+**How joined.** One sentence: the tender is the first contract notice of the promoter named on the lender page whose title names the object the page says the loan pays for. 35 of the 99 projects have a promoter that is one identifiable buyer in the TED mirror (2023 onwards) and a release date from October 2022; every candidate notice of those buyers was read by hand.
+
+**Numbers.**
+- 13 of the 35 are programme loans with no named object (a city's schools, a water company's four-year plan). The buyer tenders every month before and after, so nothing can be counted: NOT MEASURABLE.
+- 22 of the 35 name an object. First works or supply tender for that object:
+  - after the release date, none before: **4 of 22** (158, 161, 353 and 515 days; median 257 days; 3 of the 4 within 12 months);
+  - already advertised or awarded before the release date: **12 of 22** (Hannover electric bus depots, Hamburg underground trains, Schleswig-Holstein trains, Bavarian tilting-train network, Berlin bus depots, Frankfurt airport terminal 3, Cologne Rhine culvert, Esbjerg channel deepening, Helsinki Laakso hospital, Helsinki Crown Bridges, Stockholm sewage plant, Helsinki vocational campus Roihupelto);
+  - no tender naming the object in the mirror at all: **6 of 22** (trains and trams ordered before 2023, or works not yet tendered).
+- The three steps compared on the 4 pairs: tender 158, 161, 353, 515 days after the release; 54, 79, 252, 418 days after the board approval; -3, 0, 183, 409 days after the signature. Two of the four tenders came out at or before the signature, so the signature is not a lead at all.
+
+**Verdict: NOT EARLY for most.** The lender is asked when the project is mature: in 12 of 22 projects the tender was already out. Where it does lead, it is for a later part of a project that the page names in advance (the third school campus of three, the works after the design, the quay after the fairway).
+
+**Worked examples (both ends fetched on 28 Nov 2026).**
+1. Baden-Württemberg battery trains: released 2023-07-06, https://www.eib.org/en/projects/all/20220670 → contract notice of the state rolling stock body for the supply of battery electric trainsets, 2023-12-11, https://ted.europa.eu/en/notice/-/detail/749100-2023 (158 days; 3 days before the loan was signed).
+2. Port of Gothenburg, Skandiaporten quay: released 2025-06-12, https://www.eib.org/en/projects/all/20240169 → "Skandiaporten – muddring vid kaj", 2025-11-20, https://ted.europa.eu/en/notice/-/detail/772240-2025 (161 days; the day the loan was signed). The state maritime agency had advertised the fairway dredging of the same project on 2024-11-25, before the release.
+3. Tuusula school campuses: released 2024-06-03, https://www.eib.org/en/projects/all/20230578 → Lahela school, day-care and youth centre, 2025-05-22, https://ted.europa.eu/en/notice/-/detail/330358-2025 (353 days). The other two campuses on the page (Riihikallio, Rykmentinpuisto) were awarded before the release.
+4. Kiel district heating: released 2024-09-05, https://www.eib.org/en/projects/all/20230887 → building the large heat pump, 2026-02-02, https://ted.europa.eu/en/notice/-/detail/74344-2026 (515 days). The design tender for the heat pumps was out 405 days before the release.
+
+**What failed.** Programme loans (13 of 35) cannot be measured. Rolling stock is bought before the lender is asked (Cologne suburban trains: the buyer's own loan competition was on TED 130 days before the lender page; Hamburg, Schleswig-Holstein, Bavaria the same). Big single works (hospital, bridge tramway, airport terminal, sewage plant) were under contract. The mirror starts in January 2023, so "before" is undercounted for 2023 releases.
+
+**Files.** lender/eib_list.json, lender/eib_projects.json, lender/cand.json (candidates per project), lender/kw.json (object-name search over all buyers), lender/scripts/, lender/pairs.csv (4 pairs).
+
+---
+
+## Detail: buyers' own tender calendars (Rijkswaterstaat, Dutch state buildings, Trafikverket, Norwegian medicines and roads)
+
+**What this step is.** Before a tender, the buyer's own procurement planners put the purchase on a published calendar with a planned date. The "yes" is the planning department's. A line counts from the first dated copy that shows it. The tender side is the buyer's first contract notice on TED (mirror covers 2023-01-02 to 2026-11-27). Purchases below the EU threshold never reach TED, so every hit rate is a lower bound.
+
+### Gate 1. Netherlands, Rijkswaterstaat "Inkoopplanning" (roads and water)
+
+- **Where and how dated:** edition pages on open.rijkswaterstaat.nl, each with six PDFs and one xlsx. Signal date is the HTTP Last-Modified of the xlsx: 2023-12-21, 2025-03-20, 2025-07-03 (and 2025-12-01, too young). The June 2023 and 2024 editions are gone, so leads are a lower bound.
+- **Join:** the 8-digit case number ("Zaak ID") in the line starts the title of the contract notice. All 91 matches were read; none dropped.
+- **Hit rate:** 224 lines with a case number; 75 followed ever, 58 within 12 months; 6 already tendered in the 12 months before.
+- **Lead:** median 210 days (183 for those within 12 months).
+- **By edition (followed ever / within 12 months / tendered before):**
+
+| Edition | Lines | Ever | Within 12 m | Before |
+|---|---|---|---|---|
+| Dec 2023 | 97 | 34 | 22 | 1 |
+| Mar 2025 (new lines) | 84 | 31 | 29 | 3 |
+| Jun 2025 (new lines) | 43 | 10 | 7 | 2 |
+
+- **By procedure:** European 143 → 55 within 12 months (70 ever). Private or direct 19 → 0. Framework call-off or blank 61 → 5 ever.
+- **By the buyer's certainty label (within 12 months):** "fairly sure" 29 of 72; "likely" 21 of 67; "unsure" 5 of 41; "sure" 3 of 30.
+- **Date accuracy (74 followed lines with a quarter):** 33 inside the announced quarter, 38 later, 3 earlier. The late ones are a median 68 days past quarter end.
+- **Coverage:** the calendar had named 23 of 109, 38 of 98 and 34 of 89 of the buyer's new contract-notice procedures in the following 12 months.
+- **Not measured:** sheets without case numbers (operations, knowledge).
+- **Examples:**
+  - Gerrit Krolbrug, case 31164072, planned Q3 2024: https://open.rijkswaterstaat.nl/overige-publicaties/2023/inkoopplanning-rijkswaterstaat-december/ (2023-12-21) → https://ted.europa.eu/en/notice/-/detail/625702-2025 (2025-09-24), 643 days.
+  - Road salt logistics, case 31179710, planned Q2 2024: same edition → https://ted.europa.eu/en/notice/-/detail/421522-2024 (2024-07-15), 207 days, 15 days after the quarter.
+  - Van Brienenoordbrug contract 1, case 31205558, planned Q2 2025: https://open.rijkswaterstaat.nl/overige-publicaties/2025/inkoopplanning-rijkswaterstaat-maart/ (2025-03-20) → https://ted.europa.eu/en/notice/-/detail/556934-2025 (2025-08-26), 159 days.
+- **Supplier rule:** when a line shows a European procedure and the label "fairly sure" or "likely", watch for the same case number at the start of a TED title, in the announced quarter or about two months after.
+
+### Gate 2. Netherlands, Rijksvastgoedbedrijf "Inkoopplanning" (state buildings, incl. defence estates)
+
+- **Where and how dated:** half-yearly PDF on rijksvastgoedbedrijf.nl. Signal date is the HTTP Last-Modified of the PDF: 2023-10-16, 2024-03-25, 2024-11-15, 2025-03-26. The March 2023 edition has no project numbers and was not measured.
+- **Join:** the project number in the line starts the title of the contract notice. Every title was read to confirm the same stage (works, design or supervision).
+- **Hand reading:** the automatic rule gave 66 lines with a later notice. Reading moved 8 out (the notice was for another stage) and added 6 by name (notice carried no or another number).
+- **Hit rate:** 133 lines (project number plus stage); 64 followed ever, 38 within 12 months; 5 same purchase tendered in the 12 months before. Raw rule, any stage: 42 after vs 12 before.
+- **Lead:** median 315 days (109 for those within 12 months).
+- **Already out:** 16 further lines in the Oct 2023 edition were printed with a past publication date.
+- **By edition:**
+
+| Edition | Lines | Ever | Within 12 m | Before |
+|---|---|---|---|---|
+| Oct 2023 | 52 | 28 | 9 | 0 |
+| Mar 2024 | 32 | 18 | 15 | 3 |
+| Oct 2024 | 17 | 6 | 4 | 2 |
+| Mar 2025 | 32 | 12 | 10 | 0 |
+
+- **By procedure:** European 85 → 30 within 12 months (50 ever). National 34 → 5 (9 ever).
+- **By user:** Ministry of Defence 53 → 13 (21 ever). Civil 80 → 25 (43 ever).
+- **By certainty label** (printed only from Oct 2024; lines as printed in those two editions): "sure" or "fairly sure" 20 of 36 within 12 months; "likely" or "unsure" 11 of 57.
+- **Date accuracy (58 followed lines with a quarter):** 19 inside the quarter, 35 later, 4 earlier. Median 69 days after quarter end; the late ones a median 246 days.
+- **Coverage:** 14 of 53, 29 of 59, 25 of 67 and 35 of 62 of the buyer's new contract-notice procedures in the following 12 months carried a project number the edition had listed.
+- **Examples:**
+  - Technology Center Land, Leusden (defence), project 22620, planned 2024 Q4: https://www.rijksvastgoedbedrijf.nl/site/binaries/site-content/collections/documents/2024/03/25/inkoopplanning-maart-2024/Inkoopplaninng_mrt_2024_TG_PDFA.pdf (2024-03-25) → https://ted.europa.eu/en/notice/-/detail/738993-2024 (2024-12-04), 254 days.
+  - Rijkskantoor Universe, The Hague, project 35130, planned 2023 Q4: https://www.rijksvastgoedbedrijf.nl/site/binaries/site-content/collections/documents/2023/10/16/inkoopplanning-oktober-2023/Inkoopplaninng_okt_2023_TG_PDFA.pdf (2023-10-16) → https://ted.europa.eu/en/notice/-/detail/675924-2023 (2023-11-07), 22 days.
+  - Kamp Nieuw-Milligen (defence), project 23600, planned 2023 Q4: same Oct 2023 PDF → https://ted.europa.eu/en/notice/-/detail/631856-2025 (2025-09-26), 711 days, 635 days after the announced quarter.
+- **Supplier rule:** the project number is a reliable watch key, but treat the quarter as "not before". Only lines labelled "sure" or "fairly sure" are tendered within a year more often than not (20 of 36).
+
+### Gate 3. Sweden, Trafikverket "Inköpstidsplan" (roads and rail)
+
+- **Where and how dated:** monthly xlsx of about 900 lines on bransch.trafikverket.se. Signal date is the Internet Archive capture of the file: 2023-04-03, 2024-05-03, 2024-06-13, 2025-05-28.
+- **Join:** same buyer and a contract-notice title near-identical to the line name. 225 identical titles were kept automatically; every non-identical one was read. 297 kept, 55 dropped (wrong region, design vs production, contractor vs consultant).
+- **Hit rate:** 1,384 lines first seen in the four copies; 290 followed ever, 216 within 12 months. Raw rule: 259 lines with a notice in the 12 months after vs 71 in the 12 months before.
+- **Lead:** median 190.5 days (145 for those within 12 months).
+- **By the buyer's status field (within 12 months):** "Decided" 133 of 516; "Preliminary" 52 of 407; "Very preliminary" 15 of 400.
+- **By type (within 12 months):** services 108 of 423; works 82 of 842; goods 10 of 58.
+- **Date accuracy (290):** 64 in the announced month, 178 later, 48 earlier. Median 16 days late; 135 within 31 days either way.
+- **Coverage (raw rule):** 81 of 455, 125 of 601 and 181 of 793 of the buyer's new contract-notice procedures in the following 12 months.
+- **Examples:**
+  - Road maintenance Malung (line 10934, Decided, planned 2023-10): http://web.archive.org/web/20230403041333/https://bransch.trafikverket.se/contentassets/8f649f1f5a0e4ebfa2c5add9b63ed9a3/the_swedish_administration_procurement_plan_20230301.xlsx (2023-04-03) → https://ted.europa.eu/en/notice/-/detail/627518-2023 (2023-10-17), 197 days, in the announced month.
+  - Road maintenance Landvetter (line 10153, planned 2023-11): same copy → https://ted.europa.eu/en/notice/-/detail/631839-2023 (2023-10-18), 198 days.
+  - Road maintenance Västra Södertörn (line 11260, planned 2024-11): same copy → https://ted.europa.eu/en/notice/-/detail/646525-2024 (2024-10-24), 570 days.
+- **Supplier rule:** act on "Decided" lines and expect the notice about two weeks after the announced month. "Very preliminary" lines are noise for a 12-month horizon.
+
+### Gate 4. Norway, Sykehusinnkjøp plan for hospital medicines tenders (health)
+
+- **Where and how dated:** xlsx and PDF on sykehusinnkjop.no/anskaffelsesplaner/anskaffelser-legemidler/, with a tender number and an estimated announcement date per line. Only one old-enough edition is archived: "updated 6 June 2025", captured 2025-07-16 (the signal date).
+- **Privacy:** the file also carries staff names; they are not used anywhere in the outputs.
+- **Join:** the tender number in the line starts the TED title. One line was renumbered (2599r → 2699r) and joined by indication; one appears as lot 2624b.
+- **Hit rate:** 23 lines with the announcement still ahead; 19 followed, 18 within 12 months; 0 with the same number in the 12 months before.
+- **Join check:** the 10 lines whose announcement date had already passed all have their notice, 14 days early to 4 days late.
+- **Lead:** median 195 days.
+- **Date accuracy (19):** 11 within 7 days of the announced date, 6 later, 2 earlier; median 2 days late.
+- **Coverage:** 23 of 30 numbered medicine procedures in the following 12 months were on the plan.
+- **Examples** (signal for all three: http://web.archive.org/web/20250716015703/https://www.sykehusinnkjop.no/49c578/siteassets/dokumenter/legemidler/anskaffelsesplan/06-06-2025-anskaffelser-legemidler.xlsx):
+  - 2667 hepatitis B vaccine, estimated 2025-10-24 → https://ted.europa.eu/en/notice/-/detail/703838-2025 (2025-10-24), 100 days.
+  - 2612 blood coagulation factors, estimated 2025-12-08 → https://ted.europa.eu/en/notice/-/detail/813769-2025 (2025-12-08), 145 days.
+  - 2704 tube feeding, estimated 2025-10-20 → https://ted.europa.eu/en/notice/-/detail/262254-2026 (2026-04-17), 275 days, 179 days late.
+- **Weakness:** one edition, 23 lines.
+- **Supplier rule:** this is the most exact calendar measured; a line with a tender number and a date is a tender on about that date.
+
+### Gate 5. Norway, Statens vegvesen yearly contract list (roads)
+
+- **Where and how dated:**
+  - 2025 list: the buyer's press release of 2025-01-14, 25 printed lines: https://kommunikasjon.ntb.no/pressemelding/18385158/her-er-kontraktene-vegvesenet-lyser-ut-i-2025?publisherId=17847490&lang=no
+  - 2024 list: only a trade press report of the market day, 2024-01-16, 9 named contracts (the official list was not found): https://www.tu.no/samferdsel/vegvesenet-lyser-ut-disse-nye-veikontraktene-i-ar-relativt-labert-na/2175070
+- **Join:** same buyer and the TED title names the same road project; read by hand.
+- **2025 list:** 25 lines; 11 followed, 10 within 12 months; 1 already out 11 days before. Of the 10 lines of 100 million NOK or more, 8 followed (7 within 12 months). Median lead 260 days.
+- **2024 list:** 9 lines; 6 followed, 5 within 12 months; 0 before.
+- **Not measured:** national Doffin notices for the smaller contracts.
+- **Examples:**
+  - E10 Evenes airport junction: 2025 press release → https://ted.europa.eu/en/notice/-/detail/856743-2025 (2025-12-23), 343 days.
+  - E134 Oslofjord connection stage 2, announced for June 2024: 2024 report → https://ted.europa.eu/en/notice/-/detail/502178-2024 (2024-08-21), 218 days.
+  - Rv80 Sandvika–Sagelva, announced for April 2024: 2024 report → https://ted.europa.eu/en/notice/-/detail/294113-2025 (2025-05-07), 477 days, a year late.
+- **Supplier rule:** the January list is a fair guide for contracts of 100 million NOK or more; the month given is not reliable.
+
+### DEAD or not measured
+
+- **Rijkswaterstaat** June 2023 and March, June, November 2024 editions: files removed and never archived.
+- **Rijksvastgoedbedrijf** March 2023 edition: no project numbers; not measured.
+- **Sykehusinnkjøp** plan for national non-medicine purchases: the page has said since April 2023 that a view is "being worked on". DEAD.
+- **Sykehusinnkjøp** medicines editions of March 2023, November 2023, January 2024 and September 2024: linked from archived pages, files now 404 and not archived.
+- **Banedanmark** purchasing plan: live app only, no dated copy. DEAD.
+- **Polish plan register** (ezamowienia.gov.pl): its firewall refused automated access from this box; not measured and no workaround tried.
+- **Vejdirektoratet, SKI, ProRail, Statsbygg, Hansel, avropa.se:** no dated copy found; archive lookups were unreliable today, so not proven absent.
+- **Amgros:** no forward calendar found.
+- **Statens vegvesen 2026 list:** 10.5 months old, not measured.
+
+### Files
+
+Everything is in `/bulk2/runs/prompthack-viran/work/w3-gates-wide/`:
+- `pipes/pairs.csv` (465 rows: 91 Rijkswaterstaat, 62 Rijksvastgoedbedrijf, 277 Trafikverket, 19 Sykehusinnkjøp, 16 Statens vegvesen; sectors transport 331, construction 48, water 38, defence 21, health 19, IT 3, vehicles 3, energy 1, education 1)
+- `pipes/gate_stats.json`
+- `pipes/rvb_units.json`
+- `pipes/shi_result.json`
+- `pipes/tv_stats.json`
+- `pipes/rws_res.json`
+- `img/pipes_tender_calendars_followed_within_12_months_vs_before.png`
+- `img/pipes_tender_calendars_announced_date_vs_real_date.png`
+- `img/pipes_nl-rvb-inkoopplanning-oct-2024-page-4.png`
+
+---
+
+## Detail: the EU funder's transport grant lists (Connecting Europe Facility)
+
+**What the trace is.** A road, rail or port body that wants EU transport money applies to the EU agency CINEA. After each call the agency publishes one list of every selected project: beneficiary, title, grant and a three-line description of what is paid for.
+
+**Where it is public.** The list is a PDF linked from the agency's news page of the day. Three lists fall inside the tender mirror (2023 onwards) and were fetched live on 28 Nov 2026 (all 200):
+- 2022 call, published 22 Jun 2023: https://cinea.ec.europa.eu/system/files/2023-06/Overview%20Selected%20Proposals_FINAL.pdf (news page https://cinea.ec.europa.eu/news-events/news/transport-infrastructure-european-commission-accelerates-shift-sustainable-and-smart-mobility-ten-t-2023-06-22_en)
+- military mobility 2023 call, published 24 Jan 2024: https://cinea.ec.europa.eu/document/download/5327e152-c3ba-4607-a935-e4db6f892fe5_en?filename=List%20of%20selected%20proposals_FINAL.pdf (news page https://cinea.ec.europa.eu/news-events/news/military-mobility-eu-supports-strategic-investments-dual-use-transport-infrastructure-eu807-million-2024-01-24_en)
+- 2023 call, published 17 Jul 2024: https://cinea.ec.europa.eu/document/download/ce7b409a-595c-48ce-92ed-3e71b4ef971e_en?filename=List%20of%20selected%20projects_FINAL.pdf (news page https://cinea.ec.europa.eu/news-events/news/eu-invests-record-eu7-billion-sustainable-safe-and-smart-transport-infrastructure-2024-07-17_en)
+
+**How joined.** One sentence: the tender is a contract notice of the beneficiary named in the list (or of the body that builds for it) whose title names the object the list says the grant pays for. 53 projects were read from the three lists whose beneficiary is a public buyer in Finland, Sweden, Denmark, Estonia, Germany or the Netherlands (the 2023-call list was read only in part: 83 of its rows could be parsed, the news page speaks of 134 projects). Every candidate notice of those buyers was read by hand.
+
+**Numbers.**
+- A new tender naming the funded object within 12 months after the list: **23 of 53**. In the 12 months before the list: **21 of 53**. No lift. (For the 22 projects of the 2022 call the "before" window is only 171 days long because the mirror starts on 2 Jan 2023, so the true "before" count is higher, not lower.)
+- Is the list the first public trace? For **10 of 53** the first tender naming the object came after the list and nothing named it before: leads 7, 30, 126, 155, 156, 265, 270, 362, 525 and 853 days, **median 210.5 days**, 8 of the 10 within 12 months. For **24 of 53** a tender or an award naming the object was already out before the list. For **19 of 53** no tender names the object in the mirror (signalling and air-traffic systems bought under older frameworks, small works below the EU threshold, or not tendered yet).
+- By kind of grant, read from the list text: grants for a study or for planning 5 of 7 first tendered after the list; works grants of the national rail builders (German, Swedish, Finnish, Dutch and Danish rail, the two Danish fixed-link companies) 0 of 17 (13 already under tender, 4 none); port works and shore power 3 first after, 4 before.
+- One case shows why: Sweden's new icebreaker (grant EUR 30,000,000 in the June 2023 list) had its shipyard procurement open before the list; that procedure was closed in April 2024 and a new one came out 407 days after the list. The buyer applies for the grant for a purchase it has already started.
+
+**Verdict: NOT EARLY as a general gate; WORKS for study and planning grants and for small ports.** The application is filed about nine months before the list and big builders do not wait for the answer. The list is early only where the project cannot start without the money: a study, a plan, a small port's shore power.
+
+**Three worked examples.**
+1. Port of Pori, grant "Power2Quays" (shore-side electricity and a solar plant, EUR 1,885,200), in the list of 17 Jul 2024: https://cinea.ec.europa.eu/document/download/ce7b409a-595c-48ce-92ed-3e71b4ef971e_en?filename=List%20of%20selected%20projects_FINAL.pdf . Tender "Power2Quays-hanke Aurinkovoimalaurakka" (solar plant works, the grant's own name in the title) on 8 Apr 2025: https://ted.europa.eu/en/notice/-/detail/225895-2025 . Lead 265 days.
+2. Estonian Transport Administration, grant for the E67 road from Päädeva to Konuvere (EUR 41,000,000, military mobility call), in the list of 24 Jan 2024: https://cinea.ec.europa.eu/document/download/5327e152-c3ba-4607-a935-e4db6f892fe5_en?filename=List%20of%20selected%20proposals_FINAL.pdf . Design tender for km 62.2-70.2 on 7 Mar 2024, 43 days later: https://ted.europa.eu/en/notice/-/detail/140144-2024 ; construction tender for km 70.2-78.8 on 18 Jun 2025, 511 days later: https://ted.europa.eu/en/notice/-/detail/393089-2025 .
+3. Port of Amsterdam, grant for preparatory studies for the offshore-wind port "Energiehaven IJmond" (EUR 2,037,610), in the list of 22 Jun 2023: https://cinea.ec.europa.eu/system/files/2023-06/Overview%20Selected%20Proposals_FINAL.pdf . Tender "Ingenieursdiensten Energiehaven Velsen-Noord" on 24 Nov 2023: https://ted.europa.eu/en/notice/-/detail/716048-2023 . Lead 155 days.
+
+**What failed.**
+- Works grants of the large rail builders: the funded line was under tender before and after the list at the same rate (for example the German lines to Stettin, Emmerich-Oberhausen and Karlsruhe-Basel, the Swedish Olskroken junction, the Finnish Helsinki-Riihimäki and Oulu-Laurila lines). Nothing to gain.
+- Already tendered before the list: Pori heavy ramp (78 days before), Aarhus shore power (120 days before), Kånna-Ljungby motorway (292 days before), Koria road section, Andernach quay wall (1 day before), Oulu port road, Kalvebod passing tracks (ground survey 6 days before; design and works tenders 163 to 800 days after).
+- 19 projects with no tender naming the object in the mirror, among them the Kalliosalmi bridge, the 740 metre freight-train sidings in the Netherlands, Danish signalling roll-outs and the German air-traffic projects.
+- The list of the 2021 call (published 29 Jun 2022) is older than the mirror and was not counted. The EU funding portal's project search gave no usable list by machine; the PDFs were used.
+- The 2023-call list was parsed only in part, so its count of projects is a floor.
+
+**Files.** cef/job/ (the three PDFs and parsed rows), cef/map.json (53 projects with buyer and object words), cef/scripts/cand_cef.py and kw_cef.py (candidate notices), cef/pairs.csv (23 pairs: 10 projects where the list came first, plus the Straubing works tender, whose planning contract was older than the list).
+
+---
+
+## Detail: United States, six more agency forecasts of planned contracts
+
+### Method
+
+- **Signal:** a forecast line in a dated copy. The signal date S is the first dated copy that shows the line.
+- **Tender:** the first Presolicitation, Solicitation or Combined Synopsis/Solicitation notice of a solicitation on SAM.gov.
+- **Classes:** "followed" means the first matching tender is after S; "already out" means a matching tender exists before S.
+- **Limits of the tender data:** the SAM bulk extract is thin for 2022 and about 82% complete for 2023, so "already out" is a floor.
+- **Notice-history check:** every followed line was checked against the live SAM notice history. That moved 23 of 124 first-notice dates earlier. Seven fell on or before the signal date and were reclassified as already out; the other 16 pairs now carry the true first notice.
+- **One pair left out of the file:** its true first notice (2023-08-02) returns 404, so it stays in the counts but not in `pairs.csv`.
+- **Name-rule counts are floors of the join**, not the forecast's reliability. All name matches were read by hand.
+
+### Gate 1: DOT forecast, Federal Lands Highway road projects (alive)
+
+- **Who says yes:** the Federal Highway Administration's Eastern, Central and Western Federal Lands Highway Divisions, which list each planned road or bridge contract with a project code.
+- **Where public:** the DOT procurement forecast RSS export, `https://www.transportation.gov/osdbu/procurement-forecast.xml`, in 13 Internet Archive copies from 2023-03-31 to 2025-05-07.
+- **How dated:** S is the capture date. Each line also prints its own creation date. Only the 2023-07-01 copies hold the full list (1,149 lines); later copies hold 100 to 166 lines, so "first seen" is late for those.
+- **Join:** the same project code (for example "NV FLAP 400(1)", normalised to letters, digits and brackets) appears in the forecast line and in the solicitation title or text.
+- **Lines:** 1,478 different DOT lines over all copies; 373 are Federal Lands Highway lines, 323 carry a code, 244 codes are unique.
+
+| Cohort | n | Followed | Within 12 m | Within 24 m | Already out | Median lead | Median slip vs announced quarter end |
+|---|---|---|---|---|---|---|---|
+| All coded lines | 244 | 55 | 39 | 52 | 67 | 181 d (IQR 62 to 416) | +158 d (43 later, 12 not) |
+| 2023 copies | 212 | 48 | 34 | 45 | 50 | 136.5 d | +154.5 d |
+| 2023 copies, quarter still ahead | 35 | 23 | 17 | 21 | 2 | 108 d | +4 d (12 later, 11 not) |
+| 2023 copies, quarter already over (baseline) | 177 | 25 | 17 | 24 | 48 | 174 d | +279 d (25 later, 0 not) |
+| First seen 2024-02 to 2025-05 | 32 | 7 | 5 | 7 | 17 | 219 d | +253 d |
+| All copies, quarter still ahead | 45 | 26 | 19 | 24 | 6 | 169 d | +5 d |
+| Lines created 2023 or later, lead from creation date | 49 | 29 | 23 | 29 | 5 | 151 d | −18 d (13 later, 16 not) |
+
+- **Baseline reading:** 49% of lines with the quarter still ahead were followed within 12 months, against 10% of stale lines. In the forward cohort 23 solicitations came after the copy and 2 before.
+- **By division:** Eastern 23 followed and 2 already out of 65; Central 23 and 31 of 103; Western 9 and 34 of 76. Eastern puts the code in the notice text and the park name in the title.
+- **Coverage, whole department:** of 563 DOT solicitations in the 12 months after 2023-07-01, 44 were named by a kept pair.
+- **Coverage, coded road tenders:** 26 of 65 in 2023-07-02 to 2024-07-01 were named in an earlier copy, and 45 of 192 through 2026-06-30. These two figures were computed before the notice-history correction and not recomputed.
+- **New contract versus order:** not stated in the list. One line pair maps to seed projects of a multiple-award road contract.
+
+Worked examples:
+- MI NP PIRO 11(2), line created 25 Apr 2023, announced FY2024 Q1. Signal 2023-07-01: `http://web.archive.org/web/20230701043609/https://www.transportation.gov/osdbu/procurement-forecast.xml?combine&field_date_value_1&field_bil_opportunity_value=All&order=field_competition_type&sort=asc`. Tender 2024-01-04, 187 days, "Pictured Rocks National Lakeshore", code in text: https://sam.gov/opp/03619d60535b4eeeb7027101f783aa0f/view
+- NP DEWA 10(6), 218(2), announced FY2024 Q1. Same signal URL, 2023-07-01. Tender 2024-05-29, 333 days: https://sam.gov/opp/eed814bf11f14a1285ce2432ba19fb2a/view
+- WY NPS GRTE 2020(1) Moose Wilson Road Phase 2, $10 to 20 million. Signal 2024-02-23: `http://web.archive.org/web/20240223162041/https://www.transportation.gov/osdbu/procurement-forecast.xml?combine`. Tender 2024-09-16, 206 days, code in title: https://sam.gov/opp/dde2c36095be429e830c760bc9b89519/view
+
+**Supplier rule:** when a Federal Lands Highway forecast line shows a solicitation quarter that has not yet ended, expect the solicitation under the same project code about three to four months after first sight, roughly one time in two within a year.
+
+### Gate 2: DOT forecast, all other lines (weak)
+
+- **Who:** the other DOT operating administrations (FAA, FHWA headquarters, NHTSA, FTA, FMCSA and others).
+- **Join:** same operating administration and the solicitation title repeats the rare words of the forecast title, read by hand.
+- **Numbers:** 1,087 lines. 21 followed by rule, 18 after reading (14 within 12 months), 19 already out, median lead 162 days, median slip +221 days (12 later, 6 not).
+- **Forward cohort:** with the quarter still ahead, 8 of 197 followed (7 within 12 months), 1 already out, median lead 136 days, median slip −51 days.
+- **Dead join:** 244 lines carry an incumbent contract number; it was found in a tender text for 1.
+
+Worked examples (signal URL as the 2023-07-01 copy above):
+- NHTSA National Communications, Marketing, and Media Support, over $100 million. Tender 2024-01-24, 207 days: https://sam.gov/opp/0cbad17ad10744d9bc49a8690c2a276d/view
+- FHWA Technical Support for Pavement Programs. Tender 2024-06-12, 347 days: https://sam.gov/opp/264c7164ae25449f9ca762b56de660c4/view
+- FAA Dedicated Network Telecommunications System. Tender 2023-11-08, 130 days: https://sam.gov/opp/9d4f923c8ca844d0ab0da7c8bfd291e3/view
+
+**Supplier rule:** treat a non-road DOT line as a lead to verify by hand, because fewer than 2 in 100 could be tied to a later solicitation by name.
+
+### Gate 3: NASA acquisition forecast (weak, mostly late)
+
+- **Who:** the NASA centres.
+- **Where public:** two spreadsheet copies. The first has 286 lines, was modified 2024-04-29 and captured 2024-07-01. The second has 153 new lines, was modified 2025-04-01 and captured 2025-05-26.
+- **Join:** the name rule, plus the same contract acronym in both titles; all read by hand.
+- **Numbers:** 439 lines. 19 followed after reading (13 within 12 months), 37 already out by rule (not read), median lead 158 days, median slip against the solicitation quarter end +129 days (16 later, 3 not).
+- **By copy:** 2024 copy 17 followed (13 within 12 months), 21 already out; 2025 copy 2 followed (0 within 12 months), 16 already out.
+- **Acronym cohort (119 lines, read):** 13 followed (9 within 12 months), 24 already out.
+- **Baseline:** acronym lines with the quarter still ahead, 7 of 42 followed (4 within 12 months), 2 already out. With the quarter over, 6 of 64 followed, 21 already out.
+- **New contract versus order:** new contract of its own 2 followed, 14 already out, 74 nothing; order on an existing vehicle 0, 2, 48; not stated 17, 21, 261.
+- **Coverage:** 13 of 664 NASA solicitations in the following 12 months.
+- **Dead join:** contract number, 85 lines and 2 hits (an extension and a justification).
+
+Worked examples (signal 2024-07-01: http://web.archive.org/web/20240701003608/https://www.hq.nasa.gov/office/procurement/forecast/Agencyforecast.xlsx):
+- Mission Technical Integration Contract, over $100 million, quarter end 2024-12-31. Tender 2025-01-13, 196 days: https://sam.gov/opp/d3436e9df10045eba3fc5ba3202eb6a7/view
+- NASA Open Innovation Services 3. Tender 2024-09-30, 91 days: https://sam.gov/opp/ec0f84a0c6454da2ba555e3da25c3c85/view
+- Agency-Wide MSC Software Renewal (IT). Tender 2025-03-19, 261 days: https://sam.gov/opp/4612885e5b6b459cb152c664ddc58ee0/view
+
+**Supplier rule:** a NASA line is news only when its solicitation quarter is still ahead; otherwise check SAM first, because the notice is more often already out.
+
+### Gate 4: Department of Energy acquisition forecast (DEAD as a forecast)
+
+- **What it is:** a list of running contracts with their performance end date, in 10 editions from June 2023 to May 2025.
+- **How dated:** by the forecast page capture that links each file. The June 2023 file exists in the archive only as a 2026-04-24 capture, so its date rests on the 2023-06-08 page capture; this affects 11 pairs and is flagged in their `signal_url_status`.
+- **Numbers:** 3,024 lines. 30 followed by rule, 19 after reading (11 within 12 months), 94 already out (mostly the solicitation that created the listed contract), median lead 329 days.
+- **Timing against contract end:** the solicitation came a median 102 days before the incumbent contract end (13 before, 6 after).
+- **By current contract type:** Contract 11 followed, 17 already out, 714 nothing; Purchase Order 6, 67, 821; Task Order 2, 6, 1,267; BPA 0 followed.
+- **Coverage:** 7 of 1,247.
+- **Dead join:** contract number, 8 hits of 3,024, all false or sole-source notices.
+
+Worked examples:
+- Paducah Infrastructure Support Services. Signal 2024-02-04: http://web.archive.org/web/20240204212331/https://www.energy.gov/sites/default/files/2024-02/OSDBU%20Acquisition%20Forecast_February%202024.xlsx. Tender 2024-07-24, 171 days: https://sam.gov/opp/05476be5602442358709af95c57afa09/view
+- BUILDER cost data support. Signal 2023-10-10: http://web.archive.org/web/20231010042238/https://www.energy.gov/sites/default/files/2023-10/OSDBU%20Acquisition%20Forecast_October%202023.xlsx. Tender 2024-02-14, 127 days: https://sam.gov/opp/a5461d6ee04640118acd483ffe3a7f20/view
+- Management and operation of Fermi National Accelerator Laboratory. Signal 2023-06-08: http://web.archive.org/web/20230608220126/https://www.energy.gov/sites/default/files/2023-06/OSDBU%20Acquisition%20Forecast_June%202023.xlsx. Tender 2024-01-03, 209 days: https://sam.gov/opp/94c15bb2362e465181c6fb28a5428320/view
+
+**Supplier rule:** use the Energy list only as a calendar of large stand-alone contracts ending, and look for the recompete notice about three months before the end date.
+
+### Gate 5: Department of State forecast (near-DEAD by name)
+
+- **Where public:** the FY2023 sheet dated 2023-01-09 (398 lines, S 2023-02-05) and the FY2024 sheet dated 2023-11-02 (436 new lines, S 2023-12-01).
+- **Numbers:** 834 lines. 6 followed after reading (5 within 12 months), 4 already out, median lead 117.5 days.
+- **Slip:** all 6 came after the target award quarter end, median +87.5 days.
+- **Split:** 5 of the followed lines were "New", 1 "Recompete".
+- **Coverage:** 3 of 1,087.
+- **Dead join:** contract number, 145 lines and 0 hits.
+
+Worked examples:
+- Pick-up trucks (vehicles). Signal 2023-12-01: http://web.archive.org/web/20250208024705/https://www.state.gov/wp-content/uploads/2023/11/FY24-Department-of-State-Procurement-Forecast-11-2-2023.xlsx. Tender 2024-03-01, 91 days: https://sam.gov/opp/ca2374d23a224ceb9faefd1c6aa5cd9e/view
+- Gas chromatographs (instrument). Signal 2023-02-05: http://web.archive.org/web/20230801201118/https://www.state.gov/wp-content/uploads/2023/01/FY2023Forecast_StateDept_2023-01-09.xlsx. Tender 2023-02-23, 18 days: https://sam.gov/opp/a6e65e3b36494c3bb86b2e6dd3869e8d/view
+- AERONet communication tower. FY2024 sheet as above, 2023-12-01. Tender 2024-01-22, 52 days: https://sam.gov/opp/815f434c337c40f7b087f264800ed50c/view
+
+### Gate 6: Department of Education forecast (near-DEAD)
+
+- **Where public:** one spreadsheet, list dated 2024-01-16, captured 2024-01-27: http://web.archive.org/web/20240127011228/https://www2.ed.gov/about/offices/list/ofo/oaga/forecast.xlsx
+- **Numbers:** 307 lines. 2 followed after reading, 24 already out (23 are small-business research lines matching one solicitation of 2023-12-20), median lead 111 days.
+- **Slip:** both solicitations came before the target award date, median −80 days.
+- **By type:** both are RFP lines (2 of 67); task orders and schedule awards 0.
+- **Coverage:** 2 of 36.
+
+Worked examples:
+- Evaluating career pathways programmes. Tender 2024-05-31, 125 days: https://sam.gov/opp/fdf03aee932147e1b87afee7f5f24000/view
+- Standards-in-Action resources. Tender 2024-05-03, 97 days: https://sam.gov/opp/a72b1361b7e54a1793a34c29f51c6f92/view
+
+### DEAD and not tested
+
+- **No usable dated copies in the archive:** the HHS forecast site (single-page app, no captures since 2022), the GSA multi-agency forecast (only the first API page and 27 detail records of 2023-09-18), the EPA forecast database (session URLs, redirects only), and the Labor forecast page.
+- **Consequence:** health is represented by 1 pair, and water and defence by none.
+- **Dead join everywhere:** the incumbent contract number.
+- **Not tested:** VA vendor portal, Treasury, Commerce, SSA, USDA, Justice, Interior.
+
+### Pairs file
+
+- **Count:** 115 pairs: road projects 53, NASA 19, Energy 18, DOT other 17, State 6, Education 2.
+- **Sectors:** construction 62, energy 18, other 14, transport 10, education 5, IT 4, health 1, vehicles 1. Energy means the buyer's sector; some of those lines are services for a power administration.
+- **Instrument flag:** 2 pairs.
+- **Privacy:** no personal names or e-mails in any field (checked for "@").
+
+Files are in `/bulk2/runs/prompthack-viran/work/w3-gates-wide/usfc2/`:
+- pairs.csv
+- stats.json
+- sam_verify.json
+- sam_history.json
+- overrides.json
+- signal_status.json
+- scripts/final.py
+- scripts/write_pairs.py
+
+Picture: `/bulk2/runs/prompthack-viran/work/w3-gates-wide/img/usfc2_forecast_lines_outcome.png`
+
+---
+
+## Detail: member states' lists of EU-funded projects (Finland, Estonia, Germany, Portugal, Denmark)
+
+Note from the lane owner: only the 178 pairs whose signal date is proven public (Portugal 104, Sachsen-Anhalt 55, Finnish dated notices 17, Denmark archive copy 2) are in the main pairs file. The 385 pairs dated only by a printed project start date are kept in eufunds/pairs_start_date_only.csv and are not counted, because the list was not shown to be public on that date. Where the text below says "pairs.csv, 563 rows", that file is now eufunds/pairs_all.csv.
+
+
+All numbers were computed on 2026-11-28 from the files named; nothing is estimated. "Not measured" means exactly that.
+
+### What the gate is
+
+Every member state must publish a "list of operations" for its cohesion programmes (Article 49, Regulation 2021/1060). It has one line per funded project: beneficiary, project name, money, start and end date. A public body that gets such a grant for an investment has to buy the works, equipment or services. The question is whether the line comes before the call for tenders, how often, and by how many days.
+
+Two joins were used:
+- **Exact:** the contract notice quotes the project number of the operation.
+- **By rule:** the beneficiary is a public buyer, and a later contract notice of the same buyer has a title that names the funded project itself or its specific site or object.
+
+For the by-rule join, a word-overlap script proposed candidates and every candidate was read by hand. A candidate was kept only if the title clearly names the same project, site or object; ambiguous ones were rejected.
+
+Definitions:
+- **Tender:** first call for competition of a procedure. Prior information notices and market consultations do not count.
+- **Within 12 months:** measured on operations whose signal date is on or before 2025-11-27 (24 months: 2024-11-27).
+- **Baseline:** the same rule applied to the mirrored window before the signal date.
+- **Lag:** a matching tender on or before the signal date.
+
+### The main finding: start date versus proven public date
+
+Most lists print only the project start date. They print neither the decision date nor the date the line first appeared. Where both could be measured, the start date flatters the list.
+
+| List | Signal = printed start date (after vs before) | Signal = proven public date (after vs before) | Start precedes first publication by |
+|---|---|---|---|
+| Sachsen-Anhalt | 31 of 424 (7.3%) vs 4 | 6 of 303 (2.0%) vs 16 (5.3%) | median 277 d (98% of 1,675 operations) |
+| Portugal | not run as a cohort | 67 of 1,968 (3.4%) vs 60 (3.0%) | median 219 d (93% of operations) |
+| Finland, one regional council | 6 of 73 vs 1 | 4 of 73 vs 2 | notice is a median 11 d before start (43 of 75 before) |
+
+- In Sachsen-Anhalt, of 116 true pairs after the printed start, only 52 are after the first dated edition (operations: 46 down to 20).
+- In Portugal, of 190 true pairs after the printed start, only 101 are after the line became public (operations: 73 of 114).
+- The Article 49 list itself is a late publication. The real public "yes" is the earlier dated decision notice of the funder; the Finnish regional-council notices are the one case where that was measured.
+- The start-date figures for Finland (EURA), Estonia, North Rhine-Westphalia and Denmark are therefore upper bounds.
+
+Picture: /bulk2/runs/prompthack-viran/work/w3-gates-wide/img/eufunds_start_date_vs_proven_public_date_after_before.png
+
+### Gate 1. Finland: EURA 2021 project list (ERDF and JTF)
+
+- **What:** the national list of all projects of the programme "Innovation and skills in Finland 2021-2027".
+- **Who says yes:** the regional councils, the ELY centres and ministries acting as intermediate bodies.
+- **Where:** https://eura2021.fi/hanketietopalvelu, with one page per project (for example https://eura2021.fi/hanketietopalvelu?koodi=A80345). The page is a Power BI report; its embed token is handed out openly at https://eura2021.fi/reporting/tiepa/api/reports?language=fi&Hanketiedot and the whole table comes back in one query (9,022 projects).
+- **Fields:** code, name, start and end date, beneficiary name and business ID, organisation type, fund, planned total and public funding, funding authority.
+- **Signal date:** the printed project start date. It is not a decision date, and the first public date is not proven (no dated editions).
+- **Kept:** 3,132 ERDF/JTF projects of public bodies. Dropped: 2,165 ESF+ (staff and training), 3,207 company grants, about 518 non-public beneficiaries.
+- **Tender side:** 48,025 Finnish calls for competition 2022-2026, covering TED and national Hilma notices.
+- **Join:** by rule, buyer matched on normalised name. 184 operations had candidates, 318 pairs were read, 152 were kept as true.
+
+Operations starting 2023-01-02 or later:
+
+| Cohort | Operations | Followed by a tender | Median lead | Same rule before start | Any true tender before start |
+|---|---|---|---|---|---|
+| 12 months | 2,098 | 66 (3.1%) | 158.5 d | 2 (0.1%) | 3 |
+| 24 months | 1,429 | 65 (4.5%) | 201 d | 1 | not measured |
+
+By beneficiary type:
+
+| Beneficiary | 12 months | 24 months |
+|---|---|---|
+| Municipality | 37 of 371 (10.0%), median 158 d | 37 of 254 (14.6%), median 185 d |
+| Vocational school | 8 of 119 | 8 of 83 |
+| Joint municipal authority | 6 of 81 | 4 of 58 |
+| State agency | 4 of 55 | 2 of 46 |
+| University of applied sciences | 5 of 814 | 6 of 532 |
+| University | 2 of 471 | 4 of 329 |
+| Research institute | 1 of 115 | 2 of 85 |
+
+- **By fund:** ERDF 35 of 1,429 (12 mo) and 26 of 868 (24 mo); JTF 31 of 669 and 39 of 561 (7.0%, median 232 d).
+- **By size (start 2024-01-02 or later, 12 mo):** under EUR 0.5M 24 of 1,103; EUR 0.5-2M 10 of 139; EUR 2-10M 2 of 7.
+- **Best filter:** municipality, joint authority, vocational school or state agency, or "invest" in the name. That gives 56 of 788 (7.1%), median 158 d, 2 before; at 24 months 56 of 559 (10.0%), median 196 d. The rest give 10 of 1,310 (0.8%).
+- **Checks:** TED tender ends are in the mirror. 108 of 109 Hilma tender ends were fetched live through the official Hilma API; 1 is marked "not checked".
+
+Worked examples:
+1. Municipality of Ii, "Pentinkankaan yritysalueen kehittäminen" (A80345), start 2023-08-01, https://eura2021.fi/hanketietopalvelu?koodi=A80345 → works tender 2023-12-15, https://www.hankintailmoitukset.fi/fi/public/procurement/95289/notice/140354/overview. 136 d from start (206 d from the dated notice, see Gate 2).
+2. City of Savonlinna, fibre laboratory extension at the Noheva technology park (J11070, EUR 6.63M), start 2024-02-16, https://eura2021.fi/hanketietopalvelu?koodi=J11070 → building contract 2025-06-11, https://ted.europa.eu/en/notice/-/detail/374274-2025. 481 d from start.
+3. Oulu University of Applied Sciences, gas analyser (A81792), start 2025-08-01, https://eura2021.fi/hanketietopalvelu?koodi=A81792 → 2026-02-17, https://www.hankintailmoitukset.fi/fi/public/procedure/27620/enotice/41418/. 200 d (instrument).
+
+**Supplier rule:** watch new Finnish ERDF/JTF lines whose beneficiary is a municipality, joint municipal authority or vocational school; about one in ten leads to a named tender 5 to 7 months after the printed start, mostly on Hilma rather than TED.
+
+### Gate 2. Finland: dated funding notices of a regional council (the proven "yes")
+
+- **What:** meeting notices of the regional cooperation group (MYR) and its secretariat at Pohjois-Pohjanmaan liitto. They list projects recommended or approved for ERDF/JTF.
+- **Where:** https://www.pohjois-pohjanmaa.fi/tiedotteet/... ; 101 notices from 2020-2026 were crawled. Each carries a publication date in the page metadata, so the date is proven.
+- **Join:** project name in the notice equals the project name in EURA (exact name only; variants not matched), then the Gate 1 tender join.
+- **Coverage:** 339 operations of this funder; 75 are named in a dated notice.
+- **Notice versus start:** the notice precedes the printed start for 43 of 75; median 11 d before start, range from 234 d before to 313 d after.
+
+| Signal used | 12 months | 24 months |
+|---|---|---|
+| Notice date | 4 of 73 (5.5%), median 247.5 d, 2 before | 7 of 73, median 289 d, 2 before |
+| Printed start (same 73) | 6 of 73, median 205 d, 1 before | 8 of 73, median 264 d |
+
+- Of the 21 operations of this funder with a true pair, 8 have a dated notice. 7 keep a tender after the notice; 1 flips (Ylivieska industrial park: tender 2023-06-07, notice 2023-06-22).
+- 17 pair rows carry a proven notice date.
+- **Verdict:** small n, but this is the only properly dated Finnish signal, and it holds up.
+
+Worked examples:
+1. Ii, Pentinkankaan business area: notice 2023-05-23, https://www.pohjois-pohjanmaa.fi/tiedotteet/maakunnan-yhteistyoryhman-sihteeriston-kokoustiedote-23-5-2023/ → Hilma 2023-140354, 2023-12-15, https://www.hankintailmoitukset.fi/fi/public/procurement/95289/notice/140354/overview. +206 d.
+2. Kuusamo, "Mäntyselän tieyhteys" (A80027): notice 2023-01-31 (secretariat decisions notice on the same site, URL in pairs.csv) → HILMA-2024-146610, 2024-05-27. +482 d.
+3. Savonlinna, Noheva fibre laboratory (J11070): news item of the Etelä-Savo regional council dated 2024-06-25, which is 130 d after the printed start, https://www.esavo.fi/ajankohtaista/miljoonapotti-eu-rahoitusta-teknologiapuisto-nohevan-laajennukseen-ja-puumalan-viljakansaarentien-parantamiseen → https://ted.europa.eu/en/notice/-/detail/374274-2025, 2025-06-11. +351 d.
+
+**Supplier rule:** read the regional councils' MYR and secretariat meeting notices; a municipal infrastructure project named there is tendered 7 to 10 months later.
+
+### Gate 3. Estonia: RTK list of supported projects
+
+- **What:** the list of all supported projects (cohesion funds, JTF, RRF), kept by the State Shared Service Centre (RTK). The implementing units give the yes.
+- **Where:** https://www.rtk.ee/toetatud-projektid links to an xlsx; edition used 31.08.2026, 23,352 rows.
+- **Fields:** fund, measure, project number, name, beneficiary, registry code, expected start and end, status, budget.
+- **Signal date:** "expected project start date". No dated earlier edition of the file content exists in the Internet Archive, so survival against an archived copy is not measurable.
+
+**3a. Exact project number in the notice**
+- 449 Estonian competition notices quote a number; 80 distinct numbers, 73 found in the list.
+- 12 months (start 2023-01-02 to 2025-11-27): all operations 12 of 6,508 (0.2%); public bodies 12 of 719 (1.7%); EUR 1M+ 12 of 174 (6.9%); EUR 5M+ 6 of 55 (10.9%, median 205 d). Median lead 222 d; 2 of the 12 were tendered before start.
+- 24 months: public bodies 16 of 417 (3.8%), median 257.5 d; EUR 1M+ 14 of 129; EUR 5M+ 8 of 49 (16.3%), median 222 d.
+- Over all 73 numbers the median from start to first notice is 500 d.
+- No baseline is possible for an exact code. 66 pair rows.
+
+**3b. By rule (registry code = TED buyer id, hand-read)**
+- 873 of 8,344 operations have a beneficiary that is a TED buyer. National below-threshold tenders were not loaded, which caps the hit rate.
+- 228 pairs read, 51 true.
+- 12 months (start 2022-01-01 or later): 13 of 704 (1.8%), median 49 d; before 5 (0.7%).
+- 24 months: 16 of 444 (3.6%), median 241.5 d; before 3.
+- By size (start 2024-01-02 or later): under EUR 0.5M 1 of 348; 0.5-2M 1 of 87; 2-10M 3 of 44 (2 before); 10M+ 3 of 4 (1 before).
+- Big road and rail tenders often precede the start date. 36 pair rows.
+
+Worked examples (signal page https://www.rtk.ee/toetatud-projektid):
+1. Tori municipality, Tammiste school and community centre (2021-2027.5.01.24-0100), start 2024-04-01 → works 2025-04-28, https://ted.europa.eu/en/notice/-/detail/272208-2025. 392 d.
+2. Ida-Viru Investment Agency, Jõhvi creative-industry incubator (JTF, EUR 10.99M), start 2024-03-01 → design-and-build 2024-11-14, https://ted.europa.eu/en/notice/-/detail/694417-2024. 258 d.
+3. Police and Border Guard Board, sea-rescue capability (Cohesion Fund), start 2023-10-23 → 2023-12-07, https://ted.europa.eu/en/notice/-/detail/742702-2023. 45 d.
+
+**Verdict:** weak and undated. Alive as a join, DEAD as a dated signal.
+**Supplier rule:** for Estonian operations of EUR 5M+ with a public beneficiary, search new TED notices for the project number; expect the first notice 7 to 8 months after the printed start.
+
+### Gate 4. Portugal: Portugal 2030 list of approved operations, dated editions
+
+- **What:** the country-wide list of approved operations, an xlsx replaced every few months.
+- **Dating:** the upload date (HTTP Last-Modified) of the first edition that shows the operation. It is proven public. Editions: 2024-02-29, 2024-05-23, 2024-08-14, 2024-11-26, 2025-02-20, 2025-09-19, and four in 2026.
+- **Hand-reading:** done for editions up to 2025-09-19; the 2026 editions were not hand-read.
+- **Kept:** 9,411 ERDF/Cohesion Fund/JTF operations of 22,075. Dropped: 8,341 ESF+, 4,265 fisheries, 58 technical assistance.
+- **Join:** 3,279 have a beneficiary whose tax number is a TED buyer id (exact buyer join); 224 true pairs.
+
+Numbers:
+- **12 months** (first shown 2024-01-02 to 2025-11-27): 67 of 1,968 (3.4%), median 132 d. Baseline before: 60 (3.0%). Any before: 76. Hits with no earlier match: 50.
+- **24 months:** 10 of 68 (14.7%), median 270.5 d; before 2.
+
+| Split (12 months) | After | Before |
+|---|---|---|
+| Under EUR 0.5M | 16 of 1,180 | 12 |
+| EUR 0.5-2M | 13 of 477 | 10 |
+| EUR 2-10M | 18 of 247 | 20 |
+| EUR 10M+ | 20 of 64 (31.2%) | 18 |
+| Water/waste/environment bodies | 15 of 82 (18.3%), median 146 d | 7 |
+| Cohesion Fund | 20 of 75 (26.7%), median 139 d | 11 |
+| Municipality | 17 of 902 | 21 |
+| Transport/port | 9 of 36 | 11 |
+| Fire brigade associations | 7 of 24 | 5 |
+| Health units | 3 of 38 | 0 |
+
+104 pair rows.
+
+Worked examples (signal: https://lisboa.portugal2030.pt/wp-content/uploads/sites/14/2025/09/Lisboa2030-Lista-Operacoes-a-Publicar_31-_agosto-2025.xlsx, uploaded 2025-09-19):
+1. Águas do Algarve, Paderne treatment plant → design-build tender 2026-03-05, https://ted.europa.eu/en/notice/-/detail/155911-2026. +167 d.
+2. Águas de Paços de Ferreira, Arreigada treatment plant → supervision tender 2025-12-08, https://ted.europa.eu/en/notice/-/detail/814439-2025 (+80 d), then works 2026-01-05, https://ted.europa.eu/en/notice/-/detail/1883-2026 (+108 d).
+3. Municipality of Terras de Bouro, separate biowaste collection → electric refuse truck 2026-04-21, https://ted.europa.eu/en/notice/-/detail/271888-2026. +214 d (vehicles).
+
+**Verdict:** a coin flip overall (3.4% after vs 3.0% before); DEAD as a general signal.
+**Supplier rule:** act only on new lines of water, waste and environment utilities or Cohesion Fund lines; about one in five is tendered within a year, typically 4 to 5 months after the edition.
+
+### Gate 5. Germany, North Rhine-Westphalia: EFRE/JTF.NRW "Liste der Vorhaben"
+
+- **Where:** https://www.efre.nrw/erleben/alle-projekte; csv https://www.efre.nrw/sites/default/files/media/document/file/liste_der_vorhaben_1.csv. Last-Modified 2026-08-18; it is the only edition found and no archived earlier file exists.
+- **Signal date:** "Datum des Beginns des Vorhabens" (start date). Not proven public.
+- **Prior work:** the sister lane w3-codes-wide tested only exact codes (7 notices, too thin); this is the by-rule measurement.
+- **Kept:** 3,636 operations (320 "Natürliche Person" rows dropped); 926 have a TED-buyer name match.
+- **Join:** by rule, buyer by normalised name. 127 operations had candidates, 316 pairs plus extras were read, 192 were true (26 at or before start).
+
+Numbers (start 2023-01-02 to 2025-11-27):
+- **12 months:** 33 of 593 (5.6%), median 129 d. Before: 7 (1.2%). Any before: 11.
+- **24 months:** 10 of 304 (3.3%), median 132.5 d. Before: 4.
+
+| Split (12 months) | After | Before |
+|---|---|---|
+| Municipality | 22 of 125 (17.6%), median 134 d | 5 (4.0%) |
+| University | 1 of 260 | not broken out |
+| Under EUR 0.5M | 0 of 240 | not broken out |
+| EUR 0.5-2M | 6 of 216 | 1 |
+| EUR 2-10M | 20 of 58 (34.5%), median 149.5 d | 3 |
+| EUR 10M+ | 5 of 13, median 89 d | 2 |
+| Priority 3 | 18 of 101 (17.8%) | 3 |
+| Priority 5 | 8 of 67 | 1 |
+| JTF | 6 of 14, median 70 d | 3 |
+| Priority 1 (research) | 1 of 327 | not broken out |
+
+- Municipalities at 24 months: 6 of 51, 3 before. Size splits use the cohort starting 2024-01-02 or later.
+- **What is tendered first:** planning or engineering services (CPV 71) in 38 of 57 operations, works (CPV 45) in 12. The typical case is the energy refurbishment of a municipal sports hall, school or pool.
+- 164 pair rows. Only 28 pairs (17 operations) have a tender later than the one dated edition (2026-08-18).
+
+Worked examples (signal: the csv above):
+1. Gemeinde Lippetal, energy refurbishment of the Lippborg teaching pool (EFRE-20200003), start 2025-07-01 → 2025-08-14, https://ted.europa.eu/en/notice/-/detail/534747-2025. +44 d.
+2. Kreis Düren, new vocational college building (EFRE-20400026, JTF, EUR 81M), start 2023-12-15 → project management 2023-12-26, https://ted.europa.eu/en/notice/-/detail/787673-2023 (+11 d); general contractor 2024-01-26, 55277-2024 (+42 d).
+3. Stadt Kierspe, schoolyard unsealing (EFRE-20200125), start 2026-01-01 → 2026-01-07, https://ted.europa.eu/en/notice/-/detail/5797-2026. +6 d.
+
+**Verdict:** the strongest hit rate on paper for municipal projects of EUR 2M+, but on a start date only. The Sachsen-Anhalt calibration says the list itself probably appears after many of these tenders.
+**Supplier rule:** a municipal energy-refurbishment or JTF building project of EUR 2M+ in NRW is followed by a planning-services tender about 4 months after its start; you must learn of the grant from the dated decision or press notice, not from the list.
+
+### Gate 6. Germany, Sachsen-Anhalt: EFRE/JTF "Liste der Vorhaben", seven dated editions — DEAD as a lead signal
+
+- **Where:** https://eufonds.sachsen-anhalt.de/efre-und-jtf/informationen-fuer-interessierte. Seven xlsx editions are still live under .../EFRE_JTF/Liste_der_Vorhaben/.
+- **Dating:** Last-Modified of each edition (2024-05-03, 2024-10-04, 2025-06-04, 2025-09-29, 2026-01-14, 2026-05-15, 2026-09-10). Signal = first edition showing the line; proven.
+- **Kept:** 1,675 operations; 523 with a TED-buyer name match.
+- **Join:** 77 operations had candidates, 258 pairs plus extras were read, 130 were true.
+
+Numbers:
+- **12 months** (first shown 2024-05-03 to 2025-11-27): 6 of 303 (2.0%), median 104.5 d. Baseline before: 16 (5.3%). Any before: 20.
+- **24 months:** 0 of 101; before 10 (9.9%).
+
+| Split (12 months) | After | Before |
+|---|---|---|
+| Municipality | 2 of 89 | 11 |
+| University | 3 of 174 | 0 |
+| Other | 1 of 40 | 5 |
+| JTF | 2 of 15 | 1 |
+
+- University hits are instrument purchases (cryo electron microscope +69 d, treadmill +27 d).
+- First edition (n=44): 0 after vs 9 before. These are LEADER management contracts tendered about 240-280 d before the line appeared.
+- 55 pair rows: 32 water (flood-protection dykes, follow-on lots), 16 construction.
+
+Worked examples:
+1. Martin-Luther-Universität Halle-Wittenberg, 300-kV cryo electron microscope, edition 25_06_03_Liste_der_Vorhaben_EFRE_JTF_30.04.2025.xlsx (uploaded 2025-06-04, full URL in the summary above) → 2025-08-12, https://ted.europa.eu/en/notice/-/detail/526859-2025. +69 d.
+2. State flood-protection agency, dyke section Wahrenberg-Pollitz, edition https://eufonds.sachsen-anhalt.de/fileadmin/Bibliothek/Politik_und_Verwaltung/MF/EU_Fonds/EU-Fonds_2021-2027/EFRE_JTF/Liste_der_Vorhaben/26_01_13_Liste_der_Vorhaben_EFRE_JTF_31.12.2025.xlsx (uploaded 2026-01-14) → six notices 2026-01-19, for example https://ted.europa.eu/en/notice/-/detail/36359-2026. +5 d.
+3. Landkreis Harz, special-needs school in Halberstadt, same edition → 2026-02-20, https://ted.europa.eu/en/notice/-/detail/120906-2026. +37 d.
+
+**Verdict:** DEAD as a lead signal. A matching tender is more than twice as likely in the year before the line appears as in the year after.
+**Supplier rule:** do not wait for this list; the only residual use is university instrument grants (3 of 174 after, 0 before).
+
+### Gate 7. Denmark: Erhvervsstyrelsen "Støttede projekter 2021-2027" — too thin
+
+- **Where:** https://udviklingidanmark.erhvervsstyrelsen.dk/stoettede-projekter-2021-2027; csv https://udviklingidanmark.erhvervsstyrelsen.dk/projekt-eksport.csv?Vispaa=2021-2027.
+- **Signal date:** operation start date. Join: CVR number = TED buyer id.
+- **Kept:** 158 ERDF/JTF rows of 519 (297 national-fund rows and 64 ESF+ dropped); 55 with a TED-buyer beneficiary. 8 pairs read, 4 true.
+- **12 months:** 0 of 51; 1 before (Aabenraa, tender 185 d before start).
+- **24 months:** 2 of 20, median 455 d; 0 before.
+- **Archive check:** one Internet Archive capture of the csv (2024-06-12) contains 14 of 15 operations with a start on or before that date. All 3 pairs survive; 2 use the archive date as the signal.
+- 3 pair rows.
+
+Worked examples:
+1. Lemvig Kommune, "Thyborøn 2.0": archive capture 2024-06-12, http://web.archive.org/web/20240612194409/https://udviklingidanmark.erhvervsstyrelsen.dk/projekt-eksport.csv?Vispaa=2021-2027 → 2024-09-23, https://ted.europa.eu/en/notice/-/detail/570821-2024. +103 d.
+2. Lolland Kommune, "Fra Havn til Strand": same capture → 2025-09-05, https://ted.europa.eu/en/notice/-/detail/580800-2025. +450 d.
+3. Ringkøbing-Skjern Kommune: start 2024-08-14 (live csv) → 2025-10-08, https://ted.europa.eu/en/notice/-/detail/659687-2025. +420 d.
+
+**Supplier rule:** a Danish municipal tourism-infrastructure grant reaches a design-team tender 14 to 28 months after start. The n is too small to rely on.
+
+### Not measured, and why
+
+- **Kohesio:** every URL returns 403 from this box. The home-IP route was not tried.
+- **Sweden:** the Tillväxtverket projektbank (https://projektbank.tillvaxtverket.se/projektbanken2020) is a portal with no export or API found.
+- **Netherlands:** no single list found in the time box; there are four programme sites.
+- **Saxony:** the list was not located. Sachsen-Anhalt was measured instead.
+- **Thüringen:** already measured by w3-codes-wide, not repeated.
+- **Estonia, archived editions:** no archived file contents exist.
+
+### pairs.csv
+
+- **Path:** /bulk2/runs/prompthack-viran/work/w3-gates-wide/eufunds/pairs.csv; 563 rows, the 18 columns as specified, tender ids unique, all leads positive.
+- **Countries:** DEU 219, FIN 135, PRT 104, EST 102, DNK 3.
+- **Sectors:** construction 313, other 114, education 33, vehicles 32, water 32, IT 26, health 7, energy 5, transport 1.
+- **Medtech or instrument:** 49 rows.
+- **Tender end:** 454 in the TED mirror, 108 fetched live from Hilma, 1 not checked.
+- **Signal date proven public (178 rows):** Portugal 104, Sachsen-Anhalt 55, Finnish dated notices 17, Denmark archive 2.
+- **Signal date is a printed start date (385 rows):** these are the `fi-eura2021-erdf-jtf-project-list`, both `ee-rtk-project-list-...`, `de-nrw-efre-jtf-list-of-operations` families and 1 Danish row. Each says so in `signal_source` or `signal_url_status`.
+- **Names:** no personal names or e-mails. One research-group surname was removed from an operation title.
+- **Supporting files:** scripts in eufunds/scripts/, hand labels and intermediate data in eufunds/out/, downloads in eufunds/dl/.
+
+---
+
+## Detail: United States, environmental review notices in the Federal Register
+
+All numbers computed on 2026-11-28 from the Federal Register API and the full SAM.gov archive (3,449,404 notices, complete from 1 October 2017 to 2026-11-27; built from the public yearly archive files, usfr/sam_full_slim.parquet). Nothing is estimated.
+
+A first version of this lane was measured on an extract that is complete only from 1 October 2022. It missed tenders of 2018 to 2022 and so overstated the gate (it read 14 of 25 with none before, and counted a laboratory re-tender as a first tender). The numbers below replace it.
+
+### What the gate is
+
+A federal agency cannot build a large facility before its environmental review is done. The review leaves two dated notices in the Federal Register (federalregister.gov, open API):
+- the **notice of intent** to prepare an environmental impact statement: the review starts, the agency names the project and the site;
+- the **record of decision**: the review ends, the agency says yes.
+
+Join rule: the same federal project, the solicitation title on SAM.gov names the facility or programme at the site named in the notice; every candidate was read by hand. A tender is a presolicitation, solicitation or combined synopsis; market soundings (sources sought) and award notices are counted separately.
+
+### Gate A. Notice of intent (the review starts): WORKS, long lead
+
+- Cohort: all 35 notices of intent published 2018-10-01 to 2024-07-03 by federal builders (Air Force, Navy, Missile Defense Agency, General Services Administration, Geological Survey, Food and Drug Administration) that name a facility to be built at a named site. Left out: airspace, training-range, land-disposal and fisheries reviews, grants, energy-department sites run by contractors, Postal Service vehicles (not bought on SAM.gov), and the 8 notices before October 2018 (their 12 months before are not fully in the data).
+- First solicitation naming the facility came after the notice, none before: **18 of 35**. Median lead **631.5 days** (21 to 1,804); 5 within 12 months, 11 within 24 months.
+- Already under tender before the notice: 2 of 35 (Hartford courthouse design, 359 days before; Sentinel missile programme facility, 394 days before).
+- Nothing found by title: 15 of 35 (Columbus and the wildlife health center: only a market sounding; State Street Chicago; Eglin childcare; two Andersen reviews; Norton; Maui telescope; Vance; Kingsley; Sheppard; Old Town San Diego; Pearl Harbor dry dock; Muirkirk campus; Air National Guard beddowns without a named site).
+- Baseline, the same windows mirrored: a solicitation naming the facility in the 12 months before the notice **1 of 35**, against 6 of 35 in the 12 months after; in the 24 months before **2 of 35**, against 12 of 35 after.
+- A market sounding (sources sought) under the same solicitation number came first in 7 of the 18: a median 636 days after the notice and 78 days before the solicitation.
+- Two awards came before the notice without a tender in the data: construction-management services for Grand Portage (45 days before) and a radar for the Guam defense system (249 days before).
+- One of the 18 is weak: the only named purchase for the 492nd Special Operations Wing move is furniture (816 days).
+- Pairs: 25 (the 18 first solicitations and 7 later ones of the same projects).
+
+### Gate B. Record of decision (the review ends): NOT EARLY
+
+- Cohort: 27 records of decision of federal buyers, 2022-07-05 to 2025-09-30, that name a facility or a purchase.
+- First solicitation after the decision, none before: **5 of 27** (March 2 days, ex-Enterprise 246, Alcan 266, Lynden 294, Ebbing 617; median 266).
+- Already under tender before the decision: **12 of 27** (T-7A training facility at Randolph 60 days before, MacDill hangars 69, International Falls 70, Laughlin 80, Dyess 158, Bridge of the Americas 284, Guam 334, CDC Roybal laboratory 336 and first in 2018, Tinian 430, Grand Portage 641, Hartford design 1,115, Sentinel).
+- Nothing found by title: 10 of 27.
+- Any new solicitation within 12 months after: 8 of 27. Within 12 months before: 9 of 27. No lift.
+- Of the 14 projects that have both notices and a tender, 9 were tendered before the record of decision. The buyer tenders while the review is still running.
+- Pairs: 5, all later tenders of projects after their decision (Ebbing training center, MacDill apron, Hartford design-build, second ex-Enterprise solicitation, Randolph shelters). The first tenders after a decision are already in gate A; each tender appears once.
+
+### Worked examples (both ends fetched live on 2026-11-28, 19:47 UTC)
+
+1. Air Force, F-35A wing at Tyndall. Notice of intent 2019-11-25, https://www.federalregister.gov/documents/2019/11/25/2019-25537/notice-of-intent-to-prepare-an-environmental-impact-statement-for-f-35a-wing-beddown-and-mq-9-wing → solicitation "Zone 1, F-35 Flightline Facilities, Tyndall" 2020-08-13, https://sam.gov/opp/f1554b3378a64a5b8a46e050fd118554/view. 262 days.
+2. Air Force, B-21 main operating base (Ellsworth). Notice of intent 2020-03-06, https://www.federalregister.gov/documents/2020/03/06/2020-04593/notice-of-intent-to-prepare-an-environmental-impact-statement-for-the-b-21-main-operating-base-1-mob → presolicitation for the low-observable restoration facility 2021-02-03, https://sam.gov/opp/bc84b5310873427a8912876d82197a1b/view. 334 days; three more B-21 facility tenders followed at 495, 501 and 553 days.
+3. General Services Administration, Bridge of the Americas land port of entry, El Paso. Notice of intent 2023-11-13, https://www.federalregister.gov/documents/2023/11/13/2023-24927/notice-of-intent-to-prepare-an-environmental-impact-statement-and-notice-of-public-scoping-meeting → design-build contract 2024-07-22, https://sam.gov/opp/d48f1e1b61004fb18dcb8fac3a3b61c8/view. 252 days, and 284 days before the record of decision.
+4. General Services Administration, Alcan land port of entry, Alaska. Notice of intent 2023-04-07, https://www.federalregister.gov/documents/2023/04/07/2023-07304/notice-of-intent-to-prepare-an-environmental-impact-statement-and-public-scoping-meeting-and-request → design-build solicitation 2025-07-11, https://sam.gov/opp/f45d0e8e28bf449283ba9a186d4103f7/view. 826 days.
+5. Why the decision is late: Air Force, KC-46A sixth main operating base. Notice of intent 2022-04-14, https://www.federalregister.gov/documents/2022/04/14/2022-08030/notice-of-intent-to-prepare-an-environmental-impact-statement-addressing-the-kc-46a-main-operating → hangars 1, 4 and 5 at MacDill 2024-01-19, https://sam.gov/opp/a185bcdb53cc4124a493e5078a5297f7/view, 645 days after the notice and 69 days before the record of decision of 2024-03-28 (https://www.federalregister.gov/documents/2024/03/28/2024-06660/record-of-decision-for-the-kc-46a-sixth-main-operating-base-beddown). Only the apron tender came after it (2024-06-12, https://sam.gov/opp/b2e619e107bd44e4878d5e085f5e74e1/view, 76 days).
+
+### What failed
+
+- The record of decision as a lead (above).
+- The first measurement on the thin extract. Three things changed with the full data: Hartford and International Falls were tendered before their notices, the Roybal laboratory had been tendered in 2018 and 2021, and the T-7A training facility at Randolph was under tender 60 days before its decision.
+- Reviews whose title names a programme without a site (Air National Guard beddowns): SAM titles cannot be tied to one notice.
+- Pearl Harbor dry dock, Davison airfield, Letcher County prison: no construction solicitation found by title.
+
+### Supplier rule
+
+Read the Federal Register for notices of intent of the Air Force, the Navy and the General Services Administration that name a building project at a site. About half are followed by a solicitation naming the facility, typically 1.5 to 2 years later; almost none has one before. Do not wait for the record of decision: most tenders are out before it.
+
+### Files
+
+usfr/job/ and usfr/job2/ (Federal Register downloads), usfr/projects.json (the 40 projects with both notice dates), usfr/scripts/proj_scan.py and usfr/proj_cand.json (SAM candidates per project, read by hand), usfr/samold/ (archive slimming), usfr/sam_full_slim.parquet, usfr/vjob/v/ (live answers of both ends), usfr/pairs.csv (30 pairs).
+
+---
+
+## Detail: Norway, external quality assurance of large state projects (KS2 and KS1)
+
+### What the trace is
+
+Every Norwegian state investment above 1 billion kroner (300 million for IT projects) must pass two outside reviews before the money is voted. KS1 reviews the choice of concept, years ahead. KS2 reviews the cost and the plan of the worked-out project just before the government asks parliament for the money. The reviews are written by private consultancies under a framework agreement of the Ministry of Finance. Who says yes: an independent reviewer, then parliament.
+
+### Where it is public
+
+The research programme Concept at the university NTNU keeps one public list of all reports, with project name, year, ministry and a link to the report file: https://www.ntnu.no/concept/ks-rapporter (445 reports on 28 Nov 2026). The link of every file carries its upload time stamp, and the server answers with the same Last-Modified date. We use that upload date as the signal date: the report was provably on the public server from that day.
+
+Two things had to be handled. First, the whole archive was uploaded again on 24 to 26 May 2023, so for old reports the stamp is not the first public day; we kept only reports whose upload year is the report year or the year after. Second, the public (redacted) report is released months after it is written: the Grieg Academy report is dated 8 March 2024 in its file name and was uploaded on 28 June 2024; the immigration IT report is dated 25 June 2024 and was uploaded on 20 January 2025. So the public signal comes later than the gate itself.
+
+### How it is joined
+
+One sentence: a tender on TED belongs to the report when its title names the reviewed project and the buyer is the state body that runs it. Each project got a search pattern in Norwegian and English (TED titles of Norwegian notices are mostly English), run over all 45,761 Norwegian notices on TED from 2 January 2023 to 27 November 2026; every hit was read by hand. Framework and running contracts that only mention a place or a system were thrown out. Only competition notices count; market soundings are noted but not counted.
+
+### Numbers, KS2 (the review before the money)
+
+Cohort: 17 single named projects with a KS2 report uploaded between 30 January 2023 and 12 September 2025 (supplementary analyses and financing packages of city toll rings left out). TED was searched from January 2023.
+
+- A tender naming the project within 12 months after the upload: 7 of 17.
+- Of these, a first tender (none seen before the upload): 4 of 17 within 12 months, 6 of 17 at any distance. Leads of the six: 8, 24, 46, 73, 471 and 490 days, median 59.5 days.
+- Already under tender before the upload: 5 of 17 (56, 95, 38, 121 days before, and one ongoing project). In each case what was bought before the report was the client's own consultants or site managers, not the building contract.
+- No tender naming the project found: 6 of 17.
+- Baseline, the 10 projects uploaded from January 2024 on (a full 12 months of TED before them): tender within 12 months after 5 of 10, within 12 months before 3 of 10.
+
+Verdict: WEAK, the numbers are small and the edge over the baseline is thin (5 of 10 against 3 of 10). It works for road projects of the state road agency, where the works tender came 24 and 46 days after the report was public and nothing came before, and it is short notice. For state buildings the client's advisers are bought before the report and the report says nothing new. Five more KS2 reports were uploaded in 2026 and have no full year behind them yet: for two (a prison extension and a harbour approach) the main tender was out 673 and 905 days before the report became public; for one IT programme the consultancy tender came 62 days after.
+
+| Project | Report uploaded | First tender naming it | Days | Before the upload |
+|---|---|---|---|---|
+| County road Kjerringsund link | 2023-01-30 | none found | | none |
+| Schengen IT systems | 2023-02-15 | none found | | none |
+| E39 Ålesund-Molde, stage 1 | 2023-03-30 | none found | | none |
+| NTNU campus consolidation | 2023-10-03 | 2023-11-02 building contract | 30 | consultants 95 days before |
+| Arna-Stanghelle road and rail | 2023-10-18 | 2025-01-31 | 471 | none |
+| Informed pension choices (IT) | 2023-12-01 | none found | | none |
+| New courthouse in Bergen | 2023-12-12 | 2024-06-14 | 185 | consultants 56 days before |
+| Altinn modernisation (IT) | 2024-01-24 | none within 12 months | | ministry's own adviser 121 days before |
+| Jan Mayen new main building | 2024-05-24 | none after | | construction management 38 days before |
+| Grieg Academy | 2024-06-28 | 2025-10-31 | 490 | none |
+| Future tax collection, step 2 (IT) | 2024-09-26 | none found | | none |
+| National road 13 Lovraeidet-Rødsliane | 2024-10-14 | 2024-11-07 turnkey contract | 24 | none |
+| Andenes harbour | 2024-10-30 | none found | | none |
+| Immigration administration IT | 2025-01-20 | 2025-01-28 programme assurance | 8 | none |
+| New government quarter, stage 2 | 2025-04-09 | 2025-06-24 | 76 | ongoing, many before |
+| E45 Kløfta | 2025-05-02 | 2025-06-17 site rig; 2025-10-09 preparatory works | 46 | none |
+| Future customs processing (IT) | 2025-09-12 | 2025-11-24 quality assurance | 73 | none |
+
+### Numbers, KS1 (the concept review, years ahead)
+
+Cohort: 19 single named concepts with a KS1 report uploaded between 12 October 2023 and 31 October 2025.
+
+- A tender naming the project within 12 months after the upload: 1 of 19 (Stavanger courthouse, architect for the preliminary project, 319 days).
+- At any distance so far: 3 of 19 (319, 392 and 569 days; the last two are the customs and the welfare-payments IT programmes, which meanwhile also passed KS2).
+- Within 12 months before the upload: 0 of 19.
+
+Verdict: TOO EARLY for a 12-month window and too thin to call. KS1 is a 1 to 2 year watch signal: it names the concept and the cost range long before anything is bought, and most concepts have not reached a tender yet.
+
+### Three worked examples
+
+- National road 13 Lovraeidet-Rødsliane. Report uploaded 2024-10-14: https://www.ntnu.no/documents/1261860271/1261975586/KS2+av+forprosjekt+for+RV.+13+Lovraeidet-R%C3%B8dsliane_sladdet+sluttrapport.pdf/4a86a857-54bb-ca58-2997-520056e7dbff?t=1728908360604 . Tender 2024-11-07, 24 days later, "National road 13 Lovraeidet – Rødsliane, turnkey contract" (Statens vegvesen): https://ted.europa.eu/en/notice/-/detail/679294-2024
+- E45 Kløfta (Alta). Report uploaded 2025-05-02: https://www.ntnu.no/documents/1261860271/1261975586/KS2+Rapport+E4+Kl%C3%B8fta+_Skjult+innhold+25.04.25_Skjult+innhold.pdf/4fb35ad2-1e1b-9573-9b3c-4ce1d757a460?t=1746189416112 . Tender 2025-06-17, 46 days later, "The hire of a housing and construction rig E45 Kløfta Alta." (Statens vegvesen): https://ted.europa.eu/en/notice/-/detail/391464-2025
+- Joint road and rail project Arna-Stanghelle (E16 and Vossebanen). Report uploaded 2023-10-18: https://www.ntnu.no/documents/1261860271/1261975586/Rapport+KS2+Arna+Stanghelle_Skjult+innhold.pdf/3771cbc1-cafc-0d38-5a66-cbb20fd10465?t=1697611389390 . Tender 2025-10-02, 715 days later, "Joint project Arna - Stanghelle E01 Preparatory works road and tunnel." (Statens vegvesen): https://ted.europa.eu/en/notice/-/detail/645990-2025
+
+All 19 pairs are in pairs.csv (18 from KS2, 1 from KS1). Each report file was fetched live on 28 Nov 2026 at 20:05 UTC (11 files, all answered 200 as PDF with a Last-Modified equal to the upload date). The tender ends are TED notices.
+
+### What failed
+
+- The upload stamp of old reports is the mass re-upload of May 2023, not the first public day; such reports were left out, which is why the cohort starts in 2023.
+- IT programmes are bought mostly through existing framework agreements and dynamic purchasing systems, whose notices do not name the programme: 4 of the 7 IT projects have no tender naming them.
+- Defence projects are on the list by name only, with no report file and no date: not measurable.
+- The council that reviews state IT projects below the KS threshold (Digitaliseringsrådet): its list of reviewed projects could not be fetched (the site returned an empty page shell to our fetches). Not measured.
+
+---
+
+## Detail: Germany, Bavaria's hospital building programme (health)
+
+### What the trace is
+
+In Germany the federal states pay for hospital buildings. Bavaria does it through a yearly hospital building programme. A building phase of a hospital passes two public yeses of the funder. First the state cabinet admits the project to a future programme year, one to five years ahead; the health ministry publishes the full list the same day (hospital, building phase, eligible cost, programme year). Later, in the year the money starts to flow, the project appears in the yearly programme in the official gazette with the mark NA (new entry). Who says yes: the funder (state cabinet, then the two ministries).
+
+### Where it is public
+
+- Cabinet list: press release of the Bavarian health ministry, for example https://www.stmgp.bayern.de/gerlach-und-fueracker-starkes-investitionspaket-fuer-bayerische-krankenhaeuser-ministerrat/ (16 July 2024, 11 projects) and https://www.stmgp.bayern.de/gerlach-und-fueracker-kraeftiger-investitionsschub-fuer-bayerische-krankenhaeuser/ (8 July 2025, 9 projects).
+- Yearly programme: Bayerisches Ministerialblatt, for example https://www.verkuendung-bayern.de/baymbl/2023-411/ (16 August 2023), https://www.verkuendung-bayern.de/baymbl/2024-344/ (24 July 2024), https://www.verkuendung-bayern.de/baymbl/2025-316/ (30 July 2025). Each lists about 100 running projects; 16, 7 and 9 of them carry the mark NA.
+
+### How it is joined
+
+Trade tenders of a hospital building site almost never name the building phase ("Estricharbeiten", "VE 407 Lüftung"), so the measure is taken per hospital site. One sentence: a tender belongs to the signal when it is a building works or building design tender (CPV 45 or 71) whose buyer is the operator of the hospital named in the list, restricted to the named site where the operator runs several. Counted on all 23,562 German hospital and clinic tender notices on TED from January 2023 to November 2026. Eight notices that matched by name but belong to another town or hospital were removed by hand.
+
+### Numbers
+
+Yearly programme, new entries (32 building phases in the programmes 2023, 2024 and 2025):
+
+- A works or design tender of that hospital site within 12 months after the gazette: 18 of 32. First one a median 50.5 days after.
+- Within 12 months before the gazette: 15 of 32 (the 2023 programme has only 7.5 months of TED before it). On the 16 entries of 2024 and 2025, which have a full year on both sides: 9 of 16 after, 8 of 16 before.
+- 13 of the 32 sites tendered on both sides; 5 only after; 2 only before; 12 not at all (private operators and small projects do not publish on TED).
+
+Cabinet list (20 building phases admitted on 16 July 2024 and 8 July 2025):
+
+- Within 12 months after: 10 of 20. Within 12 months before: 12 of 20.
+
+Verdict: NOT EARLY, at either step. A hospital that gets a new building phase paid is a hospital that is already building: the same site tenders trades for the previous phase before the yes and for the next one after it, and the notices do not say which phase they belong to. Design teams are bought before the cabinet decides, because the application needs a design (Kreisklinik Wörth: four design tenders 351 days before the cabinet list; Neustadt a. d. Aisch: 90 days before). The signal is real only where a tender names the phase, and there are few of those: 6 pairs.
+
+Programme 2023 (gazette 2023-08-16), new entries: tenders of the site in the 12 months before and after, and days to the first one after
+
+| Hospital | Building phase | Before | After | First after (days) |
+|---|---|---|---|---|
+| Danuvius Klinik Pfaffenhofen | Erweiterung (Neubau u. Bestandsumbau) | 0 | 0 |  |
+| Klinikum Starnberg | Anbau und Sanierung Kinderklinik, Neonatologie u. Wöchnerinnen | 0 | 0 |  |
+| Marianne-Strauß-Klinik | Bauabschnitt 2 (Anpassung Bestand) | 6 | 10 | 54 |
+| Klinikum Landshut | Neubau Allgemeinpflege, Bauabschnitt 2 | 6 | 10 | 20 |
+| DONAUISAR Klinikum Dingolfing | Neubau OP-Zentrum | 0 | 0 |  |
+| Krankenhaus Barmherzige Brüder Regensburg | Ersatzneubau Berufsfachschulzentrum | 0 | 0 |  |
+| Asklepios Klinik Oberviechtach | Ersatzneubau | 0 | 0 |  |
+| Bezirkskrankenhaus Bayreuth | Neubau Klinik für Kinder- u. Jugendpsychiatrie | 0 | 2 | 205 |
+| REGIOMED Klinikum Coburg | Neubau | 1 | 2 | 54 |
+| Krankenhaus Rummelsberg, Schwarzenbruck | Neubau Wichernhaus | 1 | 15 | 44 |
+| Kreisklinik Roth | Sanierung, 2. Bauabschnitt (Erweiterung u. Sanierung Mittelbau) | 0 | 8 | 2 |
+| Main-Klinik Ochsenfurt | Sanierung, 2. Bauabschnitt (insb. Umbau Südflügel u. Technikzentrale) | 17 | 11 | 16 |
+| Klinik Vincentinum Augsburg | Neustrukturierung Bauteil B | 3 | 0 |  |
+| Klinikum Memmingen | Ersatzneubau (einschließlich Bezirkskrankenhaus) | 1 | 7 | 299 |
+| Stiftungsklinik Weißenhorn | Erweiterungsbau Nord | 0 | 5 | 162 |
+| Donau-Ries-Klinik Donauwörth | Erweiterung / Anpassung OP-Bereich u. Intensiv - versorgung | 0 | 0 |  |
+
+Programme 2024 (gazette 2024-07-24), new entries: tenders of the site in the 12 months before and after, and days to the first one after
+
+| Hospital | Building phase | Before | After | First after (days) |
+|---|---|---|---|---|
+| Klinikum Ingolstadt | Bauabschnitt P 1 (Ersatzneubau Psychiatrie, Teil 1) | 10 | 14 | 16 |
+| Artemed Klinikum München Süd, München | Sanierung Bettenstationen | 0 | 0 |  |
+| Krankenhaus Landshut-Achdorf | Bauabschnitt 7 (Restausbau Intensivpflege u. Versorgung, AöR -La.KUMed | 0 | 3 | 250 |
+| Klinikum Passau | Sanierung und Erweiterung Bettenhaus Bauteil 3 | 5 | 2 | 40 |
+| Klinikum am Europakanal Erlangen | Gesamtneustrukturierung, Bauabschnitt 1 (insb. AöR Ersatzneubau Pflege | 5 | 5 | 322 |
+| Klinikum Nürnberg | Errichtung Zentrum für seelische Gesundheit, Bauabschnitt 2 (Pflegeber | 1 | 15 | 72 |
+| Psychiatrische Tagesklinik am Krankenhaus Aichach | 2,35 NA, nfB - Errichtung | 0 | 0 |  |
+
+Programme 2025 (gazette 2025-07-30), new entries: tenders of the site in the 12 months before and after, and days to the first one after
+
+| Hospital | Building phase | Before | After | First after (days) |
+|---|---|---|---|---|
+| kbo-Inn-Salzach-Klinikum Wasserburg am Inn | Neustrukturierung, Bauabschnitt 3a (Errichtung Bauteil C mit Verbindun | 4 | 0 |  |
+| RoMed Klinik Prien am Chiemsee | Ersatzneubau Funktionstrakt mit Zentral-OP | 2 | 12 | 47 |
+| Kinderklinik Dritter Orden Passau | Erweiterung u. Neustrukturierung pädiatrische PSO u. Neubau Berufsfach | 0 | 0 |  |
+| Kreiskrankenhaus Freyung | Gesamtsanierung, Bauabschnitt 5 (Pflege, Arzt- dienst) | 10 | 4 | 7 |
+| Krankenhaus St. Josef Regensburg | Strukturverbesserung, 1. Bauabschnitt (Errichtung Urologisches Eingrif | 0 | 2 | 317 |
+| Klinikum Neumarkt | Strukturverbesserung, 1. Bauabschnitt (Vorab- maßnahmen) | 31 | 18 | 26 |
+| Klinikum Bamberg | Neubau Zentrallabor | 0 | 0 |  |
+| ANregiomed Klinikum Ansbach | Bauabschnitt 6 (Neubau insb. für Arztdienst, Dialyse u. Verwaltung, Au | 0 | 0 |  |
+| Klinik König-Ludwig-Haus, Würzburg | Neustrukturierung Orthopädie, 1. Bauabschnitt (Neubau Südflügel) | 0 | 0 |  |
+
+Cabinet lists: tenders of the site in the 12 months before and after
+
+| Cabinet date | Hospital | Building phase | Before | After | First after (days) |
+|---|---|---|---|---|---|
+| 2024-07-16 | Kreiskrankenhaus Freyung | Gesamtsanierung, Bauabschnitt 5 (Pflege, Arztdienst) | 0 | 10 | 184 |
+| 2024-07-16 | Krankenhaus St. Josef Regensburg | Strukturverbesserung, 1. Bauabschnitt (Urologisches Eingriffszentrum) | 0 | 0 |  |
+| 2024-07-16 | Klinikum Ingolstadt | Ertüchtigung Warentransportsystem | 0 | 0 |  |
+| 2024-07-16 | München Klinik Bogenhausen | Bauabschnitt 3 (Bestandssanierung Allgemeinpflege) | 6 | 3 | 44 |
+| 2024-07-16 | Klinikum Neumarkt | Strukturverbesserung, 2. Bauabschnitt (Notfallzentrum, Herzkatheterlab | 13 | 27 | 97 |
+| 2024-07-16 | Bezirkskrankenhaus Günzburg | Neubau Klinik für Psychiatrie, Teilbereich 2 | 7 | 26 | 69 |
+| 2024-07-16 | InnKlinikum Altötting | Bauabschnitt 3.2 (Endoskopie, zentrale Notaufnahme) | 0 | 0 |  |
+| 2024-07-16 | Klinik Kitzinger Land, Kitzingen | Sanierung, 3. Bauabschnitt (Neubau Bettenhaus) | 1 | 0 |  |
+| 2024-07-16 | Sana Klinikum Hof | Sanierung, Bauabschnitt 3 (Intensivpflege, Notaufnahme, Hubschrauberla | 6 | 0 |  |
+| 2024-07-16 | Klinik Neustadt a. d. Aisch | Neubau Pflegetrakt mit Labor und Verwaltung | 1 | 1 | 15 |
+| 2024-07-16 | Bezirkskrankenhaus Werneck | Neustrukturierung, Bauabschnitt 1 (Ersatzneubau Haus K) | 0 | 0 |  |
+| 2025-07-08 | Klinikum Nürnberg, Betriebsstätte Süd | Bauabschnitt 3 (Kinderklinik, Aufnahme Chirurgie, Physiotherapie) | 41 | 27 | 2 |
+| 2025-07-08 | Klinikum Freising | Bauabschnitt 4a (Ersatzneubau Bauteil C Ost) | 2 | 0 |  |
+| 2025-07-08 | Kreisklinik Wörth a.d. Donau | Strukturverbesserung, 1. Bauabschnitt (Erweiterung Nord) | 4 | 0 |  |
+| 2025-07-08 | Klinik Fränkische Schweiz, Ebermannstadt | Erweiterung Psychosomatik | 0 | 0 |  |
+| 2025-07-08 | Klinik Mindelheim | Bauabschnitt 2 (Pflegeneubau) | 0 | 4 | 42 |
+| 2025-07-08 | Klinikum Landsberg am Lech | Bauabschnitt 7 (Funktionsneubau West) | 10 | 4 | 17 |
+| 2025-07-08 | Klinikum St. Marien Amberg | Strukturverbesserung, 1. Bauabschnitt (Kinderklinik, Entbindung, Inten | 20 | 8 | 23 |
+| 2025-07-08 | Bezirksklinik Rehau | Gesamtausbau (Neubau Pflegebereiche, Sanierung Bestand) | 0 | 0 |  |
+| 2025-07-08 | Klinikum am Europakanal Erlangen | Bauabschnitt 2 (Ersatzneubau psychiatrische Pflegebereiche) | 4 | 1 | 8 |
+
+### Three worked examples (tender names the phase, nothing for that phase before)
+
+- Kreiskrankenhaus Freyung, Gesamtsanierung, Bauabschnitt 5 (Pflege, Arztdienst). Signal 2024-07-16: https://www.stmgp.bayern.de/gerlach-und-fueracker-starkes-investitionspaket-fuer-bayerische-krankenhaeuser-ministerrat/ . Tender 2025-01-16, 184 days later, "420 FreyBA6_ Krankenhaus Freyung – 5. BA BauPr / 6. BA der Gesamtsanierung_3110-01 Baumeister und VM" (Kliniken am Goldenen Steig gGmbH): https://ted.europa.eu/en/notice/-/detail/30027-2025
+- Kreisklinik Roth, Sanierung, 2. Bauabschnitt (Erweiterung und Sanierung Mittelbau). Signal 2023-08-16: https://www.verkuendung-bayern.de/baymbl/2023-411/ . Tender 2023-08-18, 2 days later, "Abbruch BA2" (Kreisklinik Roth): https://ted.europa.eu/en/notice/-/detail/501009-2023
+- Bezirkskrankenhaus Bayreuth, Neubau Klinik für Kinder- und Jugendpsychiatrie. Signal 2023-08-16: https://www.verkuendung-bayern.de/baymbl/2023-411/ . Tender 2024-03-08, 205 days later, "ZV - Bezirk Oberfranken - Neubau Kinder- und Jugendpsychiatrie am Bezirkskrankenhaus Bayreuth - Fachplanung Technische Ausrüstung" (Bezirk Oberfranken namens und im Auftrag der GeBO): https://ted.europa.eu/en/notice/-/detail/142128-2024
+
+### What failed
+
+- The join by building phase: trade notices carry only the trade name, so most tenders cannot be tied to the phase that was admitted. Measured per hospital site the signal has no edge over the baseline.
+- The cabinet list of July 2023 and earlier: the ministry's list files of those years are no longer online (the old links redirect), and the state chancellery pages returned empty answers to our fetches. Only the 2024 and 2025 lists were measured; the 2026 list (13 projects, 21 July 2026) has no full year behind it.
+- Private hospital operators on the list (4 of the 32 new entries) publish nothing on TED.
+
+---
+
+## Detail: Germany, Hessen: state grants for fire vehicles and fire stations
+
+### What the trace is
+
+A German municipality buys its fire engines itself, but the state pays part of the price, and state budget law forbids starting the purchase before the grant is decided. So the funder's yes comes first. In Hessen the interior ministry hands the grant decision (Zuwendungsbescheid) to the municipality and publishes a press release the same day: municipality, fire brigade, vehicle type (for example StLF 20, HLF 20, DLAK 23/12, TLF 4000), grant amount, often the planned total cost. Who says yes: the funder (state interior ministry).
+
+### Where it is public
+
+- Press archive of the Hessen interior ministry: https://innen.hessen.de/presse (1,474 releases from 3 January 2024 to 27 November 2026; 304 of them about a fire vehicle).
+- Yearly list of all fire-protection grants, published after the grant year on the state fire service portal: https://feuerwehr.hessen.de/sites/feuerwehr.hessen.de/files/2025-01/brandschutzfoerderung-2024-public.pdf (grants of 2024, published 28 January 2025, 229 rows) and https://feuerwehr.hessen.de/sites/feuerwehr.hessen.de/files/2026-03/brandschutzfoerderung_2025_public.pdf (grants of 2025, published 10 March 2026, 192 rows).
+
+### How it is joined
+
+One sentence: a tender belongs to the signal when its buyer is the municipality (or county) named in the press release and it is for the vehicle type named in the press release. Counted on all 10,492 German fire-vehicle tender notices on TED from January 2023 to November 2026 (vehicle code 341442 or a fire-vehicle word in the title), first notice per procedure. Releases about a vehicle that was already delivered (handover, commissioning) are left out: 11 of them. Every matched pair was read by hand; one wrong match (a neighbouring town named in the text) was removed.
+
+### Numbers
+
+Press release on the day of the grant decision (58 releases from 3 January 2024 to 27 November 2025, so each has 12 months behind it):
+
+- A tender for that vehicle type by that municipality within 12 months after: 22 of 58 (38%). First one a median 142 days after.
+- Within the 12 months before: 4 of 58 (7%). No release had a tender on both sides.
+- Followed at any distance so far: 28 of 58, median 216 days. Releases of 2024: 16 of 26 followed so far, 0 of 26 tendered before; the leads run from 70 to 554 days.
+- Not followed: 25 of 58. Vehicles under the EU threshold (command vehicles, small logistics trucks) are tendered nationally and never reach TED; some grants of late 2025 are still inside their window.
+- All 106 grant releases to 27 November 2026: 34 followed so far, 7 tendered in the 12 months before.
+
+Verdict: WORKS. Five times the baseline, four to five months of lead, and the release names the exact vehicle type the tender will ask for.
+
+By vehicle type (the 58 releases; followed within 12 months):
+
+| Vehicle type | Releases | Followed |
+|---|---|---|
+| StLF 20 (crew fire engine) | 21 | 11 |
+| DLAK 23/12 (turntable ladder) | 11 | 5 |
+| HLF (rescue fire engine) | 10 | 3 |
+| TLF (tanker fire engine) | 5 | 1 |
+| GW-L (logistics truck) | 3 | 1 |
+| GW-G (hazmat truck) | 3 | 0 |
+| RW (rescue truck) | 2 | 0 |
+| ELW (command vehicle) | 1 | 0 |
+| WLF (hook-lift truck) | 1 | 0 |
+| LF (fire engine) | 1 | 1 |
+
+Yearly list (the same grants, published once a year after the grant year):
+
+- List of 2024 grants, published 28 January 2025, 55 heavy vehicles bought by the municipality itself: 24 of 55 tendered within 12 months after the list, 12 of 55 in the 12 months before. Median 203 days.
+- List of 2025 grants, published 10 March 2026, 62 heavy vehicles: 17 of 62 tendered in the 262 days since, 18 of 62 in the 12 months before.
+- Verdict: LATE. The list arrives when a third of the vehicles are already out to tender. It is still the only complete list (the press releases cover about half of the heavy vehicles), and for the 2024 grants it was early for 24 vehicles.
+- Vehicles the state buys centrally for the municipalities (marked "Landesbeschaffung" in the list: 60 rows in 2024) are left out; the municipality does not tender them.
+
+Fire stations (41 releases to 27 November 2025 about a grant for building or extending a fire station; all 6,073 German building and design notices that mention a fire brigade):
+
+- Building works tender by that municipality within 12 months after: 4 of 41. Before: 6 of 41.
+- Design tender: 4 of 41 after, 2 of 41 in the 12 months before, 12 of 41 at any time before (500 to 1,300 days earlier).
+- Verdict: NOT EARLY. The grant application needs a finished design, so the design team is bought years before the grant; the works tenders that follow are mostly below the EU threshold and not on TED.
+
+### Three worked examples
+
+- Kaufungen, rescue fire engine HLF 20. Signal 2024-07-12: https://innen.hessen.de/presse/kaufungen-erhaelt-mehr-als-80000-euro-fuer-ein-neues-einsatzfahrzeug . Tender 2024-11-29, 140 days later, "Lieferung Hilfeleistungslöschgruppenfahrzeug 20" (Gemeinde Kaufungen): https://ted.europa.eu/en/notice/-/detail/728426-2024
+- Wetzlar, turntable ladder DLAK 23/12. Signal 2024-09-20: https://innen.hessen.de/presse/neues-drehleiterfahrzeug-fuer-die-freiwillige-feuerwehr-wetzlar . Tender 2025-02-04, 137 days later, "Hubrettungsfahrzeug Typ DLAK 23 12 und feuerwehrtechnische Beladung" (Magistrat der Stadt Wetzlar): https://ted.europa.eu/en/notice/-/detail/75234-2025
+- Groß-Gerau, fire engine LF 10 for the Dornheim brigade. Signal 2025-01-17: https://innen.hessen.de/presse/neues-loeschfahrzeug-staerkt-freiwillige-feuerwehr-in-gross-gerau-dornheim . Tender 2025-02-05, 19 days later, "Feuerwehr 1/2025 LF-10 Dornheim" (Magistrat der Kreisstadt Groß-Gerau): https://ted.europa.eu/en/notice/-/detail/79923-2025
+
+### The same gate in Baden-Württemberg
+
+The four district governments publish the yearly fire service grants in a press release with annexes. Only projects of cities and counties are named; the municipal projects are paid through the county as one sum. Karlsruhe district, annex of 30 June 2023 (https://rpk.baden-wuerttemberg.de/fileadmin/RP-Internet/Karlsruhe/_DocumentLibraries/PresseAnhang/230630_Anhang_2_UEbersicht_Projekte_2023_direkt_durch_RPK.pdf): 8 named vehicle rows, 2 tendered within 12 months, 5 so far, 1 in the 12 months before. One row is exact to the count: "14 Hilfeleistungslöschgruppenfahrzeuge" for Mannheim, tender "Liefern von 14 Hilfeleistungslöschfahrzeuge (14 HLF 20)" 367 days later: https://ted.europa.eu/en/notice/-/detail/387141-2024 . The 2024 annex has 6 vehicle rows, 1 tendered within 12 months; its publication day is taken from the file name (8 August 2024) and was not confirmed on a dated page, so it is not in the pairs file. Verdict: too few named rows to measure.
+
+### What failed
+
+- The yearly list as an early signal: it is published after the grant year.
+- Fire stations: design bought long before the grant, works below the EU threshold.
+- Press releases before 2024: the ministry's archive starts on 3 January 2024.
+- Baden-Württemberg, Stuttgart, Tübingen and Freiburg districts: the annexes give one sum per county, no project names.
+- The list of 2023 grants in Hessen: not found at the address pattern of the later lists.
+
+---
+
+## Detail: Germany, Bavaria: district-government grants for fire vehicles, roads and fire stations
+
+### What the trace is
+
+The same gate as Hessen (gates 108 to 110), in a second state. In Bavaria the seven district governments (Regierungen) decide the state grant for a municipal fire vehicle; budget law forbids ordering before the grant is decided. Two of them, Unterfranken and Niederbayern, published one press release per grant: municipality, county, fire brigade, vehicle type (for example HLF 10, LF 20 KatS, TLF 3000, DLA(K) 23/12) and the amount. Who says yes: the funder. The Oberfranken district government publishes the same kind of release for road and bridge grants (Straßenbauförderung).
+
+### Where it is public
+
+- Regierung von Unterfranken, press archive: https://www.regierung.unterfranken.bayern.de/presse/pressemitteilungen/archiv/index.php (1,120 releases; fire grants 87 in 2020, 88 in 2021, 64 in 2022, 50 in 2023, 4 in 2024).
+- Regierung von Niederbayern, press archive: https://www.regierung.niederbayern.bayern.de/presse/pressemitteilungen/archiv/index.php (912 releases; fire grants 92 in 2021, 41 in 2022, 55 in 2023, 25 in 2024, the last on 15 May 2024).
+- Regierung von Oberfranken, press releases: https://www.regierung.oberfranken.bayern.de/presse/pressemitteilungen/index.php (road and bridge grants: 69 releases from 31 March 2023 to 2 November 2026).
+- The other four district governments (Oberbayern, Schwaben, Mittelfranken, Oberpfalz) publish no release per fire-vehicle grant (0 to 2 found in each archive since 2023).
+
+### How it is joined
+
+One sentence: a tender belongs to the signal when its buyer is the municipality (or county) named in the press release and it is for the vehicle type named in the press release. Counted on the 10,492 German fire-vehicle tender notices on TED from January 2023 to November 2026, first notice per procedure. Every match was read by hand. Only contract notices count as the tender (one prior information notice, Spiegelau, was replaced by the contract notice 13 days later). Removed: two towns of the same name in another state (Hofheim am Taunus, Bernried am Starnberger See). Added by hand, because the tender title names the municipality but another body is the buyer: one tender for three engines (Aidhausen, Gädheim, Theres) and one for four forest-fire tankers (Landkreis Aschaffenburg and Wörth am Main). Three releases misspell or shorten the municipality (Straßkrichen, Aigslbach, St. Englmar); the correct name was used. Same-name municipalities inside Bavaria (Tiefenbach, Neukirchen, Bernried, Roßbach, Bruckberg) were checked by the buyer's postcode in the federal notice service.
+
+### Numbers
+
+All 84 releases about a vehicle with a named type, 5 January 2023 to 15 May 2024 (each has more than 12 months behind it):
+
+- A tender for that vehicle type by that municipality within 12 months after: 60 of 84 (71%). First one a median 153.5 days after; middle half 97 to 239 days; 15 within 90 days, 35 within 180 days.
+- Within the 12 months before, same rule: 3 of 84 (Haßfurt 117 days before, Passau 8 days, Vilsbiburg 6 days). One release (Vilsbiburg) has a tender on both sides.
+- The before window of the 2023 releases reaches into 2022, where TED titles show only the product code. Counting every 2022 fire-vehicle tender of the same buyer as a "before", whatever the vehicle: at most 9 of 84.
+- Followed at any distance so far: 65 of 84. Not followed: 17 of 84.
+- Vehicles above the EU threshold only (without crew buses, multi-purpose vehicles and small pump vehicles): 58 of 73 (79%) after, 2 of 73 before (at most 6).
+- Unterfranken: 18 of 30 after, 1 before, median 119.5 days. Niederbayern: 42 of 54 after, 2 before, median 188.5 days.
+
+By vehicle type (releases, followed within 12 months, tendered in the 12 months before):
+
+| Vehicle type | Releases | After | Before |
+|---|---|---|---|
+| LF (fire engine) | 23 | 20 | 0 |
+| HLF (rescue fire engine) | 21 | 19 | 1 |
+| TLF (tanker fire engine) | 14 | 11 | 0 |
+| DLAK 23/12 (turntable ladder) | 7 | 4 | 1 |
+| GW-L (logistics truck) | 6 | 2 | 0 |
+| TSF (small pump vehicle) | 5 | 2 | 1 |
+| MZF (multi-purpose vehicle) | 4 | 0 | 0 |
+| MTW (crew bus) | 2 | 0 | 0 |
+| RW (rescue truck) | 2 | 2 | 0 |
+
+Pairs from these releases: 63 (first tender after the release, up to 24 months; the release with a tender on both sides is left out).
+
+### Three worked examples
+
+1. Markt Essenbach, HLF 10 for the Altheim brigade. Signal 23 April 2024: https://www.regierung.niederbayern.bayern.de/presse/pressemitteilungen/archiv/01460/index.html ("124.150 Euro für neues Hilfeleistungs-Löschgruppenfahrzeug der Freiwilligen Feuerwehr Altheim"). Tender 2024-08-09, 108 days later: https://ted.europa.eu/en/notice/-/detail/480345-2024 ("Lieferung eines Hilfeleistungslöschgruppenfahrzeuges HLF 10 mit Beladung für den Markt Essenbach, Lkr. Landshu").
+2. Markt Hösbach, turntable ladder. Signal 5 April 2023: https://www.regierung.unterfranken.bayern.de/presse/pressemitteilungen/archiv/2023/074/index.html ("Markt Hösbach erhält 236.300 Euro für die Beschaffung einer Drehleiter für die Freiwillige Feuerwehr"). Tender 2023-05-26, 51 days later: https://ted.europa.eu/en/notice/-/detail/314057-2023 ("Lieferung einer Drehleiter DLAK 23/12 für den Markt Hösbach").
+3. Three grants, one tender. On 30 May 2023 the district government granted an HLF 10 each to Gädheim, Aidhausen and Theres (https://www.regierung.unterfranken.bayern.de/presse/pressemitteilungen/archiv/2023/099/index.html and the two releases before it). Tender 2023-09-27, 120 days later: https://ted.europa.eu/en/notice/-/detail/580796-2023 ("Lieferung von drei Hilfeleistungslöschgruppenfahrzeugen HLF10 für die Feuerwehren Aidhausen, Gädheim-Ottendorf, Obertheres"). A supplier who read the three releases knew the lot size four months ahead.
+
+Shortest lead: Landkreis Aschaffenburg, three forest-fire tankers, release 16 May 2023 (https://www.regierung.unterfranken.bayern.de/presse/pressemitteilungen/archiv/2023/091/index.html), tender 6 days later (https://ted.europa.eu/en/notice/-/detail/305471-2023).
+
+### The same gate on the releases of 2021 and 2022 (looser rule)
+
+For tenders before 2023 TED shows only the product code as title, so the vehicle type cannot be matched. Looser rule, the same on both sides: any fire-vehicle contract notice (product code 3414421x) whose buyer is the municipality (or county) named in the release. Tender side: 11,661 German TED notices of 2020 to 2022 with fire-vehicle codes from the TED search API plus the 2023 to 2026 mirror. Wrong buyers of the same name in other states or regions were removed by hand (for example Kirchheim unter Teck, Landau in der Pfalz, Zell (Mosel)); buyers that only share an administrative union with the municipality do not count.
+
+- 205 releases about a vehicle with a named type, 11 January 2021 to 23 December 2022 (Unterfranken 113, Niederbayern 92).
+- A fire-vehicle tender of that municipality within 12 months after: 122 of 205 (60%). First one a median 107.5 days after; middle half 49 to 174 days.
+- Within the 12 months before: 24 of 205 (12%). 15 releases have one on both sides (cities that buy every year: Würzburg, Passau, Pocking).
+- Vehicles above the EU threshold only: 102 of 132 (77%) after, 15 of 132 (11%) before. HLF 39 of 45, LF 30 of 33, turntable ladders 9 of 12.
+- Releases of 2021: 64 of 121 after, 17 before. Releases of 2022: 58 of 84 after, 7 before.
+
+Pairs added from this cohort: 91 (vehicles above the EU threshold, tender within 12 months after, none in the 12 months before). Example: https://www.regierung.unterfranken.bayern.de/presse/pressemitteilungen/archiv/2022/176/index.html ("Stadt Marktheidenfeld erhält Förderung für die Beschaffung eines Hilfeleistungs-Löschgruppenfahrzeug", 2022-10-28) → https://ted.europa.eu/en/notice/-/detail/509998-2023 (Stadt Marktheidenfeld, 2023-08-23, 299 days).
+
+### Road and bridge grants (Oberfranken): NOT EARLY
+
+69 releases, each naming the municipality or county, the road or bridge and the amount. The release itself says when building starts:
+
+- 20 of 69 say the works have already begun or are finished ("Die Bauarbeiten haben bereits im März begonnen").
+- 5 of 69 announce a start: four within about a month, one for the next spring.
+- 44 of 69 give no date.
+
+The works are mostly below the EU threshold and are not on TED. In the federal notice service (57,753 notices of Bavarian buyers, December 2022 to November 2026, almost all EU-level) a loose rule (any road or bridge tender of that buyer) finds 2 of 25 after and 1 of 25 before for the releases from November 2024 to November 2025. In these releases the funder's yes is announced when building has begun. Same kind of funder, opposite order to the fire vehicle.
+
+### What failed
+
+- Fire stations: 30 releases from January 2023 to October 2025 name a grant for building or extending a fire station; 1 of 30 has any fire-station building notice on TED. The buildings are below the EU threshold. Not measurable on TED.
+- The signal depends on the funder's press office. Unterfranken published 50 fire-grant releases in 2023 and 4 in 2024; Niederbayern's last is dated 15 May 2024. Both now publish only a yearly total. Five of seven district governments never published per grant. No complete public list of Bavarian fire grants was found.
+- The 2022 TED notices could not be read for vehicle type (TED answered 429 to notice downloads from the cloud machine, and the search API returns only the code title for old notices), hence the "at most" baseline.
+- No web search was used for this lane (the wave's search budget was used up); the archives were found by probing the district governments' own sites.
+
+### Files
+
+- crawl/ (press archives of the seven district governments, crawled 28 Nov 2026 20:42 to 20:45 UTC from a cloud machine), nbjob/ (Niederbayern release dates), tedold/ (11,661 German TED notices 2020 to 2022 with fire-vehicle codes, TED search API), bkms/ (Bavarian notices of the federal notice service), tedchk/ (spot checks), signals.json (every signal with its matches), pairs.csv.
+
+---
+
+## Detail: Germany, Rheinland-Pfalz: interior-ministry grants for fire vehicles, buildings and roads
+
+### Germany, Rheinland-Pfalz: interior-ministry grant releases (gates 114 and 115)
+
+A third German state, tested to see whether the fire-vehicle grant gate of Hessen (gate 108) and Bavaria (gates 111, 113) holds everywhere. It does not.
+
+**What the trace is.** The interior ministry of Rheinland-Pfalz publishes a press release when it hands a grant decision to a municipality: for fire vehicles, for municipal buildings (Investitionsstock, sports-facility programme), and for rebuilding after the 2021 flood.
+
+**Where it is public.** https://mdi.rlp.de/service/pressemitteilungen (list pages with date, topic and headline; each release has its own page). Crawled live on 28 Nov 2026 from 21:03 to 21:48 UTC from a cloud machine, one request at a time, 1.1 seconds apart: 450 list pages, 4,481 releases (2008 to 2015 and 2020 to 2026; the crawl stopped at 450 list pages and did not reach 2016 to 2019), 1,370 release pages opened, all 200.
+
+### Gate 114: grant for a named fire vehicle. NOT EARLY in this state
+
+- Signals: every release from 15 Dec 2020 to 14 Dec 2021 that names a grantee and a vehicle: 18 releases, 22 grantees.
+- Join rule (the looser rule of gate 113): a fire-vehicle contract notice on TED (product code 3414421x) whose buyer is the municipality, administrative union or county named in the release. TED shows no vehicle type for notices before 2023, so the type cannot be checked.
+- Result: **9 of 22 (41%) had such a tender in the 12 months after, median 102 days; 9 of 22 (41%) had one in the 12 months before.** 3 had both, 7 had none.
+- For comparison, the same rule on the Bavarian releases of the same years: 122 of 205 after, 24 of 205 before.
+- What the releases show about the difference: 18 of the 22 grants were handed over in two December weeks (15 to 17 Dec 2020, 9 to 14 Dec 2021), at the end of the funding year, and the Trier release calls its grant a supplementary one.
+- The 12 months before the December 2020 releases are short by about two weeks (the TED extract starts on 2 Jan 2020).
+- The trace has ended: from 2022 the ministry announces only totals per funding round (releases of 27 Dec 2022, 27 Nov 2023, 13 Aug 2024, 11 Dec 2024), and its release of 6 Oct 2025 says that since 1 Jan 2025 a yearly lump sum replaces grants for single purchases (https://mdi.rlp.de/service/pressemitteilungen/detail/ebling-neue-pauschalfoerderung-staerkt-brand-und-katastrophenschutz-im-landkreis-vulkaneifel-mit-ueber-700000-euro).
+
+| Release | Grantee | Vehicles named | First fire-vehicle tender after (days, TED no.) | Last one before |
+|---|---|---|---|---|
+| 2020-12-15 | VG Kirchberg (Hunsrück) | HLF | 283 d (481578-2021) | none |
+| 2020-12-15 | Landkreis Mainz-Bingen | ELW | none | none |
+| 2020-12-15 | Landkreis Bad Kreuznach | WLF | none | none |
+| 2020-12-15 | Stadt Bad Kreuznach | vehicle | none | -74 d (461167-2020) |
+| 2020-12-17 | VG Rengsdorf-Waldbreitbach | DLK | 102 d (154036-2021) | none |
+| 2021-02-25 | Stadt Ludwigshafen | DLK | 190 d (444191-2021) | -76 d (596164-2020) |
+| 2021-03-08 | VG Lambsheim-Heßheim | HLF 20 | none | none |
+| 2021-03-08 | Stadt Kaiserslautern | HLF, GW-G, 2 MLF, 2 MZF, GW-W | 39 d (186011-2021) | -143 d (487858-2020) |
+| 2021-11-30 | Stadt Lahnstein | GW-W | none | none |
+| 2021-12-09 | VG Wörrstadt | MLF | none | none |
+| 2021-12-09 | VG Schweich | TLF 2000, TLF 3000 | 89 d (121635-2022) | none |
+| 2021-12-09 | Stadt Kirchheimbolanden | ELW 2 | 264 d (470850-2022) | none |
+| 2021-12-09 | Stadt Alzey | HLF 20, DLK | none | none |
+| 2021-12-10 | VG Aar-Einrich | 7 KLF, MZF | none | -274 d (122085-2021) |
+| 2021-12-10 | VG Bad Ems-Nassau | 5 KLF, TSF, DLK | none | -58 d (518332-2021) |
+| 2021-12-13 | VG Wittlich-Land | 2 MZF | none | -283 d (110483-2021) |
+| 2021-12-13 | VG Traben-Trarbach | 2 MLF | none | -45 d (551149-2021) |
+| 2021-12-13 | Stadt/VG Weißenthurm | GW-G | 165 d (283068-2022) | -160 d (339024-2021) |
+| 2021-12-14 | Stadt/VG Bad Marienberg | DLK | 64 d (84147-2022) | none |
+| 2021-12-14 | Stadt Trier | 2 PTLF 4000, 2 MZF 3 | none | -358 d (616410-2020) |
+| 2021-12-14 | VG Ruwer | DLK | none | none |
+| 2021-12-14 | VG Konz | HLF 20 | 84 d (121624-2022) | none |
+
+### Gate 115: grant for a named municipal building. NOT EARLY
+
+- Signals: the releases from 1 Dec 2023 to 27 Nov 2025 in the families Investitionsstock, sports facilities, flood reconstruction and fire service that give at least 500,000 euros to one named building or structure: 38 releases (20 of at least 1 million euros, 18 between 0.5 and 1 million).
+- Join rule: a TED contract notice of a German buyer whose title names the same building, read by hand.
+- Result: **9 of 38 (24%) had such a tender in the 12 months after (first one after a median of 38 days); 8 of 38 (21%) had one in the 12 months before**; 4 had both; 25 of 38 had none on TED at all.
+- At least 1 million euros: 8 of 20 after, 6 of 20 before. 0.5 to 1 million: 1 of 18 after, 2 of 18 before.
+- Five grants had a tender only after, 20 to 133 days later (median 26). These five are in the pairs file.
+- Why it is weak: for a building the design team is tendered before the grant is decided (Stadttheater Koblenz, Kita Wibbelstätz, Kreishaus Neuwied, Bürgerhaus Mertloch, Kurt-Kaufmann-Halle Schwegenheim), and 25 of the 38 buildings have no notice on TED.
+
+Three worked examples (grant with a tender only after):
+1. Rheinlandhalle, Mülheim-Kärlich: signal 2025-04-04 https://mdi.rlp.de/service/pressemitteilungen/detail/ebling-rund-18-millionen-euro-fuer-rheinlandhalle-in-muelheim-kaerlich → tender 2025-04-24 https://ted.europa.eu/en/notice/-/detail/263508-2025 (20 days; "Generalsanierung Rheinlandhalle, Los 3: Planungs- und Bauüberwachungsleistungen im Leistungsbild Technische Au")
+2. Thermal bath, Sinzig: signal 2024-06-05 https://mdi.rlp.de/service/pressemitteilungen/detail/steingass-835-millionen-euro-fuer-thermalbad-in-bad-bodendorf → tender 2024-08-26 https://ted.europa.eu/en/notice/-/detail/510661-2024 (82 days; "Wiederherstellung Thermalbad Sinzig - Objekt-, Tragwerks-, Freianlagenplanung und Technische Ausrüstung als Ge")
+3. County building, Wittlich: signal 2025-01-28 https://mdi.rlp.de/service/pressemitteilungen/detail/bernkastel-wittlich-erhaelt-7-millionen-euro-fuer-kreisverwaltungssitz → tender 2025-06-10 https://ted.europa.eu/en/notice/-/detail/371239-2025 (133 days; "Erd-, Maurer u.- Betonarbeiten / Anbau Kreishaus Wittlich")
+
+| Release | Building | Grant (million euros) | Tender | First after | Last before |
+|---|---|---|---|---|---|
+| 2025-09-01 | Feuerwehrgerätehaus Salmtal | 5.40 | none |  |  |
+| 2025-07-10 | KiTa St. Hildegard, Bad Neuenahr-Ahrweiler | 2.87 | none |  |  |
+| 2025-07-09 | Schulsporthalle Trier-Ehrang | 2.80 | none |  |  |
+| 2025-07-09 | Böschungssicherung Müsch | 1.47 | none |  |  |
+| 2025-07-07 | Rheinwelle (Regionalbad Bingen-Ingelheim) | 4.00 | both | 43 d (541527-2025) | -62 d (289044-2025) |
+| 2025-04-04 | Rheinlandhalle Mülheim-Kärlich | 1.80 | after | 20 d (263508-2025) |  |
+| 2025-01-28 | Kreisverwaltungssitz Bernkastel-Wittlich | 7.00 | after | 133 d (371239-2025) |  |
+| 2025-01-17 | Kita Wibbelstätz, Altenahr | 3.98 | before |  | -113 d (578141-2024) |
+| 2025-01-06 | Gebäude der Kreisverwaltung Neuwied | 1.25 | before |  | -112 d (554710-2024) |
+| 2025-01-06 | Gräfenbachhalle Hargesheim | 1.83 | none |  |  |
+| 2024-10-23 | Rathaussanierung Maikammer | 2.24 | none |  |  |
+| 2024-10-10 | Dorfgemeinschaftshaus Eichelhardt | 1.10 | none |  |  |
+| 2024-09-16 | Stadttheater Koblenz (2,2 Mio.) | 2.20 | both | 231 d (287748-2025) | -48 d (458372-2024) |
+| 2024-06-05 | Thermalbad Bad Bodendorf (Sinzig) | 8.35 | after | 82 d (510661-2024) |  |
+| 2024-05-29 | Erlebnisbad Zeller Land | 1.12 | after | 26 d (372688-2024) |  |
+| 2024-05-15 | Stützmauer Altenahr | 1.50 | after | 20 d (328053-2024) |  |
+| 2024-01-03 | Mertloch | 1.68 | before |  | -259 d (232859-2023) |
+| 2023-12-22 | Stadttheater Koblenz (16,8 Mio.) | 16.80 | both | 12 d (4090-2024) | -70 d (620772-2023) |
+| 2023-12-20 | Dorfgemeinschaftshaus Sülm | 1.07 | none |  |  |
+| 2023-12-08 | Bürgerhaus Waxweiler | 1.83 | none |  |  |
+| 2025-05-26 | Sporthalle Schwegenheim | 0.63 | before |  | -166 d (758341-2024) |
+| 2025-05-23 | Feuerwehren Ahrweiler und Heimersheim | 0.93 | both | 38 d (419030-2025) | -129 d (23942-2025) |
+| 2025-05-21 | Rad- und Gehwegbrücke Dorsel | 0.57 | none |  |  |
+| 2025-05-02 | Parkplatz Wiesenweg, Bad Neuenahr-Ahrweiler | 0.56 | none |  |  |
+| 2025-01-17 | Eifelstadion Adenau | 0.99 | none |  |  |
+| 2025-01-06 | Verwaltungsgebäude Landkreis Birkenfeld | 0.84 | none |  |  |
+| 2024-12-07 | Jahnturnhalle Hettenleidelheim | 0.54 | none |  |  |
+| 2024-11-20 | Sporthalle Ramstein-Miesenbach | 0.59 | none |  |  |
+| 2024-10-17 | Straßenausbau Kirchheimbolanden | 0.77 | none |  |  |
+| 2024-08-09 | Saarburg (Burganlage) | 0.59 | none |  |  |
+| 2024-08-08 | Dorfgemeinschaftshaus Etschberg | 0.72 | none |  |  |
+| 2024-07-18 | Böschungssicherung Altenahr | 0.71 | none |  |  |
+| 2024-07-05 | Bürgerhaus Billigheim-Ingenheim | 0.50 | none |  |  |
+| 2024-06-27 | Dorfgemeinschaftshaus Sinzig-Löhndorf | 0.96 | none |  |  |
+| 2024-05-08 | Dreyshalle Dreis | 0.75 | none |  |  |
+| 2024-05-08 | Einfeld-Turnhalle Dockweiler | 0.50 | none |  |  |
+| 2024-03-05 | Ooser Brücke Gerolstein | 0.88 | none |  |  |
+| 2023-12-01 | Sportplatz Niederstadtfeld | 0.83 | none |  |  |
+
+### What failed
+
+- County-road grants (27 releases, 9 Jun to 23 Nov 2026, 24 with a road number): NOT MEASURABLE. All are younger than 12 months, and none of the 24 road numbers appears in the 6,981 contract notices of Rheinland-Pfalz buyers in the federal notice service (which holds only 151 below-threshold notices for the state).
+- Urban-development and village-renewal grants (294 and 86 releases from Dec 2022 to Nov 2025): not measured; they fund areas and programmes, not one named purchase.
+- An automatic join by place name and building word gave mostly false matches (the same administrative union builds several things); every match above was read by hand.
+- No web search was used for this lane (the search budget was used up at 20:37 UTC); only the ministry's own site, the federal notice service and the TED mirror.
+
+Files: crawl/ (crawl.py, items.json, details.json), det2/ (second fetch), bkms/ (10,778 notices of Rheinland-Pfalz buyers from oeffentlichevergabe.de), scripts/ted_obj2.py and ted_obj2.json (2,089 TED notices for the named places), signals.json (every signal with every match), pairs.csv (5 pairs).
+
+---
+
+## Detail: Germany, Thüringen: the ministry list of planned fire-vehicle tenders
+
+### Germany, Thüringen: the ministry's list of planned fire-vehicle tenders (gate 116)
+
+A different kind of yes: not a funder but a planner. To get municipalities to buy fire vehicles together, the Thüringen interior ministry publishes a table headed "Which body wants to tender which vehicle, how many, in which year, for delivery in which year?". Each row names the buyer, the vehicle type, the number and the planned tender year, before any tender exists.
+
+**Where it is public.** https://innen.thueringen.de/staats-und-verwaltungsrecht/brandschutz/zentrale-beschaffung (live on 28 Nov 2026 at 21:58 UTC: 200 through a home connection, 32 rows, page dated "Stand: 16.11.2026"; the site answers cloud addresses with a captcha). The page has no history of its own, so the date a row was public is taken from the Internet Archive: five captures; those of 3 Nov 2023 and 7 Jan 2024 have no table, the capture of 17 Sep 2024 shows 38 rows (page dated 11.09.2024), the captures of 6 Sep and 15 Dec 2025 show 41 rows (page dated 13.06.2025, 6 of them new).
+
+**How joined.** A contract notice from the body named in the row whose title names the same vehicle type, read by hand: on TED, and for purchases below the EU threshold in the federal notice service (oeffentlichevergabe.de, 976 vehicle notices of Thüringen buyers from Sep 2023 to Nov 2026). The state's own rows are tendered by its central procurement office at the state police directorate. Signal date = the first capture that shows the row (strict: the page's own date is 6 days, and for the second list 85 days, earlier).
+
+**Numbers (first list, 38 rows, public by 17 Sep 2024, 24 months observed).**
+- **13 of 38 (34%) were followed by a tender for that vehicle type within 24 months, median 323 days; 8 of 38 (21%) within 12 months (median 180.5 days).**
+- Baseline, same rule in the 12 months before: 5 of 38 (13%). A 24-month baseline cannot be built (the TED mirror starts in 2023).
+- Rows whose stated tender year was 2024 or 2025 (14 rows): **6 of 14 within 12 months (median 117 days), 9 of 14 within 24 months (median 272 days); 2 of 14 before.** Rows planned for 2026 or later, or without a year (24 rows): 4 of 24 within 24 months, 3 of 24 before.
+- The state's own rows: of 5 due by 2026, 4 were tendered, each in the year the list gave (2024, 2025, 2025, 2026), 38 to 713 days after the list was public: 15 crew vans, 2 dive-unit vehicles, 22 crew vans, command vehicles.
+- Second list (6 new rows, public by 6 Sep 2025, about 15 months observed): 1 of 6 so far (178 days), 0 of 6 before. Too small and too young to judge.
+- Small sample: 38 rows. Read it as a worked case of a planner's list, not as a rate.
+
+**Why many rows have no tender.** 22 of the 38 rows have no tender before or after. 7 of them are crew vans and command cars (MTW, KdoW): single vehicles of that kind cost less than the EU threshold, and the federal notice service holds only part of the below-threshold notices (3 of the matches came from it). 12 rows are planned for 2027 or later or carry no year. One row (three turntable ladders for three towns) was already tendered nine months before the list appeared.
+
+Three worked examples:
+1. Freistaat Thüringen, 15 x MTW (over 3.5 t), civil protection, listed for 2024: signal 2024-09-17 https://web.archive.org/web/20240917201321/https://innen.thueringen.de/staats-und-verwaltungsrecht/brandschutz/zentrale-beschaffung → tender 2024-10-25 https://ted.europa.eu/en/notice/-/detail/650928-2024 (38 days; "Kauf von bis zu 15 Mannschaftstransportwagen")
+2. Stadt Geisa, Gemeinde Buttlar, 2 x LF 10, listed for 2026: signal 2024-09-17 https://web.archive.org/web/20240917201321/https://innen.thueringen.de/staats-und-verwaltungsrecht/brandschutz/zentrale-beschaffung → tender 2025-04-03 https://ted.europa.eu/en/notice/-/detail/216815-2025 (198 days; "Lieferung von 2 Löschgruppenfahrzeugen LF 10 nach DIN 14530-5")
+3. Stadt Bleicherode, 1 x TSF-W, listed for 2026: signal 2024-09-17 https://web.archive.org/web/20240917201321/https://innen.thueringen.de/staats-und-verwaltungsrecht/brandschutz/zentrale-beschaffung → tender 2026-04-02 https://oeffentlichevergabe.de/api/notices/067acd5f-0ff5-405f-8488-f157fcb861dc (562 days; "Lieferung eines Tragkraftspritzenfahrzeuges-Wasser (TSF-W) für die Feuerwehr Friedrichsthal/Etzelsrode")
+
+### First list: every row
+
+| Body | Number | Vehicle | Planned tender year | First tender after (days, notice no.) | Tender before | Note |
+|---|---|---|---|---|---|---|
+| Freistaat Thüringen |  | MTW (under 3.5 t) | 2026 | none | none |  |
+| Freistaat Thüringen | 15 | MTW (over 3.5 t), civil protection | 2024 | 38 d (650928-2024) | none |  |
+| Freistaat Thüringen | 2 | Gerätewagen-Taucher (dive unit vehicle) | 2025 | 272 d (386061-2025) | none |  |
+| Freistaat Thüringen | 22 | MTW PSNV (crew vans, psychosocial support) | 2025 | 391 d (671929-2025) | none |  |
+| Freistaat Thüringen | 24 | ELW 1 (command vehicles) | 2026 | 713 d (599097-2026) | none |  |
+| Freistaat Thüringen | 4 | KTW-Bergrettung | 2027 | none | none |  |
+| Freistaat Thüringen | 4 | Wechselladerfahrzeug | 2027 | none | none |  |
+| Landkreis Eichsfeld | 1 | HLF 20 | 2027 | none | none | not counted: the county tender office published HLF 20 tenders (370751-2025, 845397-2025) but also buys for its municipalities |
+| Landkreis Schmalkalden-Meiningen | 1 | TLF 4000 | 2026 | none | -109 d (322556-2024) |  |
+| Landkreis Schmalkalden-Meiningen | 1 | GW-G | 2026 | none | -109 d (321852-2024) |  |
+| Landkreis Gotha | 3 | KdoW | 2025 | 57 d (notice 22998968) | -5 d (notice 22702662) | below the EU threshold, federal notice service; first call five days before the capture, second call after; not used as a pair |
+| Landkreis Gotha | 1 | GW-L1 with hazmat module | 2025 | 386 d (notice 24500654) | none | below the EU threshold, federal notice service; prior information notice on TED 527778-2024 on 3 Sep 2024 |
+| Landkreis Gotha | 1 | GW-A/S (swap-body vehicle with breathing-protection container) | 2024 | 71 d (724072-2024) | none | prior information notice 526008-2024 on 3 Sep 2024 |
+| Stadt Arnstadt | 1 | TSF-W | 2025 | 531 d (142479-2026) | none |  |
+| Stadt Arnstadt | 2 | MTW (3.5 t) | 2025/2026 | none | none |  |
+| Landkreis Ilm-Kreis | 3 | ELW 1 | 2026 | none | none |  |
+| Landkreis Ilm-Kreis | 1 | KdoW | 2026 | none | none |  |
+| Landkreis Ilm-Kreis | 1 | GW-Mess | 2028 | none | none |  |
+| Landkreis Ilm-Kreis | 1 | RW | 2025 | none | none |  |
+| Gemeinde Vogtei | 2 | MTW | 2026, 2027 | none | none |  |
+| Stadt Kölleda | 1 | MLF | 2026/2027 | none | none |  |
+| Kölleda, Roßleben-Wiehe, Elxleben | 3 | DLA(K) 23/12 (turntable ladders) | 2026/2027 | none | -271 d (776611-2023) | already tendered when the list appeared |
+| Stadt Eisenach | 1 | GW-L1 with hazmat module | 2024 | none | none |  |
+| Stadt Eisenach | 3 | TSF-W 4x4 | 2024 | 350 d (570116-2025) | none |  |
+| Stadt Eisenach | 1 | HLF 20 4x4 | 2024 | 163 d (132657-2025) | -5 d (549206-2024) | vehicle tendered 12 Sep 2024, five days before the capture; the tender after is for its equipment |
+| Stadt Geisa, Gemeinde Buttlar | 2 | LF 10 | 2026 | 198 d (216815-2025) | none |  |
+| Stadt Amt Creuzburg | 1 | DLA(K) 23/12 |  | none | none |  |
+| Stadt Bleicherode | 1 | TSF-W | 2026 | 562 d (notice 067acd5f) | none | below the EU threshold, federal notice service |
+| Stadt Bleicherode | 1 | MTW | 2027 | none | none |  |
+| Stadt Bleicherode | 1 | LF 10 | 2029 | none | none |  |
+| Stadt Bleicherode | 1 | TSF-W | 2029 | none | none |  |
+| Stadt Bleicherode | 1 | HLF 10 | 2030 | none | none |  |
+| Stadt Lucka | 1 | HLF 10 | 2026 | 323 d (516128-2025) | none |  |
+| Braunichswalde | 1 | MTW |  | none | none |  |
+| Roßleben-Wiehe | 1 | GW-L1 with roll containers | 2025/2026 | none | none |  |
+| Gemeinde Oppurg |  | MTW (up to 3.5 t) |  | none | none |  |
+| Gemeinde Oppurg | 1 | LF 10 | 2025 - 2027 | none | none |  |
+| Remptendorf |  | HLF 10 |  | none | none |  |
+
+### Second list: the 6 new rows
+
+| Body | Number | Vehicle | Planned tender year | First tender after (days, notice no.) | Tender before | Note |
+|---|---|---|---|---|---|---|
+| Landkreis Weimarer Land | 1 | GW-A/S | 2025 | 178 d (146117-2026) | none |  |
+| Gemeinde Wutha-Farnroda | 1 | MTW | 2025 | none | none |  |
+| Gemeinde Wutha-Farnroda | 1 | ELW 1 | 2026 | none | none |  |
+| Dreitzsch | 1 | TSF-W | 2025/2026 | none | none |  |
+| Dreitzsch | 1 | MTW (over 3.5 t) | 2025/2026 | none | none |  |
+| Gemeinde Nobitz | 2 | HLF 10 | 2026 | none | none |  |
+
+### What failed or is open
+
+- The date a row was added cannot be read from the page; only three dated versions exist (Sep 2024, Jun 2025, Nov 2026), so leads are measured from the first capture and are lower bounds.
+- Landkreis Gotha, command cars: first call on 12 Sep 2024, one day after the page's own date and five days before the capture; counted as "before" and "after" (second call 13 Nov 2024), not used as a pair.
+- Landkreis Eichsfeld HLF 20 not counted: its tender office published HLF 20 tenders after the list, but it also tenders for its municipalities.
+- The ministry's press releases on single grant decisions could not be crawled (captcha on the second request), so the Hessen/Bavaria grant gate was not repeated here.
+- No web search was used (budget used up at 20:37 UTC): only the ministry page, its archived captures, the federal notice service and the TED mirror.
+
+A by-product worth keeping: every notice of the federal notice service has a direct address, https://oeffentlichevergabe.de/api/notices/<notice id> (the notice as XML, 200 for both old numeric and new ids), so below-threshold German tenders can be linked one by one.
+
+Files: wb/ (get.py, cdx.json, snaps.json: the five captures with every table row), scripts/ted_th.py and ted_th.json (232 vehicle notices of the listed bodies from the TED mirror), bkms/ (pull.py, bkms_th.jsonl.gz: 976 vehicle notices of Thüringen buyers from the federal notice service, pulled 28 Nov 2026 22:04 to 22:06 UTC, one request at a time), ovprobe/v.json (the four below-threshold notices fetched live), signals.json (every row with its match), pairs.csv (13 pairs).
+
+---
+
+## Detail: Germany, Bavaria (Oberpfalz): consent to start a school building before the grant decision
+
+### Germany, Bavaria (Oberpfalz): the funder's consent to start a school building before the grant decision (gate 117)
+
+**What the trace is.** A municipality or county that builds a school with state money (municipal financial equalisation, Art. 10 BayFAG) may not award a contract before the grant is decided, unless the district government gives its consent to start early ("Zustimmung zum vorzeitigen Maßnahmebeginn"). The Oberpfalz district government publishes one press release per consent: the school, the measure, the total cost and the grant to expect. Who says yes: the funder.
+
+**Where it is public.** Press archive of the Regierung der Oberpfalz, https://www.regierung.oberpfalz.bayern.de/presse/pressemeldungen/archiv/ (957 pages crawled on 28 Nov 2026 at 20:43 UTC; the seven releases used in the pairs were fetched again at 23:25 UTC, all 200, each shows its date and the sentence about the consent). 37 such releases: 9 from March to May 2022, 16 from March to July 2023, 12 from May to June 2024; none since.
+
+**How it is joined.** One sentence: a tender belongs to the signal when its title or description names the school building of the press release. Counted on the TED mirror (all notices of the buyers concerned, 2023 to 2026, 4,138 notices, with their descriptions) and the federal notice service (949 notices of Oberpfalz buyers that name one of the places, December 2022 to November 2026). Only contract notices and prior information notices count. Every match was read by hand; removed: other towns with a similar name (Wiesentheid, Wiesenthau, Winsen (Luhe), Markt Rettenbach, Hohenwarthe), cleaning and bus contracts, and other projects at the same school (the workshop replacement at the Wiesau vocational school is not the school yard of the release).
+
+**Numbers.** The 2023 and 2024 releases: 28 releases on 25 school projects (two releases for the same school within a week count as one project).
+
+- 8 of the 25 projects have a total cost above the EU works threshold (EUR 5,538,000). 7 of these 8 have a tender naming the building within 12 months after the consent. First one after: 6, 14, 62, 112, 169, 292 and 293 days, median 112 days.
+- Baseline: 5 of the same 8 already had a tender naming the building out in the 12 months before the consent: for 4 a works tender (70, 135, 67 and 68 days before), for 1 the design tender (227 days before, and no works tender on TED within 12 months after).
+- So for 4 of the 7 the consent came between the first works tender and its award; for 3 of the 7 no tender naming the building was seen before the consent (Regenstauf triple sports hall: earth works tendered 6 days after; Werner-von-Siemens-Gymnasium: 169 days; Förderzentrum Nabburg: 292 days).
+- The other 17 projects (total cost EUR 142,000 to 5,339,000) have no notice on TED at all. They cannot be measured: of the 949 notices pulled from the federal notice service only 5 are below-threshold notices, none of them from these buyers.
+- All 25 projects: 7 with a tender after, 5 with a tender before.
+- Limits: for the 2023 releases the notice texts could be read only from January 2023 on (81 to 186 days before the consent, not 365), so "before" is a lower bound. The 9 releases of 2022 were not measured (their 12 months after fall in a period whose notice texts we do not hold). Small sample.
+- Other Bavarian districts: the same wording was searched in the press archives of the six other district governments crawled tonight. Niederbayern has 3 such school releases (all 2022), Unterfranken 3 for a hospital or a nursing school (2020, 2022, 2024), the other four none. Not measured: too few, and all but one fall before January 2023, the first month whose notice texts we hold.
+
+**Verdict.** NOT EARLY for the main works: the buyer tenders the shell first and asks for the consent in time for the award. EARLY for the later trades: after the consent the same building brought 4 to 17 further TED tenders within 12 months (roofing, windows, lifts, heating, sports floor, sports equipment). A supplier of finishing trades or equipment gets a dated, public start signal; a main contractor does not.
+
+**Three worked examples.**
+
+1. Landkreis Regensburg, triple sports hall for the Realschule Regenstauf (total cost EUR 16,360,000). Consent published 2023-03-30: https://www.regierung.oberpfalz.bayern.de/presse/pressemeldungen/archiv/2023/023_foerderung_regenstauf/index.html → earth works tendered 6 days later, 2023-04-05: https://ted.europa.eu/en/notice/-/detail/204132-2023 ; main works day 46, lift day 99, carpentry day 127, sports floor day 337.
+2. Stadt Regensburg, Werner-von-Siemens-Gymnasium, first phase (total cost EUR 42,265,000). Consent published 2023-06-27: https://www.regierung.oberpfalz.bayern.de/presse/pressemeldungen/archiv/2023/052_foerderung_wvsg/index.html → facade tender 169 days later, 2023-12-13: https://ted.europa.eu/en/notice/-/detail/754792-2023
+3. A case where the tender came first: Gemeinde Bodenwöhr, new primary school (total cost EUR 10,623,000). Main works tendered 2023-03-30, consent published 2023-06-28: https://www.regierung.oberpfalz.bayern.de/presse/pressemeldungen/archiv/2023/053_foerderung_bodenwoehr/index.html → carpentry and roofing tendered 62 days after the consent, 2023-08-29: https://ted.europa.eu/en/notice/-/detail/520273-2023
+
+**Files.** opfgrant/releases.json (the 42 press releases with text), sites.json (the 34 school projects and the join words), ted2/ted2.json and ted_opf.json (TED search API pulls), mirror_rows.json (TED mirror rows of the buyers), bkms_opf.jsonl.gz (federal notice service), cands3.json (all matches), sig/sig.json (live fetch of the seven releases), pairs.csv (7 pairs).

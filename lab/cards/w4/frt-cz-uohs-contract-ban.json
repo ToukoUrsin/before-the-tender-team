@@ -1,0 +1,746 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.2,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 44.17,
+   "lift": 3.57,
+   "lo": 0.29
+  },
+  "lift_vs_random_days": {
+   "hi": 7.66,
+   "lift": 1.38,
+   "lo": 0.25
+  },
+  "matched_orgs_same_days": 0.02,
+  "matched_orgs_used": 55,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.1318,
+  "same_orgs_window_before": 0.0,
+  "signals_compared": 10
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "10 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "20%, 95% interval 5.7% to 51% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.38 (95% interval 0.25 to 7.66) over a baseline of 13%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 3.57 (95% interval 0.29 to 44.17) over a baseline of 2.0%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "12 of 12 dates are estimates; scored 5 days later, the latest day they can have become public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 48.5 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-09-29: before 14% (1 of 7), after 33% (1 of 3); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 84725,
+  "extra": {
+   "added": 6166,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4frt-cz-vvz-2021.jsonl",
+   "from": "2021-01-04",
+   "tenders": 6166,
+   "to": "2026-11-27"
+  },
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 5,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 26
+  },
+  "missed": 3911,
+  "period": [
+   "2021-07-12",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "CZE"
+   ]
+  },
+  "share_caught": 0.0013,
+  "tenders_in_scope": 3916
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-07-12",
+   "happened": "no matching tender in the corpus by 2022-03-09",
+   "identifier": "S0382/2020/VZ",
+   "organisation": "Správa železnic, státní organizace",
+   "url": "https://uohs.gov.cz/cs/verejne-zakazky/sbirky-rozhodnuti/detail-17435.html",
+   "what": "UOHS bans performance of the signed contract | challenged notice F2020-016001: Oprava nestabilních náspů v úseku Hájek - Dalovice"
+  },
+  {
+   "date": "2023-11-01",
+   "happened": "no matching tender in the corpus by 2024-06-28",
+   "identifier": "S0368/2023/VZ",
+   "organisation": "Vysoká škola báňská - Technická univerzita Ostrava",
+   "url": "https://uohs.gov.cz/cs/verejne-zakazky/sbirky-rozhodnuti/detail-19354.html",
+   "what": "UOHS bans performance of the signed contract | challenged notice 302886-2023: AV technika EkF"
+  },
+  {
+   "date": "2024-05-28",
+   "happened": "no matching tender in the corpus by 2025-01-23",
+   "identifier": "S0788/2023/VZ",
+   "organisation": "Ministerstvo pro místní rozvoj",
+   "url": "https://uohs.gov.cz/cs/verejne-zakazky/sbirky-rozhodnuti/detail-21768.html",
+   "what": "UOHS bans performance of the signed contract | challenged notice 188074-2023: Zajištění digitalizace stavebního řízení (DSŘ)"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824711-2026",
+   "tender": "Rekonstrukce pavilonů E a F VŠB – TUO",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824711-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824889-2026",
+   "tender": "Detailní prověření smluvních vztahů včetně forenzního šetření",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824889-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825072-2026",
+   "tender": "Elektrizace trati Havlíčkův Brod – Ždírec nad Doubravou – Hlinsko",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825072-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Psychiatrická nemocnice Bohnice",
+    "date": "2025-09-16",
+    "days_after_signal": 58,
+    "in_viran_dataset": false,
+    "notice": "ted:604247-2025",
+    "tender": "Zajištění úklidových služeb pro vybrané objekty PNB",
+    "url": "https://ted.europa.eu/en/notice/-/detail/604247-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If UOHS imposes a ban on performing a contract (zakaz plneni smlouvy), expect a new call from the same buyer for the same object (a different procedure) within 240 days of the decision becoming final and public. Window closes 2026-03-17.",
+   "saw": {
+    "date": "2025-07-20",
+    "identifier": "S0298/2025/VZ",
+    "organisation": "Psychiatrická nemocnice Bohnice",
+    "url": "https://uohs.gov.cz/cs/verejne-zakazky/sbirky-rozhodnuti/detail-23028.html",
+    "what": "UOHS bans performance of the signed contract | challenged notice 194035-2025: Zajištění úklidových služeb pro vybrané objekty PNB"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Město Žďár nad Sázavou",
+    "date": "2026-01-30",
+    "days_after_signal": 39,
+    "in_viran_dataset": false,
+    "notice": "ted:69856-2026",
+    "tender": "Sdílená jízdní kola 2026 - 2028",
+    "url": "https://ted.europa.eu/en/notice/-/detail/69856-2026"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If UOHS imposes a ban on performing a contract (zakaz plneni smlouvy), expect a new call from the same buyer for the same object (a different procedure) within 240 days of the decision becoming final and public. Window closes 2026-08-19.",
+   "saw": {
+    "date": "2025-12-22",
+    "identifier": "S0278/2025/VZ",
+    "organisation": "Město Žďár nad Sázavou",
+    "url": "https://uohs.gov.cz/cs/verejne-zakazky/sbirky-rozhodnuti/detail-23546.html",
+    "what": "UOHS bans performance of the signed contract | challenged notice 760407-2024: Sdílená jízdní kola 2025 - 2027"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 2,
+  "ci95": [
+   0.0567,
+   0.5098
+  ],
+  "of": 10,
+  "rate": 0.2
+ },
+ "id": "frt-cz-uohs-contract-ban",
+ "idea": "When the review body bans performance of a contract signed unlawfully, the buyer must buy the same thing again.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 2,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 48.5,
+  "n": 2,
+  "p10": 40.9,
+  "p25": 43.8,
+  "p75": 53.2,
+  "p90": 56.1,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 0.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 9,
+   "rate": 0.0,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 12,
+  "signals_with_any_linked_tender": 4,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 6,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 6,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 12,
+  "resolved": 12
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 1,
+   "hit_ci": [
+    0.0615,
+    0.7923
+   ],
+   "hit_rate": 0.3333,
+   "lift_random_days": {
+    "hi": 10.41,
+    "lift": 1.36,
+    "lo": 0.18
+   },
+   "median_lead_days": 39.0,
+   "predictions": 3
+  },
+  "before": {
+   "came_true": 1,
+   "hit_ci": [
+    0.0257,
+    0.5131
+   ],
+   "hit_rate": 0.1429,
+   "lift_random_days": {
+    "hi": 10.9,
+    "lift": 1.23,
+    "lo": 0.14
+   },
+   "median_lead_days": 58.0,
+   "predictions": 7
+  },
+  "cut_date": "2025-09-29",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If UOHS imposes a ban on performing a contract (zakaz plneni smlouvy), expect a new call from the same buyer for the same object (a different procedure) within 240 days of the decision becoming final and public.",
+ "signal_file": "lab/signals/frt-cz-uohs-contract-ban.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 12,
+  "estimated_dates_scored_days_later": 5,
+  "first": "2021-07-12",
+  "in_file": 12,
+  "last": "2026-09-08",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "All 6,712 decisions in the UOHS collection with a legal-force day from 2020-12-01 to 2026-11-22 were crawled; first-instance public-procurement decisions were classified by the operative part; first-instance decisions later quashed by the chairman (second instance) were removed by their file number. This class: 16 decisions that stand; 9 quote a TED notice number that is in the corpus; 3 more were tied to their procedure through the national bulletin (VVZ) number quoted in the decision or through buyer id + title in the bulletin; 4 could not be tied to any notice and are left out. Events here: 12. Buyer id (ICO), title and procedure id come from the challenged notice itself. object_regex = the three rarest word stems of that notice's title, all required (one pattern was tightened by hand after reading the hits).",
+  "scoreable": 10,
+  "usable": 12
+ },
+ "source": {
+  "date_late_by_days": 5,
+  "how_dated": "The collection holds only final decisions and shows the day each became final (Datum nabyti pravni moci). Public day = that day, or the later upload day when the document id shows one (running maximum of legal-force days over lower ids; measured on 3,152 decisions since the Feb 2024 site migration: median upload at legal force, 90% within 15 days). Decisions loaded in the Feb 2024 migration (ids up to 21406, which covers everything final before 2023-12) are dated by their legal-force day, on the assumption that the old site published them then. On the crawl day 2026-11-28 the newest legal-force day online was 2026-11-22.",
+  "name": "UOHS decision collection, public procurement (uohs.gov.cz, Sbirky rozhodnuti)",
+  "url": "https://uohs.gov.cz/cs/verejne-zakazky/sbirky-rozhodnuti.html"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Czechia: UOHS bans performance of a signed contract",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.0889,
+     0.5323
+    ],
+    "hit_rate": 0.25,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 122.45,
+     "lift": 7.0,
+     "lo": 0.4
+    },
+    "lift_random_days": {
+     "hi": 41.73,
+     "lift": 4.27,
+     "lo": 0.44
+    },
+    "median_lead_days": 39.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 12,
+     "random_day_rate": 0.0266,
+     "signal_rate": 0.25
+    },
+    "predictions": 12,
+    "share_of_tenders_caught": 0.0008,
+    "tenders_caught": 3,
+    "tenders_in_scope": 3916,
+    "value": 60,
+    "window_days": [
+     0,
+     60
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0567,
+     0.5098
+    ],
+    "hit_rate": 0.2,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 44.17,
+     "lift": 3.57,
+     "lo": 0.29
+    },
+    "lift_random_days": {
+     "hi": 17.55,
+     "lift": 2.23,
+     "lo": 0.28
+    },
+    "median_lead_days": 48.5,
+    "org_level": {
+     "matched_org_rate": 0.02,
+     "n": 10,
+     "random_day_rate": 0.0622,
+     "signal_rate": 0.2
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.0013,
+    "tenders_caught": 5,
+    "tenders_in_scope": 3916,
+    "value": 120,
+    "window_days": [
+     0,
+     120
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0567,
+     0.5098
+    ],
+    "hit_rate": 0.2,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 44.17,
+     "lift": 3.57,
+     "lo": 0.29
+    },
+    "lift_random_days": {
+     "hi": 10.3,
+     "lift": 1.64,
+     "lo": 0.26
+    },
+    "median_lead_days": 48.5,
+    "org_level": {
+     "matched_org_rate": 0.02,
+     "n": 10,
+     "random_day_rate": 0.102,
+     "signal_rate": 0.2
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.0013,
+    "tenders_caught": 5,
+    "tenders_in_scope": 3916,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0567,
+     0.5098
+    ],
+    "hit_rate": 0.2,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 44.17,
+     "lift": 3.57,
+     "lo": 0.29
+    },
+    "lift_random_days": {
+     "hi": 7.66,
+     "lift": 1.38,
+     "lo": 0.25
+    },
+    "median_lead_days": 48.5,
+    "org_level": {
+     "matched_org_rate": 0.02,
+     "n": 10,
+     "random_day_rate": 0.1318,
+     "signal_rate": 0.2
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.0013,
+    "tenders_caught": 5,
+    "tenders_in_scope": 3916,
+    "value": 240,
+    "window_days": [
+     0,
+     240
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0567,
+     0.5098
+    ],
+    "hit_rate": 0.2,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 44.17,
+     "lift": 3.57,
+     "lo": 0.29
+    },
+    "lift_random_days": {
+     "hi": 6.65,
+     "lift": 1.26,
+     "lo": 0.24
+    },
+    "median_lead_days": 48.5,
+    "org_level": {
+     "matched_org_rate": 0.02,
+     "n": 10,
+     "random_day_rate": 0.1487,
+     "signal_rate": 0.2
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.0013,
+    "tenders_caught": 5,
+    "tenders_in_scope": 3916,
+    "value": 302,
+    "window_days": [
+     0,
+     302
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0257,
+     0.5131
+    ],
+    "hit_rate": 0.1429,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 63.15,
+     "lift": 3.0,
+     "lo": 0.14
+    },
+    "lift_random_days": {
+     "hi": 7.11,
+     "lift": 0.95,
+     "lo": 0.13
+    },
+    "median_lead_days": 58.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 7,
+     "random_day_rate": 0.1535,
+     "signal_rate": 0.1429
+    },
+    "predictions": 7,
+    "share_of_tenders_caught": 0.0013,
+    "tenders_caught": 5,
+    "tenders_in_scope": 3916,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.4345
+    ],
+    "hit_rate": 0.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 42.65,
+     "lift": 1.0,
+     "lo": 0.02
+    },
+    "lift_random_days": {
+     "hi": 5.86,
+     "lift": 0.3,
+     "lo": 0.02
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 5,
+     "random_day_rate": 0.2283,
+     "signal_rate": 0.0
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.0013,
+    "tenders_caught": 5,
+    "tenders_in_scope": 3916,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0567,
+     0.5098
+    ],
+    "hit_rate": 0.2,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 44.17,
+     "lift": 3.57,
+     "lo": 0.29
+    },
+    "lift_random_days": {
+     "hi": 17.55,
+     "lift": 2.23,
+     "lo": 0.28
+    },
+    "median_lead_days": 48.5,
+    "org_level": {
+     "matched_org_rate": 0.02,
+     "n": 10,
+     "random_day_rate": 0.0622,
+     "signal_rate": 0.2
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.0013,
+    "tenders_caught": 5,
+    "tenders_in_scope": 3916,
+    "value": 120,
+    "window_days": [
+     0,
+     120
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0567,
+     0.5098
+    ],
+    "hit_rate": 0.2,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 44.17,
+     "lift": 3.57,
+     "lo": 0.29
+    },
+    "lift_random_days": {
+     "hi": 7.66,
+     "lift": 1.38,
+     "lo": 0.25
+    },
+    "median_lead_days": 48.5,
+    "org_level": {
+     "matched_org_rate": 0.02,
+     "n": 10,
+     "random_day_rate": 0.1318,
+     "signal_rate": 0.2
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.0013,
+    "tenders_caught": 5,
+    "tenders_in_scope": 3916,
+    "value": 240,
+    "window_days": [
+     0,
+     240
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0257,
+     0.5131
+    ],
+    "hit_rate": 0.1429,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 63.15,
+     "lift": 3.0,
+     "lo": 0.14
+    },
+    "lift_random_days": {
+     "hi": 7.11,
+     "lift": 0.95,
+     "lo": 0.13
+    },
+    "median_lead_days": 58.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 7,
+     "random_day_rate": 0.1535,
+     "signal_rate": 0.1429
+    },
+    "predictions": 7,
+    "share_of_tenders_caught": 0.0013,
+    "tenders_caught": 5,
+    "tenders_in_scope": 3916,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the new call"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (10 scoreable signals (need 30))",
+  "fails: hit rate (20%, 95% interval 5.7% to 51% (lower end must reach 10%))",
+  "fails: beats the same organisations on random days (lift 1.38 (95% interval 0.25 to 7.66) over a baseline of 13%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 3.57 (95% interval 0.29 to 44.17) over a baseline of 2.0%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2025-09-29: before 14% (1 of 7), after 33% (1 of 3); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  240
+ ]
+}

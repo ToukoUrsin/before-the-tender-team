@@ -1,0 +1,801 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.2857,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1428.68,
+   "lift": 180.56,
+   "lo": 22.82
+  },
+  "lift_vs_random_days": {
+   "hi": 1.67,
+   "lift": 1.36,
+   "lo": 1.11
+  },
+  "matched_orgs_same_days": 0.0007,
+  "matched_orgs_used": 14,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.2103,
+  "same_orgs_window_before": 0.2469,
+  "signals_compared": 567
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "567 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "29%, 95% interval 25% to 32% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.36 (95% interval 1.11 to 1.67) over a baseline of 21%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 180.56 (95% interval 22.82 to 1428.68) over a baseline of 0.1%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 63.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-12-15: before 26% (108 of 412), after 35% (54 of 155)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 246823,
+  "extra": {
+   "added": 270569,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4s-excl-it-aifa-clean-lots.jsonl",
+   "from": "2020-01-01",
+   "tenders": 270569,
+   "to": "2026-09-30"
+  },
+  "from": "2020-01-01",
+  "notices": 4720359,
+  "to": "2026-09-30"
+ },
+ "coverage": {
+  "caught": 395,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 5
+  },
+  "missed": 87507,
+  "period": [
+   "2020-09-15",
+   "2026-09-30"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "ITA"
+   ]
+  },
+  "share_caught": 0.0045,
+  "tenders_in_scope": 87902
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2020-09-15",
+   "happened": "no matching tender in the corpus by 2021-03-14",
+   "identifier": "BRINZOLAMIDE + TIMOLOLO",
+   "organisation": "REGIONE LIGURIA",
+   "url": "https://www.aifa.gov.it/documents/20142/825643/2020-09-15_liste_farmaci_equivalenti.zip",
+   "what": "Active substance Brinzolamide + Timololo: first on the AIFA transparency list named 2020-09-15 (main file Lista_farmaci_equivalenti.csv; public 2020-09-15; absent from every earlier list since 2014). This buyer ran a lot naming it before (last: 2020-01-21, SISTEMA DINAMICO DI ACQUISIZIONE)."
+  },
+  {
+   "date": "2022-09-22",
+   "happened": "no matching tender in the corpus by 2023-03-21",
+   "identifier": "BUPRENORFINA",
+   "organisation": "UMBRIA SALUTE E SERVIZI SCARL",
+   "url": "https://www.aifa.gov.it/documents/20142/825643/2022-09-20_liste_farmaci_equivalenti.zip",
+   "what": "Active substance Buprenorfina: first on the AIFA transparency list named 2022-09-20 (main file Lista_farmaci_equivalenti.csv; public 2022-09-22; absent from every earlier list since 2014). This buyer ran a lot naming it before (last: 2022-01-28, PROCEDURA RISTRETTA)."
+  },
+  {
+   "date": "2023-10-16",
+   "happened": "no matching tender in the corpus by 2024-04-13",
+   "identifier": "RANOLAZINA",
+   "organisation": "AGENZIA REGIONALE PER L'INFORMATICA E LA TELEMATICA",
+   "url": "https://www.aifa.gov.it/documents/20142/825643/2023-09-15_liste_farmaci_equivalenti.zip",
+   "what": "Active substance Ranolazina: first on the AIFA transparency list named 2023-09-15 (main file Lista_farmaci_equivalenti.csv; public 2023-10-16; absent from every earlier list since 2014). This buyer ran a lot naming it before (last: 2022-03-24, PROCEDURA RISTRETTA)."
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-09-30",
+   "notice": "ted:673973-2026",
+   "tender": "Procedura aperta per l’affidamento del servizio di raccolta, trasporto e conferimento ad impianti di smaltimento/recupero dei rifiuti per le Aziende del Servizio Sanitario della Regione del Veneto, per Azienda Ospedale-Universita’ Padova, per Azienda Ospedaliera Universitaria Integrata Verona, per A.R.P.A.V.,  per IRCCS IOV, per O.R.A.S. S.p.A. e per IZSVe - 2 Edizione",
+   "url": "https://ted.europa.eu/en/notice/-/detail/673973-2026"
+  },
+  {
+   "date": "2026-09-30",
+   "notice": "anac:BD2B5CE11F",
+   "tender": "METILPREDNISOLONE",
+   "url": "https://dettaglio-cig.anticorruzione.it/cig/BD2B5CE11F"
+  },
+  {
+   "date": "2026-09-30",
+   "notice": "anac:BD2B5B5C7A",
+   "tender": "POMALIDOMIDE",
+   "url": "https://dettaglio-cig.anticorruzione.it/cig/BD2B5B5C7A"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "SOCIETA DI COMMITTENZA REGIONE PIEMONTE S.P.A. SIGLABILE S.C.R. - PIEMONTE S.P.A.",
+    "date": "2022-02-16",
+    "days_after_signal": 63,
+    "in_viran_dataset": false,
+    "notice": "anac:9078058A71",
+    "tender": "LOTTO 577 - DESAMETASONE",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/9078058A71"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an active substance appears for the first time on the monthly AIFA transparency list, expect a competitive lot naming that substance within 180 days from each regional purchasing body that had run a lot naming it before. Window closes 2022-06-13.",
+   "saw": {
+    "date": "2021-12-15",
+    "identifier": "DESAMETASONE",
+    "organisation": "SOCIETA DI COMMITTENZA REGIONE PIEMONTE S.P.A. SIGLABILE S.C.R. - PIEMONTE S.P.A.",
+    "url": "https://www.aifa.gov.it/documents/20142/825643/2021-12-15_liste_farmaci_equivalenti.zip",
+    "what": "Active substance Desametasone: first on the AIFA transparency list named 2021-12-15 (main file Lista_farmaci_equivalenti.csv; public 2021-12-15; absent from every earlier list since 2014). This buyer ran a lot naming it before (last: 2021-09-24, PROCEDURA RISTRETTA)."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "REGIONE TOSCANA",
+    "date": "2022-07-08",
+    "days_after_signal": 23,
+    "in_viran_dataset": false,
+    "notice": "anac:9315542472",
+    "tender": "LOTTO 3041 - ESLICARBAZEPINA",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/9315542472"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an active substance appears for the first time on the monthly AIFA transparency list, expect a competitive lot naming that substance within 180 days from each regional purchasing body that had run a lot naming it before. Window closes 2022-12-12.",
+   "saw": {
+    "date": "2022-06-15",
+    "identifier": "ESLICARBAZEPINA",
+    "organisation": "REGIONE TOSCANA",
+    "url": "https://www.aifa.gov.it/documents/20142/825643/2022-06-15_liste_farmaci_equivalenti.zip",
+    "what": "Active substance Eslicarbazepina: first on the AIFA transparency list named 2022-06-15 (main file Lista_farmaci_equivalenti.csv; public 2022-06-15; absent from every earlier list since 2014). This buyer ran a lot naming it before (last: 2021-02-23, PROCEDURA RISTRETTA)."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "ENTE REGIONE MARCHE",
+    "date": "2023-10-23",
+    "days_after_signal": 7,
+    "in_viran_dataset": false,
+    "notice": "anac:A01F88CE50",
+    "tender": "LOTTO 162 - TERIFLUNOMIDE",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/A01F88CE50"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an active substance appears for the first time on the monthly AIFA transparency list, expect a competitive lot naming that substance within 180 days from each regional purchasing body that had run a lot naming it before. Window closes 2024-04-13.",
+   "saw": {
+    "date": "2023-10-16",
+    "identifier": "TERIFLUNOMIDE",
+    "organisation": "ENTE REGIONE MARCHE",
+    "url": "https://www.aifa.gov.it/documents/20142/825643/2023-10-16_liste_farmaci_equivalenti.zip",
+    "what": "Active substance Teriflunomide: first on the AIFA transparency list named 2023-10-16 (main file Lista_farmaci_equivalenti.csv; public 2023-10-16; absent from every earlier list since 2014). This buyer ran a lot naming it before (last: 2020-12-23, SISTEMA DINAMICO DI ACQUISIZIONE)."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "REGIONE AUTONOMA DELLA SARDEGNA",
+    "date": "2025-08-01",
+    "days_after_signal": 109,
+    "in_viran_dataset": false,
+    "notice": "anac:B7DBB020C9",
+    "tender": "LURASIDONE",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/B7DBB020C9"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an active substance appears for the first time on the monthly AIFA transparency list, expect a competitive lot naming that substance within 180 days from each regional purchasing body that had run a lot naming it before. Window closes 2025-10-11.",
+   "saw": {
+    "date": "2025-04-14",
+    "identifier": "LURASIDONE",
+    "organisation": "REGIONE AUTONOMA DELLA SARDEGNA",
+    "url": "https://www.aifa.gov.it/documents/20142/825643/2025-04-14_liste_farmaci_equivalenti.zip",
+    "what": "Active substance Lurasidone: first on the AIFA transparency list named 2025-04-14 (main file Lista_farmaci_equivalenti.csv; public 2025-04-14; absent from every earlier list since 2014). This buyer ran a lot naming it before (last: 2022-11-21, PROCEDURA RISTRETTA)."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "UMBRIA SALUTE E SERVIZI SCARL",
+    "date": "2026-04-17",
+    "days_after_signal": 151,
+    "in_viran_dataset": false,
+    "notice": "anac:BB4CDF7499",
+    "tender": "GLICOPIRRONIO BROMURO",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/BB4CDF7499"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If an active substance appears for the first time on the monthly AIFA transparency list, expect a competitive lot naming that substance within 180 days from each regional purchasing body that had run a lot naming it before. Window closes 2026-05-16.",
+   "saw": {
+    "date": "2025-11-17",
+    "identifier": "GLICOPIRRONIO",
+    "organisation": "UMBRIA SALUTE E SERVIZI SCARL",
+    "url": "https://www.aifa.gov.it/documents/20142/825643/2025-11-17_liste_farmaci_equivalenti.zip",
+    "what": "Active substance Glicopirronio: first on the AIFA transparency list named 2025-11-17 (main file Lista_farmaci_equivalenti.csv; public 2025-11-17; absent from every earlier list since 2014). This buyer ran a lot naming it before (last: 2024-11-08, PROCEDURA APERTA)."
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 162,
+  "ci95": [
+   0.2501,
+   0.3242
+  ],
+  "of": 567,
+  "rate": 0.2857
+ },
+ "id": "w4s-excl-it-aifa-clean-regional",
+ "idea": "Same as w4s-excl-it-aifa-clean, keeping only regional purchasing bodies (regions and their purchasing companies and agencies), which run the medicine tenders; hospitals and local health bodies mostly call off from them. A cut by mechanism, not by list.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 18,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 31,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 57,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 56,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 63.0,
+  "n": 162,
+  "p10": 7.0,
+  "p25": 23.0,
+  "p75": 110.5,
+  "p90": 154.6,
+  "share_30_days_or_more": 0.704,
+  "share_90_days_or_more": 0.346
+ },
+ "leakage": {
+  "hits_within_7_days": 11,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 567,
+   "rate": 0.2469,
+   "with_matching_tender": 140
+  },
+  "share_hits_within_7_days": 0.068,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 309,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 17,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 17,
+  "resolved": 17
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 54,
+   "hit_ci": [
+    0.2779,
+    0.4262
+   ],
+   "hit_rate": 0.3484,
+   "lift_random_days": {
+    "hi": 2.43,
+    "lift": 1.67,
+    "lo": 1.15
+   },
+   "median_lead_days": 82.5,
+   "predictions": 155
+  },
+  "before": {
+   "came_true": 108,
+   "hit_ci": [
+    0.222,
+    0.3067
+   ],
+   "hit_rate": 0.2621,
+   "lift_random_days": {
+    "hi": 1.58,
+    "lift": 1.24,
+    "lo": 0.97
+   },
+   "median_lead_days": 46.0,
+   "predictions": 412
+  },
+  "cut_date": "2023-12-15",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If an active substance appears for the first time on the monthly AIFA transparency list, expect a competitive lot naming that substance within 180 days from each regional purchasing body that had run a lot naming it before.",
+ "signal_file": "lab/signals/w4s-excl-it-aifa-clean-regional.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2020-09-15",
+  "in_file": 638,
+  "last": "2026-10-15",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "All 160 archived monthly lists from 2014-01-15 to 2026-11-16 were read from the main file of each zip. A substance counts when its name is on no earlier list; 4 spelling changes of substances already listed are left out. Signal date: the later of the date in the file name and the date of the list file inside the zip (the list named 2023-09-15 is dated 2023-10-16, the list named 2026-09-15 is dated 2026-10-15). Lots: ANAC contract codes, CPV 336, 2020-01 to 2026-09, call-offs left out, 270,569 lots. A lot names the substance only on a strict match: the name as a whole word, a single substance not next to another active substance, a combination with all its components and no further one, no veterinary product (each strictly matched lot carries a tag in the text field of the tender list). Two duplicate bodies merged (ESTAR into Regione Toscana, AST Ancona into Regione Marche). Buyers with no drug lot of their own in the 365 days before the signal are left out. One event per substance and buyer that ran a strictly matching lot before: 638 events, 17 buyers, 67 substances. This file keeps the buyers whose name marks a region or a regional purchasing body (the name rule of the first version, unchanged).",
+  "scoreable": 567,
+  "usable": 638
+ },
+ "source": {
+  "how_dated": "first monthly list that carries the active substance; the day is the later of the date in the file name and the date of the list file inside the zip",
+  "name": "AIFA (Italian Medicines Agency) transparency lists: monthly list of off-patent medicines with reference prices; archive of dated monthly files",
+  "url": "https://www.aifa.gov.it/storico-liste-di-trasparenza"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Italy: a substance enters the AIFA transparency list for the first time; the regional purchasing bodies that tendered it run a competitive lot for it",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 52,
+    "hit_ci": [
+     0.0669,
+     0.1123
+    ],
+    "hit_rate": 0.087,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1697.11,
+     "lift": 105.0,
+     "lo": 6.5
+    },
+    "lift_random_days": {
+     "hi": 3.89,
+     "lift": 2.4,
+     "lo": 1.47
+    },
+    "median_lead_days": 10.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 598,
+     "random_day_rate": 0.0358,
+     "signal_rate": 0.087
+    },
+    "predictions": 598,
+    "share_of_tenders_caught": 0.0014,
+    "tenders_caught": 120,
+    "tenders_in_scope": 87902,
+    "value": 30,
+    "window_days": [
+     0,
+     30
+    ]
+   },
+   {
+    "came_true": 85,
+    "hit_ci": [
+     0.1164,
+     0.1724
+    ],
+    "hit_rate": 0.1421,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1280.08,
+     "lift": 122.14,
+     "lo": 11.65
+    },
+    "lift_random_days": {
+     "hi": 2.7,
+     "lift": 1.92,
+     "lo": 1.36
+    },
+    "median_lead_days": 23.0,
+    "org_level": {
+     "matched_org_rate": 0.0003,
+     "n": 598,
+     "random_day_rate": 0.0738,
+     "signal_rate": 0.1421
+    },
+    "predictions": 598,
+    "share_of_tenders_caught": 0.0023,
+    "tenders_caught": 198,
+    "tenders_in_scope": 87902,
+    "value": 60,
+    "window_days": [
+     0,
+     60
+    ]
+   },
+   {
+    "came_true": 126,
+    "hit_ci": [
+     0.1859,
+     0.253
+    ],
+    "hit_rate": 0.2176,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1114.06,
+     "lift": 140.56,
+     "lo": 17.73
+    },
+    "lift_random_days": {
+     "hi": 1.98,
+     "lift": 1.54,
+     "lo": 1.19
+    },
+    "median_lead_days": 42.0,
+    "org_level": {
+     "matched_org_rate": 0.0007,
+     "n": 579,
+     "random_day_rate": 0.1414,
+     "signal_rate": 0.2176
+    },
+    "predictions": 579,
+    "share_of_tenders_caught": 0.0036,
+    "tenders_caught": 314,
+    "tenders_in_scope": 87902,
+    "value": 120,
+    "window_days": [
+     0,
+     120
+    ]
+   },
+   {
+    "came_true": 162,
+    "hit_ci": [
+     0.2501,
+     0.3242
+    ],
+    "hit_rate": 0.2857,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1428.68,
+     "lift": 180.56,
+     "lo": 22.82
+    },
+    "lift_random_days": {
+     "hi": 1.67,
+     "lift": 1.36,
+     "lo": 1.11
+    },
+    "median_lead_days": 63.0,
+    "org_level": {
+     "matched_org_rate": 0.0007,
+     "n": 567,
+     "random_day_rate": 0.2103,
+     "signal_rate": 0.2857
+    },
+    "predictions": 567,
+    "share_of_tenders_caught": 0.0045,
+    "tenders_caught": 395,
+    "tenders_in_scope": 87902,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 206,
+    "hit_ci": [
+     0.3357,
+     0.4165
+    ],
+    "hit_rate": 0.3752,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 285.86,
+     "lift": 82.6,
+     "lo": 23.87
+    },
+    "lift_random_days": {
+     "hi": 1.56,
+     "lift": 1.32,
+     "lo": 1.11
+    },
+    "median_lead_days": 87.5,
+    "org_level": {
+     "matched_org_rate": 0.0036,
+     "n": 549,
+     "random_day_rate": 0.2842,
+     "signal_rate": 0.3752
+    },
+    "predictions": 549,
+    "share_of_tenders_caught": 0.0071,
+    "tenders_caught": 622,
+    "tenders_in_scope": 87902,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 230,
+    "hit_ci": [
+     0.3879,
+     0.4714
+    ],
+    "hit_rate": 0.4291,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 318.79,
+     "lift": 92.2,
+     "lo": 26.67
+    },
+    "lift_random_days": {
+     "hi": 1.37,
+     "lift": 1.18,
+     "lo": 1.02
+    },
+    "median_lead_days": 112.0,
+    "org_level": {
+     "matched_org_rate": 0.0037,
+     "n": 536,
+     "random_day_rate": 0.3633,
+     "signal_rate": 0.4291
+    },
+    "predictions": 536,
+    "share_of_tenders_caught": 0.0083,
+    "tenders_caught": 731,
+    "tenders_in_scope": 87902,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 265,
+    "hit_ci": [
+     0.4965,
+     0.5845
+    ],
+    "hit_rate": 0.5408,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 323.98,
+     "lift": 98.33,
+     "lo": 29.85
+    },
+    "lift_random_days": {
+     "hi": 1.16,
+     "lift": 1.03,
+     "lo": 0.92
+    },
+    "median_lead_days": 195.0,
+    "org_level": {
+     "matched_org_rate": 0.0045,
+     "n": 490,
+     "random_day_rate": 0.5242,
+     "signal_rate": 0.5408
+    },
+    "predictions": 490,
+    "share_of_tenders_caught": 0.0119,
+    "tenders_caught": 1043,
+    "tenders_in_scope": 87902,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 85,
+    "hit_ci": [
+     0.1164,
+     0.1724
+    ],
+    "hit_rate": 0.1421,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1280.08,
+     "lift": 122.14,
+     "lo": 11.65
+    },
+    "lift_random_days": {
+     "hi": 2.7,
+     "lift": 1.92,
+     "lo": 1.36
+    },
+    "median_lead_days": 23.0,
+    "org_level": {
+     "matched_org_rate": 0.0003,
+     "n": 598,
+     "random_day_rate": 0.0738,
+     "signal_rate": 0.1421
+    },
+    "predictions": 598,
+    "share_of_tenders_caught": 0.0023,
+    "tenders_caught": 198,
+    "tenders_in_scope": 87902,
+    "value": 60,
+    "window_days": [
+     0,
+     60
+    ]
+   },
+   {
+    "came_true": 162,
+    "hit_ci": [
+     0.2501,
+     0.3242
+    ],
+    "hit_rate": 0.2857,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1428.68,
+     "lift": 180.56,
+     "lo": 22.82
+    },
+    "lift_random_days": {
+     "hi": 1.67,
+     "lift": 1.36,
+     "lo": 1.11
+    },
+    "median_lead_days": 63.0,
+    "org_level": {
+     "matched_org_rate": 0.0007,
+     "n": 567,
+     "random_day_rate": 0.2103,
+     "signal_rate": 0.2857
+    },
+    "predictions": 567,
+    "share_of_tenders_caught": 0.0045,
+    "tenders_caught": 395,
+    "tenders_in_scope": 87902,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 230,
+    "hit_ci": [
+     0.3879,
+     0.4714
+    ],
+    "hit_rate": 0.4291,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 318.79,
+     "lift": 92.2,
+     "lo": 26.67
+    },
+    "lift_random_days": {
+     "hi": 1.37,
+     "lift": 1.18,
+     "lo": 1.02
+    },
+    "median_lead_days": 112.0,
+    "org_level": {
+     "matched_org_rate": 0.0037,
+     "n": 536,
+     "random_day_rate": 0.3633,
+     "signal_rate": 0.4291
+    },
+    "predictions": 536,
+    "share_of_tenders_caught": 0.0083,
+    "tenders_caught": 731,
+    "tenders_in_scope": 87902,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the competitive lot"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: beats the same organisations on random days (lift 1.36 (95% interval 1.11 to 1.67) over a baseline of 21%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  0,
+  180
+ ]
+}

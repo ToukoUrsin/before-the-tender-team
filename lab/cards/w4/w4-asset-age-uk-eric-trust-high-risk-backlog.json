@@ -1,0 +1,857 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.4356,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 2.1,
+   "lift": 1.69,
+   "lo": 1.35
+  },
+  "lift_vs_random_days": {
+   "hi": 1.36,
+   "lift": 1.13,
+   "lo": 0.94
+  },
+  "matched_orgs_same_days": 0.2577,
+  "matched_orgs_used": 31,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.3855,
+  "same_orgs_window_before": 0.4236,
+  "signals_compared": 326
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "326 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "44%, 95% interval 38% to 49% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.13 (95% interval 0.94 to 1.36) over a baseline of 39%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.69 (95% interval 1.35 to 2.10) over a baseline of 26%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 120.5 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-12-19: before 44% (118 of 267), after 41% (24 of 59)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 3326,
+  "extra": {
+   "added": 49639,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4-asset-age-uk-nhs-trust-notices.jsonl",
+   "from": "2015-02-09",
+   "tenders": 49639,
+   "to": "2026-11-27"
+  },
+  "from": "2015-02-09",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 525,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 2479,
+  "period": [
+   "2015-10-14",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "GBR"
+   ]
+  },
+  "share_caught": 0.1748,
+  "tenders_in_scope": 3004
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2015-10-14",
+   "happened": "no matching tender in the corpus by 2016-10-13",
+   "identifier": "ERIC-2014-15-R1K",
+   "organisation": "London North West Healthcare NHS Trust",
+   "url": "https://digital.nhs.uk/data-and-information/publications/statistical/estates-returns-information-collection/estates-returns-information-collection-eric-england-2014-15",
+   "what": "Trust total high risk backlog GBP 21,582,400 over 5 sites (ERIC 2014-15)"
+  },
+  {
+   "date": "2021-01-07",
+   "happened": "no matching tender in the corpus by 2022-01-07",
+   "identifier": "ERIC-2019-20-RPA",
+   "organisation": "Medway NHS Foundation Trust",
+   "url": "https://digital.nhs.uk/data-and-information/publications/statistical/estates-returns-information-collection/england-2019-20",
+   "what": "Trust total high risk backlog GBP 17,122,000 over 2 sites (ERIC 2019-20)"
+  },
+  {
+   "date": "2023-12-14",
+   "happened": "no matching tender in the corpus by 2024-12-13",
+   "identifier": "ERIC-2022-23-RTG",
+   "organisation": "University Hospitals Of Derby And Burton NHS Foundation Trust",
+   "url": "https://digital.nhs.uk/data-and-information/publications/statistical/estates-returns-information-collection/england-2022-23",
+   "what": "Trust total high risk backlog GBP 10,277,970 over 6 sites (ERIC 2022-23)"
+  }
+ ],
+ "example_tenders_without_signal": [],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Lewisham and Greenwich NHS Trust",
+    "date": "2023-02-06",
+    "days_after_signal": 116,
+    "in_viran_dataset": false,
+    "notice": "cf:70d2471c-3aab-4104-a125-7a33b4cd97f8",
+    "tender": "LGT - Plate Heat Exchanger Installation - ST22-P221",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/70d2471c-3aab-4104-a125-7a33b4cd97f8"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a trust's high-risk backlog in the annual estates return is at least GBP 10 million, expect a works, building-services or design tender (CPV 45, 71, 5070, 5071) from the trust within 365 days. Window closes 2023-10-13.",
+   "saw": {
+    "date": "2022-10-13",
+    "identifier": "ERIC-2021-22-RJ2",
+    "organisation": "The Lewisham And Greenwich NHS Trust",
+    "url": "https://digital.nhs.uk/data-and-information/publications/statistical/estates-returns-information-collection/england-2021-22",
+    "what": "Trust total high risk backlog GBP 64,706,236 over 8 sites (ERIC 2021-22)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "SOUTHPORT AND ORMSKIRK HOSPITAL NHS TRUST Southport & Ormskirk",
+    "date": "2022-12-01",
+    "days_after_signal": 49,
+    "in_viran_dataset": false,
+    "notice": "cf:6d3eb956-5106-4fd1-a180-cd66f0157461",
+    "tender": "Water Tank Replacement [the trust] NHS Trust",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/6d3eb956-5106-4fd1-a180-cd66f0157461"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a trust's high-risk backlog in the annual estates return is at least GBP 10 million, expect a works, building-services or design tender (CPV 45, 71, 5070, 5071) from the trust within 365 days. Window closes 2023-10-13.",
+   "saw": {
+    "date": "2022-10-13",
+    "identifier": "ERIC-2021-22-RVY",
+    "organisation": "Southport And Ormskirk Hospital NHS Trust",
+    "url": "https://digital.nhs.uk/data-and-information/publications/statistical/estates-returns-information-collection/england-2021-22",
+    "what": "Trust total high risk backlog GBP 25,562,775 over 4 sites (ERIC 2021-22)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "West Suffolk NHS Foundation Trust",
+    "date": "2024-01-04",
+    "days_after_signal": 21,
+    "in_viran_dataset": false,
+    "notice": "fts:000258-2024",
+    "tender": "WSFT - Estates - CHP Maintenance",
+    "url": "https://www.find-tender.service.gov.uk/Notice/000258-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a trust's high-risk backlog in the annual estates return is at least GBP 10 million, expect a works, building-services or design tender (CPV 45, 71, 5070, 5071) from the trust within 365 days. Window closes 2024-12-13.",
+   "saw": {
+    "date": "2023-12-14",
+    "identifier": "ERIC-2022-23-RGR",
+    "organisation": "West Suffolk NHS Foundation Trust",
+    "url": "https://digital.nhs.uk/data-and-information/publications/statistical/estates-returns-information-collection/england-2022-23",
+    "what": "Trust total high risk backlog GBP 66,517,577 over 2 sites (ERIC 2022-23)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "The Hillingdon Hospitals NHS Foundation Trust",
+    "date": "2024-10-02",
+    "days_after_signal": 293,
+    "in_viran_dataset": false,
+    "notice": "fts:031470-2024",
+    "tender": "Decant EBME",
+    "url": "https://www.find-tender.service.gov.uk/Notice/031470-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a trust's high-risk backlog in the annual estates return is at least GBP 10 million, expect a works, building-services or design tender (CPV 45, 71, 5070, 5071) from the trust within 365 days. Window closes 2024-12-13.",
+   "saw": {
+    "date": "2023-12-14",
+    "identifier": "ERIC-2022-23-RAS",
+    "organisation": "The Hillingdon Hospitals NHS Foundation Trust",
+    "url": "https://digital.nhs.uk/data-and-information/publications/statistical/estates-returns-information-collection/england-2022-23",
+    "what": "Trust total high risk backlog GBP 88,901,900 over 2 sites (ERIC 2022-23)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "WIRRAL UNIVERSITY TEACHING HOSPITAL NHS FOUNDATION TRUST",
+    "date": "2025-08-12",
+    "days_after_signal": 236,
+    "in_viran_dataset": false,
+    "notice": "fts:048128-2025",
+    "tender": "Automatic doors maintenance",
+    "url": "https://www.find-tender.service.gov.uk/Notice/048128-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a trust's high-risk backlog in the annual estates return is at least GBP 10 million, expect a works, building-services or design tender (CPV 45, 71, 5070, 5071) from the trust within 365 days. Window closes 2025-12-19.",
+   "saw": {
+    "date": "2024-12-19",
+    "identifier": "ERIC-2023-24-RBL",
+    "organisation": "Wirral University Teaching Hospital NHS Foundation Trust",
+    "url": "https://digital.nhs.uk/data-and-information/publications/statistical/estates-returns-information-collection/summary-page-and-dataset-for-eric-2023-24",
+    "what": "Trust total high risk backlog GBP 21,235,371 over 3 sites (ERIC 2023-24)"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 142,
+  "ci95": [
+   0.3828,
+   0.4898
+  ],
+  "of": 326,
+  "rate": 0.4356
+ },
+ "id": "w4-asset-age-uk-eric-trust-high-risk-backlog",
+ "idea": "A trust whose annual estates return shows a large high-risk repair backlog should publish works, building-services or design tenders in the following year.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 4,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 19,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 36,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 30,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 53,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 120.5,
+  "n": 142,
+  "p10": 21.0,
+  "p25": 49.2,
+  "p75": 238.2,
+  "p90": 293.9,
+  "share_30_days_or_more": 0.838,
+  "share_90_days_or_more": 0.585
+ },
+ "leakage": {
+  "hits_within_7_days": 2,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 314,
+   "rate": 0.4236,
+   "with_matching_tender": 133
+  },
+  "share_hits_within_7_days": 0.014,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 777,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 304,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 304,
+  "resolved": 304
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 24,
+   "hit_ci": [
+    0.2909,
+    0.5341
+   ],
+   "hit_rate": 0.4068,
+   "lift_random_days": {
+    "hi": 1.67,
+    "lift": 1.07,
+    "lo": 0.69
+   },
+   "median_lead_days": 89.5,
+   "predictions": 59
+  },
+  "before": {
+   "came_true": 118,
+   "hit_ci": [
+    0.3836,
+    0.5019
+   ],
+   "hit_rate": 0.4419,
+   "lift_random_days": {
+    "hi": 1.4,
+    "lift": 1.14,
+    "lo": 0.93
+   },
+   "median_lead_days": 129.0,
+   "predictions": 267
+  },
+  "cut_date": "2024-12-19",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a trust's high-risk backlog in the annual estates return is at least GBP 10 million, expect a works, building-services or design tender (CPV 45, 71, 5070, 5071) from the trust within 365 days.",
+ "signal_file": "lab/signals/w4-asset-age-uk-eric-trust-high-risk-backlog.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2015-10-14",
+  "in_file": 2618,
+  "last": "2026-10-15",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every trust-edition 2014-15 to 2025-26 whose trust has notices on Contracts Finder / Find a Tender (2618), site figures summed per trust; trusts with zero backlog included (value 0)",
+  "scoreable": 326,
+  "usable": 2618
+ },
+ "source": {
+  "how_dated": "publication date printed on the edition's page (editions 2014-15 to 2025-26: 14 Oct 2015 ... 15 Oct 2026); figures are from the current file version of each edition, some were revised after first publication",
+  "name": "NHS England, Estates Returns Information Collection (ERIC), site-level CSV of each annual edition",
+  "url": "https://digital.nhs.uk/data-and-information/publications/statistical/estates-returns-information-collection"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "45",
+   "71",
+   "5070",
+   "5071"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "England: NHS trusts with high-risk maintenance backlog (ERIC), then any works or design tender of the trust",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 43,
+    "hit_ci": [
+     0.4674,
+     0.6868
+    ],
+    "hit_rate": 0.5811,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.45,
+     "lift": 1.69,
+     "lo": 1.17
+    },
+    "lift_random_days": {
+     "hi": 1.71,
+     "lift": 1.25,
+     "lo": 0.92
+    },
+    "median_lead_days": 116.0,
+    "org_level": {
+     "matched_org_rate": 0.3405,
+     "n": 74,
+     "random_day_rate": 0.4623,
+     "signal_rate": 0.5811
+    },
+    "predictions": 74,
+    "share_of_tenders_caught": 0.0513,
+    "tenders_caught": 154,
+    "tenders_in_scope": 3004,
+    "value": 58500000,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 94,
+    "hit_ci": [
+     0.369,
+     0.4997
+    ],
+    "hit_rate": 0.4332,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.14,
+     "lift": 1.64,
+     "lo": 1.25
+    },
+    "lift_random_days": {
+     "hi": 1.37,
+     "lift": 1.1,
+     "lo": 0.88
+    },
+    "median_lead_days": 102.5,
+    "org_level": {
+     "matched_org_rate": 0.2636,
+     "n": 217,
+     "random_day_rate": 0.3941,
+     "signal_rate": 0.4332
+    },
+    "predictions": 217,
+    "share_of_tenders_caught": 0.1182,
+    "tenders_caught": 355,
+    "tenders_in_scope": 3004,
+    "value": 18200000.0,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 142,
+    "hit_ci": [
+     0.3828,
+     0.4898
+    ],
+    "hit_rate": 0.4356,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.1,
+     "lift": 1.69,
+     "lo": 1.35
+    },
+    "lift_random_days": {
+     "hi": 1.36,
+     "lift": 1.13,
+     "lo": 0.94
+    },
+    "median_lead_days": 120.5,
+    "org_level": {
+     "matched_org_rate": 0.2577,
+     "n": 326,
+     "random_day_rate": 0.3855,
+     "signal_rate": 0.4356
+    },
+    "predictions": 326,
+    "share_of_tenders_caught": 0.1748,
+    "tenders_caught": 525,
+    "tenders_in_scope": 3004,
+    "value": 11700000,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 229,
+    "hit_ci": [
+     0.363,
+     0.4433
+    ],
+    "hit_rate": 0.4025,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.12,
+     "lift": 1.77,
+     "lo": 1.47
+    },
+    "lift_random_days": {
+     "hi": 1.23,
+     "lift": 1.07,
+     "lo": 0.92
+    },
+    "median_lead_days": 97.0,
+    "org_level": {
+     "matched_org_rate": 0.2274,
+     "n": 569,
+     "random_day_rate": 0.3778,
+     "signal_rate": 0.4025
+    },
+    "predictions": 569,
+    "share_of_tenders_caught": 0.2953,
+    "tenders_caught": 887,
+    "tenders_in_scope": 3004,
+    "value": 5410000.0,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 358,
+    "hit_ci": [
+     0.3554,
+     0.4179
+    ],
+    "hit_rate": 0.3862,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.17,
+     "lift": 1.86,
+     "lo": 1.61
+    },
+    "lift_random_days": {
+     "hi": 1.23,
+     "lift": 1.1,
+     "lo": 0.97
+    },
+    "median_lead_days": 99.0,
+    "org_level": {
+     "matched_org_rate": 0.2069,
+     "n": 927,
+     "random_day_rate": 0.3524,
+     "signal_rate": 0.3862
+    },
+    "predictions": 927,
+    "share_of_tenders_caught": 0.5143,
+    "tenders_caught": 1545,
+    "tenders_in_scope": 3004,
+    "value": 1660000.0,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 391,
+    "hit_ci": [
+     0.3443,
+     0.4028
+    ],
+    "hit_rate": 0.3731,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.16,
+     "lift": 1.87,
+     "lo": 1.62
+    },
+    "lift_random_days": {
+     "hi": 1.2,
+     "lift": 1.07,
+     "lo": 0.96
+    },
+    "median_lead_days": 97.0,
+    "org_level": {
+     "matched_org_rate": 0.1992,
+     "n": 1048,
+     "random_day_rate": 0.3473,
+     "signal_rate": 0.3731
+    },
+    "predictions": 1048,
+    "share_of_tenders_caught": 0.5559,
+    "tenders_caught": 1670,
+    "tenders_in_scope": 3004,
+    "value": 1170000,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 517,
+    "hit_ci": [
+     0.3397,
+     0.3897
+    ],
+    "hit_rate": 0.3643,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.24,
+     "lift": 1.97,
+     "lo": 1.73
+    },
+    "lift_random_days": {
+     "hi": 1.2,
+     "lift": 1.09,
+     "lo": 0.98
+    },
+    "median_lead_days": 97.0,
+    "org_level": {
+     "matched_org_rate": 0.1851,
+     "n": 1419,
+     "random_day_rate": 0.3357,
+     "signal_rate": 0.3643
+    },
+    "predictions": 1419,
+    "share_of_tenders_caught": 0.7227,
+    "tenders_caught": 2171,
+    "tenders_in_scope": 3004,
+    "value": 221000.0,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 602,
+    "hit_ci": [
+     0.3153,
+     0.3591
+    ],
+    "hit_rate": 0.3369,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.11,
+     "lift": 1.87,
+     "lo": 1.66
+    },
+    "lift_random_days": {
+     "hi": 1.17,
+     "lift": 1.07,
+     "lo": 0.97
+    },
+    "median_lead_days": 101.0,
+    "org_level": {
+     "matched_org_rate": 0.1797,
+     "n": 1787,
+     "random_day_rate": 0.3156,
+     "signal_rate": 0.3369
+    },
+    "predictions": 1787,
+    "share_of_tenders_caught": 0.8016,
+    "tenders_caught": 2408,
+    "tenders_in_scope": 3004,
+    "value": 4620.0,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 761,
+    "hit_ci": [
+     0.2971,
+     0.3342
+    ],
+    "hit_rate": 0.3154,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.11,
+     "lift": 1.9,
+     "lo": 1.71
+    },
+    "lift_random_days": {
+     "hi": 1.12,
+     "lift": 1.03,
+     "lo": 0.95
+    },
+    "median_lead_days": 105.0,
+    "org_level": {
+     "matched_org_rate": 0.1659,
+     "n": 2413,
+     "random_day_rate": 0.3057,
+     "signal_rate": 0.3154
+    },
+    "predictions": 2413,
+    "share_of_tenders_caught": 0.9371,
+    "tenders_caught": 2815,
+    "tenders_in_scope": 3004,
+    "value": 0.0,
+    "window_days": [
+     0,
+     365
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 43,
+    "hit_ci": [
+     0.4674,
+     0.6868
+    ],
+    "hit_rate": 0.5811,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.45,
+     "lift": 1.69,
+     "lo": 1.17
+    },
+    "lift_random_days": {
+     "hi": 1.71,
+     "lift": 1.25,
+     "lo": 0.92
+    },
+    "median_lead_days": 116.0,
+    "org_level": {
+     "matched_org_rate": 0.3405,
+     "n": 74,
+     "random_day_rate": 0.4623,
+     "signal_rate": 0.5811
+    },
+    "predictions": 74,
+    "share_of_tenders_caught": 0.0513,
+    "tenders_caught": 154,
+    "tenders_in_scope": 3004,
+    "value": 58500000,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 142,
+    "hit_ci": [
+     0.3828,
+     0.4898
+    ],
+    "hit_rate": 0.4356,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.1,
+     "lift": 1.69,
+     "lo": 1.35
+    },
+    "lift_random_days": {
+     "hi": 1.36,
+     "lift": 1.13,
+     "lo": 0.94
+    },
+    "median_lead_days": 120.5,
+    "org_level": {
+     "matched_org_rate": 0.2577,
+     "n": 326,
+     "random_day_rate": 0.3855,
+     "signal_rate": 0.4356
+    },
+    "predictions": 326,
+    "share_of_tenders_caught": 0.1748,
+    "tenders_caught": 525,
+    "tenders_in_scope": 3004,
+    "value": 11700000,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 391,
+    "hit_ci": [
+     0.3443,
+     0.4028
+    ],
+    "hit_rate": 0.3731,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.16,
+     "lift": 1.87,
+     "lo": 1.62
+    },
+    "lift_random_days": {
+     "hi": 1.2,
+     "lift": 1.07,
+     "lo": 0.96
+    },
+    "median_lead_days": 97.0,
+    "org_level": {
+     "matched_org_rate": 0.1992,
+     "n": 1048,
+     "random_day_rate": 0.3473,
+     "signal_rate": 0.3731
+    },
+    "predictions": 1048,
+    "share_of_tenders_caught": 0.5559,
+    "tenders_caught": 1670,
+    "tenders_in_scope": 3004,
+    "value": 1170000,
+    "window_days": [
+     0,
+     365
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "raise the minimum value: keep only large signals",
+   "fewer_misses": "lower the minimum value: let smaller signals through",
+   "knob": "min_value",
+   "label": "smallest trust-wide high-risk backlog that counts (EUR; GBP x 1.17)"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 1.13, interval 0.94 to 1.36, a lift of 1.5 is ruled out"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

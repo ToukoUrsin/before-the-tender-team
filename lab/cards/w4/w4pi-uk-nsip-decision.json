@@ -1,0 +1,739 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.027,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 71.35,
+   "lift": 3.0,
+   "lo": 0.13
+  },
+  "lift_vs_random_days": {
+   "hi": 1.9,
+   "lift": 0.32,
+   "lo": 0.05
+  },
+  "matched_orgs_same_days": 0.0,
+  "matched_orgs_used": 48,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.1133,
+  "same_orgs_window_before": 0.0968,
+  "signals_compared": 37
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "37 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "2.7%, 95% interval 0.5% to 14% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 0.32 (95% interval 0.05 to 1.90) over a baseline of 11%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 3.00 (95% interval 0.13 to 71.35) over a baseline of 0%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 131.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2022-11-16: before 3.7% (1 of 27), after 0% (0 of 10)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 1092,
+  "extra": {
+   "added": 297,
+   "already_in_corpus": 7,
+   "complete": true,
+   "file": "lab/corpus_extra/w4pi-uk-nsip-scheme-notices.jsonl",
+   "from": "2016-11-29",
+   "tenders": 304,
+   "to": "2026-11-20"
+  },
+  "from": "2016-11-29",
+  "notices": 4720359,
+  "to": "2026-11-20"
+ },
+ "coverage": {
+  "caught": 6,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 51,
+  "period": [
+   "2017-01-11",
+   "2026-11-20"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "GBR"
+   ]
+  },
+  "share_caught": 0.1053,
+  "tenders_in_scope": 57
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-09-12",
+   "happened": "no matching tender in the corpus by 2026-09-12",
+   "identifier": "EN020002",
+   "organisation": "National Grid Electricity Transmission (NGET) Plc",
+   "url": "https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/EN020002",
+   "what": "decision: Bramford to Twinstead (EN02 - Electric Lines)"
+  },
+  {
+   "date": "2023-07-14",
+   "happened": "no matching tender in the corpus by 2025-07-13",
+   "identifier": "TR010025",
+   "organisation": "Highways England",
+   "url": "https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/TR010025",
+   "what": "decision: A303 Stonehenge (TR01 - Highways)"
+  },
+  {
+   "date": "2022-06-22",
+   "happened": "no matching tender in the corpus by 2024-06-21",
+   "identifier": "TR010040",
+   "organisation": "Highways England",
+   "url": "https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/TR010040",
+   "what": "decision: A47 Blofield to North Burlingham (TR01 - Highways)"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-10-14",
+   "notice": "FTS-096995-2026",
+   "tender": "Ground Investigation Works and Services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/096995-2026"
+  },
+  {
+   "date": "2026-10-14",
+   "notice": "FTS-097092-2026",
+   "tender": "Ground Investigation Works and Services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/097092-2026"
+  },
+  {
+   "date": "2026-10-14",
+   "notice": "FTS-097121-2026",
+   "tender": "Ground Investigation Works and Services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/097121-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "North London Waste Authority",
+    "date": "2017-07-05",
+    "days_after_signal": 131,
+    "in_viran_dataset": false,
+    "notice": "ted:256852-2017",
+    "tender": "Planning Consultancy Services.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/256852-2017"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a public applicant's project reaches the step 'development consent decision issued' in the national infrastructure register, expect a call for tenders from that applicant naming the scheme within 730 days. Window closes 2019-02-24.",
+   "saw": {
+    "date": "2017-02-24",
+    "identifier": "EN010071",
+    "organisation": "North London Waste Authority",
+    "url": "https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/EN010071",
+    "what": "decision: North London Heat and Power Project (EN01 - Generating Stations)"
+   }
+  }
+ ],
+ "family": "w4-permits-infra",
+ "hit_rate": {
+  "came_true": 1,
+  "ci95": [
+   0.0048,
+   0.1382
+  ],
+  "of": 37,
+  "rate": 0.027
+ },
+ "id": "w4pi-uk-nsip-decision",
+ "idea": "When a public body's nationally significant infrastructure project reaches the step 'development consent decision issued' in the Planning Inspectorate register, a call for tenders from that body naming the scheme follows.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 1,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 131.0,
+  "n": 1,
+  "p10": 131.0,
+  "p25": 131.0,
+  "p75": 131.0,
+  "p90": 131.0,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 31,
+   "rate": 0.0968,
+   "with_matching_tender": 3
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 2,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 14,
+  "by_key_words": 1,
+  "by_name_inside_name": 1,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "Scottish and Southern Energy Power Distribution Limited",
+     "Scottish Hydro Electric Power Distribution",
+     "Scottish Hydro Electric Power Distribution plc"
+    ],
+    "org": "SP Manweb"
+   }
+  ],
+  "not_found_examples": [
+   "Sizewell C Limited",
+   "Gatwick Airport Limited"
+  ],
+  "not_found_in_corpus": 2,
+  "organisations": 18,
+  "resolved": 16
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    0.0,
+    0.2775
+   ],
+   "hit_rate": 0.0,
+   "lift_random_days": {
+    "hi": 3.99,
+    "lift": 0.21,
+    "lo": 0.01
+   },
+   "median_lead_days": null,
+   "predictions": 10
+  },
+  "before": {
+   "came_true": 1,
+   "hit_ci": [
+    0.0066,
+    0.1828
+   ],
+   "hit_rate": 0.037,
+   "lift_random_days": {
+    "hi": 3.57,
+    "lift": 0.53,
+    "lo": 0.08
+   },
+   "median_lead_days": 131.0,
+   "predictions": 27
+  },
+  "cut_date": "2022-11-16",
+  "holds": false,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a public applicant's project reaches the step 'development consent decision issued' in the national infrastructure register, expect a call for tenders from that applicant naming the scheme within 730 days.",
+ "signal_file": "lab/signals/w4pi-uk-nsip-decision.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2017-01-11",
+  "in_file": 48,
+  "last": "2026-10-30",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every project in the register (295 on 28 Nov 2026) whose applicant must tender publicly (national road, rail, grid and gas network companies, water companies, councils, port and airport owners under the utilities rules) and whose 'Date of decision' date is 2017-01-01 or later (the TED full-text index starts 2016-11-29): 48 signals. Tender side: every notice of the applicant's group naming the scheme, TED 2016-12..2020-12 (search API, full text) and Find a Tender 2021-01..2026-11-26 (complete bulk copy, Open Contracting data registry).",
+  "scoreable": 37,
+  "usable": 48
+ },
+ "source": {
+  "how_dated": "stage date in the register CSV; the project page shows the step the same or the next working day",
+  "name": "Planning Inspectorate, register of nationally significant infrastructure projects (CSV download, Open Government Licence)",
+  "url": "https://national-infrastructure-consenting.planninginspectorate.gov.uk/api/applications-download"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "UK: national infrastructure consent register, step 'decision' (public applicants)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0039,
+     0.1157
+    ],
+    "hit_rate": 0.0222,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 71.74,
+     "lift": 3.0,
+     "lo": 0.13
+    },
+    "lift_random_days": {
+     "hi": 7.2,
+     "lift": 0.85,
+     "lo": 0.1
+    },
+    "median_lead_days": 131.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 45,
+     "random_day_rate": 0.0281,
+     "signal_rate": 0.0222
+    },
+    "predictions": 45,
+    "share_of_tenders_caught": 0.0351,
+    "tenders_caught": 2,
+    "tenders_in_scope": 57,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0126,
+     0.1514
+    ],
+    "hit_rate": 0.0455,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 101.25,
+     "lift": 5.0,
+     "lo": 0.25
+    },
+    "lift_random_days": {
+     "hi": 3.52,
+     "lift": 0.73,
+     "lo": 0.15
+    },
+    "median_lead_days": 181.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 44,
+     "random_day_rate": 0.0667,
+     "signal_rate": 0.0455
+    },
+    "predictions": 44,
+    "share_of_tenders_caught": 0.0702,
+    "tenders_caught": 4,
+    "tenders_in_scope": 57,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0135,
+     0.1614
+    ],
+    "hit_rate": 0.0488,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 101.05,
+     "lift": 5.0,
+     "lo": 0.25
+    },
+    "lift_random_days": {
+     "hi": 2.45,
+     "lift": 0.56,
+     "lo": 0.13
+    },
+    "median_lead_days": 181.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 41,
+     "random_day_rate": 0.0976,
+     "signal_rate": 0.0488
+    },
+    "predictions": 41,
+    "share_of_tenders_caught": 0.1053,
+    "tenders_caught": 6,
+    "tenders_in_scope": 57,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0048,
+     0.1382
+    ],
+    "hit_rate": 0.027,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 71.35,
+     "lift": 3.0,
+     "lo": 0.13
+    },
+    "lift_random_days": {
+     "hi": 1.9,
+     "lift": 0.32,
+     "lo": 0.05
+    },
+    "median_lead_days": 131.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 37,
+     "random_day_rate": 0.1133,
+     "signal_rate": 0.027
+    },
+    "predictions": 37,
+    "share_of_tenders_caught": 0.1053,
+    "tenders_caught": 6,
+    "tenders_in_scope": 57,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0052,
+     0.1492
+    ],
+    "hit_rate": 0.0294,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 71.15,
+     "lift": 3.0,
+     "lo": 0.13
+    },
+    "lift_random_days": {
+     "hi": 2.15,
+     "lift": 0.35,
+     "lo": 0.06
+    },
+    "median_lead_days": 131.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 34,
+     "random_day_rate": 0.11,
+     "signal_rate": 0.0294
+    },
+    "predictions": 34,
+    "share_of_tenders_caught": 0.1053,
+    "tenders_caught": 6,
+    "tenders_in_scope": 57,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0059,
+     0.1667
+    ],
+    "hit_rate": 0.0333,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 70.83,
+     "lift": 3.0,
+     "lo": 0.13
+    },
+    "lift_random_days": {
+     "hi": 2.95,
+     "lift": 0.46,
+     "lo": 0.07
+    },
+    "median_lead_days": 131.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 28,
+     "random_day_rate": 0.0992,
+     "signal_rate": 0.0357
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.1228,
+    "tenders_caught": 7,
+    "tenders_in_scope": 57,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0089,
+     0.2361
+    ],
+    "hit_rate": 0.05,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 69.52,
+     "lift": 3.0,
+     "lo": 0.13
+    },
+    "lift_random_days": {
+     "hi": 42.65,
+     "lift": 1.0,
+     "lo": 0.02
+    },
+    "median_lead_days": 131.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 5,
+     "random_day_rate": 0.0,
+     "signal_rate": 0.0
+    },
+    "predictions": 20,
+    "share_of_tenders_caught": 0.1404,
+    "tenders_caught": 8,
+    "tenders_in_scope": 57,
+    "value": 1642,
+    "window_days": [
+     0,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0126,
+     0.1514
+    ],
+    "hit_rate": 0.0455,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 101.25,
+     "lift": 5.0,
+     "lo": 0.25
+    },
+    "lift_random_days": {
+     "hi": 3.52,
+     "lift": 0.73,
+     "lo": 0.15
+    },
+    "median_lead_days": 181.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 44,
+     "random_day_rate": 0.0667,
+     "signal_rate": 0.0455
+    },
+    "predictions": 44,
+    "share_of_tenders_caught": 0.0702,
+    "tenders_caught": 4,
+    "tenders_in_scope": 57,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0048,
+     0.1382
+    ],
+    "hit_rate": 0.027,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 71.35,
+     "lift": 3.0,
+     "lo": 0.13
+    },
+    "lift_random_days": {
+     "hi": 1.9,
+     "lift": 0.32,
+     "lo": 0.05
+    },
+    "median_lead_days": 131.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 37,
+     "random_day_rate": 0.1133,
+     "signal_rate": 0.027
+    },
+    "predictions": 37,
+    "share_of_tenders_caught": 0.1053,
+    "tenders_caught": 6,
+    "tenders_in_scope": 57,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0059,
+     0.1667
+    ],
+    "hit_rate": 0.0333,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 70.83,
+     "lift": 3.0,
+     "lo": 0.13
+    },
+    "lift_random_days": {
+     "hi": 2.95,
+     "lift": 0.46,
+     "lo": 0.07
+    },
+    "median_lead_days": 131.0,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 28,
+     "random_day_rate": 0.0992,
+     "signal_rate": 0.0357
+    },
+    "predictions": 30,
+    "share_of_tenders_caught": 0.1228,
+    "tenders_caught": 7,
+    "tenders_in_scope": 57,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [
+  "pattern skipped (Invalid Input Error: invalid perl operator: (?<): (?<!North )\\bSea ?Link\\b",
+  "pattern skipped (Invalid Input Error: invalid perl operator: (?<): (?<!North )\\bSea ?Link\\b"
+ ],
+ "why": [
+  "fails: hit rate (2.7%, 95% interval 0.5% to 14% (lower end must reach 10%))",
+  "fails: beats the same organisations on random days (lift 0.32 (95% interval 0.05 to 1.90) over a baseline of 11%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 3.00 (95% interval 0.13 to 71.35) over a baseline of 0%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2022-11-16: before 3.7% (1 of 27), after 0% (0 of 10))"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

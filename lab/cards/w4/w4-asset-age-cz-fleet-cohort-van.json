@@ -1,0 +1,765 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 0.4688,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 3.85,
+   "lift": 1.99,
+   "lo": 1.03
+  },
+  "lift_vs_random_days": {
+   "hi": 2.92,
+   "lift": 1.55,
+   "lo": 0.82
+  },
+  "matched_orgs_same_days": 0.1607,
+  "matched_orgs_used": 115,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.2969,
+  "same_orgs_window_before": 0.3115,
+  "signals_compared": 32
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "61 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "33%, 95% interval 22% to 45% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.55 (95% interval 0.82 to 2.92) over a baseline of 30%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.99 (95% interval 1.03 to 3.85) over a baseline of 16%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 247.5 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-02-05: before 27% (11 of 41), after 45% (9 of 20)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 3757,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 74,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 4
+  },
+  "missed": 970,
+  "period": [
+   "2024-02-05",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "CZE"
+   ]
+  },
+  "share_caught": 0.0709,
+  "tenders_in_scope": 1044
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-02-05",
+   "happened": "no matching tender in the corpus by 2024-10-29",
+   "identifier": "CZ-VAN-18050646-2012",
+   "organisation": "TŘINECKÉ ŽELEZÁRNY, a. s.",
+   "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+   "what": "5 vehicles of kind 'van' first registered 2012 (DACIA LOGAN) operated by TŘINECKÉ ŽELEZÁRNY, a. s.; they reach age 12 in 2024"
+  },
+  {
+   "date": "2024-02-05",
+   "happened": "no matching tender in the corpus by 2025-10-29",
+   "identifier": "CZ-VAN-46347275-2013",
+   "organisation": "Brněnské vodárny a kanalizace, a.s.",
+   "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+   "what": "9 vehicles of kind 'van' first registered 2013 (VOLKSWAGEN TRANSPORTER) operated by Brněnské vodárny a kanalizace, a.s.; they reach age 12 in 2025"
+  },
+  {
+   "date": "2024-02-05",
+   "happened": "no matching tender in the corpus by 2024-10-29",
+   "identifier": "CZ-VAN-60193531-2012",
+   "organisation": "ČEPRO, a.s.",
+   "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+   "what": "10 vehicles of kind 'van' first registered 2012 (PEUGEOT PARTNER) operated by ČEPRO, a.s.; they reach age 12 in 2024"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:828116-2026",
+   "tender": "FZŠ –Technický automobil hm. kategorie „S“",
+   "url": "https://ted.europa.eu/en/notice/-/detail/828116-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "ted:820650-2026",
+   "tender": "Dodávka velkokapacitních tramvají v letech 2029 - 2034",
+   "url": "https://ted.europa.eu/en/notice/-/detail/820650-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "ted:821117-2026",
+   "tender": "Dodání 3 nákladních automobilů N3, nástaveb a samostatné sklápěčkové korby",
+   "url": "https://ted.europa.eu/en/notice/-/detail/821117-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Pražské služby, a.s.",
+    "date": "2024-10-02",
+    "days_after_signal": 240,
+    "in_viran_dataset": false,
+    "notice": "ted:593660-2024",
+    "tender": "Dodávka užitkových a nákladních vozidel",
+    "url": "https://ted.europa.eu/en/notice/-/detail/593660-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If 2 or more vans, registered in the same year and operated by a Czech public buyer, reach their usual exit age, expect the buyer's purchase tender for vans (vehicle CPV 341*, 342*, 3441*, 34622*, 167* and the kind named in the text) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Window closes 2025-10-29.",
+   "saw": {
+    "date": "2024-02-05",
+    "identifier": "CZ-VAN-60194120-2013",
+    "organisation": "Pražské služby, a.s.",
+    "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+    "what": "9 vehicles of kind 'van' first registered 2013 (MERCEDES-BENZ SPRINTER 313 CDI/S FG) operated by Pražské služby, a.s.; they reach age 12 in 2025"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "ČEZ, a. s.",
+    "date": "2024-02-29",
+    "days_after_signal": 24,
+    "in_viran_dataset": false,
+    "notice": "ted:126127-2024",
+    "tender": "Montážní plošiny",
+    "url": "https://ted.europa.eu/en/notice/-/detail/126127-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If 2 or more vans, registered in the same year and operated by a Czech public buyer, reach their usual exit age, expect the buyer's purchase tender for vans (vehicle CPV 341*, 342*, 3441*, 34622*, 167* and the kind named in the text) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Window closes 2024-10-29.",
+   "saw": {
+    "date": "2024-02-05",
+    "identifier": "CZ-VAN-24729035-2012",
+    "organisation": "ČEZ Distribuce, a. s.",
+    "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+    "what": "11 vehicles of kind 'van' first registered 2012 (MERCEDES-BENZ G 300 CDI) operated by ČEZ Distribuce, a. s.; they reach age 12 in 2024"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Správa železnic, státní organizace",
+    "date": "2024-08-07",
+    "days_after_signal": 26,
+    "in_viran_dataset": false,
+    "notice": "ted:474347-2024",
+    "tender": "Pořízení užitkových vozidel 2024 - 2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/474347-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If 2 or more vans, registered in the same year and operated by a Czech public buyer, reach their usual exit age, expect the buyer's purchase tender for vans (vehicle CPV 341*, 342*, 3441*, 34622*, 167* and the kind named in the text) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Window closes 2026-10-29.",
+   "saw": {
+    "date": "2024-07-12",
+    "identifier": "CZ-VAN-28244532-2014",
+    "organisation": "Letiště Praha, a. s.",
+    "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+    "what": "6 vehicles of kind 'van' first registered 2014 (RENAULT MASTER) operated by Letiště Praha, a. s.; they reach age 12 in 2026"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Správa a údržba silnic Jihočeského kraje",
+    "date": "2025-05-28",
+    "days_after_signal": 320,
+    "in_viran_dataset": false,
+    "notice": "ted:343169-2025",
+    "tender": "Dodávka lehkých nákladních automobilů",
+    "url": "https://ted.europa.eu/en/notice/-/detail/343169-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If 2 or more vans, registered in the same year and operated by a Czech public buyer, reach their usual exit age, expect the buyer's purchase tender for vans (vehicle CPV 341*, 342*, 3441*, 34622*, 167* and the kind named in the text) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Window closes 2026-10-29.",
+   "saw": {
+    "date": "2024-07-12",
+    "identifier": "CZ-VAN-70971641-2014",
+    "organisation": "Správa a údržba silnic Jihočeského kraje",
+    "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+    "what": "7 vehicles of kind 'van' first registered 2014 (ŠKODA PRAKTIK) operated by Správa a údržba silnic Jihočeského kraje; they reach age 12 in 2026"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Revitrans, a.s.",
+    "date": "2026-03-18",
+    "days_after_signal": 614,
+    "in_viran_dataset": false,
+    "notice": "ted:187401-2026",
+    "tender": "NÁKUP KOLOVÝCH VOZIDEL NÁKLADNÍCH.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/187401-2026"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If 2 or more vans, registered in the same year and operated by a Czech public buyer, reach their usual exit age, expect the buyer's purchase tender for vans (vehicle CPV 341*, 342*, 3441*, 34622*, 167* and the kind named in the text) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Window closes 2026-10-29.",
+   "saw": {
+    "date": "2024-07-12",
+    "identifier": "CZ-VAN-25028197-2014",
+    "organisation": "Revitrans, a.s.",
+    "url": "https://download.dataovozidlech.cz/vypiszregistru/vlastnikprovozovatelvozidla",
+    "what": "15 vehicles of kind 'van' first registered 2014 (VOLKSWAGEN AMAROK) operated by Revitrans, a.s.; they reach age 12 in 2026"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 20,
+  "ci95": [
+   0.2233,
+   0.4528
+  ],
+  "of": 61,
+  "rate": 0.3279
+ },
+ "id": "w4-asset-age-cz-fleet-cohort-van",
+ "idea": "The Czech vehicle register lists every vehicle with its first-registration date and its operator's registration number. For every vehicle kind we measured the age at which vehicles leave public fleets. When a group of 2 or more vehicles of one kind, registered in the same year and operated by one public buyer, reaches that age, the buyer should publish a purchase tender for that kind.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 1,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 4,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 2,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 1,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 7,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 5,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 247.5,
+  "n": 20,
+  "p10": 24.0,
+  "p25": 65.0,
+  "p75": 356.5,
+  "p90": 622.9,
+  "share_30_days_or_more": 0.75,
+  "share_90_days_or_more": 0.65
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 61,
+   "rate": 0.3115,
+   "with_matching_tender": 19
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 355,
+  "signals_with_any_linked_tender": 67,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 18,
+  "tender_on_or_before_signal_only": 6
+ },
+ "organisations": {
+  "by_exact_name": 21,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 186,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 207,
+  "resolved": 207
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 9,
+   "hit_ci": [
+    0.2582,
+    0.6579
+   ],
+   "hit_rate": 0.45,
+   "lift_random_days": {
+    "hi": 2.92,
+    "lift": 1.36,
+    "lo": 0.63
+   },
+   "median_lead_days": 308.0,
+   "predictions": 20
+  },
+  "before": {
+   "came_true": 11,
+   "hit_ci": [
+    0.1569,
+    0.4193
+   ],
+   "hit_rate": 0.2683,
+   "lift_random_days": {
+    "hi": 5.29,
+    "lift": 1.86,
+    "lo": 0.65
+   },
+   "median_lead_days": 240.0,
+   "predictions": 41
+  },
+  "cut_date": "2024-02-05",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If 2 or more vans, registered in the same year and operated by a Czech public buyer, reach their usual exit age, expect the buyer's purchase tender for vans (vehicle CPV 341*, 342*, 3441*, 34622*, 167* and the kind named in the text) between 24 months before and 4 months after that date. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04.",
+ "signal_file": "lab/signals/w4-asset-age-cz-fleet-cohort-van.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2024-02-05",
+  "in_file": 355,
+  "last": "2025-07-12",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Subset of w4-asset-age-cz-fleet-cohort: every cohort of 2+ vans (355 events). Every registration-year cohort of 2+ vehicles of one kind operated on 2024-02-05 by a Czech TED buyer (id seen on TED before that day) that reaches the kind's median exit age in 2024-2027. 2718 cohorts. Median exit ages used (years): ambulance 12, bus 15, car 10, fire 17, lorry 19, motorcycle 12, municipal 14, police 15, tractor 28, trailer 18, van 12, work machine 13. event.source = vehicle kind.",
+  "scoreable": 61,
+  "usable": 355
+ },
+ "source": {
+  "how_dated": "An event is dated the day its cohort comes within 24 months of the expected exit date, never before 2024-02-05 = first Wayback capture of the open-data section. Fleets on that day were rebuilt from the operator from/to dates in the monthly file of 2026-11-01; the file of the day itself was not opened. Back-test on fleets reconstructed from the register file of 2026-11-01; register proven public from 2024-11-04. Proof of 2024-11-04: a printout of the ministry page www.dataovozidlech.cz/otevrenaData/vypisy made on that day lists 'Vlastník a provozovatel vozidla (01.10.2024)' among the files to download (https://www.burzaspravcu.cz/wp-content/uploads/2024/11/technicky-prukaz-elektronicky.pdf). Event dates before that day show what the register would have shown, not what was proven public; the 2024-02-05 floor is not an archive copy (the audit found none readable).",
+  "name": "Registr silničních vozidel, otevřená data (Ministry of Transport CZ): Vozidla - technické údaje + Vlastník a provozovatel vozidla",
+  "url": "https://download.dataovozidlech.cz/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "341",
+   "342",
+   "3441",
+   "34622",
+   "167"
+  ],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Czechia: vans reaching their usual exit age in a public buyer's fleet (national vehicle register, open data)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 11,
+    "hit_ci": [
+     0.3421,
+     0.7418
+    ],
+    "hit_rate": 0.55,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 6.33,
+     "lift": 2.56,
+     "lo": 1.03
+    },
+    "lift_random_days": {
+     "hi": 2.47,
+     "lift": 1.31,
+     "lo": 0.69
+    },
+    "median_lead_days": 255.0,
+    "org_level": {
+     "matched_org_rate": 0.2,
+     "n": 11,
+     "random_day_rate": 0.5455,
+     "signal_rate": 0.7273
+    },
+    "predictions": 20,
+    "share_of_tenders_caught": 0.0556,
+    "tenders_caught": 58,
+    "tenders_in_scope": 1044,
+    "value": 1.0,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 12,
+    "hit_ci": [
+     0.3003,
+     0.665
+    ],
+    "hit_rate": 0.48,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 5.88,
+     "lift": 2.45,
+     "lo": 1.02
+    },
+    "lift_random_days": {
+     "hi": 2.93,
+     "lift": 1.46,
+     "lo": 0.73
+    },
+    "median_lead_days": 247.5,
+    "org_level": {
+     "matched_org_rate": 0.184,
+     "n": 14,
+     "random_day_rate": 0.4286,
+     "signal_rate": 0.6429
+    },
+    "predictions": 25,
+    "share_of_tenders_caught": 0.0556,
+    "tenders_caught": 58,
+    "tenders_in_scope": 1044,
+    "value": 0.9,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 20,
+    "hit_ci": [
+     0.2233,
+     0.4528
+    ],
+    "hit_rate": 0.3279,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 3.85,
+     "lift": 1.99,
+     "lo": 1.03
+    },
+    "lift_random_days": {
+     "hi": 2.92,
+     "lift": 1.55,
+     "lo": 0.82
+    },
+    "median_lead_days": 247.5,
+    "org_level": {
+     "matched_org_rate": 0.1607,
+     "n": 32,
+     "random_day_rate": 0.2969,
+     "signal_rate": 0.4688
+    },
+    "predictions": 61,
+    "share_of_tenders_caught": 0.0709,
+    "tenders_caught": 74,
+    "tenders_in_scope": 1044,
+    "value": 0.5,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 28,
+    "hit_ci": [
+     0.1499,
+     0.2874
+    ],
+    "hit_rate": 0.2105,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.7,
+     "lift": 1.57,
+     "lo": 0.92
+    },
+    "lift_random_days": {
+     "hi": 3.11,
+     "lift": 1.61,
+     "lo": 0.83
+    },
+    "median_lead_days": 140.5,
+    "org_level": {
+     "matched_org_rate": 0.1323,
+     "n": 70,
+     "random_day_rate": 0.1571,
+     "signal_rate": 0.2571
+    },
+    "predictions": 133,
+    "share_of_tenders_caught": 0.1121,
+    "tenders_caught": 117,
+    "tenders_in_scope": 1044,
+    "value": 0.3,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 40,
+    "hit_ci": [
+     0.1217,
+     0.2138
+    ],
+    "hit_rate": 0.1626,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.35,
+     "lift": 1.49,
+     "lo": 0.95
+    },
+    "lift_random_days": {
+     "hi": 2.76,
+     "lift": 1.54,
+     "lo": 0.86
+    },
+    "median_lead_days": 184.0,
+    "org_level": {
+     "matched_org_rate": 0.1081,
+     "n": 128,
+     "random_day_rate": 0.1203,
+     "signal_rate": 0.1875
+    },
+    "predictions": 246,
+    "share_of_tenders_caught": 0.1475,
+    "tenders_caught": 154,
+    "tenders_in_scope": 1044,
+    "value": 0.2,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 40,
+    "hit_ci": [
+     0.1217,
+     0.2138
+    ],
+    "hit_rate": 0.1626,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.35,
+     "lift": 1.49,
+     "lo": 0.95
+    },
+    "lift_random_days": {
+     "hi": 2.76,
+     "lift": 1.54,
+     "lo": 0.86
+    },
+    "median_lead_days": 184.0,
+    "org_level": {
+     "matched_org_rate": 0.1081,
+     "n": 128,
+     "random_day_rate": 0.1203,
+     "signal_rate": 0.1875
+    },
+    "predictions": 246,
+    "share_of_tenders_caught": 0.1475,
+    "tenders_caught": 154,
+    "tenders_in_scope": 1044,
+    "value": 0.0,
+    "window_days": [
+     -730,
+     120
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 11,
+    "hit_ci": [
+     0.3421,
+     0.7418
+    ],
+    "hit_rate": 0.55,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 6.33,
+     "lift": 2.56,
+     "lo": 1.03
+    },
+    "lift_random_days": {
+     "hi": 2.47,
+     "lift": 1.31,
+     "lo": 0.69
+    },
+    "median_lead_days": 255.0,
+    "org_level": {
+     "matched_org_rate": 0.2,
+     "n": 11,
+     "random_day_rate": 0.5455,
+     "signal_rate": 0.7273
+    },
+    "predictions": 20,
+    "share_of_tenders_caught": 0.0556,
+    "tenders_caught": 58,
+    "tenders_in_scope": 1044,
+    "value": 1.0,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 20,
+    "hit_ci": [
+     0.2233,
+     0.4528
+    ],
+    "hit_rate": 0.3279,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 3.85,
+     "lift": 1.99,
+     "lo": 1.03
+    },
+    "lift_random_days": {
+     "hi": 2.92,
+     "lift": 1.55,
+     "lo": 0.82
+    },
+    "median_lead_days": 247.5,
+    "org_level": {
+     "matched_org_rate": 0.1607,
+     "n": 32,
+     "random_day_rate": 0.2969,
+     "signal_rate": 0.4688
+    },
+    "predictions": 61,
+    "share_of_tenders_caught": 0.0709,
+    "tenders_caught": 74,
+    "tenders_in_scope": 1044,
+    "value": 0.5,
+    "window_days": [
+     -730,
+     120
+    ]
+   },
+   {
+    "came_true": 40,
+    "hit_ci": [
+     0.1217,
+     0.2138
+    ],
+    "hit_rate": 0.1626,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.35,
+     "lift": 1.49,
+     "lo": 0.95
+    },
+    "lift_random_days": {
+     "hi": 2.76,
+     "lift": 1.54,
+     "lo": 0.86
+    },
+    "median_lead_days": 184.0,
+    "org_level": {
+     "matched_org_rate": 0.1081,
+     "n": 128,
+     "random_day_rate": 0.1203,
+     "signal_rate": 0.1875
+    },
+    "predictions": 246,
+    "share_of_tenders_caught": 0.1475,
+    "tenders_caught": 154,
+    "tenders_in_scope": 1044,
+    "value": 0.0,
+    "window_days": [
+     -730,
+     120
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "raise the confidence threshold: keep only the signals the source or the extraction is sure about",
+   "fewer_misses": "lower the confidence threshold",
+   "knob": "confidence",
+   "label": "minimum cohort size (confidence = vehicles in the cohort / 10, capped at 1): 10+, 5+, 2+"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: beats the same organisations on random days (lift 1.55 (95% interval 0.82 to 2.92) over a baseline of 30%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.99 (95% interval 1.03 to 3.85) over a baseline of 16%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  -730,
+  120
+ ]
+}

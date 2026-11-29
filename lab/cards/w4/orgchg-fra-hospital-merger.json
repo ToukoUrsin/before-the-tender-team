@@ -1,0 +1,853 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.625,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.77,
+   "lift": 1.0,
+   "lo": 0.57
+  },
+  "lift_vs_random_days": {
+   "hi": 2.64,
+   "lift": 1.17,
+   "lo": 0.52
+  },
+  "matched_orgs_same_days": 0.7,
+  "matched_orgs_used": 50,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.525,
+  "same_orgs_window_before": 0.8,
+  "signals_compared": 8
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "10 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "70%, 95% interval 40% to 89% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.17 (95% interval 0.52 to 2.64) over a baseline of 52%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.00 (95% interval 0.57 to 1.77) over a baseline of 70%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "23 of 24 dates are estimates; scored 0 days later, the latest day they can have become public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 118.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-12-20: before 71% (5 of 7), after 67% (2 of 3); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 8714,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 61,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 4
+  },
+  "missed": 140,
+  "period": [
+   "2020-07-16",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FRA"
+   ]
+  },
+  "share_caught": 0.3035,
+  "tenders_in_scope": 201
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-12-17",
+   "happened": "no matching tender in the corpus by 2023-12-17",
+   "identifier": "FRA-HM-06",
+   "organisation": "CH de Bar-le-Duc Fains-Véel",
+   "url": "https://recherche-entreprises.api.gouv.fr/search?q=265500041&minimal=true",
+   "what": "Hospital merger (absorption, renamed): Centre hospitalier de Bar-le-Duc Fains-Véel takes over Centre hospitalier spécialisé de Fains-Véel (SIREN 265500041); start 2022-01-01. Signal date: regional health agency decree 2021/4796 dated 17 Dec 2021 (signing date; found by web search, text not opened)."
+  },
+  {
+   "date": "2021-12-17",
+   "happened": "no matching tender in the corpus by 2023-12-17",
+   "identifier": "FRA-HM-07",
+   "organisation": "CHI Hôpitaux du Massif des Vosges",
+   "url": "https://recherche-entreprises.api.gouv.fr/search?q=268800133&minimal=true",
+   "what": "Hospital merger (new legal body): Centre hospitalier intercommunal Hôpitaux du Massif des Vosges takes over Centre hospitalier de Saint-Dié (SIREN 268800133), Centre hospitalier de Gérardmer (SIREN 268800174), Hôpital local de Fraize (SIREN 268800216), Centre hospitalier intercommunal des 5 Vallées "
+  },
+  {
+   "date": "2024-01-01",
+   "happened": "no matching tender in the corpus by 2025-12-31",
+   "identifier": "FRA-HM-13",
+   "organisation": "Hôpitaux Paris Est Val-de-Marne",
+   "url": "https://recherche-entreprises.api.gouv.fr/search?q=269401345&minimal=true",
+   "what": "Hospital merger (absorption, renamed): Hôpitaux Paris Est Val-de-Marne takes over Centre hospitalier Les Murets (SIREN 269401345); start 2024-01-01. Signal date: register: predecessor closed 2024-01-01; decree date not found."
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-26",
+   "notice": "ted:823080-2026",
+   "tender": "AO MÉDICAMENTS - SYSTÈME GENITO-URINAIRE ET HORMONES SEXUELLES (Classe ATC G) / HORMONES SYSTÉMIQUES, HORMONES SEXUELLES EXCLUES (Classe ATC H)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/823080-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "ted:823305-2026",
+   "tender": "AO MÉDICAMENTS - ORGANES SENSORIELS (Classe ATC S)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/823305-2026"
+  },
+  {
+   "date": "2026-11-20",
+   "notice": "ted:808852-2026",
+   "tender": "Fourniture d'équipements de protection individuelle, d'articles d'usage unique non médical",
+   "url": "https://ted.europa.eu/en/notice/-/detail/808852-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "ctre hospitalier univers pontchaillou",
+    "date": "2022-03-07",
+    "days_after_signal": 255,
+    "in_viran_dataset": false,
+    "notice": "ted:118936-2022",
+    "tender": "dispositifs medicaux steriles pour abord urologique digestif et gynecologique",
+    "url": "https://ted.europa.eu/en/notice/-/detail/118936-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If French public hospitals merge, expect a call for tenders from the merged hospital for medical supplies (CPV 33) within 730 days of the signal date. Window closes 2023-06-25.",
+   "saw": {
+    "date": "2021-06-25",
+    "identifier": "FRA-HM-08",
+    "organisation": "CH de Brocéliande",
+    "url": "https://recherche-entreprises.api.gouv.fr/search?q=263500035&minimal=true",
+    "what": "Hospital merger (new legal body): Centre hospitalier de Brocéliande takes over Centre hospitalier de Montfort-sur-Meu (SIREN 263500035), Centre hospitalier de Saint-Méen-le-Grand (SIREN 263500027); start 2022-01-01. Signal date: regional health agency decree signed 25 Jun 2021 according to the regio"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "centre hospitalier de bigorre",
+    "date": "2023-04-05",
+    "days_after_signal": 94,
+    "in_viran_dataset": false,
+    "notice": "ted:203891-2023",
+    "tender": "acquisition de consommables de laboratoire liés à des équipements de diagnostic in vitro, micropipettes de précision & consommables de laboratoire divers",
+    "url": "https://ted.europa.eu/en/notice/-/detail/203891-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If French public hospitals merge, expect a call for tenders from the merged hospital for medical supplies (CPV 33) within 730 days of the signal date. Window closes 2024-12-31.",
+   "saw": {
+    "date": "2023-01-01",
+    "identifier": "FRA-HM-09",
+    "organisation": "CH Tarbes-Lourdes",
+    "url": "https://recherche-entreprises.api.gouv.fr/search?q=266500107&minimal=true",
+    "what": "Hospital merger (absorption, renamed): Centre hospitalier Tarbes-Lourdes takes over Centre hospitalier de Lourdes (SIREN 266500107); start 2023-01-01. Signal date: register: predecessor closed 2023-01-01; agency decision 2022-5568 is cited in a 2023 bulletin but its date was not found."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "GH SAINTES - SAINT-JEAN-D'ANGELY",
+    "date": "2024-04-10",
+    "days_after_signal": 118,
+    "in_viran_dataset": false,
+    "notice": "ted:210814-2024",
+    "tender": "FOURNITURE DE PROTHESES D'ORTHOPEDIE ET IMPLANTS D'OSTEOSYNTHESE - RELANCE APRES DECLARATION SANS SUITE",
+    "url": "https://ted.europa.eu/en/notice/-/detail/210814-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If French public hospitals merge, expect a call for tenders from the merged hospital for medical supplies (CPV 33) within 730 days of the signal date. Window closes 2025-12-13.",
+   "saw": {
+    "date": "2023-12-14",
+    "identifier": "FRA-HM-15",
+    "organisation": "GH Saintes - Saint-Jean-d'Angély",
+    "url": "https://recherche-entreprises.api.gouv.fr/search?q=261700355&minimal=true",
+    "what": "Hospital merger (absorption, renamed): Groupe hospitalier Saintes - Saint-Jean-d'Angély takes over Centre hospitalier de Saint-Jean-d'Angély (SIREN 261700355); start 2024-01-01. Signal date: decision 2023-199 dated 14 Dec 2023 cited in a departmental document (signing date; found by web search, text"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Centre Hospitalier Avranches Granville",
+    "date": "2024-02-16",
+    "days_after_signal": 58,
+    "in_viran_dataset": false,
+    "notice": "ted:100044-2024",
+    "tender": "Fourniture, installation et maintenance de 3 autoclaves pour le service de stérilisation des Hôpitaux du Sud Manche",
+    "url": "https://ted.europa.eu/en/notice/-/detail/100044-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If French public hospitals merge, expect a call for tenders from the merged hospital for medical supplies (CPV 33) within 730 days of the signal date. Window closes 2025-12-19.",
+   "saw": {
+    "date": "2023-12-20",
+    "identifier": "FRA-HM-12",
+    "organisation": "Hôpitaux du Sud Manche",
+    "url": "https://recherche-entreprises.api.gouv.fr/search?q=265001099&minimal=true",
+    "what": "Hospital merger (absorption, renamed): Hôpitaux du Sud Manche takes over Hôpital local de Villedieu-les-Poêles (SIREN 265001099); start 2024-01-01. Signal date: regional health agency decree dated 20 Dec 2023 (signing date, cited in a prefecture bulletin; found by web search, text not opened)."
+   }
+  },
+  {
+   "happened": {
+    "buyer": "CH de Saint-Brieuc/Paimpol/Tréguier - Etablissement support du GHT d'ARMOR",
+    "date": "2024-07-09",
+    "days_after_signal": 190,
+    "in_viran_dataset": false,
+    "notice": "ted:408081-2024",
+    "tender": "Fourniture de dispositifs médicaux du segment PARENTERAL  pour le Groupement de commandes régional de Bretagne",
+    "url": "https://ted.europa.eu/en/notice/-/detail/408081-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If French public hospitals merge, expect a call for tenders from the merged hospital for medical supplies (CPV 33) within 730 days of the signal date. Window closes 2025-12-31.",
+   "saw": {
+    "date": "2024-01-01",
+    "identifier": "FRA-HM-11",
+    "organisation": "CH de Saint-Brieuc/Paimpol/Tréguier",
+    "url": "https://recherche-entreprises.api.gouv.fr/search?q=262200116&minimal=true",
+    "what": "Hospital merger (absorption, renamed): Centre hospitalier de Saint-Brieuc, Paimpol et Tréguier takes over Centre hospitalier de Paimpol (SIREN 262200116), Centre hospitalier de Tréguier (SIREN 262200066); start 2024-01-01. Signal date: register: predecessors closed 2024-01-01; agency decision 2023/2"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 7,
+  "ci95": [
+   0.3968,
+   0.8922
+  ],
+  "of": 10,
+  "rate": 0.7
+ },
+ "id": "orgchg-fra-hospital-merger",
+ "idea": "When French public hospitals merge, one legal body buys for all sites from the start date. The merged body should put the joint medical supplies out to tender under its own name.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 1,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 3,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 3,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 118.0,
+  "n": 7,
+  "p10": 79.6,
+  "p25": 96.5,
+  "p75": 222.5,
+  "p90": 294.6,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 0.857
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 5,
+   "rate": 0.8,
+   "with_matching_tender": 4
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 23,
+  "signals_with_any_linked_tender": 9,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 8,
+  "by_key_words": 7,
+  "by_name_inside_name": 6,
+  "by_national_id": 1,
+  "key_word_examples": [
+   {
+    "matched": [
+     "cc Monts du Lyonnais",
+     "COMMUNAUTE DE COMMUNES DES MONTS DU LYONNAIS",
+     "Communauté de communes Monts du Lyonnais"
+    ],
+    "org": "CH des Monts du Lyonnais"
+   },
+   {
+    "matched": [
+     "cc Monts du Lyonnais",
+     "SE Monts Lyonnais-Basse vallée du Gier",
+     "SYNDICAT DES EAUX DES MONTS DU LYONNAIS ET DE LA BASSE VALLEE DU GIER"
+    ],
+    "org": "CH des Monts du Lyonnais"
+   },
+   {
+    "matched": [
+     "cc du Pilat Rhodanien",
+     "COMMUNAUTE DE COMMUNES DU PILAT RHODANIEN",
+     "SPL du Pilat Rhodanien"
+    ],
+    "org": "CH du Pilat Rhodanien"
+   },
+   {
+    "matched": [
+     "cc du Pilat Rhodanien",
+     "SPL du Pilat Rhodanien",
+     "SPL Pilat Rhodanien"
+    ],
+    "org": "CH du Pilat Rhodanien"
+   },
+   {
+    "matched": [
+     "CA BAR LE DUC SUD MEUSE",
+     "CENTRE INTERCOMMUNAL D'ACTION SOCIALE BAR LE DUC SUD MEUSE",
+     "cias Bar-Le-Duc Sud Meuse"
+    ],
+    "org": "CH de Bar-le-Duc Fains-Véel"
+   },
+   {
+    "matched": [
+     "BELLEVILLE-EN-BEAUJOLAIS",
+     "ensa Paris-Belleville"
+    ],
+    "org": "CH de Beaujeu-Belleville"
+   },
+   {
+    "matched": [
+     "centre communal d''action sociale de Molsheim",
+     "SIVOM DE MOLSHEIM MUTZIG ET ENVIRONS",
+     "syndicat intercommunal à vocation multiple de Molsheim-Mutzig et environs"
+    ],
+    "org": "CH de Molsheim Portes de Rosheim"
+   },
+   {
+    "matched": [
+     "COMMUNAUTE DE COMMUNES VAL DE L'INDRE-BRENNE",
+     "Pays Castelroussin Val de l Indre"
+    ],
+    "org": "CH du Val de l'Indre"
+   }
+  ],
+  "not_found_examples": [
+   "CH de Saumur",
+   "GH de Pithiviers - Neuville-aux-Bois"
+  ],
+  "not_found_in_corpus": 2,
+  "organisations": 24,
+  "resolved": 22
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 2,
+   "hit_ci": [
+    0.2077,
+    0.9385
+   ],
+   "hit_rate": 0.6667,
+   "lift_random_days": {
+    "hi": 2.93,
+    "lift": 1.0,
+    "lo": 0.34
+   },
+   "median_lead_days": 144.5,
+   "predictions": 3
+  },
+  "before": {
+   "came_true": 5,
+   "hit_ci": [
+    0.3589,
+    0.9178
+   ],
+   "hit_rate": 0.7143,
+   "lift_random_days": {
+    "hi": 3.95,
+    "lift": 1.3,
+    "lo": 0.43
+   },
+   "median_lead_days": 118.0,
+   "predictions": 7
+  },
+  "cut_date": "2023-12-20",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If French public hospitals merge, expect a call for tenders from the merged hospital for medical supplies (CPV 33) within 730 days of the signal date.",
+ "signal_file": "lab/signals/orgchg-fra-hospital-merger.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 23,
+  "estimated_dates_scored_days_later": 0,
+  "first": "2020-07-16",
+  "in_file": 24,
+  "last": "2025-01-01",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 24 public hospital mergers with a start date in 2021-2025 that the SIRENE register shows (a hospital legal unit closed and its site re-registered the same day under another hospital). Only 4 create a new legal body with a new SIREN (events 02, 04, 07, 08); the other 20 are absorptions where one hospital keeps its SIREN and often takes a new name, so the org is the surviving body and it was buying before the merger too: read the baselines. NAMES: the bench joins by name, and in a first run the full names (Centre hospitalier de ...) also caught buyers that call themselves just 'centre hospitalier' (3 wrong hits); so org is the usual short form (CH, CHI, GH) and the aliases are the name parts that the body's own buyer names contain; the full legal name is in each event text. HOW S WAS DATED, honestly: only event 04 has a decree publication date read in the bulletin itself (date_basis published). Ten events carry the signing date of the decree as given by web search results (not opened; publication is usually days later) and thirteen carry the legal start date from the register (the register entry is made later, and the merger was known months earlier from the decree), all marked estimated. Left out: 4 closed hospitals without a confirmed successor (Tarascon-sur-Ariège, Boën, Sauveterre-de-Béarn, Rocher-Largentière), mergers of 2020 and of 1 Jan 2026, and the Centre hospitalier régional de Guyane (a new body of 2024-25 that federates three hospitals which stay open: not a merger).",
+  "scoreable": 10,
+  "usable": 24
+ },
+ "source": {
+  "date_late_by_days": 0,
+  "how_dated": "date of the regional health agency decree where a web search found it (11 of 24; one read in the published bulletin, ten are signing dates taken from search results), else the legal start date of the merger from the register (13 of 24)",
+  "name": "SIRENE register of legal units (INSEE): public hospitals (legal category 7364) closed since 2020 and the body that took over their sites; regional health agency decrees where a web search found them",
+  "url": "https://recherche-entreprises.api.gouv.fr/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "33"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "France: public hospitals merge -> medical supply calls of the merged hospital",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.1328,
+     0.5313
+    ],
+    "hit_rate": 0.2941,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.44,
+     "lift": 0.93,
+     "lo": 0.36
+    },
+    "lift_random_days": {
+     "hi": 3.7,
+     "lift": 1.26,
+     "lo": 0.43
+    },
+    "median_lead_days": 94.0,
+    "org_level": {
+     "matched_org_rate": 0.3176,
+     "n": 17,
+     "random_day_rate": 0.2266,
+     "signal_rate": 0.2941
+    },
+    "predictions": 17,
+    "share_of_tenders_caught": 0.0597,
+    "tenders_caught": 12,
+    "tenders_in_scope": 201,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.2616,
+     0.6904
+    ],
+    "hit_rate": 0.4706,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.55,
+     "lift": 0.83,
+     "lo": 0.44
+    },
+    "lift_random_days": {
+     "hi": 2.91,
+     "lift": 1.32,
+     "lo": 0.6
+    },
+    "median_lead_days": 108.5,
+    "org_level": {
+     "matched_org_rate": 0.5765,
+     "n": 17,
+     "random_day_rate": 0.3492,
+     "signal_rate": 0.4706
+    },
+    "predictions": 17,
+    "share_of_tenders_caught": 0.1692,
+    "tenders_caught": 34,
+    "tenders_in_scope": 201,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.2616,
+     0.6904
+    ],
+    "hit_rate": 0.4706,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.14,
+     "lift": 0.65,
+     "lo": 0.37
+    },
+    "lift_random_days": {
+     "hi": 2.44,
+     "lift": 1.16,
+     "lo": 0.55
+    },
+    "median_lead_days": 108.5,
+    "org_level": {
+     "matched_org_rate": 0.7412,
+     "n": 17,
+     "random_day_rate": 0.4006,
+     "signal_rate": 0.4706
+    },
+    "predictions": 17,
+    "share_of_tenders_caught": 0.2587,
+    "tenders_caught": 52,
+    "tenders_in_scope": 201,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.3968,
+     0.8922
+    ],
+    "hit_rate": 0.7,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.77,
+     "lift": 1.0,
+     "lo": 0.57
+    },
+    "lift_random_days": {
+     "hi": 2.64,
+     "lift": 1.17,
+     "lo": 0.52
+    },
+    "median_lead_days": 118.0,
+    "org_level": {
+     "matched_org_rate": 0.7,
+     "n": 8,
+     "random_day_rate": 0.525,
+     "signal_rate": 0.625
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.3035,
+    "tenders_caught": 61,
+    "tenders_in_scope": 201,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.3968,
+     0.8922
+    ],
+    "hit_rate": 0.7,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.64,
+     "lift": 0.95,
+     "lo": 0.55
+    },
+    "lift_random_days": {
+     "hi": 2.4,
+     "lift": 1.22,
+     "lo": 0.62
+    },
+    "median_lead_days": 118.0,
+    "org_level": {
+     "matched_org_rate": 0.74,
+     "n": 6,
+     "random_day_rate": 0.6667,
+     "signal_rate": 0.8333
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.4129,
+    "tenders_caught": 83,
+    "tenders_in_scope": 201,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.2307,
+     0.8824
+    ],
+    "hit_rate": 0.6,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.6,
+     "lift": 1.0,
+     "lo": 0.38
+    },
+    "lift_random_days": null,
+    "median_lead_days": 255.0,
+    "org_level": {
+     "matched_org_rate": 0.6,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.4776,
+    "tenders_caught": 96,
+    "tenders_in_scope": 201,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0615,
+     0.7923
+    ],
+    "hit_rate": 0.3333,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.6,
+     "lift": 0.43,
+     "lo": 0.11
+    },
+    "lift_random_days": null,
+    "median_lead_days": 255.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 3,
+    "share_of_tenders_caught": 0.5821,
+    "tenders_caught": 117,
+    "tenders_in_scope": 201,
+    "value": 1642,
+    "window_days": [
+     0,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.2616,
+     0.6904
+    ],
+    "hit_rate": 0.4706,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.55,
+     "lift": 0.83,
+     "lo": 0.44
+    },
+    "lift_random_days": {
+     "hi": 2.91,
+     "lift": 1.32,
+     "lo": 0.6
+    },
+    "median_lead_days": 108.5,
+    "org_level": {
+     "matched_org_rate": 0.5765,
+     "n": 17,
+     "random_day_rate": 0.3492,
+     "signal_rate": 0.4706
+    },
+    "predictions": 17,
+    "share_of_tenders_caught": 0.1692,
+    "tenders_caught": 34,
+    "tenders_in_scope": 201,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.3968,
+     0.8922
+    ],
+    "hit_rate": 0.7,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.77,
+     "lift": 1.0,
+     "lo": 0.57
+    },
+    "lift_random_days": {
+     "hi": 2.64,
+     "lift": 1.17,
+     "lo": 0.52
+    },
+    "median_lead_days": 118.0,
+    "org_level": {
+     "matched_org_rate": 0.7,
+     "n": 8,
+     "random_day_rate": 0.525,
+     "signal_rate": 0.625
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.3035,
+    "tenders_caught": 61,
+    "tenders_in_scope": 201,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 3,
+    "hit_ci": [
+     0.2307,
+     0.8824
+    ],
+    "hit_rate": 0.6,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.6,
+     "lift": 1.0,
+     "lo": 0.38
+    },
+    "lift_random_days": null,
+    "median_lead_days": 255.0,
+    "org_level": {
+     "matched_org_rate": 0.6,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 5,
+    "share_of_tenders_caught": 0.4776,
+    "tenders_caught": 96,
+    "tenders_in_scope": 201,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long after the signal date we wait for the merged hospital's medical supply call"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (10 scoreable signals (need 30))",
+  "fails: beats the same organisations on random days (lift 1.17 (95% interval 0.52 to 2.64) over a baseline of 52%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.00 (95% interval 0.57 to 1.77) over a baseline of 70%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2023-12-20: before 71% (5 of 7), after 67% (2 of 3); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

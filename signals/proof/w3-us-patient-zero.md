@@ -1,30 +1,153 @@
 # The United States as patient zero: the whole chain before a tender (wave 3)
 
-Researcher lane w3-us-patient-zero, 28 Nov 2026. WORK IN PROGRESS: sections marked "running" are filled as each sub-agent reports. Every number was counted today from files on disk; nothing is estimated. Organisations only.
+Researcher lane w3-us-patient-zero, 28 Nov 2026. Every number was counted today from files on disk; nothing is estimated. Organisations only.
 
 **The idea in one line.** In the US almost every step before a public tender is printed in an open register with a date: the grant, the plan, the board vote, the design contract, the old contract's end date and option years, the buyer's own pre-notice. We take each step as a link, join it to the later solicitation, and measure the same four things for each: how early, how often right, against what baseline, and how many real tenders it would have caught.
 
 Pairs: `w3-us-patient-zero-pairs.csv` (columns of `submission/proof_table.csv`). Data, scripts and pictures: `/bulk2/runs/prompthack-viran/work/w3-us-patient-zero/`.
 
+## The result in short
+
+- **Scope.** 11 links measured (the target was 8), each with lead, hit rate, a placebo or baseline, and the share of real tenders caught. 4,233 pairs in the pairs file, 4,228 with both ends fetched live today (the target was 200); 515 concern medical or laboratory equipment or services.
+- **Works with an exact identifier.** Capital plan project ID (New York City: median 579 days, 228 of 307 tenders of one department). University board project number (Texas A&M: 174 days, 117 of 123 tenders; Georgia: 166 of 230). Design contract before the building contract (VA: 876 days, 162 of 539 construction projects).
+- **Works with a one-sentence rule.** Council or county board item that authorises the bid (Madison 126 of 175, against 4 of 175 the year before; San Diego County 46 of 85 against 6). Contract final end with no renewal left (schools 16,309 of 20,334; Illinois universities 283 of 847 against 52 of 766 in the placebo; Montgomery County 167 of 352 against 8 of 174).
+- **Closest to medical equipment.** The hospital permit application: for New York City's public hospitals 22 of 62 were followed by a tender naming the same unit (9 of 62 in the placebo), a median 305.5 days later, and 21 of 38 clinical tenders had one first; Virginia repeats it on a small sample (4 of 7). In the fixed-date test below it did not beat its placebo (4 of 17 against 3 of 17), so read it as proven on history with a small N. The federal instrument grant: 15 of 66 in Illinois, median 116 days, but it covers only 11 of 195 instrument notices.
+- **Viran's question: what do option periods add?** Almost everything. The first end date in the record is wrong by a median of two and a half to four years. A re-tender at the base-period end while options remain is no more frequent than chance (Illinois 25 of 657; placebo 52 of 766). Counted from the final end date, a window of 365 days before to 90 after catches 52 to 87% of federal re-tenders (15 to 17% from the base-period end); 180 days before to 90 after is enough for state and county buyers (260 of the 283 Illinois hits).
+- **Fixed-date test.** Frozen on 28 Nov 2025 and checked a year later, seven of eight links beat their comparison group: for example Texas A&M 11 of 25 open predictions against 2 of 21, VA design notices 128 of 999 against 2 of 2,109. 1,447 predictions are open today and on file.
+- **Dead.** Federal grant numbers in grantee tenders (1 of 80,522 notices). Four federal forecasts (each matches earlier tenders as often as later ones). Bond votes as a timer. Donor namings. Councils and school boards that only vote on the award.
+- **The floor.** The buyer's own pre-notice comes a median 19 days ahead and exists for 8.4% of 310,045 federal solicitations (medical and laboratory: 11.0%). Every proven link above is earlier.
+- **Largest misses.** Orders under existing frameworks never become a tender (61 of 225 NASA forecast lines). Like-for-like equipment replacement needs no permit (Kentucky: 0 of 5 imaging and radiotherapy tenders had one). 95% of New York permit applications come from private hospitals. Equipment purchases do not print the board's project number.
+
+![The US chain before a tender: lead, hit rate and coverage for each link](/bulk2/runs/prompthack-viran/work/w3-us-patient-zero/img/us-chain.png)
+
 ## The chain, from the money to the notice
 
 | # | Link | Status | Join | Lead (median) | Of N signals, tendered | Baseline | Of real tenders, caught | Carries over to |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Federal grant number quoted in the grantee's tender | DEAD | exact award number | 697 d (one case) | 1 of 80,522 notices quotes an award number | not meaningful | 1 of 35,633 Texas tenders; 0 in New York City, Georgia, Illinois | EU-funded project field on TED (not measured) |
+| 1 | Federal grant number quoted in the grantee's tender | DEAD | exact award number | 697 d (one case) | 1 of 80,522 notices quotes an award number | not meaningful | 1 of 35,633 Texas tenders; 0 in New York City, Georgia, Illinois | EU fund project codes in TED notices: works there (Czechia, Slovakia, Poland, measured by sibling lanes) |
 | 2 | Federal instrument grant, then the university's purchase notice | PROVEN in Illinois; DEAD in Texas | same institution, notice names the instrument (hand-checked) | 116 d | Illinois 15 of 66; Georgia 4 of 37; Texas 0 of 39 | word rule alone: 9 after vs 6 before | 11 of 195 Illinois instrument sole-source notices | UK, Germany, Finland, Japan research-equipment grants |
-| 3 | State permit for hospital equipment and building work (Certificate of Need, New York) | PROVEN, small N (New York City public hospitals); PARTIAL (other New York public hospitals); DEAD (Illinois) | same hospital, tender names the same unit or equipment (hand-checked); bid-package prefix for one new building | 305.5 d from the application (182 d from the decision) | 22 of 62 within 36 months; 18 of 28 for 2022 to 2024 applications; other hospitals 34 of 93 | same match in the 36 months before: 9 of 62; 4 of 28; other hospitals 20 of 93 | 21 of 38 clinical tenders 2022 to 2026 (imaging and radiotherapy 5 of 9); other hospitals 91 of 189 (upper bound) | heavy-equipment permits: France (ARS authorisations), Germany (state hospital plans), Japan, Portugal |
-| 4 | Capital plan with project IDs (New York City); buying plans, forecasts | PROVEN (New York City); PARTIAL (Cook County, Texas roads); DEAD (GSA and DHS federal forecasts, concept papers) | exact capital project ID quoted in the notice | 579 d | 172 of 4,815 flagged IDs; 122 of 725 for the design-and-construction department | forward 226 of 1,932 vs backwards 124 of 1,932 | 228 of 307 (74%) of that department's tenders; 129 (42%) with the near-bid flag | yearly procurement plans (Poland, Spain, Portugal), UK capital programmes |
+| 3 | State permit for hospital equipment and building work (Certificate of Need: New York in depth, Virginia, Kentucky, North Carolina) | PROVEN on history, small N (New York City public hospitals), not confirmed in the forward year; PARTIAL (other New York public hospitals, Virginia, Kentucky); DEAD (Illinois; North Carolina, Georgia, Hawaii for lack of a tender list) | same hospital, tender names the same unit or equipment (hand-checked); bid-package prefix for one new building | 305.5 d from the application (182 d from the decision); Virginia 381 d | 22 of 62 within 36 months; 18 of 28 for 2022 to 2024 applications; other hospitals 34 of 93; Virginia 4 of 7 | same match in the 36 months before: 9 of 62; 4 of 28; other hospitals 20 of 93; Virginia 0 of 11 | 21 of 38 clinical tenders 2022 to 2026 (imaging and radiotherapy 5 of 9); other hospitals 91 of 189 (upper bound); Virginia imaging tenders 3 of 4 | heavy-equipment permits: France (ARS authorisations), Germany (state hospital plans), Japan, Portugal |
+| 4 | Capital plan with project IDs (New York City); buying plans, forecasts | PROVEN (New York City); PARTIAL (Cook County, Texas roads); DEAD (four federal forecasts: GSA, Homeland Security, NASA, State Department; concept papers) | exact capital project ID quoted in the notice | 579 d | 172 of 4,815 flagged IDs; 122 of 725 for the design-and-construction department | forward 226 of 1,932 vs backwards 124 of 1,932; forecasts: NASA 15 forward vs 17 backward of 232 | 228 of 307 (74%) of that department's tenders; 129 (42%) with the near-bid flag | yearly procurement plans (Poland, Spain, Portugal), UK capital programmes |
 | 5 | University board papers: project number, capital request, gifts (Texas A&M, Georgia, Texas Tech) | PROVEN (project number, capital request); DEAD (gift naming); gift funding makes no difference | exact project number in the tender ID | 174 d Texas A&M; Georgia 311 d capital request, 77 d first agenda mention | 47 of 85; Georgia 79 of 124 and 99 of 200 | year before: 5 of 85; Georgia 2 of 124 and 43 of 200 | 117 of 123 Texas A&M tenders; Georgia 166 of 230 Regents tenders, 54 of 666 campus tenders | board and council investment decisions (Finland, Nordics, UK) |
 | 6 | Council or county board agenda item that authorises the bid (Legistar) | PROVEN in two bodies (Madison; San Diego County); DEAD where the council only sees the award (El Paso, McKinney, Dallas) or votes on issue day | same project title (strict word rule); contract or job number where printed | 32.5 d Madison; 140 d San Diego County; 134 d intent resolution; 129 d project list | Madison 126 of 175 (72%); San Diego County 46 of 85 (54%) | title match in the year before: 4 of 175; 6 of 85 | Madison 174 of 228 (76%), with the project list 151 of 158; San Diego County 89 of 2,431 (bids 54 of 376) | council information systems (Germany, Netherlands, Finland, Nordics, UK) |
 | 7 | Bond referendums and school boards (Texas, Georgia) | PROVEN narrow (tender names the bond or a bond project; board design contract); DEAD (buyer-level timing; "authorise to advertise" in school boards) | tender title names the bond year; project name from the bond list; project named in the board item | 1,148.5 d bond-named; 1,129 d project list; 176 d board design item | 5 of 61 passed bonds (5 of 44 at USD 100m+); 62 of 188 bond projects; 15 of 33 design items | failed bonds 0; no referendum 1 of 258; project names of the older bond 5 of 150; design placebo 0 of 34 | 37 of 871 capital tenders name the bond; 70 of 392 city capital tenders; 20 of 51 district capital tenders | municipal investment programmes and voted loans (Switzerland, Nordics); UK school capital programmes |
 | 8 | Design contract before the building contract (VA project number) | PROVEN | exact project number in both titles | 876 d | 212 of 571 (37%) for designs of fiscal 2020 to 2022 | order check: 380 after design, 36 before | 162 of 539 (30%) numbered construction projects | design (CPV 71) before works (CPV 45) everywhere |
-| 9 | Contract end date and option years (USAspending; VA in depth, all agencies by exact number) | MEASURED | exact: notice quotes the old contract number (194 VA, 1,062 all agencies); rule: same office, code and words, then the successor's solicitation number (397) | end date public a median 1,422 d ahead; VA notice a median 39 d before the ultimate end, all agencies 140.5 d before | 18% of 5,953 due VA contracts had a matched successor, 6.7% a SAM notice (floors) | contracts not due: 9.7% and 2.9% | window of 365 d before to 90 d after: base-period end 15 to 17%, ultimate end 52 to 87% (all agencies 52%, 70% at 730 d), end date updated per option 68% | any contract register that prints option periods (TED, UK, Finland) |
+| 9 | Contract end date and option years (federal: VA in depth, all agencies by exact number; Illinois universities; Montgomery County) | MEASURED | exact: notice quotes the old contract number (194 VA, 1,062 all agencies); rule: same office, code and words, then the successor's solicitation number (397) | end date public a median 1,422 d ahead; VA notice a median 39 d before the ultimate end, all agencies 140.5 d before | 18% of 5,953 due VA contracts had a matched successor, 6.7% a SAM notice (floors); Illinois final ends 283 of 847; Montgomery 167 of 352 | VA contracts not due: 9.7% and 2.9%; Illinois end date moved two years: 52 of 766; base end with renewals left: 25 of 657 | window of 365 d before to 90 d after: base-period end 15 to 17%, ultimate end 52 to 87%; coverage of all tenders: Illinois 206 of 797, Montgomery 301 of 786 | any contract register that prints option periods (TED, UK, Finland) |
 | 10 | Contract expiry and extensions left (schools and libraries, E-Rate) | PROVEN | same entity number, same service, next funding year | 288 to 306 d | no extension left 80% (16,309 of 20,334); extensions left 43% | nothing expiring: 17% | 41% of 39,746 tenders (54% with "extensions left") | any register that prints renewals left |
 | 11 | The buyer's own pre-notice on SAM.gov | MEASURED (the floor the others must beat) | exact solicitation number | 19 d | sources sought 15% by number, 37% with the same-office title rule; presolicitation 51% | title rule in the year before the notice: 5.7% | 8.4% of 310,045 solicitations (medical and lab 11.0%) | EU prior information notice, Japan request for materials |
 
-Measured by earlier lanes and not repeated here: DHS acquisition forecast (us-forecasts.md: 12% of 4,623 forecast records matched a SAM notice, median 204 days; 18 exact-ID pairs), VA budget Volume IV imaging projects (5 of about 34, 1.3 to 4 years ahead), military construction budget lines (lane w3-gates-wide).
+Also measured by earlier lanes: VA budget Volume IV imaging projects (5 of about 34, 1.3 to 4 years ahead) and military construction budget lines (lane w3-gates-wide). The Homeland Security forecast (us-forecasts.md: 12% of 4,623 lines matched a notice by title) is re-checked here with a placebo in section 4F and fails it.
 
-## 1. Does the grantee's tender quote the federal grant number? (Route A)
+## The fixed-date test: what the chain predicted on 28 Nov 2025, and what happened
+
+One more check, the way a monitor would have run it. We froze each proven link on 28 Nov 2025: every signal public by that day with no tender yet is an open prediction. Then we counted the tenders that came in the next 12 months. Same matching rules, nothing loosened. All 236 tenders counted were fetched live on both ends.
+
+| Link | Open on 28 Nov 2025 | Tender came by 28 Nov 2026 | Comparison group, same 12 months | Real tenders in the 12 months | Of which on the list |
+|---|---|---|---|---|---|
+| Illinois universities: final contract end within a year | 30 | 6 | contracts with renewals left: 4 of 70 | 70 | 6 |
+| Montgomery County: expiration, nothing left to extend | 162 | 38 (7 more after the window) | contracts with room to extend: 18 of 317 | 173 | 37 |
+| Texas A&M: Board project number | 25 | 11 | signals older than a year: 2 of 21 | 43 | 17 (4 more on the older list) |
+| Georgia: capital request line | 21 | 8 | requests older than two years: 0 of 35 | 28 | 9 |
+| Madison: council item "advertise and receive bids" | 27 | 7 (1 more later) | same title in the year before: 0 of 27 | 53 | 7 |
+| San Diego County: Board item that authorises a solicitation | 13 | 5 (3 more later) | same title in the year before: 0 of 13 | 596 (bids 73, proposals 91) | 9 (bids 5, proposals 4) |
+| New York City public hospitals: permit application | 17 | 4 (equipment applications: 0 of 4) | same match before the application: 3 of 17 | 8 clinical tenders | 4 |
+| VA: design notice with a project number | 999 | 128 | reverse order: 2 of 2,109 | 437 construction projects | 128 |
+
+**How to read it.**
+- The shares are lower than the long-run hit rates because the list holds only signals still open on the day (the fast ones are gone) and the outcome window is 12 months.
+- Seven of the eight links beat their comparison group. The hospital permit does not in this one year: 4 of 17 against 3 of 17, and none of the 4 equipment applications got a tender. Three equipment suites at the city's public hospitals (linear accelerator, CT scanner, nuclear camera) were tendered in 2026 with no permit application. The long-run count for this link (22 of 62 against 9 of 62) stands, but one year of forward data does not confirm it: treat it as PROVEN on history, weak on the forward year, small N.
+- A list frozen on one day misses short-lead links: for Madison 30 of the 53 tenders had their council item after the cut-off (lead about one month). These links need a monitor that runs daily, not a yearly list.
+- The largest miss by count: 304 of 437 VA construction projects had no earlier design notice with the same number (designed in-house or under a multi-project design contract).
+- Not back-testable at this cut-off: the New York City capital plan (editions on disk end in October 2023).
+
+**Three cases that were open on 28 Nov 2025.**
+- Saw: VA design notice for project 675-CSI-134, "Construct LINAC Room and Support Space", 18 Oct 2023 ([notice](https://sam.gov/opp/f8bd443ae75e4ac59f422e43d4a21c32/view)). Predicted: a construction notice with the same number. Happened: 36C24826Q0946 on 14 Jul 2026, 228 days after the cut-off ([notice](https://sam.gov/opp/5a4ff668942140878055cc674c34c850/view)).
+- Saw: VA design notice for project 657-24-102JC, "Prepare Site for New PET/CT", 21 Oct 2025 ([notice](https://sam.gov/opp/77c3bef72b15481fb2aed9d3c46517ed/view)). Predicted: the same. Happened: 36C25527Q0050 on 2 Nov 2026, 339 days after the cut-off ([notice](https://sam.gov/opp/9a1baee2c76a4817ae09396bb9d376af/view)).
+- Saw: permit application 251273, home dialysis training suite at Queens Hospital Center, 3 Jun 2025 ([register](https://health.data.ny.gov/resource/h343-jwie.json?con_project_number=251273)). Predicted: a tender for that unit. Happened: "Dialysis Space Construction" on 17 Sep 2026, 293 days after the cut-off ([tender](https://a856-cityrecord.nyc.gov/RequestDetail/20260917021)).
+
+**Open today (28 Nov 2026): 1,447 predictions on file**, to be checked later. VA design notices 974 (120 with a medical room or equipment word), Montgomery County 189, Texas A&M 59, Georgia 114, Illinois 39, Madison 32, San Diego County 21, hospital permits 19 (New York 16, Virginia 3). 133 Texas A&M and Georgia rows are marked stale (older than the horizon of their rule), and for 569 VA rows the usual window has already passed. Examples: VA project 558-22-155 "Replace MRI 1.5T" (design notice 28 Dec 2023, [notice](https://sam.gov/opp/cbde323ef04342e38ccb067cc82fd074/view)); permit application 262137, new MRI suite at a county medical centre, 12 Oct 2026 ([register](https://health.data.ny.gov/resource/h343-jwie.json?con_project_number=262137)).
+
+Files: `openpred/RESULT.md`, `openpred/backtest_2025.csv` (6,066 rows), `openpred/open_predictions.csv`.
+
+## Which link carries over to which country
+
+"Measured" means a sibling lane of this project counted it today (file named, in `signals/proof/`); everything else is a pointer to the same kind of register and is not measured.
+
+| US link | What makes it work | Same register elsewhere | Measured there? |
+|---|---|---|---|
+| Grant number in the tender (dead in the US) | the buyer must print the funding code | EU cohesion-fund project codes on TED | Yes, and it works there: Czechia 807 exact-code pairs, median 90 days (cee-fund-registers.md); Slovakia 203 projects, median 211 days (kohesio-eu.md); Poland 180 pairs (poland-ids.md). EU rules force the code into the notice; US buyers write "federally funded" |
+| Instrument grant, then the university's purchase | a dated grant list that names the instrument | Spain, Finland, Ireland, Germany, UK, France | Spain: 205 tenders, all after the grant list (es-aei-equipment.md); Finland: 13 cases, median 300 days (nordic-research-infra.md); Ireland 9 of 15 (grant-registers-europe.md); Germany and France partial; UK too late (median 76 days after grant start, uk-research-equipment.md) |
+| Hospital permit (Certificate of Need) | the state must approve big equipment before it is bought | Czechia, France, Portugal, Austria | Czechia: 47% within 12 months against a 26% placebo, median 175 days (permission-registers.md); France: 23 cases, median 220 days, 13% followed (fr-heavy-equipment.md); Portugal weak (permission-registers-2.md) |
+| Capital or buying plan with a line ID | the tender repeats the plan's ID | Italy, UK, Sweden, Finland, Colombia, Poland | Italy: exact plan code (statutory-plans-europe.md); UK: pipeline notice and tender share one ID, 108 of 484 medical and lab lines, median 185 days (anglo-pipelines.md); Sweden: 65 pairs, median 247 days (nordic-device-plans.md); Finland: 16 pairs, median 400 days (fi-device-investments.md); Colombia (global-plans.md) |
+| University or hospital board papers with project numbers | the buyer reuses the board's number in the tender ID | Nordic and UK university and hospital boards | Not measured with a number join. Japan's municipal hospital budget clause is the nearest proven case (japan-upstream.md) |
+| Council agenda item that authorises the bid | the council votes before the advert, not at award | Finland, Estonia, Germany, Netherlands, UK | Partly: written agendas and meeting recordings give 3 to 230 days (council-audio.md, w3-meetings-wide.md). The US lesson carries: check first whether the body votes before the advert or only at award |
+| Bond or credit vote | the tender names the voted programme | Swiss credit votes, Nordic investment programmes | Not measured |
+| Design contract before the building contract | one project number on both | every country (design services, then works) | TED: 49 new health or research buildings linked to 57 equipment tenders (facility-pipeline.md); works for schools and sports halls, not for hospital devices in Finland (w3-construction-chain.md) |
+| Contract end date with option periods | the register prints base period and options | TED and national registers (Finland, UK) | Finland: same finding, the stated end date alone points at the wrong year when options exist (w3-finland-deep.md); on TED the end date does nothing for works (w3-forward-all-sector.md) |
+| Contract expiry with "extensions left" (schools) | a field says whether renewals remain | any register with that field | Not measured elsewhere |
+| The buyer's own pre-notice | same number on both notices | EU prior information notice, Taiwan, Japan | Finland: covers 8% of calls (w3-finland-deep.md); Taiwan: 89 of 98, median 18 days (east-asia-prespec.md) |
+
+**What the US adds as patient zero.** It is the one country where every step is in an open register with a date, so each link can be measured against a placebo and against the full set of real tenders. Three things learned here apply everywhere: (1) a link only works where the buyer repeats an identifier or a fixed name, so check that first; (2) run the time-reversed placebo before believing a title match (it killed both federal forecasts and the bond-vote timer); (3) check whether a body votes before the advert or only at award (it decides whether council and board agendas are a signal or a record).
+
+## What to copy first, and how to tune it (misses first)
+
+| Rank | Link | Why | To miss fewer tenders | To raise fewer false alarms |
+|---|---|---|---|---|
+| 1 | Contract end date, corrected for option periods | largest volume, same result at four levels (federal, state universities, county, schools); Viran already has the end dates | use the final end, not the first one; window 365 days before to 90 after (federal: 180 after); re-read the register, because buyers extend past the printed limit | fire only when no renewal is left (schools 80% against 43%); keep service contracts with two or more options used; drop one-off orders |
+| 2 | Board and council papers where the body votes before the advert | best coverage: 117 of 123 tenders (Texas A&M), 174 of 228 (Madison), 166 of 230 (Georgia) | read every agenda book on upload day; add the project list and plan-approval items | exact project numbers or exact titles only; first check whether the body votes before the advert or only at award |
+| 3 | Capital plan with a line ID the tender repeats | 228 of 307 tenders, median 579 days | use every plan line, not only the near-bid flag (74% against 42%) | keep the departments that quote the ID and a bid milestone within 12 months |
+| 4 | Hospital permit application | the link closest to medical equipment: 21 of 38 clinical tenders, imaging 5 of 9 | pair with equipment age and contract end, because like-for-like replacements need no permit | applications of USD 1m and more; drop withdrawn ones and ones with no decision after 12 months |
+| 5 | Design contract before the building contract | longest exact lead, 876 days | read the project number in the text and attachments; add in-house designs | wait for the design award; keep titles that name the equipment |
+| 6 | Instrument grant, then the university's notice | names the product and often the vendor | harvest the portal where each state's universities really post | amount within 10% of the award, or product name on both sides |
+
+Do not copy: agency forecasts as a join, grant numbers in US notices, bond votes as a timer, donor namings, exemption letters, "bridge contract" wording.
+
+## The method: how each link was tested (reusable for any country)
+
+1. **Harvest the whole tender side first.** Every tender of one buyer or portal, not a search for hits. Without the full list there is no count of misses. (The earlier lane found 0 instrument pairs by web search; full harvests of the state portals gave 20.)
+2. **Write the join as one sentence.** An identifier both sides print (project number, contract number, plan line ID) or a fixed rule (same buyer, 75% of title words).
+3. **Count forwards.** Of N signals, how many were followed by a tender, and how many days later.
+4. **Count the same rule backwards.** Move the signal date (one or two years, or look before the signal instead of after). If the backward count is as large as the forward count the link is noise. This step killed four federal forecasts, the bond-vote timer and the donor-naming signal, each of which looked alive on forward counts alone.
+5. **Count from the tender side.** Of all real tenders, how many had the signal first. This is the miss rate, the number Viran cares about most.
+6. **Fetch both ends live** and keep the tender-first cases in a separate file (`negative.csv` in each folder).
+7. **Spot check from a second network.** Two random pairs from each of the 43 signal families (85 pairs, 170 URLs) were fetched again from a cloud machine: 167 answered HTTP 200; 2 tender pages of one county portal refused the cloud address (403) and 1 archive page was rate-limited (429). Result: `chain/spot_result.json`.
+
+## Dead ends (tested, with the count that killed each)
+
+| Idea | Result | Why |
+|---|---|---|
+| The grantee's tender quotes the federal grant number | 1 of 80,522 notices in four portals | US buyers write "federally funded" and do not print the number |
+| Agency forecasts joined to later solicitations (GSA, Homeland Security, NASA, State Department) | forward against backward: 11 vs 12 of 80; 250 vs 197 of 2,115; 15 vs 17 of 232; 24 vs 31 of 280 | title matches are repeat buys; many lines are orders under existing frameworks; the forecast copy is not earlier than the tender |
+| A passed bond makes the buyer tender sooner (Texas) | passed 18 of 39, failed 3 of 10, no referendum 158 of 378 | a buyer that builds regularly tenders with or without a vote |
+| County sales-tax referendum (Georgia) | 62 of 90 after, 68 of 90 before | same |
+| A building named after a donor (Georgia) | 6 of 72 matched a later tender, 4 an earlier one | buildings are named when they exist |
+| Gift money against other money (Georgia) | 25 of 60 against 65 of 182 | the board step is the signal, not the gift |
+| Council item names the solicitation (El Paso, McKinney, Dallas) | 0 named before issue | these councils vote on the award |
+| School board "authorise to advertise" (four Texas districts) | 0 of 158 bid numbers named before posting | boards vote on the award |
+| Board approves release of the request for proposals (one transport authority) | 19 of 25 issued the same day | no lead |
+| Hospital permit in Illinois, North Carolina, Georgia, Hawaii | 0 to 2 pairs each | public hospitals there do not post tenders on a list that can be read in full |
+| Exemption letter for a like-for-like replacement (North Carolina) | tender came first in 3 of 5 cases | the hospital already has its quote |
+| Permit request for a big hospital building | designer tenders 811 and 587 days before the request (Virginia) | the hospital hires the designer first |
+| Base-period end date while options remain | Illinois 25 of 657; Montgomery 30 of 631; federal 15 to 17% | options are used: 2,411 of 2,943 option periods in Illinois |
+| A missing option record as an early warning (VA) | successor starts a median 1 day after the stop | the replacement is already arranged |
+| "Any notice from the same office with the same product code" | 70% for due contracts, 73% for contracts not due | too loose |
+| "Bridge contract" wording (Montgomery County) | 2 of 211 after, 4 of 211 before | noise |
+| City concept papers before human-services requests for proposals (New York City) | 7 of 121 | the tenders are released in another portal |
+
+## Not measured
+
+- Attached bid documents (PDF) were not scanned for grant numbers.
+- Veterans Affairs and Health and Human Services forecasts: behind a login, no dated copy.
+- Purchases by private hospitals after a permit (95% of New York applications): no public tender exists.
+- Gift press releases outside board papers; University of Illinois board papers (the site refused the box).
+- Federal airport and transit grants against the grantee's tenders by rule (not tried).
+- Hospital permits in Mississippi, Michigan, South Carolina, Connecticut, Alabama (pages blocked or timed out), Washington, West Virginia, Tennessee (not tried).
+- Federal contract-end coverage counted from all solicitations (the exact route only sees notices that quote the old number; the VA rule match is a floor).
+- Carry-over to other countries: this lane measured nothing outside the US; the table above cites sibling lanes.
+
+## Detail for each link
+
+### 1. Does the grantee's tender quote the federal grant number? (Route A)
 
 **Status: DEAD. 1 of 80,522 notices.**
 
@@ -35,7 +158,7 @@ Measured by earlier lanes and not repeated here: DHS acquisition forecast (us-fo
 - **Carries over.** The EU notice form has a field for the EU-funded project, so the same route may live on TED; not measured here.
 - Detail and rerun: `/bulk2/runs/prompthack-viran/work/w3-us-patient-zero/grants/RESULT.md` (Trace A).
 
-## 2. A federal instrument grant, then the university buys the instrument
+### 2. A federal instrument grant, then the university buys the instrument
 
 **Status: PROVEN in Illinois, PARTIAL in Georgia, DEAD in Texas. The earlier lane found 0 pairs by web search; a full harvest of the right portal finds them.**
 
@@ -61,7 +184,7 @@ Measured by earlier lanes and not repeated here: DHS acquisition forecast (us-fo
 
 Detail, limits and rerun: `/bulk2/runs/prompthack-viran/work/w3-us-patient-zero/grants/RESULT.md` (Trace B). 20 pairs in the pairs file.
 
-## 3. The state permit before the scanner: Certificate of Need (New York)
+### 3. The state permit before the scanner: Certificate of Need (New York, then four more states)
 
 **Status: PROVEN with small N for New York City's public hospitals; PARTIAL for the other New York public hospitals; DEAD in Illinois. This is the link closest to medical technology.**
 
@@ -74,25 +197,44 @@ Detail, limits and rerun: `/bulk2/runs/prompthack-viran/work/w3-us-patient-zero/
 - **Coverage (misses).** Of 38 clinical construction and equipment tenders in 2022 to 2026, 21 had an application before, 3 only after, 14 none. Imaging and radiotherapy: 5 of 9 before, 1 after, 3 none. Known misses: two linear accelerator suites, a CT suite and a nuclear camera suite were tendered with no application found.
 - **Other New York public hospitals (State Contract Reporter).** 34 of 93 followed (21 strict) against 20 of 93 before: a small lift (37% against 22%), because these hospitals often tender the design or the machine before they file. Median lead 289.5 days. Best: SUNY Upstate 13 of 17 (baseline 6), Westchester 7 of 15 (2). Coverage: 91 of 189 capital-like clinical tenders had an application before (automatic rule, upper bound; 47 hand-confirmed).
 - **One new hospital building.** One application for a USD 738m new building (2017) was followed by 101 separate fit-out bid packages (2019 to 2022, median 1,566 days later), 66 of them medical equipment. One project: scale, not a hit rate.
-- **Illinois: DEAD.** 8 of 1,695 permit projects come from public buyers whose tenders we hold; 0 pairs. **North Carolina:** 2,247 decisions counted, tender side not harvested: not measured.
+- **Illinois: DEAD.** 8 of 1,695 permit projects come from public buyers whose tenders we hold; 0 pairs.
 - **Blind spot.** Public operators filed 407 of New York's 8,223 applications since 2015 (4.9%). The other 95% are private hospitals and clinics: the permit is visible, the purchase is not a public tender (it is still a sales lead).
 
-**Three cases (signal, prediction, outcome).**
+**Three New York cases (signal, prediction, outcome).**
 - Saw: application 231383, received 21 Jun 2023, "Install a second MRI machine and perform requisite renovations", Jacobi Medical Center ([register](https://health.data.ny.gov/resource/h343-jwie.json?con_project_number=231383)). Predicted: a tender from that hospital for the MRI suite. Happened: "JACOBI MRI SUITE EXPANSION GC WORK" published 24 Jan 2024, 217 days later ([tender](https://a856-cityrecord.nyc.gov/RequestDetail/20240124131)).
 - Saw: application 232115, received 2 Oct 2023, "Replace an existing MRI machine and perform renovations", Queens Hospital Center ([register](https://health.data.ny.gov/resource/h343-jwie.json?con_project_number=232115)). Predicted: an MRI purchase tender. Happened: "Queens MRI Purchase & renovation" published 15 May 2024, 226 days later ([tender](https://a856-cityrecord.nyc.gov/RequestDetail/20240515103)).
 - Saw: application 231278, received 5 Jun 2023, relocate an MRI suite, Lincoln Medical Center ([register](https://health.data.ny.gov/resource/h343-jwie.json?con_project_number=231278)). Predicted: an MRI tender. Happened: "Lincoln Hospital Center MRI Purchase & Suite Construction" published 9 Jul 2025, 765 days later ([tender](https://a856-cityrecord.nyc.gov/RequestDetail/20250709002)).
 
+**More states (repeat of the New York measurement).**
+
+| State | Status | What was counted |
+|---|---|---|
+| Virginia (letters of intent to the state health department, University of Virginia tenders on eVA) | PARTIAL, small N | 11 requests since Oct 2018; followed within 36 months by a tender naming the same unit: 4 of 7 with full follow-up (4 of 11 in all); same match in the 36 months before: 0 of 11; 7 pairs, median 381 days from the letter, all 30 days or more; 3 of 4 imaging tenders had a request first, 3 of 11 of all health-system project tenders |
+| Virginia, 2009 to 2017 (monthly report in the Internet Archive) | PARTIAL, weak date proof | 3 capture-dated pairs (10, 10, 20 days); 0 of 11 later requests confirmed; for one building project the designer and construction-manager tenders came 811 and 587 days before the permit request |
+| North Carolina (decisions and exemption letters, state portal eVP) | DEAD as a monitor | 38 signals from the state university hospital against 3 solicitations on the portal; 2 pairs (166 and 1,210 days); 3 cases where the tender came 1, 14 and 35 days before the exemption letter |
+| Kentucky (monthly permit newsletter, state university hospital bid page; both dated by Internet Archive captures) | PARTIAL, N of 3 | 1 of 3 applications followed by a tender naming the same unit (2 of 3 with a loose link); same words before the signal: 0 of 3; 6 pairs, median 493 days; 4 of 103 hospital-unit tenders had an application first, and 0 of the 5 imaging, radiotherapy and cath-lab tenders |
+| Georgia | DEAD (tender side) | 1 hospital-authority notice among 40,057 local notices |
+| Hawaii | DEAD (tender side) | 508 applications, 35 by the public hospital corporation; its tenders are not listed to a visitor |
+| Mississippi, Michigan, South Carolina, Connecticut, Alabama | not measured | pages refused scripts or timed out |
+
+- Saw: letter of intent VA-8630, "add one MRI scanner at University Hospital", posted 28 Feb 2022 ([letter](https://www.vdh.virginia.gov/content/uploads/sites/96/2022/02/VA-8630-University-of-Virginia-Medical-Center-2-28-2022.pdf)). Predicted: a design or construction tender for a new MRI room. Happened: "RFP 22-02 Focused Ultrasound & MRI Expansion" on 24 Apr 2022, 55 days later, and the construction-manager tender on 12 Dec 2022, 287 days later ([tender](https://mvendor.cgieva.com/Vendor/public/IVDetails.jsp?PageTitle=SO%20Details&rfp_id_lot=4390&rfp_id_round=1)).
+- **What carries from New York.** A request for one more scanner at a public hospital is followed months later by a tender that names it; the application is the signal (in Virginia one tender came 365 days before the decision). **What does not.** For big building projects the hospital hires its designer before it files the request, so the permit is late for the first tenders and early only for trade packages and equipment. An exemption letter for a like-for-like replacement is written when the hospital already has its quote: too late.
+- **Why so few pairs outside New York.** Only two other public hospital systems (the state universities of Virginia and Kentucky) both file in a dated public permit register and post all tenders on a page that can be read in full. Public bodies filed 40 of Virginia's 551 requests; 29 of those 40 are by two hospital authorities that do not post on the state portal.
+- Detail: `vcon/RESULT.md`; 18 pairs (PZV), 5 tender-first rows in `vcon/negative.csv`, 62 register-dated Virginia rows kept out of the pairs file because their public date cannot be proven.
+
 **What to tune.** Use the application, not the decision: in 10 of 35 pairs the tender came out before the state decided. Fewer false alarms: keep applications of USD 1m and more, drop withdrawn ones. Fewer misses: like-for-like replacements need no permit, so pair this link with equipment age and the contract end date.
+
+**Fixed-date test.** Frozen on 28 Nov 2025, 17 applications by the city's public hospitals were open; 4 got a tender in the next 12 months, against 3 of 17 in the placebo, and none of the 4 equipment applications did. Three equipment suites (linear accelerator, CT scanner, nuclear camera) were tendered in 2026 with no application. The long-run count stands, but the forward year does not confirm it.
 
 **Limits.** Small N; one reviewer; the public date is proven for the dataset (daily posting, archive captures), not row by row. 11 open predictions are recorded in `health/open_predictions.csv`.
 
 **Carries over.** Countries that license heavy equipment or hospital capacity: France (regional health agency authorisations for MRI, CT and PET), Germany (state hospital plans), Portugal, Japan. Not measured here.
 
-Detail and rerun: `/bulk2/runs/prompthack-viran/work/w3-us-patient-zero/health/RESULT.md`. 206 pairs in the pairs file; 41 tender-first rows in `health/negative.csv`.
+Detail and rerun: `/bulk2/runs/prompthack-viran/work/w3-us-patient-zero/health/RESULT.md`. 206 New York pairs in the pairs file; 41 tender-first rows in `health/negative.csv`.
 
-## 4. The capital plan names the project before the tender (New York City), and what other plans and forecasts give
+### 4. The capital plan names the project before the tender (New York City), and what other plans and forecasts give
 
-**Status: PROVEN for the New York City capital plan (exact project ID, median 579 days). Cook County's buying plan and the Texas road letting schedule are PARTIAL. The GSA forecast archive and New York City concept papers are DEAD.**
+**Status: PROVEN for the New York City capital plan (exact project ID, median 579 days). Cook County's buying plan and the Texas road letting schedule are PARTIAL. Four federal forecasts (GSA, Homeland Security, NASA, State Department) and New York City concept papers are DEAD.**
 
 **A. New York City Capital Commitment Plan.**
 - **Rule.** When an edition of the plan's project data shows a capital project ID with its "bid" milestone starting within 12 months, expect a City Record solicitation that quotes the same project ID.
@@ -115,13 +257,27 @@ Detail and rerun: `/bulk2/runs/prompthack-viran/work/w3-us-patient-zero/health/R
 
 **F. Homeland Security forecast (DHS), re-checked with a placebo. DEAD as a join.** An earlier lane (us-forecasts.md) found 12% of 4,623 forecast lines matched a later SAM notice by title. We re-ran it on ten archived copies of the feed (5,243 lines, April 2023 to November 2026) with a time-reversed placebo: 250 of 2,115 lines matched a later solicitation (same industry code, 75% of title words) against 197 matched to an earlier one. So most title matches are repeat buys (ship repairs with similar names), not the forecast coming true. Exact joins are rare: 141 of 34,803 DHS notices quote a forecast number, 7 of them after the archived copy and none in a solicitation; the replaced contract number was quoted for 3 of 144 re-compete lines. Coverage: 471 of 9,832 DHS solicitations since June 2024 (5%), nearly all through the noisy rule. Why: more than half of the forecast lines are ordered under existing frameworks and never reach SAM.gov, and solicitations do not repeat the forecast number. One clean case: forecast line F2024065526 (re-compete of a detention services contract, in the copy archived 30 May 2024, `http://web.archive.org/web/20240530010339/https://apfs-cloud.dhs.gov/api/forecast/`) → solicitation 70CDCR24R00000013 on 30 Sep 2024, joined by the old contract number. The feed closed on 30 Oct 2026. Numbers: `dhs/dhs_numbers.json`.
 
+**G. More federal forecasts (NASA, State Department, Veterans Affairs, Health and Human Services). DEAD.**
+
+| Forecast | Forward | Same rule backwards | Exact join | Coverage |
+|---|---|---|---|---|
+| NASA Acquisition Forecast (two archived copies, 2024 and 2025) | 15 of 232 lines and 2 of 119 matched a later solicitation | 17 of 232 and 12 of 119 matched an earlier one | 36 lines chain to a solicitation through the awarded contract number: 7 after the archived copy, 29 on or before it | 20 of 1,490 NASA solicitation numbers; 2 of 333 with medical or laboratory codes |
+| State Department forecast (fiscal 2025 file) | 24 of 280 | 31 of 280 | 1 line with a solicitation quoting the old contract number | 3 of 6,664 |
+| Veterans Affairs forecast | not measured: no dated copy of any row exists (the archive holds an empty viewer, the live report asks for a login) | | | |
+| Health and Human Services forecast | not measured: behind a login | | | |
+
+- The title rule itself is sound: on the 36 chained NASA lines it finds the right solicitation in 21 and a wrong one in 0. The forecast copy is simply not earlier than the tender.
+- The forecast's own date is late: the 7 exact NASA cases came a median 255 days after the first day of the quarter the forecast named.
+- 61 of 225 NASA lines are orders under existing frameworks and never become an open tender.
+- So four federal forecasts (GSA, Homeland Security, NASA, State) fail the same test. A forecast is a list to read by hand, not a signal to join. 23 pairs kept (7 exact, 16 read by hand), 30 tender-first rows in `fcast/negative.csv`. Detail: `fcast/RESULT.md`.
+
 **What to tune (A).** Fewer false alarms: keep the two agencies that quote the ID and a bid milestone within 6 to 12 months. Fewer misses: use every plan line, not only the near-bid flag (74% against 42%).
 
 **Carries over.** Any plan that publishes a project code the buyer repeats in the tender: yearly procurement plans are mandatory in Poland, Spain and Portugal; UK council capital programmes; Finnish municipal investment programmes usually carry no code. Not measured.
 
-Detail, limits and rerun: `/bulk2/runs/prompthack-viran/work/w3-us-patient-zero/plans/RESULT.md`. 172 + 9 + 5 pairs in the pairs file.
+Detail, limits and rerun: `/bulk2/runs/prompthack-viran/work/w3-us-patient-zero/plans/RESULT.md`. 172 + 9 + 5 pairs in the pairs file, plus 23 from the NASA and State Department forecasts.
 
-## 5. University board papers name the project number before the tender
+### 5. University board papers name the project number before the tender
 
 **Status: PROVEN in two university systems (Texas A&M, Georgia), PARTIAL in a third (Texas Tech). Best coverage of any link: 117 of 123 Texas A&M tenders had an earlier board signal. Gifts: measured, the gift itself adds nothing; the board step is the signal.**
 
@@ -166,7 +322,7 @@ Detail, limits and rerun: `/bulk2/runs/prompthack-viran/work/w3-us-patient-zero/
 
 **Limits.** Three university systems; buildings, not instruments (equipment purchases do not print the project number). Detail and rerun: `/bulk2/runs/prompthack-viran/work/w3-us-patient-zero/grants/RESULT.md` (Trace C) and `ugifts/RESULT.md`. 127 + 828 pairs in the pairs file (584 distinct Georgia and Texas Tech tenders; a tender can follow two kinds of signal); 267 tender-first rows in `ugifts/negative.csv`.
 
-## 6. The council agenda item that authorises the bid
+### 6. The council agenda item that authorises the bid
 
 **Status: PROVEN in two bodies in depth (Madison, Wisconsin; San Diego County, California). DEAD where the council only sees the award (three Texas cities) or votes on the day of issue (Orange County Transportation Authority). A habit of some bodies, not a general rule.**
 
@@ -215,7 +371,7 @@ Not measured: Hayward, Santa Barbara County, Culver City, Phoenix, Monterey (the
 
 **Limits.** Two bodies in depth; mostly public works, one medical pair. The join is by name where the body prints no number. Detail and rerun: `/bulk2/runs/prompthack-viran/work/w3-us-patient-zero/council/RESULT.md` and `xcouncil/RESULT.md`. 254 + 76 pairs in the pairs file; 109 award-stage or tender-first rows in `xcouncil/negative.csv`.
 
-## 7. Bond referendums and school boards (Texas, Georgia)
+### 7. Bond referendums and school boards (Texas, Georgia)
 
 **Status: PROVEN but narrow for "what will be tendered"; DEAD for "when". A passed bond does not move the buyer's tender rate; it names the projects for years ahead.**
 
@@ -249,7 +405,7 @@ Not measured: Hayward, Santa Barbara County, Culver City, Phoenix, Monterey (the
 
 Detail and rerun: `/bulk2/runs/prompthack-viran/work/w3-us-patient-zero/bonds/RESULT.md`. 178 pairs in the pairs file (125 distinct tenders; a tender can sit under two rules); 161 tender-first rows in `bonds/negative.csv`.
 
-## 8. The design contract comes before the building contract (VA project numbers)
+### 8. The design contract comes before the building contract (VA project numbers)
 
 **Status: PROVEN. Longest exact-identifier lead in the federal data: a median of 2.4 years.**
 
@@ -276,7 +432,7 @@ Detail and rerun: `/bulk2/runs/prompthack-viran/work/w3-us-patient-zero/bonds/RE
 
 **Limits.** One agency; the equipment tender itself is not joined, only the room it goes into. All 380 pairs are in the pairs file (`us-va-design-then-build`), both notices fetched live today.
 
-## 9. Contract end date and option years (Viran asked: what do the renewals add, how wide must the window be?)
+### 9. Contract end date and option years (Viran asked: what do the renewals add, how wide must the window be?)
 
 **Status: MEASURED on the Department of Veterans Affairs (the largest federal buyer of medical equipment and hospital services), then checked on all agencies with exact pairs (section E).**
 
@@ -318,7 +474,24 @@ Detail and rerun: `/bulk2/runs/prompthack-viran/work/w3-us-patient-zero/bonds/RE
 - The end date had been public for a median of 1,422 days when the notice appeared (889 of 1,062 for more than a year).
 - Limit: the ultimate date is the one recorded today, which may have been changed after the notice; the base-period end cannot be rebuilt here without each agency's transaction history.
 
-**How wide must the window be?** VA: 12 months before to 3 months after the ultimate date catches 52 to 87%, depending on the join. Other agencies: 24 months before is needed to reach 67 to 82% (section E). Share of VA notices caught, by window around the date (days before .. days after):
+**F. State and county registers (Illinois public universities; Montgomery County, Maryland).** Same bench: sort each end date into "final" or "renewals remain", look for a later same-title tender by the same buyer (75% of title words), repeat with the end date moved two years (placebo).
+
+| | Illinois universities (1,429 bid contracts with an end date) | Montgomery County (archived contracts register) |
+|---|---|---|
+| Final end, no renewal left: re-tendered inside 365 d before .. 90 d after | 283 of 847 (33%); bid contracts 218 of 482 | 167 of 352 (47%) |
+| Placebo, end date moved by two years | 52 of 766 and 58 of 674 | 8 of 174 and 21 of 352 |
+| Base-period end while renewals remain | 25 of 657 (4%), below the placebo | 30 of 631 (5%) |
+| Are renewals used? | 2,411 of 2,943 option periods; the real end comes a median 1,096 days after the base end | 852 of 922 contracts with room were extended |
+| When the re-tender comes | median 90 days before the final end (quartiles 150 to 37 before) | median 86 days before |
+| Window 180 d before .. 90 d after | 260 of the 283 hits | 116 of the 167 hits |
+| Coverage: tenders that had the signal first | 206 of 797 (26%); 147 of 384 tenders that led to a term contract | 301 of 786 (38%); bids 123 of 207 |
+| Pairs | 371, median lead 392 days | 421, median lead 197 days (lower bound: archive capture dates) |
+
+- Going from 365 to 730 days before adds nothing in Illinois (259 of 761) and doubles the placebo (109 of 766).
+- A field called "extend date" is not a hard stop: in Montgomery County 206 of 347 contracts whose extend date equalled the expiration were extended anyway. Re-read the register; the rule fires for good when the contract leaves it.
+- Sole-source renewals with the same vendor (Illinois): 409 of 1,342 against 111 of 1,227 in the placebo; a notice, not a tender, so not in the pairs file. "Bridge contract" as a sign of a late re-tender (Montgomery): DEAD, 2 of 211 against 4 of 211 before.
+
+**How wide must the window be?** State and county buyers: 180 days before to 90 after the final end is enough (section F). VA: 12 months before to 3 months after the ultimate date catches 52 to 87%, depending on the join. Other agencies: 24 months before is needed to reach 67 to 82% (section E). Share of VA notices caught, by window around the date (days before .. days after):
 
 | Window | Exact pairs, ultimate date (194) | Exact pairs, current end date (194) | Rule pairs, ultimate date (397) | Any of these on the base-period end |
 |---|---|---|---|---|
@@ -335,17 +508,17 @@ Detail and rerun: `/bulk2/runs/prompthack-viran/work/w3-us-patient-zero/bonds/RE
 - Microscope maintenance. Saw: order 36C24721P0257 signed 31 Dec 2020, base period to 30 Dec 2021, ultimate end 30 Dec 2025 ([contract record](https://www.usaspending.gov/award/CONT_AWD_36C24721P0257_3600_-NONE-_-NONE-/)). Happened: notice "replaces contract 36C247-21-P0257" posted 25 Mar 2025, 280 days before the ultimate end and more than three years after the base-period end ([notice](https://sam.gov/opp/9c69a8beafa744f3a8f28a422d008584/view)).
 - Patient ceiling lifts maintenance: the miss an end date alone cannot fix. Saw: contract 36C24721C0003, ultimate end 30 Sep 2025; the last option was not exercised, so the current end stayed at 30 Sep 2024 ([contract record](https://www.usaspending.gov/award/CONT_AWD_36C24721C0003_3600_-NONE-_-NONE-/)). Happened: "replacement contract for 36C24721C0003" posted 21 Jul 2025, 294 days after the contract had already ended ([notice](https://sam.gov/opp/64df79d85d96468ca2469b8f21f13cb1/view)). Here the missing option record in October 2024 came nine months before the notice; section D measures how often that helps (16 of 94).
 
-**What the option periods add, in one line.** The first end date in the record is wrong by a median of two and a half to four years. The ultimate date puts 52 to 87% of re-tenders inside a 15-month window. Updating the end date with each option exercise lifts the exact-pair figure from 52% to 68% because it also catches the fifth of contracts that stop early.
+**What the option periods add, in one line.** The first end date in the record is wrong by a median of two and a half to four years (federal) or three years (Illinois), and a re-tender at that date is no more frequent than chance. The ultimate date puts 52 to 87% of re-tenders inside a 15-month window. Updating the end date with each option exercise lifts the exact-pair figure from 52% to 68% because it also catches the fifth of contracts that stop early.
 
 **What to tune.** Fewer misses: widen the window to 365 days before and 180 after, and move the expected date to the current end date as soon as an option is not exercised (section D). Fewer false alarms: keep contracts with two or more options exercised and a service code; drop one-off orders.
 
-**Limits.** Sections A to D are one agency; section E covers all agencies but only notices that quote the old number. The successor rule is word matching and misses renamed requirements. Notices before Oct 2023 are outside our SAM copy.
+**Limits.** Sections A to D are one agency; section E covers all agencies but only notices that quote the old number; section F is two registers joined by title. The successor rule is word matching and misses renamed requirements. Notices before Oct 2023 are outside our SAM copy.
 
-Pairs file: 194 exact pairs (`us-contract-end-quoted`) and 389 rule pairs with a signal date before the notice (`us-contract-end-successor`); plus 391 all-agency exact pairs outside VA (`us-contract-end-quoted-all-agencies`, one per notice, notice inside 730 days before to 90 days after the ultimate date); all notices and contract records were fetched live today (5 notices failed the check and are marked).
+Pairs file: 194 exact pairs (`us-contract-end-quoted`) and 389 rule pairs with a signal date before the notice (`us-contract-end-successor`); plus 391 all-agency exact pairs outside VA (`us-contract-end-quoted-all-agencies`, one per notice, notice inside 730 days before to 90 days after the ultimate date); and 792 state and county pairs (`us-il-univ-contract-end`, Montgomery County); all notices and contract records were fetched live today (5 federal notices failed the check and are marked).
 
-Files: `chain/l3_va_awards.py`, `l3_va_join.py`, `l3_va_forward.py`, `l3_va_successor_tight.py`, `l3_va_skipped_option.py`, numbers in `chain/l3_va_*.json`; all agencies: `usasp/lookup2/lookup2.py`, `chain/l3_all_agency.py`, `chain/l3_all_agency_ctx.json`.
+Files: `chain/l3_va_awards.py`, `l3_va_join.py`, `l3_va_forward.py`, `l3_va_successor_tight.py`, `l3_va_skipped_option.py`, numbers in `chain/l3_va_*.json`; all agencies: `usasp/lookup2/lookup2.py`, `chain/l3_all_agency.py`, `chain/l3_all_agency_ctx.json`; state and county: `kstate/RESULT.md`.
 
-## 10. Schools and libraries: contract expiry and the number of extensions left (FCC E-Rate)
+### 10. Schools and libraries: contract expiry and the number of extensions left (FCC E-Rate)
 
 **Status: PROVEN. The cleanest answer we found to "how much do the renewals add".**
 
@@ -379,7 +552,7 @@ Files: `chain/l3_va_awards.py`, `l3_va_join.py`, `l3_va_forward.py`, `l3_va_succ
 
 **Limits.** Telecom and network contracts only, a programme with one national tender portal. The sector is not medical; the value is the measured effect of the extension field.
 
-## 11. The buyer's own pre-notice on SAM.gov
+### 11. The buyer's own pre-notice on SAM.gov
 
 **Status: MEASURED. Short and thin: this is why the upstream links matter.**
 
@@ -397,3 +570,8 @@ Files: `chain/l3_va_awards.py`, `l3_va_join.py`, `l3_va_forward.py`, `l3_va_succ
 - **What to tune.** Fewer misses: add the rule join (14% to 37% at a placebo rate of 6%). Fewer false alarms: keep presolicitations only (51% vs 15%).
 - **Carries over.** Same legal object as the EU prior information notice (545 of 8,615 tenders in Viran's dataset had one, 6.3%) and Japan's request for materials. The US figure is the same size: about one tender in twelve announces itself.
 
+## Files
+
+- Pairs: `w3-us-patient-zero-pairs.csv` (4,233 rows; case IDs start with PZ; `chain/pairs_summary.json` gives count, verified count and median lead for each signal family).
+- Per part, under `/bulk2/runs/prompthack-viran/work/w3-us-patient-zero/`: `grants/`, `health/`, `vcon/`, `plans/`, `fcast/`, `dhs/`, `ugifts/`, `council/`, `xcouncil/`, `bonds/`, `kstate/`, `erate/`, `chain/`, `usasp/`, `openpred/`. Each has RESULT.md with the rerun steps, `pairs.csv` and `negative.csv` (cases where the tender came first).
+- Pictures: `img/us-chain.png`, `img/option-periods.png`.

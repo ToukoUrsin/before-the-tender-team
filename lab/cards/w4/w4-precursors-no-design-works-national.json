@@ -1,0 +1,630 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": null,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 49.34,
+   "lift": 6.82,
+   "lo": 0.94
+  },
+  "lift_vs_random_days": null,
+  "matched_orgs_same_days": 0.0069,
+  "matched_orgs_used": 176,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": null,
+  "same_orgs_window_before": null,
+  "signals_compared": 0
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "87 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "8.1%, 95% interval 4.0% to 16% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "no baseline could be computed (organisations not found in the corpus, no complete tender list, or a window so long that no random day lies outside the signal's own window)",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 6.82 (95% interval 0.94 to 49.34) over a baseline of 0.7%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "22% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": false
+  },
+  {
+   "check": "lead time",
+   "detail": "median 211.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-04-11: before 8.2% (5 of 61), after 7.7% (2 of 26)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 21112,
+  "extra": {
+   "added": 64946,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/no-doffin-notices.jsonl",
+   "from": "2023-01-02",
+   "tenders": 64946,
+   "to": "2026-11-28"
+  },
+  "from": "2023-01-02",
+  "notices": 4720359,
+  "to": "2026-11-28"
+ },
+ "coverage": {
+  "caught": 24,
+  "in_viran_dataset": {
+   "caught": 1,
+   "tenders_in_scope": 126
+  },
+  "missed": 9674,
+  "period": [
+   "2023-01-03",
+   "2026-11-28"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "NOR"
+   ]
+  },
+  "share_caught": 0.0025,
+  "tenders_in_scope": 9698
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2023-01-31",
+   "happened": "no matching tender in the corpus by 2025-01-30",
+   "identifier": null,
+   "organisation": "KRISTIANSAND KOMMUNE",
+   "url": "https://ted.europa.eu/en/notice/-/detail/61405-2023",
+   "what": "Project manager, junction solution Høvåg 401/Dvergsnes 494"
+  },
+  {
+   "date": "2023-07-03",
+   "happened": "no matching tender in the corpus by 2025-07-02",
+   "identifier": null,
+   "organisation": "Tromsø kommune",
+   "url": "https://ted.europa.eu/en/notice/-/detail/396816-2023",
+   "what": "New out-of-hours medical service - procurement of architects [ARK], landscape architects [LARK] and interior architects [IARK]"
+  },
+  {
+   "date": "2024-03-14",
+   "happened": "no matching tender in the corpus by 2026-03-14",
+   "identifier": null,
+   "organisation": "Sogndal kommune",
+   "url": "https://ted.europa.eu/en/notice/-/detail/154726-2024",
+   "what": "New 1-7 Children school and before-and-after-school care in the centre of Sogndal, and an innovative activity facility (1) (1)"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-28",
+   "notice": "doffin:2026-118462",
+   "tender": "Rammeavtale rekkverksoppsetting i Agder 2027-2028",
+   "url": "https://doffin.no/notices/2026-118462"
+  },
+  {
+   "date": "2026-11-28",
+   "notice": "doffin:2026-118464",
+   "tender": "Fv 26 34-0168 Ormutta bru",
+   "url": "https://doffin.no/notices/2026-118464"
+  },
+  {
+   "date": "2026-11-28",
+   "notice": "doffin:2026-118467",
+   "tender": "Garasjeporter vaskehall ved Hadsel videregående skole, Melbu",
+   "url": "https://doffin.no/notices/2026-118467"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Bergen kommune - Bymiljøetaten",
+    "date": "2023-08-28",
+    "days_after_signal": 75,
+    "in_viran_dataset": false,
+    "notice": "ted:519254-2023",
+    "tender": "BME EEA 2023-14 Pilot development of new market stalls - New call for tenders",
+    "url": "https://ted.europa.eu/en/notice/-/detail/519254-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Norwegian buyer's design notice on TED names a project for the first time, expect a works tender (CPV 45) from the same buyer carrying that project name, on TED or in the national list, within 730 days. Window closes 2025-06-13.",
+   "saw": {
+    "date": "2023-06-14",
+    "identifier": null,
+    "organisation": "Bergen kommune - Bymiljøetaten",
+    "url": "https://ted.europa.eu/en/notice/-/detail/352642-2023",
+    "what": "BME EEA 2023-12 Pilot development of new market stalls"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Bergen kommune - Etat for utbygging",
+    "date": "2024-11-18",
+    "days_after_signal": 409,
+    "in_viran_dataset": false,
+    "notice": "ted:702175-2024",
+    "tender": "K0241 EFU-10930 The Hanseatic Museum exhibition project - procurement of preservation of objects",
+    "url": "https://ted.europa.eu/en/notice/-/detail/702175-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Norwegian buyer's design notice on TED names a project for the first time, expect a works tender (CPV 45) from the same buyer carrying that project name, on TED or in the national list, within 730 days. Window closes 2025-10-05.",
+   "saw": {
+    "date": "2023-10-06",
+    "identifier": null,
+    "organisation": "Bergen kommune - Etat for utbygging",
+    "url": "https://ted.europa.eu/en/notice/-/detail/600503-2023",
+    "what": "K0241 EFU-10659 The Hanseatic Museum - procurement of an exhibition supplier"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Alta kommune",
+    "date": "2024-10-10",
+    "days_after_signal": 294,
+    "in_viran_dataset": true,
+    "notice": "v:doffin:NO:2024-114544",
+    "tender": "Totalentreprise Saga skole (Ny utlysning)",
+    "url": "https://doffin.no/en/Notice/Details/2024-114544"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Norwegian buyer's design notice on TED names a project for the first time, expect a works tender (CPV 45) from the same buyer carrying that project name, on TED or in the national list, within 730 days. Window closes 2025-12-20.",
+   "saw": {
+    "date": "2023-12-21",
+    "identifier": null,
+    "organisation": "Alta kommune",
+    "url": "https://doffin.no/en/Notice/Details/2023-102957",
+    "what": "K045 - Rådgivergruppe Saga skole - Utvidelse"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Bærum kommune",
+    "date": "2024-11-26",
+    "days_after_signal": 211,
+    "in_viran_dataset": false,
+    "notice": "ted:719554-2024",
+    "tender": "1001016 - New cremation furnace - Haslum Creamatorium",
+    "url": "https://ted.europa.eu/en/notice/-/detail/719554-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Norwegian buyer's design notice on TED names a project for the first time, expect a works tender (CPV 45) from the same buyer carrying that project name, on TED or in the national list, within 730 days. Window closes 2026-04-29.",
+   "saw": {
+    "date": "2024-04-29",
+    "identifier": null,
+    "organisation": "Bærum kommune",
+    "url": "https://ted.europa.eu/en/notice/-/detail/254004-2024",
+    "what": "HASLUM KREMATORIUM transformation and upgrading of the building and gravferdsritet"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Bergen kommune - Etat for utbygging",
+    "date": "2024-11-18",
+    "days_after_signal": 130,
+    "in_viran_dataset": false,
+    "notice": "ted:702175-2024",
+    "tender": "K0241 EFU-10930 The Hanseatic Museum exhibition project - procurement of preservation of objects",
+    "url": "https://ted.europa.eu/en/notice/-/detail/702175-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Norwegian buyer's design notice on TED names a project for the first time, expect a works tender (CPV 45) from the same buyer carrying that project name, on TED or in the national list, within 730 days. Window closes 2026-07-11.",
+   "saw": {
+    "date": "2024-07-11",
+    "identifier": null,
+    "organisation": "Bergen kommune",
+    "url": "https://ted.europa.eu/en/notice/-/detail/415633-2024",
+    "what": "K0241 EFU-10659 The Hanseatic Museum , procurement of an in-place supplier"
+   }
+  }
+ ],
+ "family": "w4-precursors",
+ "hit_rate": {
+  "came_true": 7,
+  "ci95": [
+   0.0395,
+   0.1569
+  ],
+  "of": 87,
+  "rate": 0.0805
+ },
+ "id": "w4-precursors-no-design-works-national",
+ "idea": "Same rule as the TED design-to-works signal, with the works notices of the national portal Doffin (doffin.no), from 2023-01-02 added as tenders, because most works lots stay below the EU threshold.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 1,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 2,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 2,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 2,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 211.0,
+  "n": 7,
+  "p10": 108.0,
+  "p25": 153.5,
+  "p75": 351.5,
+  "p90": 526.2,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 0.857
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 9,
+  "same_window_before_signal": {
+   "n": 0,
+   "rate": null,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.222,
+  "signal_is_a_tender_portal_notice": 245,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 36,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 123,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 123,
+  "resolved": 123
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 2,
+   "hit_ci": [
+    0.0214,
+    0.2414
+   ],
+   "hit_rate": 0.0769,
+   "lift_random_days": null,
+   "median_lead_days": 170.5,
+   "predictions": 26
+  },
+  "before": {
+   "came_true": 5,
+   "hit_ci": [
+    0.0355,
+    0.1779
+   ],
+   "hit_rate": 0.082,
+   "lift_random_days": null,
+   "median_lead_days": 294.0,
+   "predictions": 61
+  },
+  "cut_date": "2024-04-11",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Norwegian buyer's design notice on TED names a project for the first time, expect a works tender (CPV 45) from the same buyer carrying that project name, on TED or in the national list, within 730 days.",
+ "signal_file": "lab/signals/w4-precursors-no-design-works-national.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2023-01-03",
+  "in_file": 248,
+  "last": "2026-11-27",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every TED design/study/contest notice of a Norwegian buyer from 2023-01-02 to 2026-11-27 whose title holds a project name (same rule as w4-precursors-ted-design-works), whose buyer (same name) has at least one works notice in the national list, and whose project name had no earlier works tender on TED (since 2021) or in the national list",
+  "scoreable": 87,
+  "usable": 248
+ },
+ "source": {
+  "how_dated": "TED publication date of the earliest notice of the precursor contract that names the project",
+  "name": "TED notices (design, engineering, study services; design contests) of Norwegian buyers",
+  "url": "https://ted.europa.eu/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "45"
+  ],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Norway: a design contract on TED names a project, then the works tender on TED or in the national list",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.0406,
+     0.2358
+    ],
+    "hit_rate": 0.1026,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 161.74,
+     "lift": 9.0,
+     "lo": 0.5
+    },
+    "lift_random_days": null,
+    "median_lead_days": 252.5,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 39,
+    "share_of_tenders_caught": 0.0013,
+    "tenders_caught": 13,
+    "tenders_in_scope": 9698,
+    "value": 1.0,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.0395,
+     0.1569
+    ],
+    "hit_rate": 0.0805,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 49.34,
+     "lift": 6.82,
+     "lo": 0.94
+    },
+    "lift_random_days": null,
+    "median_lead_days": 211.0,
+    "org_level": {
+     "matched_org_rate": 0.0069,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 87,
+    "share_of_tenders_caught": 0.0025,
+    "tenders_caught": 24,
+    "tenders_in_scope": 9698,
+    "value": 0.67,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 16,
+    "hit_ci": [
+     0.0831,
+     0.204
+    ],
+    "hit_rate": 0.1322,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 57.42,
+     "lift": 11.0,
+     "lo": 2.11
+    },
+    "lift_random_days": null,
+    "median_lead_days": 262.5,
+    "org_level": {
+     "matched_org_rate": 0.0083,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 121,
+    "share_of_tenders_caught": 0.0066,
+    "tenders_caught": 64,
+    "tenders_in_scope": 9698,
+    "value": 0.34,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.0406,
+     0.2358
+    ],
+    "hit_rate": 0.1026,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 161.74,
+     "lift": 9.0,
+     "lo": 0.5
+    },
+    "lift_random_days": null,
+    "median_lead_days": 252.5,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 39,
+    "share_of_tenders_caught": 0.0013,
+    "tenders_caught": 13,
+    "tenders_in_scope": 9698,
+    "value": 1.0,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 7,
+    "hit_ci": [
+     0.0395,
+     0.1569
+    ],
+    "hit_rate": 0.0805,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 49.34,
+     "lift": 6.82,
+     "lo": 0.94
+    },
+    "lift_random_days": null,
+    "median_lead_days": 211.0,
+    "org_level": {
+     "matched_org_rate": 0.0069,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 87,
+    "share_of_tenders_caught": 0.0025,
+    "tenders_caught": 24,
+    "tenders_in_scope": 9698,
+    "value": 0.67,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 16,
+    "hit_ci": [
+     0.0831,
+     0.204
+    ],
+    "hit_rate": 0.1322,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 57.42,
+     "lift": 11.0,
+     "lo": 2.11
+    },
+    "lift_random_days": null,
+    "median_lead_days": 262.5,
+    "org_level": {
+     "matched_org_rate": 0.0083,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 121,
+    "share_of_tenders_caught": 0.0066,
+    "tenders_caught": 64,
+    "tenders_in_scope": 9698,
+    "value": 0.34,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "raise the confidence threshold: keep only the signals the source or the extraction is sure about",
+   "fewer_misses": "lower the confidence threshold",
+   "knob": "confidence",
+   "label": "how specific the project name must be (1.0 = two words each used by at most 5 buyers; 0.67 = two words used by at most 50 buyers; 0.34 = also a single very rare word)"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: hit rate (8.1%, 95% interval 4.0% to 16% (lower end must reach 10%))",
+  "fails: beats the same organisations on random days (no baseline could be computed (organisations not found in the corpus, no complete tender list, or a window so long that no random day lies outside the signal's own window))",
+  "fails: beats matched organisations without the signal (lift 6.82 (95% interval 0.94 to 49.34) over a baseline of 0.7%; need 1.5 with the lower end above 1.2)",
+  "fails: signal really ahead of the tender (22% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%))"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

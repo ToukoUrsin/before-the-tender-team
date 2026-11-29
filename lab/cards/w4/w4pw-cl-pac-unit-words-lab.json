@@ -1,0 +1,695 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 0.24,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 41.38,
+   "lift": 5.91,
+   "lo": 0.84
+  },
+  "lift_vs_random_days": {
+   "hi": 5.53,
+   "lift": 1.75,
+   "lo": 0.55
+  },
+  "matched_orgs_same_days": 0.024,
+  "matched_orgs_used": 94,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.1288,
+  "same_orgs_window_before": 0.3125,
+  "signals_compared": 25
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "25 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "24%, 95% interval 12% to 43% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.75 (95% interval 0.55 to 5.53) over a baseline of 13%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 5.91 (95% interval 0.84 to 41.38) over a baseline of 2.4%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 130.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2026-01-31: before 24% (6 of 25), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 434202,
+  "extra": {
+   "added": 434196,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4pw-cl-licitaciones.jsonl",
+   "from": "2022-01-03",
+   "tenders": 434196,
+   "to": "2026-11-21"
+  },
+  "from": "2022-01-03",
+  "notices": 4720359,
+  "to": "2026-11-21"
+ },
+ "coverage": {
+  "caught": 8,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 6577,
+  "period": [
+   "2022-03-24",
+   "2026-11-21"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "CHL"
+   ]
+  },
+  "share_caught": 0.0012,
+  "tenders_in_scope": 6585
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2022-03-24",
+   "happened": "no matching tender in the corpus by 2022-07-30",
+   "identifier": "1057441-17-PC22",
+   "organisation": "SERVICIO DE SALUD COQUIMBO HOSPITAL DE O [unit 1057441]",
+   "url": "https://transparenciachc.blob.core.windows.net/trnspchc/PAC_2022.zip",
+   "what": "Otros Quimicos | largest line: BIOFIRE RP2.1 PANEL, 30 TESTS | [22-04-003] Productos Químicos | planned 2022-04 | Licitación | 457 lines | CLP 2109571140"
+  },
+  {
+   "date": "2022-03-24",
+   "happened": "no matching tender in the corpus by 2022-07-30",
+   "identifier": "3947-54-PC22",
+   "organisation": "POLICIA DE INVESTIGACIONES DE CHILE [unit 3947]",
+   "url": "https://transparenciachc.blob.core.windows.net/trnspchc/PAC_2022.zip",
+   "what": "INSUMOS VETERINARIOS PROGRAMAS MUNICIPALES | largest line: INSUMOS VETERINARIOS PROGRAMAS MUNICIPALES | [22-04-003] Productos Químicos | planned 2022-04 | Licitación | 1 lines | CLP 20000000"
+  },
+  {
+   "date": "2026-01-31",
+   "happened": "no matching tender in the corpus by 2026-08-29",
+   "identifier": "1057491-43-PC26",
+   "organisation": "SERVICIO DE SALUD ORIENTE HOSPITAL LUIS CALVO MACKENNA [unit 1057491]",
+   "url": "https://transparenciachc.blob.core.windows.net/trnspchc/PAC_2026.zip",
+   "what": "COMPRA DE PRODUCTOS QUÍMICOS E INSUMOS DE LABORATORIO | largest line: COMPRA DE PRODUCTOS QUÍMICOS E INSUMOS DE LABORATORIO | [22-04-003] Productos Químicos | planned 2026-05 | Procedimiento concursal | 1 lines | CLP 1595687040"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-19",
+   "notice": "mercadopublico:2133-103-LE26",
+   "tender": "PPTA 354-26 DFL 36 C.S G.C HEMATO ONCO ADULTO",
+   "url": "http://www.mercadopublico.cl/fichaLicitacion.html?idLicitacion=2133-103-LE26"
+  },
+  {
+   "date": "2026-11-18",
+   "notice": "mercadopublico:1280-54-LE26",
+   "tender": "ARRIENDO DOS CAMIONES CISTERNA",
+   "url": "http://www.mercadopublico.cl/fichaLicitacion.html?idLicitacion=1280-54-LE26"
+  },
+  {
+   "date": "2026-11-18",
+   "notice": "mercadopublico:5965-13-LE26",
+   "tender": "DESARROLLO DE ACTIVIDADES CONSEJO DE DECANOS",
+   "url": "http://www.mercadopublico.cl/fichaLicitacion.html?idLicitacion=5965-13-LE26"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF [unit 2276]",
+    "date": "2023-08-28",
+    "days_after_signal": 49,
+    "in_viran_dataset": false,
+    "notice": "mercadopublico:1280-29-LQ23",
+    "tender": "CEMENTO ALTA RESISTENCIA",
+    "url": "http://www.mercadopublico.cl/fichaLicitacion.html?idLicitacion=1280-29-LQ23"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Chilean buying unit's published annual purchase plan lists a competitive purchase of CLP 20 million or more for a later month, expect a public licitacion of 100 UTM or more from the same unit whose title or description carries the purchase's two most distinctive words, between 30 days before and 120 days after the first day of the planned month. Window closes 2023-11-29.",
+   "saw": {
+    "date": "2023-07-10",
+    "identifier": "2276-2-PC23",
+    "organisation": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF [unit 2276]",
+    "url": "https://transparenciachc.blob.core.windows.net/trnspchc/PAC_2023.zip",
+    "what": "CEMENTO ALTA RESISTENCIA | largest line: CLORURO DE SODIO | [22-04-003] Productos Químicos | planned 2023-08 | Licitación | 1 lines | CLP 80000000"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "CORP MUNICIPAL DE CONCHALI DE EDUCACION SALUD Y ATENCION DE MENORES [unit 1247197]",
+    "date": "2023-08-28",
+    "days_after_signal": 49,
+    "in_viran_dataset": false,
+    "notice": "mercadopublico:1247197-77-LE23",
+    "tender": "Adquisición de materiales e insumos de salud",
+    "url": "http://www.mercadopublico.cl/fichaLicitacion.html?idLicitacion=1247197-77-LE23"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Chilean buying unit's published annual purchase plan lists a competitive purchase of CLP 20 million or more for a later month, expect a public licitacion of 100 UTM or more from the same unit whose title or description carries the purchase's two most distinctive words, between 30 days before and 120 days after the first day of the planned month. Window closes 2023-11-29.",
+   "saw": {
+    "date": "2023-07-10",
+    "identifier": "1247209-4-PC23",
+    "organisation": "CORP MUNICIPAL DE CONCHALI DE EDUCACION SALUD Y ATENCION DE MENORES [unit 1247209]",
+    "url": "https://transparenciachc.blob.core.windows.net/trnspchc/PAC_2023.zip",
+    "what": "Adquisición de Insumos Médicos | largest line: Licitación de Insumos Médicos | [22-04-003] Productos Químicos | planned 2023-08 | Licitación | 1 lines | CLP 169396000"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "CENTRO DE REFERENCIA DE SALUD DE PENALOLEN CORDILLERA ORIENTE [unit 2968]",
+    "date": "2024-01-11",
+    "days_after_signal": 185,
+    "in_viran_dataset": false,
+    "notice": "mercadopublico:1973-4-LP24",
+    "tender": "SUMINISTRO CONTROLES DE CALIDAD LABORATORIO",
+    "url": "http://www.mercadopublico.cl/fichaLicitacion.html?idLicitacion=1973-4-LP24"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Chilean buying unit's published annual purchase plan lists a competitive purchase of CLP 20 million or more for a later month, expect a public licitacion of 100 UTM or more from the same unit whose title or description carries the purchase's two most distinctive words, between 30 days before and 120 days after the first day of the planned month. Window closes 2024-02-29.",
+   "saw": {
+    "date": "2023-07-10",
+    "identifier": "1031867-86-PC23",
+    "organisation": "CENTRO DE REFERENCIA DE SALUD DE PENALOLEN CORDILLERA ORIENTE [unit 1031867]",
+    "url": "https://transparenciachc.blob.core.windows.net/trnspchc/PAC_2023.zip",
+    "what": "SUMINISTRO CONTROLES DE CALIDAD LABORATORIO | largest line: CONTROL DE CALIDAD HORMONA LYPHOCHEK IMMUNOASSAY BR 370 | [22-04-003] Productos Químicos | planned 2023-11 | Licitación | 8 lines | CLP 41790000"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "I MUNICIPALIDAD DE VICTORIA [unit 4617]",
+    "date": "2026-04-22",
+    "days_after_signal": 81,
+    "in_viran_dataset": false,
+    "notice": "mercadopublico:3697-23-LE26",
+    "tender": "Ctto. de Sum. de Insumos Veterinarios y otros año 2026-2028.-",
+    "url": "http://www.mercadopublico.cl/fichaLicitacion.html?idLicitacion=3697-23-LE26"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Chilean buying unit's published annual purchase plan lists a competitive purchase of CLP 20 million or more for a later month, expect a public licitacion of 100 UTM or more from the same unit whose title or description carries the purchase's two most distinctive words, between 30 days before and 120 days after the first day of the planned month. Window closes 2026-08-29.",
+   "saw": {
+    "date": "2026-01-31",
+    "identifier": "4617-77-PC26",
+    "organisation": "I MUNICIPALIDAD DE VICTORIA [unit 4617]",
+    "url": "https://transparenciachc.blob.core.windows.net/trnspchc/PAC_2026.zip",
+    "what": "12. Ctto suministro de insumos veterinarios 2026-2028 | largest line: 12. Ctto suministro de insumos veterinarios 2026-2028 | [22-04-003] Productos Químicos | planned 2026-05 | Procedimiento concursal | 1 lines | CLP 77999992"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "SERVICIO DE SALUD OSORNO [unit 1057532]",
+    "date": "2026-07-29",
+    "days_after_signal": 179,
+    "in_viran_dataset": false,
+    "notice": "mercadopublico:1057532-63-LE26",
+    "tender": "ADQUISICIÓN DE KITS PARA DETECCIÓN DE VIRUS Y BACTERIAS RESPIRATORIAS POR MÉTODO INMUNOCROMATOGRÁFICO TEST RÁPIDO PARA EL SERVICIO DE SALUD OSORNO.",
+    "url": "http://www.mercadopublico.cl/fichaLicitacion.html?idLicitacion=1057532-63-LE26"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Chilean buying unit's published annual purchase plan lists a competitive purchase of CLP 20 million or more for a later month, expect a public licitacion of 100 UTM or more from the same unit whose title or description carries the purchase's two most distinctive words, between 30 days before and 120 days after the first day of the planned month. Window closes 2026-08-29.",
+   "saw": {
+    "date": "2026-01-31",
+    "identifier": "1057532-354-PC26",
+    "organisation": "SERVICIO DE SALUD OSORNO [unit 1057532]",
+    "url": "https://transparenciachc.blob.core.windows.net/trnspchc/PAC_2026.zip",
+    "what": "Convenio - COMPRA DE KITS PARA DETECCION DE VIRUS Y BACTERIAS RESPIRATORIAS POR METODO MOLECULAR RAPIDO (POC MOLECULAR) | largest line: Convenio Kit Point | [22-04-003] Productos Químicos | planned 2026-05 | Procedimiento concursal | 1 lines | CLP 35000000"
+   }
+  }
+ ],
+ "family": "global-plans",
+ "hit_rate": {
+  "came_true": 6,
+  "ci95": [
+   0.115,
+   0.4343
+  ],
+  "of": 25,
+  "rate": 0.24
+ },
+ "id": "w4pw-cl-pac-unit-words-lab",
+ "idea": "Sector cut of w4pw-cl-pac-unit-words.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 3,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 1,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 2,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 130.0,
+  "n": 6,
+  "p10": 49.0,
+  "p25": 57.0,
+  "p75": 183.5,
+  "p90": 191.5,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 0.5
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 16,
+   "rate": 0.3125,
+   "with_matching_tender": 5
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 10,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 16,
+  "by_key_words": 3,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "HOSPITAL DOCTOR HERNAN HENRIQUEZ ARAVENA [unit 2376]",
+     "HOSPITAL DOCTOR HERNAN HENRIQUEZ ARAVENA [unit 2484]",
+     "HOSPITAL DOCTOR HERNAN HENRIQUEZ ARAVENA [unit 3128]"
+    ],
+    "org": "HOSPITAL DOCTOR HERNAN HENRIQUEZ ARAVENA [unit 1488]"
+   },
+   {
+    "matched": [
+     "CENTRO DE REFERENCIA DE SALUD DE PENALOLEN CORDILLERA ORIENTE [unit 2968]"
+    ],
+    "org": "CENTRO DE REFERENCIA DE SALUD DE PENALOLEN CORDILLERA ORIENTE [unit 1031867]"
+   },
+   {
+    "matched": [
+     "CORP MUNICIPAL DE CONCHALI DE EDUCACION SALUD Y ATENCION DE MENORES [unit 1214069]",
+     "CORP MUNICIPAL DE CONCHALI DE EDUCACION SALUD Y ATENCION DE MENORES [unit 1247197]"
+    ],
+    "org": "CORP MUNICIPAL DE CONCHALI DE EDUCACION SALUD Y ATENCION DE MENORES [unit 1247209]"
+   }
+  ],
+  "not_found_examples": [
+   "SERVICIO DE SALUD COQUIMBO HOSPITAL DE COQUIMBO [unit 1057440]",
+   "CORP MUNICIPAL DE DESARROLLO SOCIAL CERRO NAVIA [unit 141]",
+   "DIRECCION GENERAL DE AERONAUTICA CIVIL [unit 2018]",
+   "CENTRO MEDICO MILITAR CORDILLERA [unit 3545]",
+   "DIRECCION DE LOGISTICA DE CARABINEROS [unit 3787]",
+   "DIRECCION DE LOGISTICA DE CARABINEROS [unit 3868]"
+  ],
+  "not_found_in_corpus": 6,
+  "organisations": 25,
+  "resolved": 19
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    null,
+    null
+   ],
+   "hit_rate": null,
+   "lift_random_days": null,
+   "median_lead_days": null,
+   "predictions": 0
+  },
+  "before": {
+   "came_true": 6,
+   "hit_ci": [
+    0.115,
+    0.4343
+   ],
+   "hit_rate": 0.24,
+   "lift_random_days": {
+    "hi": 5.53,
+    "lift": 1.75,
+    "lo": 0.55
+   },
+   "median_lead_days": 130.0,
+   "predictions": 25
+  },
+  "cut_date": "2026-01-31",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Chilean buying unit's published annual purchase plan lists a competitive purchase of CLP 20 million or more for a later month, expect a public licitacion of 100 UTM or more from the same unit whose title or description carries the purchase's two most distinctive words, between 30 days before and 120 days after the first day of the planned month.",
+ "signal_file": "lab/signals/w4pw-cl-pac-unit-words-lab.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2022-03-24",
+  "in_file": 35,
+  "last": "2026-01-31",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "ALL 3452 planned purchases ('proyectos') of CLP 20000000 or more that are in the 2022 plan copy of 24 Mar 2022, the 2023 plan copy of 10 Jul 2023 or the December-2025 entries of the 2026 plan, planned as a competitive procedure (Licitacion / Procedimiento concursal) and planned for a month after the signal date (2022: April on; 2023: August on; 2026: February on): hits and non-hits. Left out everywhere: 2022 fewer than two distinctive words: 1221; 2022 no valid planned month: 889; 2023 fewer than two distinctive words: 1992; 2023 no valid planned month: 491; 2026 fewer than two distinctive words: 472. object_regex = the two rarest content-word stems of the purchase name (the largest line's text if the name is too short), each at a word start, in either order; rarity is counted on licitaciones published BEFORE that plan's signal date (from Jan 2021); words in the body's own name or in more than 20% of the unit's earlier tenders are skipped. A one-word pattern would match almost anything, so purchases with fewer than two such words are left out. value_eur = CLP x 0.00095. sector = from the budget class of the largest line (equipment classes of health bodies count as medical). Sector cut: 35 lab purchases.",
+  "scoreable": 25,
+  "usable": 35
+ },
+ "source": {
+  "how_dated": "The plan files have no date per line. Three files can be dated. PAC_2022.zip is a copy frozen on 24 Mar 2022 (blob Last-Modified and the time stamp of the CSV inside the zip): every line in it was in the published plan by that day; signals dated 2022-03-24. PAC_2023.zip is a copy frozen on 10 Jul 2023 (same two stamps); signals dated 2023-07-10. PAC_2026.zip is a current copy (11 Nov 2026); planned purchases carry a running number shared by all plan years, the highest number in the 2025 plan file is 628783 and the 2025 plan closed on 31 Dec 2025, so 2026 purchases at or below that number were entered in December 2025; plans were published 1-31 January 2026 and those signals are dated 2026-01-31. Selected on the plan, never on the outcome. Not checked: whether a December-2025 purchase was edited later in 2026. PAC_2024 does not exist on the server and PAC_2025 is a current copy with no way to date its lines, so 2024 and 2025 plans are not used.",
+  "name": "ChileCompra Plan Anual de Compras, bulk files PAC_2022.zip, PAC_2023.zip, PAC_2026.zip (open data of Direccion ChileCompra)",
+  "url": "https://transparenciachc.blob.core.windows.net/trnspchc/PAC_2026.zip"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Chile: plan purchase then licitacion of the same unit with the purchase's words, lab",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.057,
+     0.3149
+    ],
+    "hit_rate": 0.1429,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 45.3,
+     "lift": 5.0,
+     "lo": 0.55
+    },
+    "lift_random_days": {
+     "hi": 10.28,
+     "lift": 2.16,
+     "lo": 0.45
+    },
+    "median_lead_days": 123.5,
+    "org_level": {
+     "matched_org_rate": 0.0143,
+     "n": 28,
+     "random_day_rate": 0.0565,
+     "signal_rate": 0.1429
+    },
+    "predictions": 28,
+    "share_of_tenders_caught": 0.0006,
+    "tenders_caught": 4,
+    "tenders_in_scope": 6585,
+    "value": [
+     0,
+     60
+    ],
+    "window_days": [
+     0,
+     60
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.115,
+     0.4343
+    ],
+    "hit_rate": 0.24,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 41.38,
+     "lift": 5.91,
+     "lo": 0.84
+    },
+    "lift_random_days": {
+     "hi": 5.53,
+     "lift": 1.75,
+     "lo": 0.55
+    },
+    "median_lead_days": 130.0,
+    "org_level": {
+     "matched_org_rate": 0.024,
+     "n": 25,
+     "random_day_rate": 0.1288,
+     "signal_rate": 0.24
+    },
+    "predictions": 25,
+    "share_of_tenders_caught": 0.0012,
+    "tenders_caught": 8,
+    "tenders_in_scope": 6585,
+    "value": 120,
+    "window_days": [
+     -30,
+     120
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.1328,
+     0.5313
+    ],
+    "hit_rate": 0.2941,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 34.8,
+     "lift": 5.0,
+     "lo": 0.72
+    },
+    "lift_random_days": {
+     "hi": 4.4,
+     "lift": 1.43,
+     "lo": 0.46
+    },
+    "median_lead_days": 185.0,
+    "org_level": {
+     "matched_org_rate": 0.0353,
+     "n": 17,
+     "random_day_rate": 0.1973,
+     "signal_rate": 0.2941
+    },
+    "predictions": 17,
+    "share_of_tenders_caught": 0.0023,
+    "tenders_caught": 15,
+    "tenders_in_scope": 6585,
+    "value": 240,
+    "window_days": [
+     -30,
+     240
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.057,
+     0.3149
+    ],
+    "hit_rate": 0.1429,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 45.3,
+     "lift": 5.0,
+     "lo": 0.55
+    },
+    "lift_random_days": {
+     "hi": 10.28,
+     "lift": 2.16,
+     "lo": 0.45
+    },
+    "median_lead_days": 123.5,
+    "org_level": {
+     "matched_org_rate": 0.0143,
+     "n": 28,
+     "random_day_rate": 0.0565,
+     "signal_rate": 0.1429
+    },
+    "predictions": 28,
+    "share_of_tenders_caught": 0.0006,
+    "tenders_caught": 4,
+    "tenders_in_scope": 6585,
+    "value": [
+     0,
+     60
+    ],
+    "window_days": [
+     0,
+     60
+    ]
+   },
+   {
+    "came_true": 6,
+    "hit_ci": [
+     0.115,
+     0.4343
+    ],
+    "hit_rate": 0.24,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 41.38,
+     "lift": 5.91,
+     "lo": 0.84
+    },
+    "lift_random_days": {
+     "hi": 5.53,
+     "lift": 1.75,
+     "lo": 0.55
+    },
+    "median_lead_days": 130.0,
+    "org_level": {
+     "matched_org_rate": 0.024,
+     "n": 25,
+     "random_day_rate": 0.1288,
+     "signal_rate": 0.24
+    },
+    "predictions": 25,
+    "share_of_tenders_caught": 0.0012,
+    "tenders_caught": 8,
+    "tenders_in_scope": 6585,
+    "value": 120,
+    "window_days": [
+     -30,
+     120
+    ]
+   },
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.1328,
+     0.5313
+    ],
+    "hit_rate": 0.2941,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 34.8,
+     "lift": 5.0,
+     "lo": 0.72
+    },
+    "lift_random_days": {
+     "hi": 4.4,
+     "lift": 1.43,
+     "lo": 0.46
+    },
+    "median_lead_days": 185.0,
+    "org_level": {
+     "matched_org_rate": 0.0353,
+     "n": 17,
+     "random_day_rate": 0.1973,
+     "signal_rate": 0.2941
+    },
+    "predictions": 17,
+    "share_of_tenders_caught": 0.0023,
+    "tenders_caught": 15,
+    "tenders_in_scope": 6585,
+    "value": 240,
+    "window_days": [
+     -30,
+     240
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how far from the planned month the tender may fall"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (25 scoreable signals (need 30))",
+  "fails: beats the same organisations on random days (lift 1.75 (95% interval 0.55 to 5.53) over a baseline of 13%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 5.91 (95% interval 0.84 to 41.38) over a baseline of 2.4%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2026-01-31: before 24% (6 of 25), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  -30,
+  120
+ ]
+}

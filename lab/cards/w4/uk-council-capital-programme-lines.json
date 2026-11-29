@@ -1,0 +1,750 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 0.1316,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 10.25,
+   "lift": 4.73,
+   "lo": 2.18
+  },
+  "lift_vs_random_days": {
+   "hi": 1.25,
+   "lift": 0.69,
+   "lo": 0.38
+  },
+  "matched_orgs_same_days": 0.0343,
+  "matched_orgs_used": 17,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.193,
+  "same_orgs_window_before": 0.2172,
+  "signals_compared": 114
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "198 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "17%, 95% interval 13% to 23% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 0.69 (95% interval 0.38 to 1.25) over a baseline of 19%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 4.73 (95% interval 2.18 to 10.25) over a baseline of 3.4%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 129.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-02-13: before 18% (31 of 175), after 13% (3 of 23)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 3132,
+  "extra": {
+   "added": 11682,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4-budget-lines-uk-tenders.jsonl",
+   "from": "2023-04-03",
+   "tenders": 11682,
+   "to": "2026-11-27"
+  },
+  "from": "2023-04-03",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 64,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 5
+  },
+  "missed": 343,
+  "period": [
+   "2025-01-21",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "GBR"
+   ]
+  },
+  "share_caught": 0.1572,
+  "tenders_in_scope": 407
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2025-02-10",
+   "happened": "no matching tender in the corpus by 2026-09-30",
+   "identifier": "UKCNL0001",
+   "organisation": "Rotherham Metropolitan Borough Council",
+   "url": "https://moderngov.rotherham.gov.uk/documents/s150496/Appendix%203A%20-%20Proposed%20Capital%20Investments%20Summary.pdf",
+   "what": "Procurement of new Education System"
+  },
+  {
+   "date": "2025-02-13",
+   "happened": "no matching tender in the corpus by 2026-09-30",
+   "identifier": "UKCNL0065",
+   "organisation": "London Borough of Redbridge",
+   "url": "https://moderngov.redbridge.gov.uk/documents/s168529/10.5%20Appendix%20Dii%20-%20Detailed%20Capital%20Programme.pdf",
+   "what": "Wanstead Swimming Pool"
+  },
+  {
+   "date": "2025-02-04",
+   "happened": "no matching tender in the corpus by 2026-09-30",
+   "identifier": "UKCNL0132",
+   "organisation": "Wiltshire Council",
+   "url": "https://cms.wiltshire.gov.uk/documents/s234970/Appendix%203%20-%20Schools%20Capital%20Programme%202025-26%20to%202030-31.pdf",
+   "what": "Westbury Infants school: roofs"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "fts:112720-2026",
+   "tender": "Brighton Marina to River Adur Coastal Defence Scheme -Phase Three (Area 2A, Area 2B and 5 Medina Groyne)",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112720-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "fts:112161-2026",
+   "tender": "AC2532 - Warm and Safe Wiltshire",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112161-2026"
+  },
+  {
+   "date": "2026-11-24",
+   "notice": "fts:111227-2026",
+   "tender": "e-ITT for the provision of Electrical Works at Stillwater Park Ringwood",
+   "url": "https://www.find-tender.service.gov.uk/Notice/111227-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "City of York Council",
+    "date": "2026-03-12",
+    "days_after_signal": 415,
+    "in_viran_dataset": false,
+    "notice": "fts:022480-2026",
+    "tender": "Structural and visual assessments of City of York Councils Street Lighting Assets in accordance with GN22",
+    "url": "https://www.find-tender.service.gov.uk/Notice/022480-2026"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a council's published capital programme names an item for year Y, expect a notice from that council naming the same item between the meeting day and the end of year Y (31 March); wider settings add six months or run to today. Window closes 2026-09-30.",
+   "saw": {
+    "date": "2025-01-21",
+    "identifier": "UKCNL0083",
+    "organisation": "City of York Council",
+    "url": "https://democracy.york.gov.uk/documents/s181084/Annex%201%20-%20Abbreviated%20Capital%20Programme.pdf",
+    "what": "Replacement of Unsound Lighting Columns"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "City of York Council",
+    "date": "2025-02-13",
+    "days_after_signal": 23,
+    "in_viran_dataset": false,
+    "notice": "cf:bfcc2af4-4dfa-4e2d-be13-5ec3f197fdf6",
+    "tender": "Elvington Primary School Kitchen Extension & Refurbishment",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/bfcc2af4-4dfa-4e2d-be13-5ec3f197fdf6"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a council's published capital programme names an item for year Y, expect a notice from that council naming the same item between the meeting day and the end of year Y (31 March); wider settings add six months or run to today. Window closes 2026-09-30.",
+   "saw": {
+    "date": "2025-01-21",
+    "identifier": "UKCNL0066",
+    "organisation": "City of York Council",
+    "url": "https://democracy.york.gov.uk/documents/s181084/Annex%201%20-%20Abbreviated%20Capital%20Programme.pdf",
+    "what": "Replacement Vehicles & Plant"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Herefordshire Council",
+    "date": "2025-05-13",
+    "days_after_signal": 110,
+    "in_viran_dataset": false,
+    "notice": "fts:020821-2025",
+    "tender": "Additional Shirehall Surveys to aid in the mitigation of Planning Conditions",
+    "url": "https://www.find-tender.service.gov.uk/Notice/020821-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a council's published capital programme names an item for year Y, expect a notice from that council naming the same item between the meeting day and the end of year Y (31 March); wider settings add six months or run to today. Window closes 2026-09-30.",
+   "saw": {
+    "date": "2025-01-23",
+    "identifier": "UKCNL0090",
+    "organisation": "Herefordshire Council",
+    "url": "https://councillors.herefordshire.gov.uk/documents/s50124043/Appendix%20A%20-%20Proposed%20Capital%20Investment%20Additions%20from%20202526.pdf",
+    "what": "Shirehall Refurbishment Phase 2"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Wiltshire Council",
+    "date": "2025-04-14",
+    "days_after_signal": 69,
+    "in_viran_dataset": false,
+    "notice": "fts:014926-2025",
+    "tender": "WO2151 Replacement of Temporary Classrooms at Frogwell, Hullavington and Minety Primary Schools",
+    "url": "https://www.find-tender.service.gov.uk/Notice/014926-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a council's published capital programme names an item for year Y, expect a notice from that council naming the same item between the meeting day and the end of year Y (31 March); wider settings add six months or run to today. Window closes 2026-09-30.",
+   "saw": {
+    "date": "2025-02-04",
+    "identifier": "UKCNL0197",
+    "organisation": "Wiltshire Council",
+    "url": "https://cms.wiltshire.gov.uk/documents/s234970/Appendix%203%20-%20Schools%20Capital%20Programme%202025-26%20to%202030-31.pdf",
+    "what": "Frogwell Primary School: internal refurbishment and demolition of old mobile classrooms"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Gedling Borough Council",
+    "date": "2026-08-18",
+    "days_after_signal": 551,
+    "in_viran_dataset": false,
+    "notice": "fts:078479-2026",
+    "tender": "GBC RFQ Parks Development works at Onchan Carlton Nottingham",
+    "url": "https://www.find-tender.service.gov.uk/Notice/078479-2026"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a council's published capital programme names an item for year Y, expect a notice from that council naming the same item between the meeting day and the end of year Y (31 March); wider settings add six months or run to today. Window closes 2026-09-30.",
+   "saw": {
+    "date": "2025-02-13",
+    "identifier": "UKCNL0099",
+    "organisation": "Gedling Borough Council",
+    "url": "https://democracy.gedling.gov.uk/documents/s41248/Enc.%202%20for%20Capital%20Programme%20and%20Capital%20Investment%20Strategy%20202526%20to%20202930.pdf",
+    "what": "Gym Equipment Replacement"
+   }
+  }
+ ],
+ "family": "w4-budget-lines",
+ "hit_rate": {
+  "came_true": 34,
+  "ci95": [
+   0.1256,
+   0.2304
+  ],
+  "of": 198,
+  "rate": 0.1717
+ },
+ "id": "uk-council-capital-programme-lines",
+ "idea": "A council's capital programme, published with the budget papers, names an item (vehicles, an IT system, equipment, a building scheme) for the coming year; the council then publishes a notice for that item.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 1,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 3,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 7,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 7,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 5,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 11,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 129.0,
+  "n": 34,
+  "p10": 26.9,
+  "p25": 69.0,
+  "p75": 462.2,
+  "p90": 562.2,
+  "share_30_days_or_more": 0.882,
+  "share_90_days_or_more": 0.676
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 198,
+   "rate": 0.2172,
+   "with_matching_tender": 43
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 41,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 4,
+  "tender_on_or_before_signal_only": 3
+ },
+ "organisations": {
+  "by_exact_name": 11,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 11,
+  "resolved": 11
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 3,
+   "hit_ci": [
+    0.0454,
+    0.3213
+   ],
+   "hit_rate": 0.1304,
+   "lift_random_days": {
+    "hi": 4.95,
+    "lift": 1.0,
+    "lo": 0.2
+   },
+   "median_lead_days": 97.0,
+   "predictions": 23
+  },
+  "before": {
+   "came_true": 31,
+   "hit_ci": [
+    0.1277,
+    0.2405
+   ],
+   "hit_rate": 0.1771,
+   "lift_random_days": {
+    "hi": 1.24,
+    "lift": 0.66,
+    "lo": 0.35
+   },
+   "median_lead_days": 148.0,
+   "predictions": 175
+  },
+  "cut_date": "2025-02-13",
+  "holds": false,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a council's published capital programme names an item for year Y, expect a notice from that council naming the same item between the meeting day and the end of year Y (31 March); wider settings add six months or run to today.",
+ "signal_file": "lab/signals/uk-council-capital-programme-lines.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2025-01-21",
+  "in_file": 198,
+  "last": "2025-02-25",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "198 named lines with money in 2025/26 from 14 appendices of 11 councils (Rotherham, Stevenage, Newham, Redbridge, York, Herefordshire, Gedling, Blaby, New Forest, Wiltshire, Brighton and Hove): every line that names a purchasable item or a named building scheme in the tables read; generic pots (grants, highways maintenance, housing programmes, contingencies) are left out. Councils were taken as the ModernGov crawl returned a line-by-line appendix, not by outcome.",
+  "scoreable": 198,
+  "usable": 198
+ },
+ "source": {
+  "how_dated": "Date of the public cabinet or council meeting the appendix was tabled at (ModernGov meeting record). Papers are posted about a week before the meeting (HTTP Last-Modified of the files is 6 to 14 days earlier where the server gives a usable value), so the date used is late, never early.",
+  "name": "Council capital programme appendices in the budget papers for 2025/26 (cabinet and council meetings January to February 2025) of 11 English councils on ModernGov sites",
+  "url": "https://moderngov.rotherham.gov.uk/ieListDocuments.aspx?CId=1103"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "UK: council capital programmes that name the item (open tender notice)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 25,
+    "hit_ci": [
+     0.087,
+     0.1797
+    ],
+    "hit_rate": 0.1263,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 13.41,
+     "lift": 5.2,
+     "lo": 2.02
+    },
+    "lift_random_days": {
+     "hi": 1.39,
+     "lift": 0.85,
+     "lo": 0.52
+    },
+    "median_lead_days": 97.0,
+    "org_level": {
+     "matched_org_rate": 0.0222,
+     "n": 197,
+     "random_day_rate": 0.1498,
+     "signal_rate": 0.1269
+    },
+    "predictions": 198,
+    "share_of_tenders_caught": 0.113,
+    "tenders_caught": 46,
+    "tenders_in_scope": 407,
+    "value": 0,
+    "window_days": [
+     -435,
+     0
+    ]
+   },
+   {
+    "came_true": 28,
+    "hit_ci": [
+     0.0997,
+     0.1968
+    ],
+    "hit_rate": 0.1414,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 12.64,
+     "lift": 5.18,
+     "lo": 2.12
+    },
+    "lift_random_days": {
+     "hi": 1.38,
+     "lift": 0.87,
+     "lo": 0.55
+    },
+    "median_lead_days": 99.0,
+    "org_level": {
+     "matched_org_rate": 0.0253,
+     "n": 187,
+     "random_day_rate": 0.1725,
+     "signal_rate": 0.1497
+    },
+    "predictions": 198,
+    "share_of_tenders_caught": 0.14,
+    "tenders_caught": 57,
+    "tenders_in_scope": 407,
+    "value": 92,
+    "window_days": [
+     -435,
+     92
+    ]
+   },
+   {
+    "came_true": 34,
+    "hit_ci": [
+     0.1256,
+     0.2304
+    ],
+    "hit_rate": 0.1717,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 10.25,
+     "lift": 4.73,
+     "lo": 2.18
+    },
+    "lift_random_days": {
+     "hi": 1.25,
+     "lift": 0.69,
+     "lo": 0.38
+    },
+    "median_lead_days": 129.0,
+    "org_level": {
+     "matched_org_rate": 0.0343,
+     "n": 114,
+     "random_day_rate": 0.193,
+     "signal_rate": 0.1316
+    },
+    "predictions": 198,
+    "share_of_tenders_caught": 0.1572,
+    "tenders_caught": 64,
+    "tenders_in_scope": 407,
+    "value": 183,
+    "window_days": [
+     -435,
+     183
+    ]
+   },
+   {
+    "came_true": 36,
+    "hit_ci": [
+     0.1343,
+     0.2414
+    ],
+    "hit_rate": 0.1818,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 10.8,
+     "lift": 5.0,
+     "lo": 2.32
+    },
+    "lift_random_days": {
+     "hi": 3.4,
+     "lift": 1.18,
+     "lo": 0.41
+    },
+    "median_lead_days": 197.0,
+    "org_level": {
+     "matched_org_rate": 0.0343,
+     "n": 44,
+     "random_day_rate": 0.1136,
+     "signal_rate": 0.1364
+    },
+    "predictions": 198,
+    "share_of_tenders_caught": 0.1695,
+    "tenders_caught": 69,
+    "tenders_in_scope": 407,
+    "value": 212,
+    "window_days": [
+     -435,
+     212
+    ]
+   },
+   {
+    "came_true": 37,
+    "hit_ci": [
+     0.1387,
+     0.2469
+    ],
+    "hit_rate": 0.1869,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 11.07,
+     "lift": 5.14,
+     "lo": 2.38
+    },
+    "lift_random_days": null,
+    "median_lead_days": 246.0,
+    "org_level": {
+     "matched_org_rate": 0.0343,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 198,
+    "share_of_tenders_caught": 0.1867,
+    "tenders_caught": 76,
+    "tenders_in_scope": 407,
+    "value": 240,
+    "window_days": [
+     -435,
+     240
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.1892,
+    "tenders_caught": 77,
+    "tenders_in_scope": 407,
+    "value": 360,
+    "window_days": [
+     -435,
+     360
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 25,
+    "hit_ci": [
+     0.087,
+     0.1797
+    ],
+    "hit_rate": 0.1263,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 13.41,
+     "lift": 5.2,
+     "lo": 2.02
+    },
+    "lift_random_days": {
+     "hi": 1.39,
+     "lift": 0.85,
+     "lo": 0.52
+    },
+    "median_lead_days": 97.0,
+    "org_level": {
+     "matched_org_rate": 0.0222,
+     "n": 197,
+     "random_day_rate": 0.1498,
+     "signal_rate": 0.1269
+    },
+    "predictions": 198,
+    "share_of_tenders_caught": 0.113,
+    "tenders_caught": 46,
+    "tenders_in_scope": 407,
+    "value": 0,
+    "window_days": [
+     -435,
+     0
+    ]
+   },
+   {
+    "came_true": 34,
+    "hit_ci": [
+     0.1256,
+     0.2304
+    ],
+    "hit_rate": 0.1717,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 10.25,
+     "lift": 4.73,
+     "lo": 2.18
+    },
+    "lift_random_days": {
+     "hi": 1.25,
+     "lift": 0.69,
+     "lo": 0.38
+    },
+    "median_lead_days": 129.0,
+    "org_level": {
+     "matched_org_rate": 0.0343,
+     "n": 114,
+     "random_day_rate": 0.193,
+     "signal_rate": 0.1316
+    },
+    "predictions": 198,
+    "share_of_tenders_caught": 0.1572,
+    "tenders_caught": 64,
+    "tenders_in_scope": 407,
+    "value": 183,
+    "window_days": [
+     -435,
+     183
+    ]
+   },
+   {
+    "came_true": 37,
+    "hit_ci": [
+     0.1387,
+     0.2469
+    ],
+    "hit_rate": 0.1869,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 11.07,
+     "lift": 5.14,
+     "lo": 2.38
+    },
+    "lift_random_days": null,
+    "median_lead_days": 246.0,
+    "org_level": {
+     "matched_org_rate": 0.0343,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 198,
+    "share_of_tenders_caught": 0.1867,
+    "tenders_caught": 76,
+    "tenders_in_scope": 407,
+    "value": 240,
+    "window_days": [
+     -435,
+     240
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long after the end of the budget year we still wait (0 = 31 March of year Y, 183 = six months more, 240 = to today)"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 0.69, interval 0.38 to 1.25, a lift of 1.5 is ruled out"
+ ],
+ "window_days": [
+  -435,
+  183
+ ]
+}

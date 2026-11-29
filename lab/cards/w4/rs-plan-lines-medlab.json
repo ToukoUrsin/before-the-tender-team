@@ -1,0 +1,809 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.9401,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 7.61,
+   "lift": 7.11,
+   "lo": 6.64
+  },
+  "lift_vs_random_days": {
+   "hi": 1.12,
+   "lift": 1.09,
+   "lo": 1.05
+  },
+  "matched_orgs_same_days": 0.1269,
+  "matched_orgs_used": 17,
+  "random_draws_per_signal": 16,
+  "same_orgs_random_days": 0.8649,
+  "same_orgs_window_before": 0.863,
+  "signals_compared": 852
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "5738 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "59%, 95% interval 58% to 60% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "2 of 3582 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.09 (95% interval 1.05 to 1.12) over a baseline of 86%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0.1% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 42.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-03-28: before 54% (2177 of 4025), after 71% (1219 of 1713)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 14300,
+  "extra": {
+   "added": 117748,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4pe-rs-portal-tenders.jsonl",
+   "from": "2024-06-01",
+   "tenders": 117748,
+   "to": "2026-11-28"
+  },
+  "from": "2024-06-01",
+  "notices": 4720359,
+  "to": "2026-11-28"
+ },
+ "coverage": {
+  "caught": 5727,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 5789,
+  "period": [
+   "2024-11-28",
+   "2026-11-28"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "SRB"
+   ]
+  },
+  "share_caught": 0.4973,
+  "tenders_in_scope": 11516
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-11-28",
+   "happened": "no matching tender in the corpus by 2025-11-28",
+   "identifier": "RSPLAN-239838",
+   "organisation": "ЗАВОД ЗА СУДСКУ МЕДИЦИНУ НИШ, НИШ, ПИБ: 100666181",
+   "url": "https://jnportal.ujn.gov.rs/plan-eo/17422",
+   "what": "ПЦР за ДНК лабораторију (stavka 0004; Отворени поступак; planned quarter 3 of 2025)"
+  },
+  {
+   "date": "2025-02-04",
+   "happened": "no matching tender in the corpus by 2026-02-04",
+   "identifier": "RSPLAN-267673",
+   "organisation": "ОПШТА БОЛНИЦА \"СВЕТИ ЛУКА\", СМЕДЕРЕВО, ПИБ: 107163198",
+   "url": "https://jnportal.ujn.gov.rs/plan-eo/19357",
+   "what": "Лекови са листе А и А1 (stavka 0019; Отворени поступак; planned quarter 1 of 2025)"
+  },
+  {
+   "date": "2025-02-22",
+   "happened": "no matching tender in the corpus by 2026-02-22",
+   "identifier": "RSPLAN-275614",
+   "organisation": "ДОМ ЗДРАВЉА СУБОТИЦА, СУБОТИЦА, ПИБ: 105303985",
+   "url": "https://jnportal.ujn.gov.rs/plan-eo/19960",
+   "what": "Стоматолошке столице (stavka 0041; Отворени поступак; planned quarter 3 of 2025)"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-28",
+   "notice": "rsjn:406117",
+   "tender": "Ултразвучни мерачи протока - Калориметри",
+   "url": "https://jnportal.ujn.gov.rs/tender-eo/406117"
+  },
+  {
+   "date": "2026-11-28",
+   "notice": "rsjn:407270",
+   "tender": "Лекови за лица са другим видом осигурања - Рисперидон ињекције",
+   "url": "https://jnportal.ujn.gov.rs/tender-eo/407270"
+  },
+  {
+   "date": "2026-11-28",
+   "notice": "rsjn:407407",
+   "tender": "Медицинско техничка помагала",
+   "url": "https://jnportal.ujn.gov.rs/tender-eo/407407"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "ИНСТИТУТ ЗА НУКЛЕАРНЕ НАУКЕ ВИНЧА - ИНСТИТУТ ОД НАЦИОНАЛНОГ ЗНАЧАЈА ЗА РЕПУБЛИКУ СРБИЈУ-УНИВЕРЗИТЕТ У БЕОГРАДУ, ГРОЦКА, ПИБ: 101877940",
+    "date": "2025-01-25",
+    "days_after_signal": 4,
+    "in_viran_dataset": false,
+    "notice": "rsjn:277719",
+    "tender": "ЛАБОРАТОРИЈСКИ ПОТРОШНИ МАТЕРИЈАЛ ЛАБ 030 за пројекат \"ГРЕЕН СИЛВЕР\"",
+    "url": "https://jnportal.ujn.gov.rs/tender-eo/277719"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a Serbian buyer's published procurement plan (plan javnih nabavki) gains or changes a line with a public procedure type and CPV 33/38, expect that buyer's procedure on the Portal javnih nabavki linked to that plan line within 365 days. Window closes 2026-01-21.",
+   "saw": {
+    "date": "2025-01-21",
+    "identifier": "RSPLAN-257326",
+    "organisation": "ИНСТИТУТ ЗА НУКЛЕАРНЕ НАУКЕ ВИНЧА - ИНСТИТУТ ОД НАЦИОНАЛНОГ ЗНАЧАЈА ЗА РЕПУБЛИКУ СРБИЈУ-УНИВЕРЗИТЕТ У БЕОГРАДУ, ГРОЦКА, ПИБ: 101877940",
+    "url": "https://jnportal.ujn.gov.rs/plan-eo/18654",
+    "what": "ЛАБОРАТОРИЈСКИ ПОТРОШНИ МАТЕРИЈАЛ - ИНН (stavka 0069; Отворени поступак; planned quarter 2 of 2025)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "ЗДРАВСТВЕНИ ЦЕНТАР ВАЉЕВО, ВАЉЕВО, ПИБ: 113738145",
+    "date": "2025-10-25",
+    "days_after_signal": 247,
+    "in_viran_dataset": false,
+    "notice": "rsjn:329057",
+    "tender": "Медицински материјал за лапараскопске операције",
+    "url": "https://jnportal.ujn.gov.rs/tender-eo/329057"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a Serbian buyer's published procurement plan (plan javnih nabavki) gains or changes a line with a public procedure type and CPV 33/38, expect that buyer's procedure on the Portal javnih nabavki linked to that plan line within 365 days. Window closes 2026-02-20.",
+   "saw": {
+    "date": "2025-02-20",
+    "identifier": "RSPLAN-274091",
+    "organisation": "ЗДРАВСТВЕНИ ЦЕНТАР ВАЉЕВО, ВАЉЕВО, ПИБ: 113738145",
+    "url": "https://jnportal.ujn.gov.rs/plan-eo/19901",
+    "what": "Медицински материјал за лапараскопске операције (stavka 0064; Отворени поступак; planned quarter 3 of 2025)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "ДОМ ЗДРАВЉА \" ДР ЈАНОШ ХАЏИ\" БАЧКА ТОПОЛА, БАЧКА ТОПОЛА, ПИБ: 101443979",
+    "date": "2025-07-25",
+    "days_after_signal": 122,
+    "in_viran_dataset": false,
+    "notice": "rsjn:312422",
+    "tender": "Стоматолошки материјал",
+    "url": "https://jnportal.ujn.gov.rs/tender-eo/312422"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a Serbian buyer's published procurement plan (plan javnih nabavki) gains or changes a line with a public procedure type and CPV 33/38, expect that buyer's procedure on the Portal javnih nabavki linked to that plan line within 365 days. Window closes 2026-03-25.",
+   "saw": {
+    "date": "2025-03-25",
+    "identifier": "RSPLAN-282586",
+    "organisation": "ДОМ ЗДРАВЉА \" ДР ЈАНОШ ХАЏИ\" БАЧКА ТОПОЛА, БАЧКА ТОПОЛА, ПИБ: 101443979",
+    "url": "https://jnportal.ujn.gov.rs/plan-eo/19153",
+    "what": "Стоматолошки материјал (stavka 0019; Отворени поступак; planned quarter 2 of 2025)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Завод за јавно здравље Краљево, КРАЉЕВО, ПИБ: 100240226",
+    "date": "2025-05-09",
+    "days_after_signal": 42,
+    "in_viran_dataset": false,
+    "notice": "rsjn:297480",
+    "tender": "Тестови за идентификацију и испитивање осетљивости бактерија - панели и пратећи реагенси за аутоматизовани систем \"Пхоениx 50\"",
+    "url": "https://jnportal.ujn.gov.rs/tender-eo/297480"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a Serbian buyer's published procurement plan (plan javnih nabavki) gains or changes a line with a public procedure type and CPV 33/38, expect that buyer's procedure on the Portal javnih nabavki linked to that plan line within 365 days. Window closes 2026-03-28.",
+   "saw": {
+    "date": "2025-03-28",
+    "identifier": "RSPLAN-282908",
+    "organisation": "Завод за јавно здравље Краљево, КРАЉЕВО, ПИБ: 100240226",
+    "url": "https://jnportal.ujn.gov.rs/plan-eo/20657",
+    "what": "Тестови за идентификацију и испитивање осетљивости бактерија - панели и пратећи реагенси за аутоматизовани систем \"Пхоениx 50\" (stavka 0003; Отворени поступак; planned quarter 2 of 2025)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "УНИВЕРЗИТЕТСКИ КЛИНИЧКИ ЦЕНТАР СРБИЈЕ, БЕОГРАД, ПИБ: 100118429",
+    "date": "2025-11-11",
+    "days_after_signal": 11,
+    "in_viran_dataset": false,
+    "notice": "rsjn:332176",
+    "tender": "Лекови ван листе лекова ",
+    "url": "https://jnportal.ujn.gov.rs/tender-eo/332176"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a Serbian buyer's published procurement plan (plan javnih nabavki) gains or changes a line with a public procedure type and CPV 33/38, expect that buyer's procedure on the Portal javnih nabavki linked to that plan line within 365 days. Window closes 2026-10-31.",
+   "saw": {
+    "date": "2025-10-31",
+    "identifier": "RSPLAN-294306",
+    "organisation": "УНИВЕРЗИТЕТСКИ КЛИНИЧКИ ЦЕНТАР СРБИЈЕ, БЕОГРАД, ПИБ: 100118429",
+    "url": "https://jnportal.ujn.gov.rs/plan-eo/17734",
+    "what": "Лекови ван листе лекова  (stavka 0688; Отворени поступак; planned quarter 4 of 2025)"
+   }
+  }
+ ],
+ "family": "statutory-plans-europe",
+ "hit_rate": {
+  "came_true": 3396,
+  "ci95": [
+   0.5791,
+   0.6045
+  ],
+  "of": 5738,
+  "rate": 0.5918
+ },
+ "id": "rs-plan-lines-medlab",
+ "idea": "A medical or lab line in the plan announces the tender.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 638,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 820,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 863,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 500,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 575,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 42.0,
+  "n": 3396,
+  "p10": 4.0,
+  "p25": 11.0,
+  "p75": 122.0,
+  "p90": 247.0,
+  "share_30_days_or_more": 0.577,
+  "share_90_days_or_more": 0.319
+ },
+ "leakage": {
+  "hits_within_7_days": 544,
+  "identifier_in_a_call_on_or_before_signal": 2,
+  "identifier_in_a_notice_on_or_before_signal": 2,
+  "identifier_only_in_awards_or_prior_notices": 4,
+  "identifier_seen_in_a_call": 3582,
+  "identifier_seen_in_any_notice": 3586,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 1124,
+   "rate": 0.863,
+   "with_matching_tender": 970
+  },
+  "share_hits_within_7_days": 0.16,
+  "share_not_ahead": 0.001,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 3582,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 2,
+  "tender_on_or_before_signal_only": 2
+ },
+ "organisations": {
+  "by_exact_name": 693,
+  "by_key_words": 3,
+  "by_name_inside_name": 2,
+  "by_national_id": 3,
+  "key_word_examples": [
+   {
+    "matched": [
+     "ОСНОВНА ШКОЛА \"МИОДРАГ ЧАЈЕТИНАЦ-ЧАЈКА\", ТРСТЕНИК, ПИБ: 101304692",
+     "ОСНОВНА ШКОЛА \"ЈОВАН МИОДРАГОВИЋ\", БЕОГРАД, ПИБ: 100289516",
+     "ОСНОВНА ШКОЛА ЗА ОБРАЗОВАЊЕ УЧЕНИКА СА СМЕТЊАМА У РАЗВОЈУ \"МИОДРАГ В. МАТИЋ\", УЖИЦЕ, ПИБ: 101783885"
+    ],
+    "org": "ОСНОВНА ШКОЛА \"МИОДРАГ МАТИЋ\""
+   },
+   {
+    "matched": [
+     "УСТАНОВА СОЦИЈАЛНЕ ЗАШТИТЕ ГЕРОНТОЛОШКИ ЦЕНТАР \"НОВИ САД\", НОВИ САД, ПИБ: 102187298",
+     "УСТАНОВА ЗА ПРУЖАЊЕ УСЛУГА СОЦИЈАЛНЕ ЗАШТИТЕ ГРАДА НОВОГ САДА, НОВИ САД, ПИБ: 115269091"
+    ],
+    "org": "УСТАНОВА СОЦИЈАЛНЕ ЗАШТИТЕ \"ПРИХВАТИЛИШТЕ ЗА ДЕЦУ БЕОГРАДА\""
+   },
+   {
+    "matched": [
+     "ОСНОВНА ШКОЛА \"ЂУРА ЈАКШИЋ\" ОРЕШКОВИЦА, ПЕТРОВАЦ НА МЛАВИ, ПИБ: 102232110",
+     "ОСНОВНА ШКОЛА \"ЂУРА ЈАКШИЋ\", ЗРЕЊАНИН, ПИБ: 101161154",
+     "ОСНОВНА ШКОЛА \"ЂУРА ЈАКШИЋ\", КАЋ, ПИБ: 100734522"
+    ],
+    "org": "ОСНОВНА ШКОЛА \"ЂУРА ЈАКШИЋ\" ТРНАВА, НОВИ ПАЗАР, ПИБ: 102241231"
+   }
+  ],
+  "not_found_examples": [
+   "ГРАДСКИ ЦЕНТАР ЗА СОЦИЈАЛНО ПРЕДУЗЕТНИШТВО БЕОГРАДА",
+   "ПРЕКРШАЈНИ СУД У ЛАЗАРЕВЦУ",
+   "ЦЕНТАР ЗА СОЦИЈАЛНИ РАД СЕНТА",
+   "ИСТОРИЈСКИ АРХИВ СА П.О. БЕЛА ЦРКВА, БЕЛА ЦРКВА, ПИБ: 100864536"
+  ],
+  "not_found_in_corpus": 4,
+  "organisations": 705,
+  "resolved": 701
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 1219,
+   "hit_ci": [
+    0.6897,
+    0.7326
+   ],
+   "hit_rate": 0.7116,
+   "lift_random_days": {
+    "hi": 1.12,
+    "lift": 1.09,
+    "lo": 1.05
+   },
+   "median_lead_days": 13.0,
+   "predictions": 1713
+  },
+  "before": {
+   "came_true": 2177,
+   "hit_ci": [
+    0.5254,
+    0.5562
+   ],
+   "hit_rate": 0.5409,
+   "lift_random_days": null,
+   "median_lead_days": 78.0,
+   "predictions": 4025
+  },
+  "cut_date": "2025-03-28",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Serbian buyer's published procurement plan (plan javnih nabavki) gains or changes a line with a public procedure type and CPV 33/38, expect that buyer's procedure on the Portal javnih nabavki linked to that plan line within 365 days.",
+ "signal_file": "lab/signals/rs-plan-lines-medlab.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2024-11-28",
+  "in_file": 6022,
+  "last": "2026-01-01",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "national and complete: every line with a procedure type that starts with a public call in every procurement plan of plan year 2025 on the Serbian portal (3913 plans, 3909 buyers, 53066 lines); one event per line, dated by the plan version that added or last changed it; lines later withdrawn are kept; this file: the 6022 lines with CPV 33/38",
+  "scoreable": 5738,
+  "usable": 6022
+ },
+ "source": {
+  "how_dated": "publication day of the plan version that added or last changed the line (the line's LastModificationDate, checked against the plan's list of published versions)",
+  "name": "Portal javnih nabavki (Serbia), published procurement plans (planovi javnih nabavki), public grids",
+  "url": "https://jnportal.ujn.gov.rs/planovi-nabavki-svi"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "33",
+   "38"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "rs_call"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": 3,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Serbia: plan lines for medical and laboratory supplies (CPV 33, 38)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 2499,
+    "hit_ci": [
+     0.4026,
+     0.4275
+    ],
+    "hit_rate": 0.415,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 93.87,
+     "lift": 73.58,
+     "lo": 57.68
+    },
+    "lift_random_days": {
+     "hi": 1.21,
+     "lift": 1.18,
+     "lo": 1.15
+    },
+    "median_lead_days": 18.0,
+    "org_level": {
+     "matched_org_rate": 0.0106,
+     "n": 6018,
+     "random_day_rate": 0.666,
+     "signal_rate": 0.7861
+    },
+    "predictions": 6022,
+    "share_of_tenders_caught": 0.2647,
+    "tenders_caught": 3048,
+    "tenders_in_scope": 11516,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 2999,
+    "hit_ci": [
+     0.4854,
+     0.5106
+    ],
+    "hit_rate": 0.498,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 25.33,
+     "lift": 22.29,
+     "lo": 19.62
+    },
+    "lift_random_days": {
+     "hi": 1.11,
+     "lift": 1.1,
+     "lo": 1.08
+    },
+    "median_lead_days": 25.0,
+    "org_level": {
+     "matched_org_rate": 0.0379,
+     "n": 6018,
+     "random_day_rate": 0.7732,
+     "signal_rate": 0.8471
+    },
+    "predictions": 6022,
+    "share_of_tenders_caught": 0.3606,
+    "tenders_caught": 4153,
+    "tenders_in_scope": 11516,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 3327,
+    "hit_ci": [
+     0.5399,
+     0.565
+    ],
+    "hit_rate": 0.5525,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 14.52,
+     "lift": 13.21,
+     "lo": 12.01
+    },
+    "lift_random_days": {
+     "hi": 1.09,
+     "lift": 1.07,
+     "lo": 1.05
+    },
+    "median_lead_days": 32.0,
+    "org_level": {
+     "matched_org_rate": 0.0667,
+     "n": 5511,
+     "random_day_rate": 0.8245,
+     "signal_rate": 0.883
+    },
+    "predictions": 6022,
+    "share_of_tenders_caught": 0.438,
+    "tenders_caught": 5044,
+    "tenders_in_scope": 11516,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 3396,
+    "hit_ci": [
+     0.5791,
+     0.6045
+    ],
+    "hit_rate": 0.5918,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 7.61,
+     "lift": 7.11,
+     "lo": 6.64
+    },
+    "lift_random_days": {
+     "hi": 1.12,
+     "lift": 1.09,
+     "lo": 1.05
+    },
+    "median_lead_days": 42.0,
+    "org_level": {
+     "matched_org_rate": 0.1269,
+     "n": 852,
+     "random_day_rate": 0.8649,
+     "signal_rate": 0.9401
+    },
+    "predictions": 5738,
+    "share_of_tenders_caught": 0.4973,
+    "tenders_caught": 5727,
+    "tenders_in_scope": 11516,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 2989,
+    "hit_ci": [
+     0.5683,
+     0.5953
+    ],
+    "hit_rate": 0.5819,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.83,
+     "lift": 3.65,
+     "lo": 3.48
+    },
+    "lift_random_days": null,
+    "median_lead_days": 53.0,
+    "org_level": {
+     "matched_org_rate": 0.2478,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 5137,
+    "share_of_tenders_caught": 0.4984,
+    "tenders_caught": 5740,
+    "tenders_in_scope": 11516,
+    "value": 452,
+    "window_days": [
+     0,
+     452
+    ]
+   },
+   {
+    "came_true": 2634,
+    "hit_ci": [
+     0.5508,
+     0.5793
+    ],
+    "hit_rate": 0.5651,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.27,
+     "lift": 3.13,
+     "lo": 2.98
+    },
+    "lift_random_days": null,
+    "median_lead_days": 59.5,
+    "org_level": {
+     "matched_org_rate": 0.289,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 4661,
+    "share_of_tenders_caught": 0.4984,
+    "tenders_caught": 5740,
+    "tenders_in_scope": 11516,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.4984,
+    "tenders_caught": 5740,
+    "tenders_in_scope": 11516,
+    "value": 810,
+    "window_days": [
+     0,
+     810
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 2999,
+    "hit_ci": [
+     0.4854,
+     0.5106
+    ],
+    "hit_rate": 0.498,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 25.33,
+     "lift": 22.29,
+     "lo": 19.62
+    },
+    "lift_random_days": {
+     "hi": 1.11,
+     "lift": 1.1,
+     "lo": 1.08
+    },
+    "median_lead_days": 25.0,
+    "org_level": {
+     "matched_org_rate": 0.0379,
+     "n": 6018,
+     "random_day_rate": 0.7732,
+     "signal_rate": 0.8471
+    },
+    "predictions": 6022,
+    "share_of_tenders_caught": 0.3606,
+    "tenders_caught": 4153,
+    "tenders_in_scope": 11516,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 3396,
+    "hit_ci": [
+     0.5791,
+     0.6045
+    ],
+    "hit_rate": 0.5918,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 7.61,
+     "lift": 7.11,
+     "lo": 6.64
+    },
+    "lift_random_days": {
+     "hi": 1.12,
+     "lift": 1.09,
+     "lo": 1.05
+    },
+    "median_lead_days": 42.0,
+    "org_level": {
+     "matched_org_rate": 0.1269,
+     "n": 852,
+     "random_day_rate": 0.8649,
+     "signal_rate": 0.9401
+    },
+    "predictions": 5738,
+    "share_of_tenders_caught": 0.4973,
+    "tenders_caught": 5727,
+    "tenders_in_scope": 11516,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 2634,
+    "hit_ci": [
+     0.5508,
+     0.5793
+    ],
+    "hit_rate": 0.5651,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.27,
+     "lift": 3.13,
+     "lo": 2.98
+    },
+    "lift_random_days": null,
+    "median_lead_days": 59.5,
+    "org_level": {
+     "matched_org_rate": 0.289,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 4661,
+    "share_of_tenders_caught": 0.4984,
+    "tenders_caught": 5740,
+    "tenders_in_scope": 11516,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PROVEN",
+ "warnings": [],
+ "why": [
+  "passes every fixed threshold"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

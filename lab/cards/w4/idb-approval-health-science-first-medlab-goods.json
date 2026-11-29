@@ -1,0 +1,819 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.541,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 2.33,
+   "lift": 1.48,
+   "lo": 0.95
+  },
+  "lift_vs_random_days": {
+   "hi": 1.66,
+   "lift": 1.17,
+   "lo": 0.82
+  },
+  "matched_orgs_same_days": 0.3618,
+  "matched_orgs_used": 43,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.4621,
+  "same_orgs_window_before": 0.5192,
+  "signals_compared": 61
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "111 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "19%, 95% interval 13% to 27% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "0 of 36 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.17 (95% interval 0.82 to 1.66) over a baseline of 46%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "133 of 133 dates are estimates; scored 30 days later, the latest day they can have become public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 665.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2020-01-15: before 21% (16 of 78), after 15% (5 of 33)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 385,
+  "extra": {
+   "added": 396,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4df-idb-medlab-notices.jsonl",
+   "from": "2010-08-23",
+   "tenders": 396,
+   "to": "2026-11-05"
+  },
+  "from": "2010-08-23",
+  "notices": 4720359,
+  "to": "2026-11-05"
+ },
+ "coverage": {
+  "caught": 0,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 0,
+  "period": [
+   "2012-02-11",
+   "2026-11-05"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": []
+  },
+  "share_caught": null,
+  "tenders_in_scope": 0
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2012-10-13",
+   "happened": "no matching tender in the corpus by 2015-10-13",
+   "identifier": "AR-L1141",
+   "organisation": "IDB project AR-L1141 (Argentina)",
+   "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22AR-L1141%22%7D",
+   "what": "IDB approves loan operation: Technological Innovation Program III (Science And Technology, USD 200m)"
+  },
+  {
+   "date": "2021-01-01",
+   "happened": "no matching tender in the corpus by 2024-01-01",
+   "identifier": "CO-G1019",
+   "organisation": "IDB project CO-G1019 (Colombia)",
+   "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22CO-G1019%22%7D",
+   "what": "IDB approves investment grants: Program to Enhance Sustainability and Inclusiveness in the Colombian Health Care System (Health, USD 2m)"
+  },
+  {
+   "date": "2013-07-05",
+   "happened": "no matching tender in the corpus by 2016-07-04",
+   "identifier": "HO-L1090",
+   "organisation": "SECRETARIA DE ESTADO EN EL DESPACHO DE SALUD",
+   "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22HO-L1090%22%7D",
+   "what": "IDB approves loan operation: Program for Improved Accessibility and Quality of Health Services and Networks (Health, USD 50m)"
+  }
+ ],
+ "example_tenders_without_signal": [],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "MINISTERIO DE SALUD",
+    "date": "2015-03-31",
+    "days_after_signal": 886,
+    "in_viran_dataset": false,
+    "notice": "idb:8439",
+    "tender": "Adquisición de Insumos Médicos",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%228439%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the IDB approves a sovereign investment operation in the Health or Science and Technology sector, expect a goods notice for medical or laboratory equipment quoting the project number within 1,095 days. Window closes 2015-10-26.",
+   "saw": {
+    "date": "2012-10-26",
+    "identifier": "AR-L1142",
+    "organisation": "MINISTERIO DE SALUD",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22AR-L1142%22%7D",
+    "what": "IDB approves loan operation: Multiphase Primary Health Care Program for Managing Chronic Non-communicable Dis (Health, USD 150m)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "MINISTERIO DE SALUD PUBLICA Y ASISTENCIA SOCIAL",
+    "date": "2017-11-10",
+    "days_after_signal": 665,
+    "in_viran_dataset": false,
+    "notice": "idb:3338",
+    "tender": "Adquisición de Equipo Médico e Insumos para Atención de Emergencias Obstétricas, Neonatales y Pruebas Rápidas; Atención Infantil y Prenatal, El Parto, CAPs; En Huehuetenango, San Marcos, El Quiche y Sololá ",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%223338%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the IDB approves a sovereign investment operation in the Health or Science and Technology sector, expect a goods notice for medical or laboratory equipment quoting the project number within 1,095 days. Window closes 2019-01-14.",
+   "saw": {
+    "date": "2016-01-15",
+    "identifier": "GU-G1002",
+    "organisation": "MINISTERIO DE SALUD PUBLICA Y ASISTENCIA SOCIAL",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22GU-G1002%22%7D",
+    "what": "IDB approves investment grants: Mesoamerican Health Facility 2015 - Guatemala Second Individual Operation (Health, USD 7m)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "MINISTERIO DE SALUD",
+    "date": "2019-04-12",
+    "days_after_signal": 993,
+    "in_viran_dataset": false,
+    "notice": "idb:1316",
+    "tender": "Equipamiento del Hospital Primario San José Matiguás ",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%221316%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the IDB approves a sovereign investment operation in the Health or Science and Technology sector, expect a goods notice for medical or laboratory equipment quoting the project number within 1,095 days. Window closes 2019-07-23.",
+   "saw": {
+    "date": "2016-07-23",
+    "identifier": "NI-L1095",
+    "organisation": "MINISTERIO DE SALUD",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22NI-L1095%22%7D",
+    "what": "IDB approves loan operation: Community Health Program for Rural Municipios (Health, USD 45m)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "MINISTERIO DE SALUD",
+    "date": "2021-03-26",
+    "days_after_signal": 282,
+    "in_viran_dataset": false,
+    "notice": "idb:26042",
+    "tender": "Adquisición Kit PCR SARS - CoV-2",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2226042%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the IDB approves a sovereign investment operation in the Health or Science and Technology sector, expect a goods notice for medical or laboratory equipment quoting the project number within 1,095 days. Window closes 2023-06-17.",
+   "saw": {
+    "date": "2020-06-17",
+    "identifier": "AR-L1326",
+    "organisation": "MINISTERIO DE SALUD",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22AR-L1326%22%7D",
+    "what": "IDB approves loan operation: Immediate Public Health Response Project en the context of the COVID-19 Pandemic to contain, control and mitigate its effect in health service provision in Argentina (Health, USD 470m)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "MINISTERIO DE SALUD",
+    "date": "2021-11-08",
+    "days_after_signal": 493,
+    "in_viran_dataset": false,
+    "notice": "idb:27525",
+    "tender": "ADQUISICIÓN DE EQUIPO MÉDICO ESPECIALIZADO Y DE IMAGENOLOGÍA PARA FORTALECER LA RED HOSPITALARIA NACIONAL",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=856aabfd-2c6a-48fb-a8b8-19f3ff443618&filters=%7B%22noticeid%22%3A%2227525%22%7D"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If the IDB approves a sovereign investment operation in the Health or Science and Technology sector, expect a goods notice for medical or laboratory equipment quoting the project number within 1,095 days. Window closes 2023-07-03.",
+   "saw": {
+    "date": "2020-07-03",
+    "identifier": "ES-L1144",
+    "organisation": "MINISTERIO DE SALUD",
+    "url": "https://data.iadb.org/api/3/action/datastore_search?resource_id=814b7b54-477a-4c25-b3bf-6be05412069d&filters=%7B%22oper_num%22%3A%22ES-L1144%22%7D",
+    "what": "IDB approves loan operation: Immediate Public Health Response to Contain and Control Coronavirus and Mitigate its Effect on Service Delivery in El Salvador (Health, USD 50m)"
+   }
+  }
+ ],
+ "family": "devbank-plans",
+ "hit_rate": {
+  "came_true": 21,
+  "ci95": [
+   0.1272,
+   0.272
+  ],
+  "of": 111,
+  "rate": 0.1892
+ },
+ "id": "idb-approval-health-science-first-medlab-goods",
+ "idea": "When the Inter-American Development Bank approves a health or science-and-technology investment operation, the first goods tender for medical or laboratory equipment quoting that project number follows within three years.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 1,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 4,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 7,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 9,
+    "to": null
+   }
+  ],
+  "median": 665.0,
+  "n": 21,
+  "p10": 282.0,
+  "p25": 493.0,
+  "p75": 886.0,
+  "p90": 993.0,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "identifier_in_a_call_on_or_before_signal": 0,
+  "identifier_in_a_notice_on_or_before_signal": 0,
+  "identifier_only_in_awards_or_prior_notices": 0,
+  "identifier_seen_in_a_call": 36,
+  "identifier_seen_in_any_notice": 36,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 52,
+   "rate": 0.5192,
+   "with_matching_tender": 27
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 133,
+  "signals_with_any_linked_tender": 36,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 28,
+  "by_key_words": 3,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "MINISTERIO DE ECONOMÍA PROVINCIA DE BUENOS AIRES"
+    ],
+    "org": "MINISTERIO DE ECONOMÍA DE LA PROVINCIA DE BUENOS AIRES"
+   },
+   {
+    "matched": [
+     "SECRETARIA DE SAUDE DO ESTADO DO CEARA"
+    ],
+    "org": "SECRETARIA DE ESTADO DA SAÚDE DO SÃO PAULO"
+   },
+   {
+    "matched": [
+     "SECRETARIA DE SAUDE DO ESTADO DO CEARA"
+    ],
+    "org": "SECRETARIA DA SAUDE DO ESTADO DA BAHIA"
+   }
+  ],
+  "not_found_examples": [
+   "MINISTERIO DE EDUCACION",
+   "COMISION NACIONAL DE ACTIVIDADES ESPACIALES",
+   "AGENCIA NACIONAL DE PROMOCION DE LA INVESTIGACION EL DESARRO Y LA INNOVACION",
+   "JEFATURA DE GABINETE DE MINISTROS",
+   "IDB project AR-L1340 (Argentina)",
+   "IDB project AR-L1411 (Argentina)",
+   "IDB project AR-L1421 (Argentina)",
+   "IDB project AR-L1441 (Argentina)",
+   "IDB project BH-G0004 (Bahamas)",
+   "IDB project BL-G1004 (Belize)",
+   "IDB project BR-L1299 (Brazil)",
+   "IDB project BR-L1378 (Brazil)",
+   "PREFECTURA MUNICIPAL DE FORTALEZA",
+   "SECRETARIA DE SAUDE DE SAO BERNARDO DO CAMPO",
+   "SECRETARIA MUNICIPAL DE SAÚDE DE SÃO PAULO"
+  ],
+  "not_found_in_corpus": 66,
+  "organisations": 97,
+  "resolved": 31
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 5,
+   "hit_ci": [
+    0.0665,
+    0.3092
+   ],
+   "hit_rate": 0.1515,
+   "lift_random_days": {
+    "hi": 4.28,
+    "lift": 1.89,
+    "lo": 0.84
+   },
+   "median_lead_days": 493.0,
+   "predictions": 33
+  },
+  "before": {
+   "came_true": 16,
+   "hit_ci": [
+    0.1304,
+    0.3075
+   ],
+   "hit_rate": 0.2051,
+   "lift_random_days": {
+    "hi": 1.53,
+    "lift": 1.03,
+    "lo": 0.7
+   },
+   "median_lead_days": 817.0,
+   "predictions": 78
+  },
+  "cut_date": "2020-01-15",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If the IDB approves a sovereign investment operation in the Health or Science and Technology sector, expect a goods notice for medical or laboratory equipment quoting the project number within 1,095 days.",
+ "signal_file": "lab/signals/idb-approval-health-science-first-medlab-goods.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 133,
+  "estimated_dates_scored_days_later": 30,
+  "first": "2012-02-11",
+  "in_file": 133,
+  "last": "2026-12-06",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every sovereign-guaranteed investment loan, investment grant and grant-financed investment operation in the IDB sectors Health and Science and Technology approved from 2012-01-01 to 2026-11-27, including cancelled ones; 133 events",
+  "scoreable": 111,
+  "usable": 133
+ },
+ "source": {
+  "date_late_by_days": 30,
+  "how_dated": "apprvl_dt = the day the IDB Board approved the operation (field of the open-data file); publication on that very day is not shown per operation, so every date is marked estimated and scored 30 days later; operations with an approval date of 1 January (placeholder) left out",
+  "name": "IDB Projects Dataset (IDB open data, CC BY 4.0)",
+  "url": "https://data.iadb.org/dataset/idb-projects-dataset"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "33",
+   "38"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "goods_call"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "IDB: health or science operation approved, then the first tender for medical or laboratory equipment quoting the project number",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 5,
+    "hit_ci": [
+     0.0176,
+     0.0924
+    ],
+    "hit_rate": 0.041,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.99,
+     "lift": 1.83,
+     "lo": 0.84
+    },
+    "lift_random_days": {
+     "hi": 1.55,
+     "lift": 0.9,
+     "lo": 0.52
+    },
+    "median_lead_days": 282.0,
+    "org_level": {
+     "matched_org_rate": 0.1426,
+     "n": 66,
+     "random_day_rate": 0.288,
+     "signal_rate": 0.2576
+    },
+    "predictions": 122,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 13,
+    "hit_ci": [
+     0.065,
+     0.178
+    ],
+    "hit_rate": 0.1092,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.38,
+     "lift": 1.38,
+     "lo": 0.8
+    },
+    "lift_random_days": {
+     "hi": 1.55,
+     "lift": 1.03,
+     "lo": 0.68
+    },
+    "median_lead_days": 493.0,
+    "org_level": {
+     "matched_org_rate": 0.2814,
+     "n": 65,
+     "random_day_rate": 0.4032,
+     "signal_rate": 0.4154
+    },
+    "predictions": 119,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 16,
+    "hit_ci": [
+     0.0883,
+     0.2159
+    ],
+    "hit_rate": 0.1404,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.12,
+     "lift": 1.28,
+     "lo": 0.78
+    },
+    "lift_random_days": {
+     "hi": 1.57,
+     "lift": 1.06,
+     "lo": 0.72
+    },
+    "median_lead_days": 547.5,
+    "org_level": {
+     "matched_org_rate": 0.3385,
+     "n": 61,
+     "random_day_rate": 0.4321,
+     "signal_rate": 0.459
+    },
+    "predictions": 114,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 21,
+    "hit_ci": [
+     0.1272,
+     0.272
+    ],
+    "hit_rate": 0.1892,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.33,
+     "lift": 1.48,
+     "lo": 0.95
+    },
+    "lift_random_days": {
+     "hi": 1.66,
+     "lift": 1.17,
+     "lo": 0.82
+    },
+    "median_lead_days": 665.0,
+    "org_level": {
+     "matched_org_rate": 0.3618,
+     "n": 61,
+     "random_day_rate": 0.4621,
+     "signal_rate": 0.541
+    },
+    "predictions": 111,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 24,
+    "hit_ci": [
+     0.1571,
+     0.3148
+    ],
+    "hit_rate": 0.2264,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.1,
+     "lift": 1.37,
+     "lo": 0.9
+    },
+    "lift_random_days": {
+     "hi": 1.68,
+     "lift": 1.2,
+     "lo": 0.86
+    },
+    "median_lead_days": 737.0,
+    "org_level": {
+     "matched_org_rate": 0.4091,
+     "n": 59,
+     "random_day_rate": 0.4911,
+     "signal_rate": 0.5932
+    },
+    "predictions": 106,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1278,
+    "window_days": [
+     0,
+     1278
+    ]
+   },
+   {
+    "came_true": 27,
+    "hit_ci": [
+     0.1888,
+     0.3577
+    ],
+    "hit_rate": 0.2647,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.17,
+     "lift": 1.46,
+     "lo": 0.98
+    },
+    "lift_random_days": {
+     "hi": 1.67,
+     "lift": 1.24,
+     "lo": 0.92
+    },
+    "median_lead_days": 825.0,
+    "org_level": {
+     "matched_org_rate": 0.4275,
+     "n": 59,
+     "random_day_rate": 0.5329,
+     "signal_rate": 0.661
+    },
+    "predictions": 102,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1460,
+    "window_days": [
+     0,
+     1460
+    ]
+   },
+   {
+    "came_true": 28,
+    "hit_ci": [
+     0.2388,
+     0.4348
+    ],
+    "hit_rate": 0.3294,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.0,
+     "lift": 1.48,
+     "lo": 1.1
+    },
+    "lift_random_days": {
+     "hi": 1.67,
+     "lift": 1.3,
+     "lo": 1.02
+    },
+    "median_lead_days": 942.0,
+    "org_level": {
+     "matched_org_rate": 0.5496,
+     "n": 34,
+     "random_day_rate": 0.6961,
+     "signal_rate": 0.9118
+    },
+    "predictions": 85,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 2190,
+    "window_days": [
+     0,
+     2190
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 13,
+    "hit_ci": [
+     0.065,
+     0.178
+    ],
+    "hit_rate": 0.1092,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.38,
+     "lift": 1.38,
+     "lo": 0.8
+    },
+    "lift_random_days": {
+     "hi": 1.55,
+     "lift": 1.03,
+     "lo": 0.68
+    },
+    "median_lead_days": 493.0,
+    "org_level": {
+     "matched_org_rate": 0.2814,
+     "n": 65,
+     "random_day_rate": 0.4032,
+     "signal_rate": 0.4154
+    },
+    "predictions": 119,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 21,
+    "hit_ci": [
+     0.1272,
+     0.272
+    ],
+    "hit_rate": 0.1892,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.33,
+     "lift": 1.48,
+     "lo": 0.95
+    },
+    "lift_random_days": {
+     "hi": 1.66,
+     "lift": 1.17,
+     "lo": 0.82
+    },
+    "median_lead_days": 665.0,
+    "org_level": {
+     "matched_org_rate": 0.3618,
+     "n": 61,
+     "random_day_rate": 0.4621,
+     "signal_rate": 0.541
+    },
+    "predictions": 111,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 27,
+    "hit_ci": [
+     0.1888,
+     0.3577
+    ],
+    "hit_rate": 0.2647,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.17,
+     "lift": 1.46,
+     "lo": 0.98
+    },
+    "lift_random_days": {
+     "hi": 1.67,
+     "lift": 1.24,
+     "lo": 0.92
+    },
+    "median_lead_days": 825.0,
+    "org_level": {
+     "matched_org_rate": 0.4275,
+     "n": 59,
+     "random_day_rate": 0.5329,
+     "signal_rate": 0.661
+    },
+    "predictions": 102,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1460,
+    "window_days": [
+     0,
+     1460
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the first medical or laboratory equipment tender"
+  }
+ },
+ "verdict": "PROVEN",
+ "warnings": [],
+ "why": [
+  "passes every fixed threshold"
+ ],
+ "window_days": [
+  0,
+  1095
+ ]
+}

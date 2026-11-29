@@ -1,0 +1,747 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.51,
+   "lift": 1.0,
+   "lo": 0.66
+  },
+  "lift_vs_random_days": {
+   "hi": 1.51,
+   "lift": 1.0,
+   "lo": 0.66
+  },
+  "matched_orgs_same_days": 1.0,
+  "matched_orgs_used": 22,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 1.0,
+  "same_orgs_window_before": 0.0,
+  "signals_compared": 4
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "4 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "100%, 95% interval 51% to 100% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.00 (95% interval 0.66 to 1.51) over a baseline of 100%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.00 (95% interval 0.66 to 1.51) over a baseline of 100%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 185.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2021-07-22: before 100% (3 of 3), after 100% (1 of 1); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 52604,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 43,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 406,
+  "period": [
+   "2020-07-16",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "NLD"
+   ]
+  },
+  "share_caught": 0.0958,
+  "tenders_in_scope": 449
+ },
+ "demand": "both",
+ "example_signals_without_tender": [],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-17",
+   "notice": "ted:799694-2026",
+   "tender": "Europese openbare aanbesteding applicatie Burgerzaken",
+   "url": "https://ted.europa.eu/en/notice/-/detail/799694-2026"
+  },
+  {
+   "date": "2026-11-16",
+   "notice": "ted:795692-2026",
+   "tender": "Plantsoenenonderhoud (delen van de gemeente Voorne aan Zee)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/795692-2026"
+  },
+  {
+   "date": "2026-11-13",
+   "notice": "ted:791573-2026",
+   "tender": "Ondersteuning interne auditteam",
+   "url": "https://ted.europa.eu/en/notice/-/detail/791573-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Gemeente Dijk en Waard",
+    "date": "2022-01-11",
+    "days_after_signal": 173,
+    "in_viran_dataset": false,
+    "notice": "ted:13933-2022",
+    "tender": "Onkruidbestrijding Openbaar Groen 2022-2025 Dijk en Waard",
+    "url": "https://ted.europa.eu/en/notice/-/detail/13933-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law founding a new municipality by merger is published in the Staatsblad, expect a call for tenders in the new municipality's own name within 365 days of the merger date. Window closes 2023-01-01.",
+   "saw": {
+    "date": "2021-07-22",
+    "identifier": null,
+    "organisation": "Gemeente Dijk en Waard",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2021-372.html",
+    "what": "Wet van 14 juli 2021 tot samenvoeging van de gemeenten Heerhugowaard en Langedijk: new municipality Dijk en Waard from 2022-01-01"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Gemeente Land van Cuijk",
+    "date": "2022-02-04",
+    "days_after_signal": 197,
+    "in_viran_dataset": false,
+    "notice": "ted:62700-2022",
+    "tender": "Leerlingenvervoer 2022-2023 e.v. voor gemeente Land van Cuijk",
+    "url": "https://ted.europa.eu/en/notice/-/detail/62700-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law founding a new municipality by merger is published in the Staatsblad, expect a call for tenders in the new municipality's own name within 365 days of the merger date. Window closes 2023-01-01.",
+   "saw": {
+    "date": "2021-07-22",
+    "identifier": null,
+    "organisation": "Gemeente Land van Cuijk",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2021-375.html",
+    "what": "Wet van 14 juli 2021 tot samenvoeging van de gemeenten Boxmeer, Cuijk, Mill en Sint Hubert en Sint Anthonis: new municipality Land van Cuijk from 2022-01-01"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Gemeente Maashorst",
+    "date": "2022-03-15",
+    "days_after_signal": 236,
+    "in_viran_dataset": false,
+    "notice": "ted:135581-2022",
+    "tender": "Accountancy gemeente Maashorst 2022-2027",
+    "url": "https://ted.europa.eu/en/notice/-/detail/135581-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law founding a new municipality by merger is published in the Staatsblad, expect a call for tenders in the new municipality's own name within 365 days of the merger date. Window closes 2023-01-01.",
+   "saw": {
+    "date": "2021-07-22",
+    "identifier": null,
+    "organisation": "Gemeente Maashorst",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2021-373.html",
+    "what": "Wet van 14 juli 2021 tot samenvoeging van de gemeenten Landerd en Uden: new municipality Maashorst from 2022-01-01"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Gemeente Voorne aan Zee",
+    "date": "2022-09-14",
+    "days_after_signal": 58,
+    "in_viran_dataset": false,
+    "notice": "ted:501570-2022",
+    "tender": "Brandverzekering t.n.v. de Gemeente Voorne aan Zee",
+    "url": "https://ted.europa.eu/en/notice/-/detail/501570-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law founding a new municipality by merger is published in the Staatsblad, expect a call for tenders in the new municipality's own name within 365 days of the merger date. Window closes 2024-01-01.",
+   "saw": {
+    "date": "2022-07-18",
+    "identifier": null,
+    "organisation": "Gemeente Voorne aan Zee",
+    "url": "https://zoek.officielebekendmakingen.nl/stb-2022-307.html",
+    "what": "Wet van 14 juli 2022, houdende samenvoeging van de gemeenten Brielle, Hellevoetsluis en Westvoorne: new municipality Voorne aan Zee from 2023-01-01"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 4,
+  "ci95": [
+   0.5101,
+   1.0
+  ],
+  "of": 4,
+  "rate": 1.0
+ },
+ "id": "orgchg-nld-herindeling",
+ "idea": "When municipalities merge, the new municipality needs one accountant, one insurance, one HR system, one waste and green contract: these calls appear in the new name around the merger date, some even before it.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 1,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 1,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 2,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 185.0,
+  "n": 4,
+  "p10": 92.5,
+  "p25": 144.2,
+  "p75": 206.8,
+  "p90": 224.3,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 0.75
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 1,
+   "rate": 0.0,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 5,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 5,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 5,
+  "resolved": 5
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 1,
+   "hit_ci": [
+    0.2065,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 3.1,
+    "lift": 1.0,
+    "lo": 0.32
+   },
+   "median_lead_days": 58.0,
+   "predictions": 1
+  },
+  "before": {
+   "came_true": 3,
+   "hit_ci": [
+    0.4385,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 1.69,
+    "lift": 1.0,
+    "lo": 0.59
+   },
+   "median_lead_days": 197.0,
+   "predictions": 3
+  },
+  "cut_date": "2021-07-22",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a law founding a new municipality by merger is published in the Staatsblad, expect a call for tenders in the new municipality's own name within 365 days of the merger date.",
+ "signal_file": "lab/signals/orgchg-nld-herindeling.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2020-07-16",
+  "in_file": 5,
+  "last": "2022-07-18",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "All 5 laws published 2020-2026 that found a municipality with a NEW name (Eemsdelta 2021; Dijk en Waard, Land van Cuijk, Maashorst 2022; Voorne aan Zee 2023). The SRU search returns 9 merger laws in total; left out because the buyer name does not change, so the rule cannot be told from business as usual: Haaren split over 4 neighbours (2021), Beemster into Purmerend (2022), Weesp into Amsterdam (2022), Wijdemeren into Hilversum (law 16 July 2026, open).",
+  "scoreable": 4,
+  "usable": 5
+ },
+ "source": {
+  "how_dated": "publication date of the law in the Staatsblad (dcterms:available in the SRU record; \"Uitgegeven de ...\" on the page); the merger date is 1 January after the law",
+  "name": "Staatsblad (officielebekendmakingen.nl), SRU search on titles with samenvoeging / herindeling / splitsing",
+  "url": "https://repository.overheid.nl/sru?operation=searchRetrieve&version=2.0&query=c.product-area==officielepublicaties%20AND%20w.publicatienaam==Staatsblad%20AND%20dt.title%20any%20%22samenvoeging%20herindeling%20splitsing%22"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Netherlands: a merger law founds a new municipality -> calls in the new name",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.5101,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.51,
+     "lift": 1.0,
+     "lo": 0.66
+    },
+    "lift_random_days": {
+     "hi": 1.59,
+     "lift": 1.03,
+     "lo": 0.66
+    },
+    "median_lead_days": 185.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 4,
+     "random_day_rate": 0.9722,
+     "signal_rate": 1.0
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.0245,
+    "tenders_caught": 11,
+    "tenders_in_scope": 449,
+    "value": 91,
+    "window_days": [
+     -170,
+     91
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.5101,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.51,
+     "lift": 1.0,
+     "lo": 0.66
+    },
+    "lift_random_days": {
+     "hi": 1.56,
+     "lift": 1.02,
+     "lo": 0.66
+    },
+    "median_lead_days": 185.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 4,
+     "random_day_rate": 0.9833,
+     "signal_rate": 1.0
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.0356,
+    "tenders_caught": 16,
+    "tenders_in_scope": 449,
+    "value": 182,
+    "window_days": [
+     -170,
+     182
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.5101,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.51,
+     "lift": 1.0,
+     "lo": 0.66
+    },
+    "lift_random_days": {
+     "hi": 1.51,
+     "lift": 1.0,
+     "lo": 0.66
+    },
+    "median_lead_days": 185.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 4,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.0468,
+    "tenders_caught": 21,
+    "tenders_in_scope": 449,
+    "value": 274,
+    "window_days": [
+     -170,
+     274
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.5101,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.51,
+     "lift": 1.0,
+     "lo": 0.66
+    },
+    "lift_random_days": {
+     "hi": 1.51,
+     "lift": 1.0,
+     "lo": 0.66
+    },
+    "median_lead_days": 185.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 4,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.0958,
+    "tenders_caught": 43,
+    "tenders_in_scope": 449,
+    "value": 365,
+    "window_days": [
+     -170,
+     365
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.5101,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.51,
+     "lift": 1.0,
+     "lo": 0.66
+    },
+    "lift_random_days": {
+     "hi": 1.51,
+     "lift": 1.0,
+     "lo": 0.66
+    },
+    "median_lead_days": 185.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 4,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.1715,
+    "tenders_caught": 77,
+    "tenders_in_scope": 449,
+    "value": 548,
+    "window_days": [
+     -170,
+     548
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.5101,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.51,
+     "lift": 1.0,
+     "lo": 0.66
+    },
+    "lift_random_days": {
+     "hi": 3.1,
+     "lift": 1.0,
+     "lo": 0.32
+    },
+    "median_lead_days": 185.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 1,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.265,
+    "tenders_caught": 119,
+    "tenders_in_scope": 449,
+    "value": 730,
+    "window_days": [
+     -170,
+     730
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.5101,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.51,
+     "lift": 1.0,
+     "lo": 0.66
+    },
+    "lift_random_days": null,
+    "median_lead_days": 185.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.5167,
+    "tenders_caught": 232,
+    "tenders_in_scope": 449,
+    "value": 1095,
+    "window_days": [
+     -170,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.5101,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.51,
+     "lift": 1.0,
+     "lo": 0.66
+    },
+    "lift_random_days": {
+     "hi": 1.56,
+     "lift": 1.02,
+     "lo": 0.66
+    },
+    "median_lead_days": 185.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 4,
+     "random_day_rate": 0.9833,
+     "signal_rate": 1.0
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.0356,
+    "tenders_caught": 16,
+    "tenders_in_scope": 449,
+    "value": 182,
+    "window_days": [
+     -170,
+     182
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.5101,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.51,
+     "lift": 1.0,
+     "lo": 0.66
+    },
+    "lift_random_days": {
+     "hi": 1.51,
+     "lift": 1.0,
+     "lo": 0.66
+    },
+    "median_lead_days": 185.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 4,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.0958,
+    "tenders_caught": 43,
+    "tenders_in_scope": 449,
+    "value": 365,
+    "window_days": [
+     -170,
+     365
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.5101,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.51,
+     "lift": 1.0,
+     "lo": 0.66
+    },
+    "lift_random_days": {
+     "hi": 3.1,
+     "lift": 1.0,
+     "lo": 0.32
+    },
+    "median_lead_days": 185.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 1,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.265,
+    "tenders_caught": 119,
+    "tenders_in_scope": 449,
+    "value": 730,
+    "window_days": [
+     -170,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long after the merger date we wait for the first call in the new name"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (4 scoreable signals (need 30))",
+  "fails: beats the same organisations on random days (lift 1.00 (95% interval 0.66 to 1.51) over a baseline of 100%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.00 (95% interval 0.66 to 1.51) over a baseline of 100%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2021-07-22: before 100% (3 of 3), after 100% (1 of 1); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  -170,
+  365
+ ]
+}

@@ -1,0 +1,778 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.9355,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 3.93,
+   "lift": 2.48,
+   "lo": 1.56
+  },
+  "lift_vs_random_days": {
+   "hi": 6.21,
+   "lift": 3.46,
+   "lo": 1.93
+  },
+  "matched_orgs_same_days": 0.3677,
+  "matched_orgs_used": 57,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.2587,
+  "same_orgs_window_before": 0.4839,
+  "signals_compared": 31
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "31 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "94%, 95% interval 79% to 98% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 3.46 (95% interval 1.93 to 6.21) over a baseline of 26%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 2.48 (95% interval 1.56 to 3.93) over a baseline of 37%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 20.0 days (need 30)",
+   "ok": false
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-10-17: before 94% (29 of 31), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 44982,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 82,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 51
+  },
+  "missed": 5859,
+  "period": [
+   "2024-10-17",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "POL"
+   ]
+  },
+  "share_caught": 0.0138,
+  "tenders_in_scope": 5941
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-10-17",
+   "happened": "no matching tender in the corpus by 2025-10-17",
+   "identifier": null,
+   "organisation": "Wielospecjalistyczny Szpital Wojewódzki w Gorzowie Wielkopolskim sp. z o.o.",
+   "url": "https://www.gov.pl/attachment/5d519896-7a05-42ad-80e0-888137145080",
+   "what": "selected by the Ministry of Health for a grant to buy an angiograph (Angiograf dwupłaszczyznowy; competition 2/NPCHUK/DL/2024, list entry no. 9, grant PLN 4 500 000)"
+  },
+  {
+   "date": "2024-10-17",
+   "happened": "no matching tender in the corpus by 2025-10-17",
+   "identifier": null,
+   "organisation": "Wojewódzki Szpital Zespolony im. Ludwika Perzyny w Kaliszu",
+   "url": "https://www.gov.pl/attachment/5d519896-7a05-42ad-80e0-888137145080",
+   "what": "selected by the Ministry of Health for a grant to buy an angiograph (Angiograf jednopłaszczyznowy; competition 2/NPCHUK/DL/2024, list entry no. 30, grant PLN 3 000 000)"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825130-2026",
+   "tender": "Dostawa wyposażenia medycznego",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825130-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825470-2026",
+   "tender": "DZP.242.556.2026 - Dostawa sprzętu jednorazowego użytku",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825470-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:826388-2026",
+   "tender": "NZP.271.182.2026 Postępowanie o udzielenie zamówienia publicznego na dostawę odczynników oraz testów do metod molekularnych dla Pracowni Diagnostyki Molekularnej Zakładu Diagnostyki Laboratoryjnej Wojewódzkiego Wielospecjalistycznego Centrum Onkologii i Traumatologii im. M. Kopernika w Łodzi prowadzonego w trybie przetargu nieograniczonego o wartości powyżej 216 000 Euro.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826388-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Samodzielny Publiczny Szpital Wojewódzki im. Papieża Jana Pawła II w Zamościu",
+    "date": "2024-11-06",
+    "days_after_signal": 20,
+    "in_viran_dataset": false,
+    "notice": "ted:674028-2024",
+    "tender": "Dostawa angiografu jednopłaszczyznowego wraz z elektrofizjografem i adaptacją pomieszczeń Pracowni Hemodynamicznej.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/674028-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a hospital is on the Ministry of Health result list of grants for an angiograph, expect its own call for tenders on TED (CPV 331) naming an angiograph within 365 days. Window closes 2025-10-17.",
+   "saw": {
+    "date": "2024-10-17",
+    "identifier": null,
+    "organisation": "Samodzielny Publiczny Szpital Wojewódzki Im. Papieża Jana Pawła II w Zamościu",
+    "url": "https://www.gov.pl/attachment/5d519896-7a05-42ad-80e0-888137145080",
+    "what": "selected by the Ministry of Health for a grant to buy an angiograph (Angiograf jednopłaszczyznowy; competition 2/NPCHUK/DL/2024, list entry no. 26, grant PLN 3 000 000)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "UNIWERSYTECKI SZPITAL KLINICZNY IM JANA MIKULICZA - RADECKIEGO WE WROCŁAWIU",
+    "date": "2024-10-24",
+    "days_after_signal": 7,
+    "in_viran_dataset": false,
+    "notice": "ted:648046-2024",
+    "tender": "Dostawa, montaż i uruchomienie angiografu jednopłaszczyznowego",
+    "url": "https://ted.europa.eu/en/notice/-/detail/648046-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a hospital is on the Ministry of Health result list of grants for an angiograph, expect its own call for tenders on TED (CPV 331) naming an angiograph within 365 days. Window closes 2025-10-17.",
+   "saw": {
+    "date": "2024-10-17",
+    "identifier": null,
+    "organisation": "Uniwersytecki Szpital Kliniczny Im. Jana Mikulicza-Radeckiego we Wrocławiu",
+    "url": "https://www.gov.pl/attachment/5d519896-7a05-42ad-80e0-888137145080",
+    "what": "selected by the Ministry of Health for a grant to buy an angiograph (Angiograf jednopłaszczyznowy; competition 2/NPCHUK/DL/2024, list entry no. 19, grant PLN 3 000 000)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Samodzielny Publiczny Zakład Opieki Zdrowotnej Ministerstwa Spraw Wewnętrznych i Administracji w Łodzi",
+    "date": "2024-11-18",
+    "days_after_signal": 32,
+    "in_viran_dataset": false,
+    "notice": "ted:702100-2024",
+    "tender": "Dostawa angiografu dwupłaszczyznowego",
+    "url": "https://ted.europa.eu/en/notice/-/detail/702100-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a hospital is on the Ministry of Health result list of grants for an angiograph, expect its own call for tenders on TED (CPV 331) naming an angiograph within 365 days. Window closes 2025-10-17.",
+   "saw": {
+    "date": "2024-10-17",
+    "identifier": null,
+    "organisation": "Samodzielny Publiczny Zakład Opieki Zdrowotnej Ministerstwa Spraw Wewnętrznych i Administracji w Łodzi",
+    "url": "https://www.gov.pl/attachment/5d519896-7a05-42ad-80e0-888137145080",
+    "what": "selected by the Ministry of Health for a grant to buy an angiograph (Angiograf dwupłaszczyznowy; competition 2/NPCHUK/DL/2024, list entry no. 11, grant PLN 4 500 000)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Uniwersyteckie Centrum Kliniczne",
+    "date": "2024-10-21",
+    "days_after_signal": 4,
+    "in_viran_dataset": false,
+    "notice": "ted:635967-2024",
+    "tender": "279/PN/2024 Dostawa angiografu wraz z wykonaniem prac adaptacyjnych, instalacyjnych i uruchomieniem aparatu",
+    "url": "https://ted.europa.eu/en/notice/-/detail/635967-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a hospital is on the Ministry of Health result list of grants for an angiograph, expect its own call for tenders on TED (CPV 331) naming an angiograph within 365 days. Window closes 2025-10-17.",
+   "saw": {
+    "date": "2024-10-17",
+    "identifier": null,
+    "organisation": "Uniwersyteckie Centrum Kliniczne Warszawskiego Uniwersytetu Medycznego w Warszawie",
+    "url": "https://www.gov.pl/attachment/5d519896-7a05-42ad-80e0-888137145080",
+    "what": "selected by the Ministry of Health for a grant to buy an angiograph (Angiograf jednopłaszczyznowy; competition 2/NPCHUK/DL/2024, list entry no. 27, grant PLN 3 000 000)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Wojskowy Instytut Medyczny – Państwowy Instytut Badawczy",
+    "date": "2025-05-19",
+    "days_after_signal": 214,
+    "in_viran_dataset": false,
+    "notice": "ted:320382-2025",
+    "tender": "Dostawa angiografu wraz z wykonaniem prac remontowo – adaptacyjnych pomieszczeń  Wojskowego Instytutu Medycznego - PIB",
+    "url": "https://ted.europa.eu/en/notice/-/detail/320382-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a hospital is on the Ministry of Health result list of grants for an angiograph, expect its own call for tenders on TED (CPV 331) naming an angiograph within 365 days. Window closes 2025-10-17.",
+   "saw": {
+    "date": "2024-10-17",
+    "identifier": null,
+    "organisation": "Wojskowy Instytut Medyczny - Państwowy Instytut Badawczy w Warszawie",
+    "url": "https://www.gov.pl/attachment/5d519896-7a05-42ad-80e0-888137145080",
+    "what": "selected by the Ministry of Health for a grant to buy an angiograph (Angiograf jednopłaszczyznowy; competition 2/NPCHUK/DL/2024, list entry no. 12, grant PLN 3 000 000)"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 29,
+  "ci95": [
+   0.7928,
+   0.9821
+  ],
+  "of": 31,
+  "rate": 0.9355
+ },
+ "id": "w4-asset-age-pl-cardio-angiograph-list",
+ "idea": "The Polish Ministry of Health publishes the hospitals it pays to buy a named cardiology device under the National Programme of Cardiovascular Diseases 2022-2032; the hospital then has to tender for the device itself. One selection criterion for angiographs is the share of the hospital's angiographs built in 2016 or earlier.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 9,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 11,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 5,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 4,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 20.0,
+  "n": 29,
+  "p10": 4.8,
+  "p25": 7.0,
+  "p75": 32.0,
+  "p90": 232.2,
+  "share_30_days_or_more": 0.31,
+  "share_90_days_or_more": 0.138
+ },
+ "leakage": {
+  "hits_within_7_days": 6,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 31,
+   "rate": 0.4839,
+   "with_matching_tender": 15
+  },
+  "share_hits_within_7_days": 0.207,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 29,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 31,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "„Miedziowe Centrum Zdrowia” Spółka Akcyjna w Lublinie, Lubin"
+  ],
+  "not_found_in_corpus": 1,
+  "organisations": 32,
+  "resolved": 31
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    null,
+    null
+   ],
+   "hit_rate": null,
+   "lift_random_days": null,
+   "median_lead_days": null,
+   "predictions": 0
+  },
+  "before": {
+   "came_true": 29,
+   "hit_ci": [
+    0.7928,
+    0.9821
+   ],
+   "hit_rate": 0.9355,
+   "lift_random_days": {
+    "hi": 6.21,
+    "lift": 3.46,
+    "lo": 1.93
+   },
+   "median_lead_days": 20.0,
+   "predictions": 31
+  },
+  "cut_date": "2024-10-17",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a hospital is on the Ministry of Health result list of grants for an angiograph, expect its own call for tenders on TED (CPV 331) naming an angiograph within 365 days.",
+ "signal_file": "lab/signals/w4-asset-age-pl-cardio-angiograph-list.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2024-10-17",
+  "in_file": 32,
+  "last": "2024-10-17",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every hospital on the result list of competition 2/NPCHUK/DL/2024 (17 Oct 2024): 32 hospitals, grants of PLN 3.0 or 4.5 million each. One list, one date: the check 'holds after the cut date' cannot be met.",
+  "scoreable": 31,
+  "usable": 32
+ },
+ "source": {
+  "how_dated": "HTTP Last-Modified of the result announcement PDF, equal to the date printed in the document",
+  "name": "Ministry of Health (gov.pl), device competitions of the National Programme of Cardiovascular Diseases: announcement of results with the list of selected hospitals (PDF attachment)",
+  "url": "https://www.gov.pl/web/zdrowie/narodowy-program-chorob-ukladu-krazenia3"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "331"
+  ],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Poland: hospital on the Ministry of Health list of grants for an angiograph (17 Oct 2024; National Programme of Cardiovascular Diseases) -> its own tender for an angiograph",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 25,
+    "hit_ci": [
+     0.6372,
+     0.9081
+    ],
+    "hit_rate": 0.8065,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 7.97,
+     "lift": 3.92,
+     "lo": 1.93
+    },
+    "lift_random_days": {
+     "hi": 12.54,
+     "lift": 5.37,
+     "lo": 2.3
+    },
+    "median_lead_days": 12.0,
+    "org_level": {
+     "matched_org_rate": 0.1935,
+     "n": 31,
+     "random_day_rate": 0.1371,
+     "signal_rate": 0.8065
+    },
+    "predictions": 31,
+    "share_of_tenders_caught": 0.0089,
+    "tenders_caught": 53,
+    "tenders_in_scope": 5941,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 25,
+    "hit_ci": [
+     0.6372,
+     0.9081
+    ],
+    "hit_rate": 0.8065,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 4.33,
+     "lift": 2.52,
+     "lo": 1.47
+    },
+    "lift_random_days": {
+     "hi": 7.22,
+     "lift": 3.66,
+     "lo": 1.85
+    },
+    "median_lead_days": 12.0,
+    "org_level": {
+     "matched_org_rate": 0.3097,
+     "n": 31,
+     "random_day_rate": 0.2086,
+     "signal_rate": 0.8065
+    },
+    "predictions": 31,
+    "share_of_tenders_caught": 0.0098,
+    "tenders_caught": 58,
+    "tenders_in_scope": 5941,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 26,
+    "hit_ci": [
+     0.6737,
+     0.9291
+    ],
+    "hit_rate": 0.8387,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.76,
+     "lift": 2.3,
+     "lo": 1.41
+    },
+    "lift_random_days": {
+     "hi": 5.2,
+     "lift": 2.93,
+     "lo": 1.65
+    },
+    "median_lead_days": 12.5,
+    "org_level": {
+     "matched_org_rate": 0.3548,
+     "n": 31,
+     "random_day_rate": 0.2759,
+     "signal_rate": 0.8387
+    },
+    "predictions": 31,
+    "share_of_tenders_caught": 0.012,
+    "tenders_caught": 71,
+    "tenders_in_scope": 5941,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 29,
+    "hit_ci": [
+     0.7928,
+     0.9821
+    ],
+    "hit_rate": 0.9355,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 3.93,
+     "lift": 2.48,
+     "lo": 1.56
+    },
+    "lift_random_days": {
+     "hi": 6.21,
+     "lift": 3.46,
+     "lo": 1.93
+    },
+    "median_lead_days": 20.0,
+    "org_level": {
+     "matched_org_rate": 0.3677,
+     "n": 31,
+     "random_day_rate": 0.2587,
+     "signal_rate": 0.9355
+    },
+    "predictions": 31,
+    "share_of_tenders_caught": 0.0138,
+    "tenders_caught": 82,
+    "tenders_in_scope": 5941,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 29,
+    "hit_ci": [
+     0.7928,
+     0.9821
+    ],
+    "hit_rate": 0.9355,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.5,
+     "lift": 1.77,
+     "lo": 1.25
+    },
+    "lift_random_days": {
+     "hi": 4.43,
+     "lift": 2.71,
+     "lo": 1.65
+    },
+    "median_lead_days": 20.0,
+    "org_level": {
+     "matched_org_rate": 0.5226,
+     "n": 31,
+     "random_day_rate": 0.3355,
+     "signal_rate": 0.9355
+    },
+    "predictions": 31,
+    "share_of_tenders_caught": 0.0194,
+    "tenders_caught": 115,
+    "tenders_in_scope": 5941,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 29,
+    "hit_ci": [
+     0.7928,
+     0.9821
+    ],
+    "hit_rate": 0.9355,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.35,
+     "lift": 1.69,
+     "lo": 1.21
+    },
+    "lift_random_days": {
+     "hi": 3.39,
+     "lift": 2.22,
+     "lo": 1.45
+    },
+    "median_lead_days": 20.0,
+    "org_level": {
+     "matched_org_rate": 0.5484,
+     "n": 31,
+     "random_day_rate": 0.4129,
+     "signal_rate": 0.9355
+    },
+    "predictions": 31,
+    "share_of_tenders_caught": 0.0209,
+    "tenders_caught": 124,
+    "tenders_in_scope": 5941,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.0217,
+    "tenders_caught": 129,
+    "tenders_in_scope": 5941,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 25,
+    "hit_ci": [
+     0.6372,
+     0.9081
+    ],
+    "hit_rate": 0.8065,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 4.33,
+     "lift": 2.52,
+     "lo": 1.47
+    },
+    "lift_random_days": {
+     "hi": 7.22,
+     "lift": 3.66,
+     "lo": 1.85
+    },
+    "median_lead_days": 12.0,
+    "org_level": {
+     "matched_org_rate": 0.3097,
+     "n": 31,
+     "random_day_rate": 0.2086,
+     "signal_rate": 0.8065
+    },
+    "predictions": 31,
+    "share_of_tenders_caught": 0.0098,
+    "tenders_caught": 58,
+    "tenders_in_scope": 5941,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 29,
+    "hit_ci": [
+     0.7928,
+     0.9821
+    ],
+    "hit_rate": 0.9355,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 3.93,
+     "lift": 2.48,
+     "lo": 1.56
+    },
+    "lift_random_days": {
+     "hi": 6.21,
+     "lift": 3.46,
+     "lo": 1.93
+    },
+    "median_lead_days": 20.0,
+    "org_level": {
+     "matched_org_rate": 0.3677,
+     "n": 31,
+     "random_day_rate": 0.2587,
+     "signal_rate": 0.9355
+    },
+    "predictions": 31,
+    "share_of_tenders_caught": 0.0138,
+    "tenders_caught": 82,
+    "tenders_in_scope": 5941,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 29,
+    "hit_ci": [
+     0.7928,
+     0.9821
+    ],
+    "hit_rate": 0.9355,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.35,
+     "lift": 1.69,
+     "lo": 1.21
+    },
+    "lift_random_days": {
+     "hi": 3.39,
+     "lift": 2.22,
+     "lo": 1.45
+    },
+    "median_lead_days": 20.0,
+    "org_level": {
+     "matched_org_rate": 0.5484,
+     "n": 31,
+     "random_day_rate": 0.4129,
+     "signal_rate": 0.9355
+    },
+    "predictions": 31,
+    "share_of_tenders_caught": 0.0209,
+    "tenders_caught": 124,
+    "tenders_in_scope": 5941,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: lead time (median 20.0 days (need 30))",
+  "fails: holds after the cut date (cut 2024-10-17: before 94% (29 of 31), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

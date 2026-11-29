@@ -1,0 +1,859 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.7668,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 5.94,
+   "lift": 2.66,
+   "lo": 1.19
+  },
+  "lift_vs_random_days": {
+   "hi": 1.43,
+   "lift": 1.26,
+   "lo": 1.11
+  },
+  "matched_orgs_same_days": 0.28,
+  "matched_orgs_used": 25,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.6073,
+  "same_orgs_window_before": 0.6397,
+  "signals_compared": 223
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "300 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "14%, 95% interval 11% to 19% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "0 of 81 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.26 (95% interval 1.11 to 1.43) over a baseline of 61%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 500.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2021-09-08: before 15% (32 of 211), after 12% (11 of 89)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 877,
+  "extra": {
+   "added": 943,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4df-adb-goods-notices.jsonl",
+   "from": "2017-02-23",
+   "tenders": 943,
+   "to": "2026-11-25"
+  },
+  "from": "2017-02-23",
+  "notices": 4720359,
+  "to": "2026-11-25"
+ },
+ "coverage": {
+  "caught": 0,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 0,
+  "period": [
+   "2018-01-04",
+   "2026-11-25"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": []
+  },
+  "share_caught": null,
+  "tenders_in_scope": 0
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2018-03-16",
+   "happened": "no matching tender in the corpus by 2021-03-15",
+   "identifier": "36330-043",
+   "organisation": "ADB project 36330-043",
+   "url": "https://www.adb.org/projects/36330-043/main",
+   "what": "ADB approves Railway Sector Investment Program - Tranche 3 (transport; executing agency: Ministry of Railways)"
+  },
+  {
+   "date": "2019-11-13",
+   "happened": "no matching tender in the corpus by 2022-11-12",
+   "identifier": "50301-003",
+   "organisation": "ADB project 50301-003",
+   "url": "https://www.adb.org/projects/50301-003/main",
+   "what": "ADB approves Second Integrated Road Investment Program-Tranche 2 (transport; executing agency: Ministry of Highways & Road Development and Petroleum Resources Development)"
+  },
+  {
+   "date": "2020-12-30",
+   "happened": "no matching tender in the corpus by 2023-12-30",
+   "identifier": "53189-001",
+   "organisation": "ADB project 53189-001",
+   "url": "https://www.adb.org/projects/53189-001/main",
+   "what": "ADB approves Himachal Pradesh Subtropical Horticulture, Irrigation, and Value Addition Readiness Project (other; executing agency: Department of Horticulture, Government of Himachal Pradesh)"
+  }
+ ],
+ "example_tenders_without_signal": [],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "ADB project 50010-002",
+    "date": "2019-06-06",
+    "days_after_signal": 500,
+    "in_viran_dataset": false,
+    "notice": "adb:506321",
+    "tender": "50010-002: 3583-PRC: Shandong Spring City Green Modern Trolley Bus Demonstration Project",
+    "url": "https://www.adb.org/sites/default/files/tenders/prc3583-cl0102-ext2-corr2.pdf"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If ADB approves an investment project whose number is not yet in any invitation for bids, expect a goods invitation for bids filed under that project number in the ADB tender list (adb.org/projects/tenders) within 1,095 days. Window closes 2021-01-21.",
+   "saw": {
+    "date": "2018-01-22",
+    "identifier": "50010-002",
+    "organisation": "ADB project 50010-002",
+    "url": "https://www.adb.org/projects/50010-002/main",
+    "what": "ADB approves Shandong Spring City Green Modern Trolley Bus Demonstration Project (transport; executing agency: Jinan Municipal Government)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "ADB project 51077-002",
+    "date": "2020-05-21",
+    "days_after_signal": 644,
+    "in_viran_dataset": false,
+    "notice": "adb:606566",
+    "tender": "51077-002: G0580-MLD: Greater Male Environmental Improvement and Waste Management Project [ICB No: DBI/02]",
+    "url": "https://www.adb.org/sites/default/files/tenders/mld0580-dbi-02-ifb-ext3.pdf"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If ADB approves an investment project whose number is not yet in any invitation for bids, expect a goods invitation for bids filed under that project number in the ADB tender list (adb.org/projects/tenders) within 1,095 days. Window closes 2021-08-15.",
+   "saw": {
+    "date": "2018-08-16",
+    "identifier": "51077-002",
+    "organisation": "ADB project 51077-002",
+    "url": "https://www.adb.org/projects/51077-002/main",
+    "what": "ADB approves Greater Male Environmental Improvement And Waste Management Project (construction; executing agency: Ministry of Finance (formerly Ministry of Finance and Treasury))"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "ADB project 51084-001",
+    "date": "2019-08-08",
+    "days_after_signal": 279,
+    "in_viran_dataset": false,
+    "notice": "adb:517501",
+    "tender": "51084-001: 3709-MON: Strengthening Information and Communication Technology Systems for Efficient and Transparent Public Investment and Tax Administration Project (GD-04)",
+    "url": "https://www.adb.org/sites/default/files/tenders/mon3709-gd-04-ifb-final.pdf"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If ADB approves an investment project whose number is not yet in any invitation for bids, expect a goods invitation for bids filed under that project number in the ADB tender list (adb.org/projects/tenders) within 1,095 days. Window closes 2021-11-01.",
+   "saw": {
+    "date": "2018-11-02",
+    "identifier": "51084-001",
+    "organisation": "ADB project 51084-001",
+    "url": "https://www.adb.org/projects/51084-001/main",
+    "what": "ADB approves Strengthening Information and Communication Technology Systems for Efficient and Transparent Public Investment and Tax Administration Project (other; executing agency: Ministry of Finance (formerly Ministry of Finance and Economy))"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "ADB project 49455-002",
+    "date": "2021-12-08",
+    "days_after_signal": 817,
+    "in_viran_dataset": false,
+    "notice": "adb:756041",
+    "tender": "49455-002: TON 0651: Integrated Urban Resilience Sector Project (IURSP-G-06)",
+    "url": "https://www.adb.org/sites/default/files/tenders/ton0651-iursp-g-06-final-rev-ext2.pdf"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If ADB approves an investment project whose number is not yet in any invitation for bids, expect a goods invitation for bids filed under that project number in the ADB tender list (adb.org/projects/tenders) within 1,095 days. Window closes 2022-09-12.",
+   "saw": {
+    "date": "2019-09-13",
+    "identifier": "49455-002",
+    "organisation": "ADB project 49455-002",
+    "url": "https://www.adb.org/projects/49455-002/main",
+    "what": "ADB approves Integrated Urban Resilience Sector Project (construction; executing agency: Ministry of Finance)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "ADB project 49423-006",
+    "date": "2021-05-19",
+    "days_after_signal": 141,
+    "in_viran_dataset": false,
+    "notice": "adb:702416",
+    "tender": "49423-006: 4039/4040-BAN: Bangladesh Power System Enhancement and Efficiency Improvement Project-Additional Financing [MCEP/BREB/KD-G-21]",
+    "url": "https://www.adb.org/sites/default/files/tenders/ban4039-4040-eq06-spcpoles-ifb-ext.pdf"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If ADB approves an investment project whose number is not yet in any invitation for bids, expect a goods invitation for bids filed under that project number in the ADB tender list (adb.org/projects/tenders) within 1,095 days. Window closes 2023-12-29.",
+   "saw": {
+    "date": "2020-12-29",
+    "identifier": "49423-006",
+    "organisation": "ADB project 49423-006",
+    "url": "https://www.adb.org/projects/49423-006/main",
+    "what": "ADB approves Bangladesh Power System Enhancement and Efficiency Improvement Project -Additional Financing (energy; executing agency: Bangladesh Rural Electrification Board)"
+   }
+  }
+ ],
+ "family": "devbank-plans",
+ "hit_rate": {
+  "came_true": 43,
+  "ci95": [
+   0.1082,
+   0.1875
+  ],
+  "of": 300,
+  "rate": 0.1433
+ },
+ "id": "w4df-adb-approval-new-first-goods-w1095",
+ "idea": "As w4df-adb-approval-new-first-call, goods notices only. Variant written on 28 Nov 2026 after the 730-day card was read: goods invitations come later than works (median 392 days), so this file scores the 1,095-day window. Not a pre-registered setting.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 1,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 2,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 1,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 2,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 7,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 22,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 8,
+    "to": null
+   }
+  ],
+  "median": 500.0,
+  "n": 43,
+  "p10": 143.0,
+  "p25": 291.0,
+  "p75": 655.0,
+  "p90": 917.8,
+  "share_30_days_or_more": 0.93,
+  "share_90_days_or_more": 0.907
+ },
+ "leakage": {
+  "hits_within_7_days": 1,
+  "identifier_in_a_call_on_or_before_signal": 0,
+  "identifier_in_a_notice_on_or_before_signal": 0,
+  "identifier_only_in_awards_or_prior_notices": 0,
+  "identifier_seen_in_a_call": 81,
+  "identifier_seen_in_any_notice": 81,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 136,
+   "rate": 0.6397,
+   "with_matching_tender": 87
+  },
+  "share_hits_within_7_days": 0.023,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 81,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 84,
+  "by_key_words": 316,
+  "by_name_inside_name": 5,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "ADB project 56283-002",
+     "ADB project 56283-001",
+     "ADB project 52196-001"
+    ],
+    "org": "ADB project 36330-043"
+   },
+   {
+    "matched": [
+     "ADB project 58040-001",
+     "ADB project 48444-004",
+     "ADB project 43141-043"
+    ],
+    "org": "ADB project 40173-045"
+   },
+   {
+    "matched": [
+     "ADB project 49026-004",
+     "ADB project 40080-024",
+     "ADB project 42079-013"
+    ],
+    "org": "ADB project 40354-017"
+   },
+   {
+    "matched": [
+     "ADB project 54332-001",
+     "ADB project 58136-001",
+     "ADB project 52173-002"
+    ],
+    "org": "ADB project 41076-048"
+   },
+   {
+    "matched": [
+     "ADB project 56283-002",
+     "ADB project 56283-001",
+     "ADB project 52196-001"
+    ],
+    "org": "ADB project 41603-024"
+   },
+   {
+    "matched": [
+     "ADB project 56283-002",
+     "ADB project 56283-001",
+     "ADB project 52196-001"
+    ],
+    "org": "ADB project 42267-031"
+   },
+   {
+    "matched": [
+     "ADB project 56283-002",
+     "ADB project 56283-001",
+     "ADB project 52196-001"
+    ],
+    "org": "ADB project 43253-027"
+   },
+   {
+    "matched": [
+     "ADB project 49173-004",
+     "ADB project 53039-001",
+     "ADB project 46315-001"
+    ],
+    "org": "ADB project 45007-009"
+   }
+  ],
+  "not_found_examples": [
+   "ADB project 34418-025",
+   "ADB project 37075-023",
+   "ADB project 37113-014",
+   "ADB project 40540-018",
+   "ADB project 40540-019",
+   "ADB project 40540-020",
+   "ADB project 42180-019",
+   "ADB project 42466-017",
+   "ADB project 44213-018",
+   "ADB project 46452-004",
+   "ADB project 46452-005",
+   "ADB project 47243-004",
+   "ADB project 47243-006",
+   "ADB project 47282-007",
+   "ADB project 47282-008"
+  ],
+  "not_found_in_corpus": 91,
+  "organisations": 496,
+  "resolved": 405
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 11,
+   "hit_ci": [
+    0.0704,
+    0.2079
+   ],
+   "hit_rate": 0.1236,
+   "lift_random_days": {
+    "hi": 1.66,
+    "lift": 1.32,
+    "lo": 1.05
+   },
+   "median_lead_days": 455.0,
+   "predictions": 89
+  },
+  "before": {
+   "came_true": 32,
+   "hit_ci": [
+    0.1095,
+    0.2063
+   ],
+   "hit_rate": 0.1517,
+   "lift_random_days": {
+    "hi": 1.44,
+    "lift": 1.24,
+    "lo": 1.06
+   },
+   "median_lead_days": 502.0,
+   "predictions": 211
+  },
+  "cut_date": "2021-09-08",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If ADB approves an investment project whose number is not yet in any invitation for bids, expect a goods invitation for bids filed under that project number in the ADB tender list (adb.org/projects/tenders) within 1,095 days.",
+ "signal_file": "lab/signals/w4df-adb-approval-new-first-goods-w1095.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2018-01-04",
+  "in_file": 496,
+  "last": "2026-09-30",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "the 672 approved investment projects minus the 176 whose project number was already in an invitation for bids on the ADB tender list on or before the approval day: 496",
+  "scoreable": 300,
+  "usable": 496
+ },
+ "source": {
+  "how_dated": "activity-date type 2 (start-actual) of the earliest loan or grant of the project number = the day ADB approved it; the project number is on adb.org from the concept stage (\"Proposed\"), so it is public no later than this day",
+  "name": "ADB IATI activity files (CC BY)",
+  "url": "https://iatiregistry.org/publisher/asdb"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "GO"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "ADB: investment project approved and its number not yet on the tender list, then the first goods notice filed under the project number (1,095-day window)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 23,
+    "hit_ci": [
+     0.036,
+     0.0792
+    ],
+    "hit_rate": 0.0536,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 9.49,
+     "lift": 2.6,
+     "lo": 0.71
+    },
+    "lift_random_days": {
+     "hi": 1.21,
+     "lift": 1.05,
+     "lo": 0.91
+    },
+    "median_lead_days": 212.0,
+    "org_level": {
+     "matched_org_rate": 0.125,
+     "n": 350,
+     "random_day_rate": 0.5102,
+     "signal_rate": 0.5371
+    },
+    "predictions": 429,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 40,
+    "hit_ci": [
+     0.0808,
+     0.1446
+    ],
+    "hit_rate": 0.1087,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 8.02,
+     "lift": 3.21,
+     "lo": 1.28
+    },
+    "lift_random_days": {
+     "hi": 1.34,
+     "lift": 1.19,
+     "lo": 1.05
+    },
+    "median_lead_days": 406.0,
+    "org_level": {
+     "matched_org_rate": 0.2125,
+     "n": 295,
+     "random_day_rate": 0.5907,
+     "signal_rate": 0.7017
+    },
+    "predictions": 368,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 40,
+    "hit_ci": [
+     0.0863,
+     0.154
+    ],
+    "hit_rate": 0.1159,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 6.91,
+     "lift": 2.91,
+     "lo": 1.22
+    },
+    "lift_random_days": {
+     "hi": 1.32,
+     "lift": 1.17,
+     "lo": 1.04
+    },
+    "median_lead_days": 457.0,
+    "org_level": {
+     "matched_org_rate": 0.2375,
+     "n": 274,
+     "random_day_rate": 0.6102,
+     "signal_rate": 0.7153
+    },
+    "predictions": 345,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 43,
+    "hit_ci": [
+     0.1082,
+     0.1875
+    ],
+    "hit_rate": 0.1433,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 5.94,
+     "lift": 2.66,
+     "lo": 1.19
+    },
+    "lift_random_days": {
+     "hi": 1.43,
+     "lift": 1.26,
+     "lo": 1.11
+    },
+    "median_lead_days": 500.0,
+    "org_level": {
+     "matched_org_rate": 0.28,
+     "n": 223,
+     "random_day_rate": 0.6073,
+     "signal_rate": 0.7668
+    },
+    "predictions": 300,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 45,
+    "hit_ci": [
+     0.1189,
+     0.2027
+    ],
+    "hit_rate": 0.1562,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 5.25,
+     "lift": 2.45,
+     "lo": 1.14
+    },
+    "lift_random_days": {
+     "hi": 1.67,
+     "lift": 1.43,
+     "lo": 1.23
+    },
+    "median_lead_days": 516.0,
+    "org_level": {
+     "matched_org_rate": 0.3067,
+     "n": 152,
+     "random_day_rate": 0.5829,
+     "signal_rate": 0.8355
+    },
+    "predictions": 288,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1278,
+    "window_days": [
+     0,
+     1278
+    ]
+   },
+   {
+    "came_true": 43,
+    "hit_ci": [
+     0.1267,
+     0.2178
+    ],
+    "hit_rate": 0.1673,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 4.19,
+     "lift": 2.09,
+     "lo": 1.04
+    },
+    "lift_random_days": {
+     "hi": 1.47,
+     "lift": 1.21,
+     "lo": 1.0
+    },
+    "median_lead_days": 537.0,
+    "org_level": {
+     "matched_org_rate": 0.3846,
+     "n": 68,
+     "random_day_rate": 0.6887,
+     "signal_rate": 0.8382
+    },
+    "predictions": 257,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1460,
+    "window_days": [
+     0,
+     1460
+    ]
+   },
+   {
+    "came_true": 40,
+    "hit_ci": [
+     0.1757,
+     0.3011
+    ],
+    "hit_rate": 0.2326,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.54,
+     "lift": 1.53,
+     "lo": 0.93
+    },
+    "lift_random_days": null,
+    "median_lead_days": 592.0,
+    "org_level": {
+     "matched_org_rate": 0.5833,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 172,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 2190,
+    "window_days": [
+     0,
+     2190
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 40,
+    "hit_ci": [
+     0.0808,
+     0.1446
+    ],
+    "hit_rate": 0.1087,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 8.02,
+     "lift": 3.21,
+     "lo": 1.28
+    },
+    "lift_random_days": {
+     "hi": 1.34,
+     "lift": 1.19,
+     "lo": 1.05
+    },
+    "median_lead_days": 406.0,
+    "org_level": {
+     "matched_org_rate": 0.2125,
+     "n": 295,
+     "random_day_rate": 0.5907,
+     "signal_rate": 0.7017
+    },
+    "predictions": 368,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 43,
+    "hit_ci": [
+     0.1082,
+     0.1875
+    ],
+    "hit_rate": 0.1433,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 5.94,
+     "lift": 2.66,
+     "lo": 1.19
+    },
+    "lift_random_days": {
+     "hi": 1.43,
+     "lift": 1.26,
+     "lo": 1.11
+    },
+    "median_lead_days": 500.0,
+    "org_level": {
+     "matched_org_rate": 0.28,
+     "n": 223,
+     "random_day_rate": 0.6073,
+     "signal_rate": 0.7668
+    },
+    "predictions": 300,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 43,
+    "hit_ci": [
+     0.1267,
+     0.2178
+    ],
+    "hit_rate": 0.1673,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 4.19,
+     "lift": 2.09,
+     "lo": 1.04
+    },
+    "lift_random_days": {
+     "hi": 1.47,
+     "lift": 1.21,
+     "lo": 1.0
+    },
+    "median_lead_days": 537.0,
+    "org_level": {
+     "matched_org_rate": 0.3846,
+     "n": 68,
+     "random_day_rate": 0.6887,
+     "signal_rate": 0.8382
+    },
+    "predictions": 257,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": 1460,
+    "window_days": [
+     0,
+     1460
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the notice"
+  }
+ },
+ "verdict": "PROVEN",
+ "warnings": [],
+ "why": [
+  "passes every fixed threshold"
+ ],
+ "window_days": [
+  0,
+  1095
+ ]
+}

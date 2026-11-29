@@ -1,0 +1,666 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.8417,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 3.17,
+   "lift": 3.04,
+   "lo": 2.91
+  },
+  "lift_vs_random_days": {
+   "hi": 2.94,
+   "lift": 2.82,
+   "lo": 2.71
+  },
+  "matched_orgs_same_days": 0.2769,
+  "matched_orgs_used": 1508,
+  "random_draws_per_signal": 6,
+  "same_orgs_random_days": 0.2982,
+  "same_orgs_window_before": 0.8377,
+  "signals_compared": 5527
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "5539 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "19%, 95% interval 18% to 21% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "310 of 1805 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 2.82 (95% interval 2.71 to 2.94) over a baseline of 30%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "17% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": false
+  },
+  {
+   "check": "lead time",
+   "detail": "median 86.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-04-04: before 20% (764 of 3891), after 19% (313 of 1648)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 190657,
+  "extra": {
+   "added": 398912,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/wb-procurement-notices-all.jsonl",
+   "from": "2015-01-01",
+   "tenders": 398912,
+   "to": "2026-11-27"
+  },
+  "from": "2015-01-01",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 0,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 0,
+  "period": [
+   "2024-10-01",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": []
+  },
+  "share_caught": null,
+  "tenders_in_scope": 0
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2024-12-17",
+   "happened": "no matching tender in the corpus by 2026-06-10",
+   "identifier": "STEP-460026-CS",
+   "organisation": "World Bank project P179507 (Zambia)",
+   "url": "http://documents.worldbank.org/curated/en/099121724054539485",
+   "what": "ZM-MCTI-460026-CS-CQS | C onsultancy Services - Risk Expert Services - ZCSA | method CQS | status PendingImplementation"
+  },
+  {
+   "date": "2024-10-28",
+   "happened": "no matching tender in the corpus by 2026-04-21",
+   "identifier": "STEP-451330-CS",
+   "organisation": "World Bank project P156210 (Cameroon)",
+   "url": "http://documents.worldbank.org/curated/en/099102824102578436",
+   "what": "CM-MINHDU-451330-CS-CQS |  / Recrutement d'un consultant (firme) pour le diagnostic echnique pour le renforceme nt des mécanismes de contrô les des normes d’urbanisme et l’opérationnalisation des uichets un | method CQS | status PendingImplementation"
+  },
+  {
+   "date": "2024-12-16",
+   "happened": "no matching tender in the corpus by 2026-06-09",
+   "identifier": "STEP-463764-NC",
+   "organisation": "World Bank project P166100 (Mozambique)",
+   "url": "http://documents.worldbank.org/curated/en/099121624043532100",
+   "what": "MZ-SEJE-463764-NC-RFB | Tr aining Services in Cooking & Baking - Nampula | method RFB | status PendingImplementation"
+  }
+ ],
+ "example_tenders_without_signal": [],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "World Bank project P173070 (Gambia, The)",
+    "date": "2025-05-06",
+    "days_after_signal": 197,
+    "in_viran_dataset": false,
+    "notice": "OP00355961",
+    "tender": "Procurement of 1000 Seeders and Shine hoes",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00355961"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a published plan lists a not-yet-launched line under an open market approach (international or national), expect a World Bank notice (bid invitation or request for expressions of interest) with the same STEP activity number within 540 days of the plan. Window closes 2026-04-14.",
+   "saw": {
+    "date": "2024-10-21",
+    "identifier": "STEP-454615-GO",
+    "organisation": "World Bank project P173070 (Gambia, The)",
+    "url": "http://documents.worldbank.org/curated/en/099102124092037663",
+    "what": "GM-CPCU-454615-GO-RFB |  Procurement of 1000 Seeder s and Shine hoes  | method RFB | status PendingImplementation"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "World Bank project P175382 (Burkina Faso)",
+    "date": "2025-01-16",
+    "days_after_signal": 38,
+    "in_viran_dataset": false,
+    "notice": "OP00333988",
+    "tender": "Fourniture de matériels médico-technique pour les hangars et salle d'hospitalisation construites dans le cadre des normalisations sanitaires du PUDTR",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00333988"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a published plan lists a not-yet-launched line under an open market approach (international or national), expect a World Bank notice (bid invitation or request for expressions of interest) with the same STEP activity number within 540 days of the plan. Window closes 2026-06-02.",
+   "saw": {
+    "date": "2024-12-09",
+    "identifier": "STEP-463491-GO",
+    "organisation": "World Bank project P175382 (Burkina Faso)",
+    "url": "http://documents.worldbank.org/curated/en/099120924083036265",
+    "what": "BF-PUDTR-463491-GO-RFQ |  Q / Fourniture de matérielsmédico-technique pour les hangars et salle d'hospitali sation construites dans le cadre des normalisations sanitaires du PUDTR | method RFQ | status PendingImplementation"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "World Bank project P178161 (Rwanda)",
+    "date": "2025-03-13",
+    "days_after_signal": 86,
+    "in_viran_dataset": false,
+    "notice": "OP00345343",
+    "tender": "International consultancy to carryout feasibility study, preliminary Design, Detailed Engineering Design for flood control measures in Volcano Region and Vunga corridor",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00345343"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a published plan lists a not-yet-launched line under an open market approach (international or national), expect a World Bank notice (bid invitation or request for expressions of interest) with the same STEP activity number within 540 days of the plan. Window closes 2026-06-10.",
+   "saw": {
+    "date": "2024-12-17",
+    "identifier": "STEP-447724-CS",
+    "organisation": "World Bank project P178161 (Rwanda)",
+    "url": "http://documents.worldbank.org/curated/en/099121724115030429",
+    "what": "RW-MOE-447724-CS-QCBS |  International consultancy tocarryout feasibility study, pliminary Design, Detailed En gineering Design for flood control measures in Volcano Region and Vunga corridor | method QCBS | status UnderReview"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "World Bank project P175298 (Mozambique)",
+    "date": "2025-12-04",
+    "days_after_signal": 352,
+    "in_viran_dataset": false,
+    "notice": "OP00339408",
+    "tender": "Acquisition of Cell Phones for PASP, PSSB-SC and PASD-PE Beneficiares. 100.000 units for Cabo Delgado, Nampula and Niassa",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00339408"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a published plan lists a not-yet-launched line under an open market approach (international or national), expect a World Bank notice (bid invitation or request for expressions of interest) with the same STEP activity number within 540 days of the plan. Window closes 2026-06-10.",
+   "saw": {
+    "date": "2024-12-17",
+    "identifier": "STEP-458764-GO",
+    "organisation": "World Bank project P175298 (Mozambique)",
+    "url": "http://documents.worldbank.org/curated/en/099121724061577389",
+    "what": "MZ-MISAU-458764-GO-RFB |  Acquisition of Cell Phones foPASP, PSSB-SC and PASD-PE Beneficiares. 100.000 units for Cabo Delgado, Nampula and NiassaNON CONSULTING SERVICESActivity Reference No. / Description  | method RFB | status PendingImplementation"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "World Bank project P155875 (Albania)",
+    "date": "2024-12-30",
+    "days_after_signal": 10,
+    "in_viran_dataset": false,
+    "notice": "OP00330953",
+    "tender": "Consultant Service for: “Product Development & Municipal support– package 3",
+    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00330953"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a published plan lists a not-yet-launched line under an open market approach (international or national), expect a World Bank notice (bid invitation or request for expressions of interest) with the same STEP activity number within 540 days of the plan. Window closes 2026-06-13.",
+   "saw": {
+    "date": "2024-12-20",
+    "identifier": "STEP-467721-CS",
+    "organisation": "World Bank project P155875 (Albania)",
+    "url": "http://documents.worldbank.org/curated/en/099122024122041747",
+    "what": "AL-ADF-467721-CS-QCBS | C onsultant Service for: “Product Development & Municipal support– package 3INDIVIDUAL CONSULTANTSActivity Reference No. / Description  | method QCBS | status PendingImplementation"
+   }
+  }
+ ],
+ "family": "devbank-plans",
+ "hit_rate": {
+  "came_true": 1077,
+  "ci95": [
+   0.1842,
+   0.2051
+  ],
+  "of": 5539,
+  "rate": 0.1944
+ },
+ "id": "wb-procurement-plan-lines-all-sectors-open-market",
+ "idea": "A World Bank procurement plan says for each planned contract whether it will be advertised openly; the open ones later appear on the World Bank notice list under the same STEP activity number.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 85,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 155,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 315,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 226,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 198,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 98,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 86.0,
+  "n": 1077,
+  "p10": 10.0,
+  "p25": 38.0,
+  "p75": 197.0,
+  "p90": 352.0,
+  "share_30_days_or_more": 0.777,
+  "share_90_days_or_more": 0.487
+ },
+ "leakage": {
+  "hits_within_7_days": 67,
+  "identifier_in_a_call_on_or_before_signal": 310,
+  "identifier_in_a_notice_on_or_before_signal": 492,
+  "identifier_only_in_awards_or_prior_notices": 3851,
+  "identifier_seen_in_a_call": 1805,
+  "identifier_seen_in_any_notice": 5656,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 5527,
+   "rate": 0.8377,
+   "with_matching_tender": 4630
+  },
+  "share_hits_within_7_days": 0.062,
+  "share_not_ahead": 0.17,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 1805,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 310,
+  "tender_on_or_before_signal_only": 306
+ },
+ "organisations": {
+  "by_exact_name": 891,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "World Bank project P179357 (India)",
+   "World Bank project P177957 (Brazil)",
+   "World Bank project P181112 (Mozambique)",
+   "World Bank project P180699 (India)"
+  ],
+  "not_found_in_corpus": 4,
+  "organisations": 895,
+  "resolved": 891
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 313,
+   "hit_ci": [
+    0.1717,
+    0.2096
+   ],
+   "hit_rate": 0.1899,
+   "lift_random_days": {
+    "hi": 3.12,
+    "lift": 2.87,
+    "lo": 2.65
+   },
+   "median_lead_days": 84.0,
+   "predictions": 1648
+  },
+  "before": {
+   "came_true": 764,
+   "hit_ci": [
+    0.1842,
+    0.2091
+   ],
+   "hit_rate": 0.1964,
+   "lift_random_days": {
+    "hi": 2.94,
+    "lift": 2.8,
+    "lo": 2.67
+   },
+   "median_lead_days": 86.0,
+   "predictions": 3891
+  },
+  "cut_date": "2025-04-04",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a published plan lists a not-yet-launched line under an open market approach (international or national), expect a World Bank notice (bid invitation or request for expressions of interest) with the same STEP activity number within 540 days of the plan.",
+ "signal_file": "lab/signals/wb-procurement-plan-lines-all-sectors-open-market.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2024-10-01",
+  "in_file": 15895,
+  "last": "2025-06-30",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 15895 lines of every procurement group whose status in the plan is PendingImplementation or UnderReview, in the latest plan per project disclosed in 2024 Q4 and in 2025 Q2 (same cohorts as wb-procurement-plan-lines-all-sectors; the 10069 lines whose status could not be read from the PDF text are left out here because they cannot be said to be not yet launched). source = the market approach printed on the line: open national 5835, limited 5564, market approach not stated 2560, open international 1936. id = STEP-<activity number>-<group>, the 5 to 7 digit activity number that STEP assigns and that is the middle part of the reference printed in the plan and in the notice (the full reference is in \"text\"); the number survives the line breaks in the plan PDF that cut the method suffix off some references. Hits and non-hits.",
+  "scoreable": 5539,
+  "usable": 15895
+ },
+ "source": {
+  "how_dated": "disclosure date of the plan document as recorded by the World Bank document API (cohort date = the latest plan of each project disclosed in the quarter)",
+  "name": "World Bank Documents and Reports, procurement plans (STEP exports)",
+  "url": "https://documents.worldbank.org/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "World Bank: not-yet-launched plan lines under an open market approach, all sectors (joined on the STEP activity number)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 349,
+    "hit_ci": [
+     0.2348,
+     0.2813
+    ],
+    "hit_rate": 0.2574,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 3.56,
+     "lift": 3.25,
+     "lo": 2.96
+    },
+    "lift_random_days": {
+     "hi": 3.06,
+     "lift": 2.81,
+     "lo": 2.59
+    },
+    "median_lead_days": 76.0,
+    "org_level": {
+     "matched_org_rate": 0.2638,
+     "n": 1356,
+     "random_day_rate": 0.3047,
+     "signal_rate": 0.8577
+    },
+    "predictions": 1356,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": [
+     "open international"
+    ],
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 1077,
+    "hit_ci": [
+     0.1842,
+     0.2051
+    ],
+    "hit_rate": 0.1944,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 3.17,
+     "lift": 3.04,
+     "lo": 2.91
+    },
+    "lift_random_days": {
+     "hi": 2.94,
+     "lift": 2.82,
+     "lo": 2.71
+    },
+    "median_lead_days": 86.0,
+    "org_level": {
+     "matched_org_rate": 0.2769,
+     "n": 5527,
+     "random_day_rate": 0.2982,
+     "signal_rate": 0.8417
+    },
+    "predictions": 5539,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": [
+     "open international",
+     "open national"
+    ],
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 1086,
+    "hit_ci": [
+     0.0882,
+     0.0988
+    ],
+    "hit_rate": 0.0934,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.14,
+     "lift": 3.04,
+     "lo": 2.94
+    },
+    "lift_random_days": {
+     "hi": 2.46,
+     "lift": 2.39,
+     "lo": 2.32
+    },
+    "median_lead_days": 84.0,
+    "org_level": {
+     "matched_org_rate": 0.2572,
+     "n": 11610,
+     "random_day_rate": 0.3273,
+     "signal_rate": 0.7817
+    },
+    "predictions": 11633,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": [
+     "open international",
+     "open national",
+     "limited",
+     "market approach not stated"
+    ],
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 349,
+    "hit_ci": [
+     0.2348,
+     0.2813
+    ],
+    "hit_rate": 0.2574,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 3.56,
+     "lift": 3.25,
+     "lo": 2.96
+    },
+    "lift_random_days": {
+     "hi": 3.06,
+     "lift": 2.81,
+     "lo": 2.59
+    },
+    "median_lead_days": 76.0,
+    "org_level": {
+     "matched_org_rate": 0.2638,
+     "n": 1356,
+     "random_day_rate": 0.3047,
+     "signal_rate": 0.8577
+    },
+    "predictions": 1356,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": [
+     "open international"
+    ],
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 1077,
+    "hit_ci": [
+     0.1842,
+     0.2051
+    ],
+    "hit_rate": 0.1944,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 3.17,
+     "lift": 3.04,
+     "lo": 2.91
+    },
+    "lift_random_days": {
+     "hi": 2.94,
+     "lift": 2.82,
+     "lo": 2.71
+    },
+    "median_lead_days": 86.0,
+    "org_level": {
+     "matched_org_rate": 0.2769,
+     "n": 5527,
+     "random_day_rate": 0.2982,
+     "signal_rate": 0.8417
+    },
+    "predictions": 5539,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": [
+     "open international",
+     "open national"
+    ],
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 1086,
+    "hit_ci": [
+     0.0882,
+     0.0988
+    ],
+    "hit_rate": 0.0934,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 3.14,
+     "lift": 3.04,
+     "lo": 2.94
+    },
+    "lift_random_days": {
+     "hi": 2.46,
+     "lift": 2.39,
+     "lo": 2.32
+    },
+    "median_lead_days": 84.0,
+    "org_level": {
+     "matched_org_rate": 0.2572,
+     "n": 11610,
+     "random_day_rate": 0.3273,
+     "signal_rate": 0.7817
+    },
+    "predictions": 11633,
+    "share_of_tenders_caught": null,
+    "tenders_caught": 0,
+    "tenders_in_scope": 0,
+    "value": [
+     "open international",
+     "open national",
+     "limited",
+     "market approach not stated"
+    ],
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "keep only the strictest source",
+   "fewer_misses": "add the looser sources",
+   "knob": "source",
+   "label": "which market approach on the plan line counts"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: the code is not in tenders before the signal (310 of 1805 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 2.82 (95% interval 2.71 to 2.94) over a baseline of 30%; need 1.5 with the lower end above 1.2)",
+  "fails: signal really ahead of the tender (17% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%))"
+ ],
+ "window_days": [
+  0,
+  540
+ ]
+}

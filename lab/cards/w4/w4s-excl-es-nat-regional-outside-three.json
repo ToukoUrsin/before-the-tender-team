@@ -1,0 +1,804 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.0615,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 0.82,
+   "lift": 0.58,
+   "lo": 0.4
+  },
+  "lift_vs_random_days": {
+   "hi": 10.72,
+   "lift": 5.2,
+   "lo": 2.52
+  },
+  "matched_orgs_same_days": 0.1073,
+  "matched_orgs_used": 47,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.0113,
+  "same_orgs_window_before": 0.0015,
+  "signals_compared": 716
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "716 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "6.2%, 95% interval 4.6% to 8.2% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 5.20 (95% interval 2.52 to 10.72) over a baseline of 1.1%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 0.58 (95% interval 0.40 to 0.82) over a baseline of 11%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 338.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-08-12: before 5.6% (28 of 501), after 7.4% (16 of 215)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 9265,
+  "extra": {
+   "added": 6209,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4s-es-placsp-drug-calls.jsonl",
+   "from": "2020-01-02",
+   "tenders": 6209,
+   "to": "2026-11-27"
+  },
+  "from": "2020-01-02",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 61,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 2
+  },
+  "missed": 2044,
+  "period": [
+   "2021-02-03",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "ESP"
+   ]
+  },
+  "share_caught": 0.029,
+  "tenders_in_scope": 2105
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-02-03",
+   "happened": "no matching tender in the corpus by 2022-07-28",
+   "identifier": null,
+   "organisation": "Consejería de Sanidad de la Comunidad de Madrid",
+   "url": "https://cima.aemps.es/cima/publico/detalle.html?nregistro=82796",
+   "what": "AEMPS prescription nomenclator: first generic of Doxilamina, combinaciones con carries the commercialisation date 2021-02-03 (NAVALEM 10 MG/10 MG CAPSULAS DURAS DE LIBERACION MODIFICADA EFG, holder ITALFARMACO S.A., national code 720446, registration 82796; authorised 2018-01-15). Buyer had 4 earlie"
+  },
+  {
+   "date": "2022-10-10",
+   "happened": "no matching tender in the corpus by 2024-04-02",
+   "identifier": null,
+   "organisation": "Institut Català de la Salut",
+   "url": "https://cima.aemps.es/cima/publico/detalle.html?nregistro=87492",
+   "what": "AEMPS prescription nomenclator: first generic of Pirfenidona carries the commercialisation date 2022-10-10 (PIRFENIDONA DR. REDDYS 267 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG, holder REDDY PHARMA IBERIA S.A., national code 748629, registration 87492; authorised 2022-05-26). Buyer had 15 earlier "
+  },
+  {
+   "date": "2024-04-15",
+   "happened": "no matching tender in the corpus by 2025-10-07",
+   "identifier": null,
+   "organisation": "Servicio de Salud - Servicios Centrales",
+   "url": "https://cima.aemps.es/cima/publico/detalle.html?nregistro=89220",
+   "what": "AEMPS prescription nomenclator: first generic of Vareniclina carries the commercialisation date 2024-04-15 (VARENICLINA NORMON 0,5 MG + 1 MG COMPRIMIDOS RECUBIERTOS CON PELÍCULA EFG, holder LABORATORIOS NORMON S.A., national code 763991, registration 89220; authorised 2024-01-08). Buyer had 6 earlie"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "placsp:agg-21021354",
+   "tender": "Este contrato tiene por objeto la adquisición estimada de 6.800 dosis de vacuna frente al virus del dengue para los años 2027 y 2028. Se administrará en los centros de vacunación internacional autorizados de la Comunidad de Madrid. La vacuna frente al virus del dengue, según consta en ficha técnica está indicada para la prevención del dengue en personas a partir de los cuatro años de edad. La pauta completa es de dos dosis separadas tres meses entre sí.",
+   "url": "https://contratos-publicos.comunidad.madrid/contrato-publico/suministro-6800-dosis-vacuna-frente-virus-dengue-anos-2027-2028-anos-2027-2028"
+  },
+  {
+   "date": "2026-11-24",
+   "notice": "ted:816329-2026",
+   "tender": "Adquisición de material y reactivos utilizados en la detección de drogas de abuso, con destino al Laboratorio de Salud Pública de Euskadi, sede Gipuzkoa",
+   "url": "https://ted.europa.eu/en/notice/-/detail/816329-2026"
+  },
+  {
+   "date": "2026-11-24",
+   "notice": "placsp:agg-20997795",
+   "tender": "Adquisición de material y reactivos utilizados en la detección de drogas de abuso, con destino al Laboratorio de Salud Pública de Euskadi, sede Gipuzkoa",
+   "url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso766277/es_doc/index.html"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Institut Català de la Salut",
+    "date": "2022-03-08",
+    "days_after_signal": 85,
+    "in_viran_dataset": false,
+    "notice": "placsp:agg-9470255",
+    "tender": "Subministrament Agregat de Medicaments: LENALIDOMIDA i SUNItinib",
+    "url": "https://contractaciopublica.gencat.cat/ecofin_pscp/AppJava/awardnotice.pscp?reqCode=viewDcan&idDoc=101568404&lawType=3"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the first generic or biosimilar of an active substance is marketed in Spain (AEMPS nomenclator; clean first entries only), expect a call naming that substance within 540 days, on TED or on the national platform, from each Spanish regional health body other than the three that carry the clean card (Osakidetza central organisation, Servicio Murciano de Salud, Consorci de Salut i d Atencio Social de Catalunya) that tenders drugs by substance (3 earlier drug calls naming a substance in the title for 2 substances) and published a drug call in the last 365 days. Window closes 2023-06-06.",
+   "saw": {
+    "date": "2021-12-13",
+    "identifier": null,
+    "organisation": "Institut Català de la Salut",
+    "url": "https://cima.aemps.es/cima/publico/detalle.html?nregistro=83277",
+    "what": "AEMPS prescription nomenclator: first generic of Sunitinib carries the commercialisation date 2021-12-13 (SUNITINIB TEVA 12,5 MG CAPSULAS DURAS EFG, holder TEVA B.V., national code 722322, registration 83277; authorised 2018-07-04). Buyer had 8 earlier drug calls naming a substance in the title (TED"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Institut Català de la Salut",
+    "date": "2024-02-19",
+    "days_after_signal": 189,
+    "in_viran_dataset": false,
+    "notice": "ted:101338-2024",
+    "tender": "Suministro agregado de medicamentos: Teriflunomida",
+    "url": "https://ted.europa.eu/en/notice/-/detail/101338-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the first generic or biosimilar of an active substance is marketed in Spain (AEMPS nomenclator; clean first entries only), expect a call naming that substance within 540 days, on TED or on the national platform, from each Spanish regional health body other than the three that carry the clean card (Osakidetza central organisation, Servicio Murciano de Salud, Consorci de Salut i d Atencio Social de Catalunya) that tenders drugs by substance (3 earlier drug calls naming a substance in the title for 2 substances) and published a drug call in the last 365 days. Window closes 2025-02-04.",
+   "saw": {
+    "date": "2023-08-14",
+    "identifier": null,
+    "organisation": "Institut Català de la Salut",
+    "url": "https://cima.aemps.es/cima/publico/detalle.html?nregistro=88466",
+    "what": "AEMPS prescription nomenclator: first generic of Teriflunomida carries the commercialisation date 2023-08-14 (TERIFLUNOMIDA SANDOZ 14 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG, holder SANDOZ FARMACEUTICA S.A., national code 760971, registration 88466; authorised 2022-12-28). Buyer had 16 earlier d"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Servicio Navarro de Salud-Osasunbidea",
+    "date": "2025-05-13",
+    "days_after_signal": 336,
+    "in_viran_dataset": false,
+    "notice": "ted:305806-2025",
+    "tender": "FARM F111-2025 Acuerdo Marco relativo al suministro de Ustekinumab con destino a los servicios de farmacia de los centros dependientes del Servicio Navarro de Salud-Osasunbidea.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/305806-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the first generic or biosimilar of an active substance is marketed in Spain (AEMPS nomenclator; clean first entries only), expect a call naming that substance within 540 days, on TED or on the national platform, from each Spanish regional health body other than the three that carry the clean card (Osakidetza central organisation, Servicio Murciano de Salud, Consorci de Salut i d Atencio Social de Catalunya) that tenders drugs by substance (3 earlier drug calls naming a substance in the title for 2 substances) and published a drug call in the last 365 days. Window closes 2025-12-03.",
+   "saw": {
+    "date": "2024-06-11",
+    "identifier": null,
+    "organisation": "SERVICIO NAVARRO DE SALUD-OSASUNBIDEA",
+    "url": "https://cima.aemps.es/cima/publico/detalle.html?nregistro=1231784001",
+    "what": "AEMPS prescription nomenclator: first biosimilar of Ustekinumab carries the commercialisation date 2024-06-11 (UZPRUVO 45 MG SOLUCION INYECTABLE EN JERINGA PRECARGADA, holder STADA ARZNEIMITTEL AG, national code 764023, registration 1231784001; authorised 2024-01-11). Buyer had 7 earlier drug calls "
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Servicio Andaluz de Salud",
+    "date": "2026-02-17",
+    "days_after_signal": 460,
+    "in_viran_dataset": false,
+    "notice": "placsp:agg-19062853",
+    "tender": "paam 87/2025 (sevilla) acuerdo marco con una única empresa, por el que se fijan las condiciones para el suministro de tracto sucesivo y precios unitarios de agentes antineoplasicos e inmunomoduladores || Lotes: arsenico 12mg/inyectable iv-forma farmacéutica:inyectable iv; | capecitabina 150mg, comprimidos-forma farmacéutica:comprimidos; | capecitabina 300mg, comprimidos-forma farmacéutica:comprimidos; | capecitabina 500mg, comprimidos-forma farmacéutica:comprimidos; | carboplatino 450mg/inyectable iv-forma farmacéutica:inyectable iv; | cisplatino 100mg/inyectable iv-capacidad:100;forma farmacéutica:inyectable iv; | dasatinib 70mg, comprimidos-forma farmacéutica:comprimidos; | docetaxel 160mg/inyectable iv-forma farmacéutica:inyectable iv; | doxorubicina 200mg/inyectable iv-forma farmacéutica:inyectable iv; | eribulina 880mcg/inyectable iv-forma farmacéutica:inyectable iv; | epirubicina clorhidrato 50mg/inyectable iv-forma farmacéutica:inyectable iv; | bendamustina 25mg/inyectable iv-forma farmacéutica:inyectable iv; | epirubicina clorhidrato 200mg/inyectable iv-forma farmacéutica:inyectable iv; | etoposido 100mg/inyectable iv-forma farmacéutica:inyectable iv; | etoposido 200mg/inyectable iv 10ml-capacidad:10;forma farmacéutica:inyectable iv; | fludarabina 50mg/inyectable iv-forma farmacéutica:inyectable iv; | gemcitabina 1g/inyectable iv-forma farmacéutica:inyectable iv; | gemcitabina 2g/inyectable iv-forma farmacéutica:inyectable iv; | glatiramero 40mg/jeringa precargada-forma farmacéutica:jeringa precargada; | idarubicina clorhidrato 10mg/inyectable iv-forma farmacéutica:inyectable iv; | irinotecan 500mg/inyectable iv-forma farmacéutica:inyectable iv; | micofenolato de mofetilo 500mg, comprimidos-forma farmacéutica:comprimidos; | bendamustina 100mg/inyectable iv-forma farmacéutica:inyectable iv; | micofenolato de mofetilo 500mg/inyectable iv-forma farmacéutica:inyectable iv; | micofenolico acido 360mg, comprimidos-forma farmacéutica:comprimidos; | metotrexato 50mg/inyectable-forma farmacéutica:inyectable;capacidad:2; | metotrexato 500mg/inyectable-forma farmacéutica:inyectable;capacidad:20; | obinutuzumab 1g/inyectable iv-forma farmacéutica:inyectable iv; | oxaliplatino 200mg/inyectable iv-forma farmacéutica:inyectable iv; | paclitaxel 100mg/inyectable iv-presentación:paclitaxel-albúmina;capacidad:20;forma farmacéutica:inyectable iv; | temozolomida 5mg, capsulas-forma farmacéutica:capsulas; | temozolomida 20mg, capsulas-forma farmacéutica:capsulas; | temozolomida 100mg, capsulas-forma farmacéutica:capsulas; | bosutinib 100mg, comprimidos-forma farmacéutica:comprimidos; | temozolomida 140mg, capsulas-forma farmacéutica:capsulas; | temozolomida 180mg, capsulas-forma farmacéutica:capsulas; | topotecan 4mg/inyectable iv-forma farmacéutica:inyectable iv; | vinorelbina 50mg/inyectable iv-forma farmacéutica:inyectable iv;capacidad:5; | bosutinib 400mg, comprimidos-forma farmacéutica:comprimidos; | bosutinib 500mg, comprimidos-forma farmacéutica:comprimidos; | carboplatino 600mg/inyectable iv-capacidad:60;forma farmacéutica:inyectable iv; | dasatinib 50mg, comprimidos-forma farmacéutica:comprimidos; | doxorubicina 50mg/inyectable iv-forma farmacéutica:inyectable iv;",
+    "url": "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec/perfiles-licitaciones/detalle-licitacion.jsf?idExpediente=933936"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the first generic or biosimilar of an active substance is marketed in Spain (AEMPS nomenclator; clean first entries only), expect a call naming that substance within 540 days, on TED or on the national platform, from each Spanish regional health body other than the three that carry the clean card (Osakidetza central organisation, Servicio Murciano de Salud, Consorci de Salut i d Atencio Social de Catalunya) that tenders drugs by substance (3 earlier drug calls naming a substance in the title for 2 substances) and published a drug call in the last 365 days. Window closes 2026-05-08.",
+   "saw": {
+    "date": "2024-11-14",
+    "identifier": null,
+    "organisation": "Servicio Andaluz de Salud",
+    "url": "https://cima.aemps.es/cima/publico/detalle.html?nregistro=89251",
+    "what": "AEMPS prescription nomenclator: first generic of Eribulina carries the commercialisation date 2024-11-14 (ERIBULINA GLENMARK 0,44 MG/ML SOLUCIÓN INYECTABLE EFG, holder GLENMARK ARZNEIMITTEL GMBH, national code 764049, registration 89251; authorised 2024-01-18). Buyer had 17 earlier drug calls naming"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Dirección General de Recursos Económicos del Servicio Canario de la Salud",
+    "date": "2026-01-22",
+    "days_after_signal": 398,
+    "in_viran_dataset": false,
+    "notice": "placsp:pcsp-18888306",
+    "tender": "23/S/25/SU/DG/A/AM28- Medicamentos no exclusivos de uso humano Tipo I - Incluidos en el grupo terapéutico L || Lotes: Lote 1. Arsenico Trioxido 12 Mg/12 Ml Vial Intrave | Lote 10. Carmustina 100 Mg Vial Intravenosa | Lote 11. Eribulina 0,88 Mg Vial Intravenosa | Lote 12. Fumarato Dimetilo 120 Mg Capsulas/Comprim | Lote 13. Fumarato Dimetilo 240 Mg Capsulas/Comprim | Lote 14. Gemcitabina 1 Gr Vial/Amp Intravenosa | Lote 15. Gemcitabina 2 Gr Vial Intravenosa | Lote 16. Glatiramero Acetato 40 Mg/Ml Jga Pre 1 Ml | Lote 17. Glatiramero Acetato 40 Mg/Ml Jga Pre 1 Ml | Lote 18. Irinotecan 100 Mg Vial Intravenosa | Lote 19. Irinotecan 500 Mg Vial Intravenosa | Lote 2. Azacitidina 100 Mg/Ml 1 Ml Inyectable Subc | Lote 20. Micofenolato De Mofetilo 250 Mg Capsulas/ | Lote 21. Micofenolato De Mofetilo 500 Mg Capsulas/ | Lote 22. Micofenolato de Mofetilo 500 Mg Vial Intr | Lote 23. Nilotinib 150 Mg Capsulas/Comprimidos Via | Lote 24. Nilotinib 200 Mg Capsulas/Comprimidos Via | Lote 25. Paclitaxel - Albumina 100 Mg Vial Intrave | Lote 26. Paclitaxel 300 Mg Vial Intravenosa | Lote 27. Temozolomida 100 Mg Capsulas/Comprimidos | Lote 28. Temozolomida 140 Mg Capsulas/Comprimidos | Lote 29. Temozolomida 180 Mg Capsulas/Comprimidos | Lote 3. Bexaroteno 75 Mg Capsulas/Comprimidos Via | Lote 30. Temozolomida 20 Mg Capsulas/Comprimidos V | Lote 31. Temozolomida 5 Mg Capsulas/Comprimidos Vi | Lote 32. Vinorelbina 20 Mg Capsulas Oral | Lote 33. Vinorelbina 30 Mg Capsulas Oral | Lote 4. Bortezomib 3.5 Mg Vial Intravenosa | Lote 5. Busulfano 60 Mg/10 Ml Vial/Amp Intravenosa | Lote 6. Cabazitaxel 60 Mg / 3 Ml Vial Intravenosa | Lote 7. Capecitabina 150 Mg Capsulas/Comprimidos V | Lote 8. Capecitabina 500 Mg Capsulas/Comprimidos V | Lote 9. Carboplatino 450 Mg Vial Intravenosa",
+    "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=2y9DyG6yNNB9PLkba5eRog%3D%3D"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the first generic or biosimilar of an active substance is marketed in Spain (AEMPS nomenclator; clean first entries only), expect a call naming that substance within 540 days, on TED or on the national platform, from each Spanish regional health body other than the three that carry the clean card (Osakidetza central organisation, Servicio Murciano de Salud, Consorci de Salut i d Atencio Social de Catalunya) that tenders drugs by substance (3 earlier drug calls naming a substance in the title for 2 substances) and published a drug call in the last 365 days. Window closes 2026-06-13.",
+   "saw": {
+    "date": "2024-12-20",
+    "identifier": null,
+    "organisation": "Dirección General de Recursos Económicos del Servicio Canario de la Salud",
+    "url": "https://cima.aemps.es/cima/publico/detalle.html?nregistro=89703",
+    "what": "AEMPS prescription nomenclator: first generic of Nilotinib carries the commercialisation date 2024-12-20 (NILOTINIB STADA 200 MG CAPSULAS DURAS EFG, holder LABORATORIO STADA S.L., national code 765356, registration 89703; authorised 2024-08-16). Buyer had 6 earlier drug calls naming a substance in t"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 44,
+  "ci95": [
+   0.0461,
+   0.0815
+  ],
+  "of": 716,
+  "rate": 0.0615
+ },
+ "id": "w4s-excl-es-nat-regional-outside-three",
+ "idea": "When the first generic or biosimilar copy of a drug is actually on sale in Spain, the regional health services that tender drugs by substance publish a call naming that substance.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 5,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 5,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 17,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 17,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 338.0,
+  "n": 44,
+  "p10": 97.9,
+  "p25": 193.5,
+  "p75": 398.5,
+  "p90": 461.4,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 0.886
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 659,
+   "rate": 0.0015,
+   "with_matching_tender": 1
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 81,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 19,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 19,
+  "resolved": 19
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 16,
+   "hit_ci": [
+    0.0463,
+    0.1175
+   ],
+   "hit_rate": 0.0744,
+   "lift_random_days": {
+    "hi": 56.0,
+    "lift": 10.79,
+    "lo": 2.08
+   },
+   "median_lead_days": 391.5,
+   "predictions": 215
+  },
+  "before": {
+   "came_true": 28,
+   "hit_ci": [
+    0.0389,
+    0.0796
+   ],
+   "hit_rate": 0.0559,
+   "lift_random_days": {
+    "hi": 8.36,
+    "lift": 3.78,
+    "lo": 1.71
+   },
+   "median_lead_days": 324.5,
+   "predictions": 501
+  },
+  "cut_date": "2024-08-12",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If the first generic or biosimilar of an active substance is marketed in Spain (AEMPS nomenclator; clean first entries only), expect a call naming that substance within 540 days, on TED or on the national platform, from each Spanish regional health body other than the three that carry the clean card (Osakidetza central organisation, Servicio Murciano de Salud, Consorci de Salut i d Atencio Social de Catalunya) that tenders drugs by substance (3 earlier drug calls naming a substance in the title for 2 substances) and published a drug call in the last 365 days.",
+ "signal_file": "lab/signals/w4s-excl-es-nat-regional-outside-three.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-02-03",
+  "in_file": 1237,
+  "last": "2026-10-06",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "96 substances = the audited core list (113) minus the 17 that fail the audit's first-copy checks (see w4s-excl-es-clean-regional), times every regional health body except the three carriers. Tender side: TED plus the Spanish national platform open data (both feeds: tenders published on the platform, and the aggregated regional platforms without minor contracts), medicines only (CPV 336), calls with a contract notice 2021-01 to 2026-11; file lab/corpus_extra/w4s-es-placsp-drug-calls.jsonl. A call on both counts once, dated by the earlier publication. Buyers unified across both sources by name (the 13 regional bodies of the clean card keep their keys; hospital-level units are their own buyers). On the national platform Servicio Andaluz de Salud and SERGAS publish the calls of all their centres under one name.",
+  "scoreable": 716,
+  "usable": 1237
+ },
+ "source": {
+  "how_dated": "fec_comer (date of the commercialisation request) of the first generic or biosimilar presentation of the ATC level-5 substance, read from the file of 2026-11-28. Measured with the archived files of 2022-05-16 and 2023-02-06: 99% of dates 8 or more days old were already in the file (1,486 of 1,490 and 1,080 of 1,105 presentations), 91% of those 0 to 7 days old. Substances with an earlier copy in any archived file (2016-04, 2022-05, 2023-02), with a first copy not marketed today, or with a commercialisation change more than 31 days earlier in the CIMA change log of any copy are left out.",
+  "name": "AEMPS (Spanish medicines agency): prescription nomenclator, daily open file (field fec_comer = commercialisation date per presentation, flags sw_generico and biosimilar)",
+  "url": "https://listadomedicamentos.aemps.gob.es/prescripcion.zip"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "336"
+  ],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Spain: first generic or biosimilar on the market -> call by a regional health body other than Osakidetza, Murcia and the Catalan consortium, TED + national platform",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 18,
+    "hit_ci": [
+     0.0103,
+     0.0255
+    ],
+    "hit_rate": 0.0162,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 0.5,
+     "lift": 0.3,
+     "lo": 0.18
+    },
+    "lift_random_days": {
+     "hi": 5.85,
+     "lift": 2.5,
+     "lo": 1.07
+    },
+    "median_lead_days": 119.5,
+    "org_level": {
+     "matched_org_rate": 0.0549,
+     "n": 1111,
+     "random_day_rate": 0.0062,
+     "signal_rate": 0.0162
+    },
+    "predictions": 1111,
+    "share_of_tenders_caught": 0.0128,
+    "tenders_caught": 27,
+    "tenders_in_scope": 2105,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 36,
+    "hit_ci": [
+     0.0306,
+     0.0577
+    ],
+    "hit_rate": 0.0421,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 0.62,
+     "lift": 0.43,
+     "lo": 0.29
+    },
+    "lift_random_days": {
+     "hi": 8.61,
+     "lift": 4.15,
+     "lo": 2.0
+    },
+    "median_lead_days": 228.0,
+    "org_level": {
+     "matched_org_rate": 0.0989,
+     "n": 855,
+     "random_day_rate": 0.0097,
+     "signal_rate": 0.0421
+    },
+    "predictions": 855,
+    "share_of_tenders_caught": 0.0233,
+    "tenders_caught": 49,
+    "tenders_in_scope": 2105,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 41,
+    "hit_ci": [
+     0.0388,
+     0.0703
+    ],
+    "hit_rate": 0.0524,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 0.76,
+     "lift": 0.53,
+     "lo": 0.37
+    },
+    "lift_random_days": {
+     "hi": 9.9,
+     "lift": 4.79,
+     "lo": 2.32
+    },
+    "median_lead_days": 265.0,
+    "org_level": {
+     "matched_org_rate": 0.0996,
+     "n": 783,
+     "random_day_rate": 0.0104,
+     "signal_rate": 0.0524
+    },
+    "predictions": 783,
+    "share_of_tenders_caught": 0.0261,
+    "tenders_caught": 55,
+    "tenders_in_scope": 2105,
+    "value": 452,
+    "window_days": [
+     0,
+     452
+    ]
+   },
+   {
+    "came_true": 44,
+    "hit_ci": [
+     0.0461,
+     0.0815
+    ],
+    "hit_rate": 0.0615,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 0.82,
+     "lift": 0.58,
+     "lo": 0.4
+    },
+    "lift_random_days": {
+     "hi": 10.72,
+     "lift": 5.2,
+     "lo": 2.52
+    },
+    "median_lead_days": 338.0,
+    "org_level": {
+     "matched_org_rate": 0.1073,
+     "n": 716,
+     "random_day_rate": 0.0113,
+     "signal_rate": 0.0615
+    },
+    "predictions": 716,
+    "share_of_tenders_caught": 0.029,
+    "tenders_caught": 61,
+    "tenders_in_scope": 2105,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 48,
+    "hit_ci": [
+     0.0574,
+     0.0986
+    ],
+    "hit_rate": 0.0755,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 0.88,
+     "lift": 0.63,
+     "lo": 0.45
+    },
+    "lift_random_days": {
+     "hi": 11.18,
+     "lift": 5.5,
+     "lo": 2.71
+    },
+    "median_lead_days": 353.0,
+    "org_level": {
+     "matched_org_rate": 0.1208,
+     "n": 636,
+     "random_day_rate": 0.0131,
+     "signal_rate": 0.0755
+    },
+    "predictions": 636,
+    "share_of_tenders_caught": 0.0304,
+    "tenders_caught": 64,
+    "tenders_in_scope": 2105,
+    "value": 635,
+    "window_days": [
+     0,
+     635
+    ]
+   },
+   {
+    "came_true": 47,
+    "hit_ci": [
+     0.0606,
+     0.1047
+    ],
+    "hit_rate": 0.0799,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 0.91,
+     "lift": 0.65,
+     "lo": 0.46
+    },
+    "lift_random_days": {
+     "hi": 9.88,
+     "lift": 4.98,
+     "lo": 2.51
+    },
+    "median_lead_days": 386.0,
+    "org_level": {
+     "matched_org_rate": 0.1241,
+     "n": 580,
+     "random_day_rate": 0.0156,
+     "signal_rate": 0.081
+    },
+    "predictions": 588,
+    "share_of_tenders_caught": 0.0318,
+    "tenders_caught": 67,
+    "tenders_in_scope": 2105,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 34,
+    "hit_ci": [
+     0.0586,
+     0.1113
+    ],
+    "hit_rate": 0.0811,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.03,
+     "lift": 0.68,
+     "lo": 0.45
+    },
+    "lift_random_days": {
+     "hi": 51.01,
+     "lift": 9.67,
+     "lo": 1.83
+    },
+    "median_lead_days": 445.5,
+    "org_level": {
+     "matched_org_rate": 0.1198,
+     "n": 128,
+     "random_day_rate": 0.0078,
+     "signal_rate": 0.1094
+    },
+    "predictions": 419,
+    "share_of_tenders_caught": 0.0352,
+    "tenders_caught": 74,
+    "tenders_in_scope": 2105,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 36,
+    "hit_ci": [
+     0.0306,
+     0.0577
+    ],
+    "hit_rate": 0.0421,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 0.62,
+     "lift": 0.43,
+     "lo": 0.29
+    },
+    "lift_random_days": {
+     "hi": 8.61,
+     "lift": 4.15,
+     "lo": 2.0
+    },
+    "median_lead_days": 228.0,
+    "org_level": {
+     "matched_org_rate": 0.0989,
+     "n": 855,
+     "random_day_rate": 0.0097,
+     "signal_rate": 0.0421
+    },
+    "predictions": 855,
+    "share_of_tenders_caught": 0.0233,
+    "tenders_caught": 49,
+    "tenders_in_scope": 2105,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 44,
+    "hit_ci": [
+     0.0461,
+     0.0815
+    ],
+    "hit_rate": 0.0615,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 0.82,
+     "lift": 0.58,
+     "lo": 0.4
+    },
+    "lift_random_days": {
+     "hi": 10.72,
+     "lift": 5.2,
+     "lo": 2.52
+    },
+    "median_lead_days": 338.0,
+    "org_level": {
+     "matched_org_rate": 0.1073,
+     "n": 716,
+     "random_day_rate": 0.0113,
+     "signal_rate": 0.0615
+    },
+    "predictions": 716,
+    "share_of_tenders_caught": 0.029,
+    "tenders_caught": 61,
+    "tenders_in_scope": 2105,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 47,
+    "hit_ci": [
+     0.0606,
+     0.1047
+    ],
+    "hit_rate": 0.0799,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 0.91,
+     "lift": 0.65,
+     "lo": 0.46
+    },
+    "lift_random_days": {
+     "hi": 9.88,
+     "lift": 4.98,
+     "lo": 2.51
+    },
+    "median_lead_days": 386.0,
+    "org_level": {
+     "matched_org_rate": 0.1241,
+     "n": 580,
+     "random_day_rate": 0.0156,
+     "signal_rate": 0.081
+    },
+    "predictions": 588,
+    "share_of_tenders_caught": 0.0318,
+    "tenders_caught": 67,
+    "tenders_in_scope": 2105,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the call that names the substance"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: hit rate (6.2%, 95% interval 4.6% to 8.2% (lower end must reach 10%))",
+  "fails: beats matched organisations without the signal (lift 0.58 (95% interval 0.40 to 0.82) over a baseline of 11%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  0,
+  540
+ ]
+}

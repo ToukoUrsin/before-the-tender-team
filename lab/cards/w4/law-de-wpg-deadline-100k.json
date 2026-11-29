@@ -1,0 +1,659 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 49.52,
+   "lift": 1.0,
+   "lo": 0.02
+  },
+  "lift_vs_random_days": {
+   "hi": 11.53,
+   "lift": 0.43,
+   "lo": 0.02
+  },
+  "matched_orgs_same_days": 0.0,
+  "matched_orgs_used": 5,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.0121,
+  "same_orgs_window_before": 0.0182,
+  "signals_compared": 55
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "55 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "0%, 95% interval 0% to 6.5% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 0.43 (95% interval 0.02 to 11.53) over a baseline of 1.2%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.00 (95% interval 0.02 to 49.52) over a baseline of 0%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median None days (need 30)",
+   "ok": false
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-06-30: before 0% (0 of 55), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 122,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 0,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 1,
+  "period": [
+   "2025-06-30",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "DEU"
+   ]
+  },
+  "share_caught": 0.0,
+  "tenders_in_scope": 1
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2025-06-30",
+   "happened": "no matching tender in the corpus by 2026-06-30",
+   "identifier": null,
+   "organisation": "Stadt Berlin",
+   "url": "https://www.gesetze-im-internet.de/wpg/__4.html",
+   "what": "City over 100,000 inhabitants (3,685,265); heat plan due 30 Jun 2026 (WPG § 4 Abs. 2 Nr. 1); no heat-plan call found on TED or the national service up to 30 Jun 2025"
+  },
+  {
+   "date": "2025-06-30",
+   "happened": "no matching tender in the corpus by 2026-06-30",
+   "identifier": null,
+   "organisation": "Stadt Braunschweig",
+   "url": "https://www.gesetze-im-internet.de/wpg/__4.html",
+   "what": "City over 100,000 inhabitants (252,962); heat plan due 30 Jun 2026 (WPG § 4 Abs. 2 Nr. 1); no heat-plan call found on TED or the national service up to 30 Jun 2025"
+  },
+  {
+   "date": "2025-06-30",
+   "happened": "no matching tender in the corpus by 2026-06-30",
+   "identifier": null,
+   "organisation": "Stadt Neuss",
+   "url": "https://www.gesetze-im-internet.de/wpg/__4.html",
+   "what": "City over 100,000 inhabitants (154,317); heat plan due 30 Jun 2026 (WPG § 4 Abs. 2 Nr. 1); no heat-plan call found on TED or the national service up to 30 Jun 2025"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-08-14",
+   "notice": "ted:564560-2026",
+   "tender": "Konzession für den Betrieb eines Fernwärmeversorgungsnetzes",
+   "url": "https://ted.europa.eu/en/notice/-/detail/564560-2026"
+  }
+ ],
+ "examples": [],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 0,
+  "ci95": [
+   0.0,
+   0.0653
+  ],
+  "of": 55,
+  "rate": 0.0
+ },
+ "id": "law-de-wpg-deadline-100k",
+ "idea": "A city over 100,000 inhabitants that has not tendered its municipal heat plan one year before the legal deadline must do so in the last year.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": null,
+  "n": 0,
+  "p10": null,
+  "p25": null,
+  "p75": null,
+  "p90": null,
+  "share_30_days_or_more": null,
+  "share_90_days_or_more": null
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 55,
+   "rate": 0.0182,
+   "with_matching_tender": 1
+  },
+  "share_hits_within_7_days": null,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 1,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 52,
+  "by_key_words": 0,
+  "by_name_inside_name": 3,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "Stadt Hamburg",
+   "Stadt Lübeck"
+  ],
+  "not_found_in_corpus": 2,
+  "organisations": 57,
+  "resolved": 55
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    null,
+    null
+   ],
+   "hit_rate": null,
+   "lift_random_days": null,
+   "median_lead_days": null,
+   "predictions": 0
+  },
+  "before": {
+   "came_true": 0,
+   "hit_ci": [
+    0.0,
+    0.0653
+   ],
+   "hit_rate": 0.0,
+   "lift_random_days": {
+    "hi": 11.53,
+    "lift": 0.43,
+    "lo": 0.02
+   },
+   "median_lead_days": null,
+   "predictions": 55
+  },
+  "cut_date": "2025-06-30",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a German city over 100,000 inhabitants has no heat-plan call by 30 Jun 2025, expect its call for municipal heat planning within 365 days, before the 30 Jun 2026 deadline.",
+ "signal_file": "lab/signals/law-de-wpg-deadline-100k.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2025-06-30",
+  "in_file": 57,
+  "last": "2025-06-30",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 57 of the 80 German cities over 100,000 inhabitants (Destatis list, population 31 Dec 2024) with no heat-plan call found by 30 Jun 2025; the 23 that had tendered are left out by rule",
+  "scoreable": 55,
+  "usable": 57
+ },
+ "source": {
+  "how_dated": "rule start = deadline minus 12 months (30 Jun 2025); law in force since 1 Jan 2024",
+  "name": "Wärmeplanungsgesetz § 4 Abs. 2 Nr. 1 + Destatis city list",
+  "url": "https://www.gesetze-im-internet.de/wpg/__4.html"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": "w(ä|ae)rmeplan"
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Germany: cities over 100,000 with no heat-plan tender 12 months before the 30 Jun 2026 deadline",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.0653
+    ],
+    "hit_rate": 0.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 49.52,
+     "lift": 1.0,
+     "lo": 0.02
+    },
+    "lift_random_days": {
+     "hi": 34.03,
+     "lift": 0.82,
+     "lo": 0.02
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 55,
+     "random_day_rate": 0.002,
+     "signal_rate": 0.0
+    },
+    "predictions": 55,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 1,
+    "value": 92,
+    "window_days": [
+     0,
+     92
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.0653
+    ],
+    "hit_rate": 0.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 49.52,
+     "lift": 1.0,
+     "lo": 0.02
+    },
+    "lift_random_days": {
+     "hi": 27.79,
+     "lift": 0.74,
+     "lo": 0.02
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 55,
+     "random_day_rate": 0.0033,
+     "signal_rate": 0.0
+    },
+    "predictions": 55,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 1,
+    "value": 183,
+    "window_days": [
+     0,
+     183
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.0653
+    ],
+    "hit_rate": 0.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 49.52,
+     "lift": 1.0,
+     "lo": 0.02
+    },
+    "lift_random_days": {
+     "hi": 17.28,
+     "lift": 0.56,
+     "lo": 0.02
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 55,
+     "random_day_rate": 0.0073,
+     "signal_rate": 0.0
+    },
+    "predictions": 55,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 1,
+    "value": 274,
+    "window_days": [
+     0,
+     274
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.0653
+    ],
+    "hit_rate": 0.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 49.52,
+     "lift": 1.0,
+     "lo": 0.02
+    },
+    "lift_random_days": {
+     "hi": 11.53,
+     "lift": 0.43,
+     "lo": 0.02
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 55,
+     "random_day_rate": 0.0121,
+     "signal_rate": 0.0
+    },
+    "predictions": 55,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 1,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0032,
+     0.0961
+    ],
+    "hit_rate": 0.0182,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 0.69,
+     "lift": 0.13,
+     "lo": 0.02
+    },
+    "lift_random_days": {
+     "hi": 13.25,
+     "lift": 1.24,
+     "lo": 0.12
+    },
+    "median_lead_days": 410.0,
+    "org_level": {
+     "matched_org_rate": 0.2,
+     "n": 55,
+     "random_day_rate": 0.0129,
+     "signal_rate": 0.0182
+    },
+    "predictions": 55,
+    "share_of_tenders_caught": 1.0,
+    "tenders_caught": 1,
+    "tenders_in_scope": 1,
+    "value": 440,
+    "window_days": [
+     0,
+     440
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 1.0,
+    "tenders_caught": 1,
+    "tenders_in_scope": 1,
+    "value": 516,
+    "window_days": [
+     0,
+     516
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 1.0,
+    "tenders_caught": 1,
+    "tenders_in_scope": 1,
+    "value": 774,
+    "window_days": [
+     0,
+     774
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.0653
+    ],
+    "hit_rate": 0.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 49.52,
+     "lift": 1.0,
+     "lo": 0.02
+    },
+    "lift_random_days": {
+     "hi": 27.79,
+     "lift": 0.74,
+     "lo": 0.02
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 55,
+     "random_day_rate": 0.0033,
+     "signal_rate": 0.0
+    },
+    "predictions": 55,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 1,
+    "value": 183,
+    "window_days": [
+     0,
+     183
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.0653
+    ],
+    "hit_rate": 0.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 49.52,
+     "lift": 1.0,
+     "lo": 0.02
+    },
+    "lift_random_days": {
+     "hi": 11.53,
+     "lift": 0.43,
+     "lo": 0.02
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.0,
+     "n": 55,
+     "random_day_rate": 0.0121,
+     "signal_rate": 0.0
+    },
+    "predictions": 55,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 1,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": "wide",
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 1.0,
+    "tenders_caught": 1,
+    "tenders_in_scope": 1,
+    "value": 516,
+    "window_days": [
+     0,
+     516
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long after the rule start we wait (183 = half a year, 365 = to the deadline, 516 = to 27 Nov 2026)"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: hit rate (0%, 95% interval 0% to 6.5% (lower end must reach 10%))",
+  "fails: beats the same organisations on random days (lift 0.43 (95% interval 0.02 to 11.53) over a baseline of 1.2%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.00 (95% interval 0.02 to 49.52) over a baseline of 0%; need 1.5 with the lower end above 1.2)",
+  "fails: lead time (median None days (need 30))",
+  "fails: holds after the cut date (cut 2025-06-30: before 0% (0 of 55), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

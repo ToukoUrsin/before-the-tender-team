@@ -1,0 +1,755 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.44,
+   "lift": 1.11,
+   "lo": 0.85
+  },
+  "lift_vs_random_days": {
+   "hi": 1.22,
+   "lift": 1.0,
+   "lo": 0.82
+  },
+  "matched_orgs_same_days": 0.9,
+  "matched_orgs_used": 5,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 1.0,
+  "same_orgs_window_before": 1.0,
+  "signals_compared": 9
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "10 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "100%, 95% interval 72% to 100% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.00 (95% interval 0.82 to 1.22) over a baseline of 100%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.11 (95% interval 0.85 to 1.44) over a baseline of 90%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 7.0 days (need 30)",
+   "ok": false
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-05-11: before 100% (7 of 7), after 100% (3 of 3); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 2722,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 329,
+  "in_viran_dataset": {
+   "caught": 7,
+   "tenders_in_scope": 32
+  },
+  "missed": 202,
+  "period": [
+   "2023-05-11",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "HUN"
+   ]
+  },
+  "share_caught": 0.6196,
+  "tenders_in_scope": 531
+ },
+ "demand": "new",
+ "example_signals_without_tender": [],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-24",
+   "notice": "ted:816212-2026",
+   "tender": "Higiéniai papírok beszerzése a PTE részére",
+   "url": "https://ted.europa.eu/en/notice/-/detail/816212-2026"
+  },
+  {
+   "date": "2026-11-16",
+   "notice": "ted:793094-2026",
+   "tender": "Orvosi eszközök beszerzése ROHU00337 projektben",
+   "url": "https://ted.europa.eu/en/notice/-/detail/793094-2026"
+  },
+  {
+   "date": "2026-11-13",
+   "notice": "ted:792481-2026",
+   "tender": "Oxigenátor, csőkészlet, szívstab., ECMO fa. besz.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/792481-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Szegedi Tudományegyetem",
+    "date": "2023-05-12",
+    "days_after_signal": 1,
+    "in_viran_dataset": false,
+    "notice": "ted:283182-2023",
+    "tender": "Elektrokemoterápiás kezelésekhez elektródák",
+    "url": "https://ted.europa.eu/en/notice/-/detail/283182-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law hands a hospital to a Hungarian university, expect a call for tenders from that university for medical supplies (CPV 33) within 730 days of the publication of the law. Window closes 2025-05-10.",
+   "saw": {
+    "date": "2023-05-11",
+    "identifier": "HUN-UH-03",
+    "organisation": "Szegedi Tudományegyetem",
+    "url": "https://mkogy.jogtar.hu/jogszabaly?docid=A2300019.TV&pagenum=2",
+    "what": "Act XIX of 2023 § 111 (new § 6/A of Act XXIII of 2021) hands Csongrád-Csanád Megyei Dr. Bugyi István Kórház (Szentes) to Szegedi Tudományegyetem; take-over on 2023-07-01; maintainer rights and property pass to the university; the hospital stops being a budget body"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Pécsi Tudományegyetem",
+    "date": "2023-08-21",
+    "days_after_signal": 102,
+    "in_viran_dataset": false,
+    "notice": "ted:505593-2023",
+    "tender": "TP Smart eszközök beszerzés GINOP-2.3.1 keretében",
+    "url": "https://ted.europa.eu/en/notice/-/detail/505593-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law hands a hospital to a Hungarian university, expect a call for tenders from that university for medical supplies (CPV 33) within 730 days of the publication of the law. Window closes 2025-05-10.",
+   "saw": {
+    "date": "2023-05-11",
+    "identifier": "HUN-UH-04",
+    "organisation": "Pécsi Tudományegyetem",
+    "url": "https://mkogy.jogtar.hu/jogszabaly?docid=A2300019.TV&pagenum=2",
+    "what": "Act XIX of 2023 § 115 (new § 6/A of Act XXVI of 2021) hands Komlói Egészségcentrum (Komló) to Pécsi Tudományegyetem; take-over on 2023-07-01; maintainer rights and property pass to the university; the hospital stops being a budget body"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Debreceni Egyetem",
+    "date": "2023-05-12",
+    "days_after_signal": 1,
+    "in_viran_dataset": false,
+    "notice": "ted:282272-2023",
+    "tender": "DEK-1256 Mosdóhig kéztörlők és törlőpapírok besz",
+    "url": "https://ted.europa.eu/en/notice/-/detail/282272-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law hands a hospital to a Hungarian university, expect a call for tenders from that university for medical supplies (CPV 33) within 730 days of the publication of the law. Window closes 2025-05-10.",
+   "saw": {
+    "date": "2023-05-11",
+    "identifier": "HUN-UH-01",
+    "organisation": "Debreceni Egyetem",
+    "url": "https://mkogy.jogtar.hu/jogszabaly?docid=A2300019.TV&pagenum=2",
+    "what": "Act XIX of 2023 § 104 (new § 6/A of Act XIII of 2021) hands Gróf Tisza István Kórház (Berettyóújfalu) to Debreceni Egyetem; take-over on 2023-07-01; maintainer rights and property pass to the university; the hospital stops being a budget body"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Pécsi Tudományegyetem",
+    "date": "2023-08-21",
+    "days_after_signal": 102,
+    "in_viran_dataset": false,
+    "notice": "ted:505593-2023",
+    "tender": "TP Smart eszközök beszerzés GINOP-2.3.1 keretében",
+    "url": "https://ted.europa.eu/en/notice/-/detail/505593-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law hands a hospital to a Hungarian university, expect a call for tenders from that university for medical supplies (CPV 33) within 730 days of the publication of the law. Window closes 2025-05-10.",
+   "saw": {
+    "date": "2023-05-11",
+    "identifier": "HUN-UH-06",
+    "organisation": "Pécsi Tudományegyetem",
+    "url": "https://mkogy.jogtar.hu/jogszabaly?docid=A2300019.TV&pagenum=2",
+    "what": "Act XIX of 2023 § 115 (new § 6/A of Act XXVI of 2021) hands Szigetvári Kórház (Szigetvár) to Pécsi Tudományegyetem; take-over on 2023-07-01; maintainer rights and property pass to the university; the hospital stops being a budget body"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Semmelweis Egyetem",
+    "date": "2023-12-19",
+    "days_after_signal": 6,
+    "in_viran_dataset": false,
+    "notice": "ted:769185-2023",
+    "tender": "Hemodinamikai DSA berendezés cseréje és áttelep.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/769185-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law hands a hospital to a Hungarian university, expect a call for tenders from that university for medical supplies (CPV 33) within 730 days of the publication of the law. Window closes 2025-12-12.",
+   "saw": {
+    "date": "2023-12-13",
+    "identifier": "HUN-UH-10",
+    "organisation": "Semmelweis Egyetem",
+    "url": "https://mkogy.jogtar.hu/jogszabaly?docid=A2300085.TV",
+    "what": "Act LXXXV of 2023 § 50 (new § 5 (1c) of Act XX of 2021) hands Országos Mozgásszervi Intézet, Szanatórium utca site (the former Országos Orvosi Rehabilitációs Intézet) (Budapest) to Semmelweis Egyetem; take-over on 2024-03-01; one site of a national institute; the university is legal successor for th"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 10,
+  "ci95": [
+   0.7225,
+   1.0
+  ],
+  "of": 10,
+  "rate": 1.0
+ },
+ "id": "orgchg-hun-university-hospital-takeover",
+ "idea": "From 2023 Hungarian laws handed state and town hospitals to the four medical universities. The university becomes the buyer for the extra beds, so its calls for medical supplies should follow the law.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 5,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 1,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 4,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 7.0,
+  "n": 10,
+  "p10": 1.0,
+  "p25": 2.2,
+  "p75": 102.0,
+  "p90": 102.0,
+  "share_30_days_or_more": 0.4,
+  "share_90_days_or_more": 0.4
+ },
+ "leakage": {
+  "hits_within_7_days": 5,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 10,
+   "rate": 1.0,
+   "with_matching_tender": 10
+  },
+  "share_hits_within_7_days": 0.5,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 12,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 2,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 2,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 4,
+  "resolved": 4
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 3,
+   "hit_ci": [
+    0.4385,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 1.69,
+    "lift": 1.0,
+    "lo": 0.59
+   },
+   "median_lead_days": 6.0,
+   "predictions": 3
+  },
+  "before": {
+   "came_true": 7,
+   "hit_ci": [
+    0.6457,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 1.34,
+    "lift": 1.0,
+    "lo": 0.75
+   },
+   "median_lead_days": 102.0,
+   "predictions": 7
+  },
+  "cut_date": "2023-05-11",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a law hands a hospital to a Hungarian university, expect a call for tenders from that university for medical supplies (CPV 33) within 730 days of the publication of the law.",
+ "signal_file": "lab/signals/orgchg-hun-university-hospital-takeover.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": 0,
+  "first": "2023-05-11",
+  "in_file": 12,
+  "last": "2025-06-19",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 12 hospitals, hospital sites and clinics handed to a university by law in 2021-2026, read from the current text of the four foundation laws (Acts XIII, XX, XXIII and XXVI of 2021) and their amendments; one event per absorbed body, so one university and date can appear several times (7 events share the date 2023-05-11). The four universities publish calls for medical supplies almost every month, so a high hit share is expected with or without the law: read the baselines.",
+  "scoreable": 10,
+  "usable": 12
+ },
+ "source": {
+  "date_late_by_days": 0,
+  "how_dated": "publication date of the amending law in the official gazette (the gazette-state date shown on the page)",
+  "name": "Hungarian laws as published in Magyar Közlöny (text read in the parliament's law collection, mkogy.jogtar.hu, gazette state)",
+  "url": "https://mkogy.jogtar.hu/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "33"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Hungary: a law hands a hospital to a university -> medical supply calls of the university",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 12,
+    "hit_ci": [
+     0.7575,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.93,
+     "lift": 1.34,
+     "lo": 0.94
+    },
+    "lift_random_days": {
+     "hi": 1.17,
+     "lift": 1.0,
+     "lo": 0.86
+    },
+    "median_lead_days": 6.0,
+    "org_level": {
+     "matched_org_rate": 0.7333,
+     "n": 12,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 12,
+    "share_of_tenders_caught": 0.2561,
+    "tenders_caught": 136,
+    "tenders_in_scope": 531,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 12,
+    "hit_ci": [
+     0.7575,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.54,
+     "lift": 1.17,
+     "lo": 0.89
+    },
+    "lift_random_days": {
+     "hi": 1.17,
+     "lift": 1.0,
+     "lo": 0.86
+    },
+    "median_lead_days": 6.0,
+    "org_level": {
+     "matched_org_rate": 0.85,
+     "n": 12,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 12,
+    "share_of_tenders_caught": 0.3785,
+    "tenders_caught": 201,
+    "tenders_in_scope": 531,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 11,
+    "hit_ci": [
+     0.7412,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.49,
+     "lift": 1.14,
+     "lo": 0.87
+    },
+    "lift_random_days": {
+     "hi": 1.18,
+     "lift": 1.0,
+     "lo": 0.85
+    },
+    "median_lead_days": 6.0,
+    "org_level": {
+     "matched_org_rate": 0.8727,
+     "n": 11,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 11,
+    "share_of_tenders_caught": 0.5424,
+    "tenders_caught": 288,
+    "tenders_in_scope": 531,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.7225,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.44,
+     "lift": 1.11,
+     "lo": 0.85
+    },
+    "lift_random_days": {
+     "hi": 1.22,
+     "lift": 1.0,
+     "lo": 0.82
+    },
+    "median_lead_days": 7.0,
+    "org_level": {
+     "matched_org_rate": 0.9,
+     "n": 9,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.6196,
+    "tenders_caught": 329,
+    "tenders_in_scope": 531,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.7225,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.44,
+     "lift": 1.11,
+     "lo": 0.85
+    },
+    "lift_random_days": {
+     "hi": 2.05,
+     "lift": 1.0,
+     "lo": 0.49
+    },
+    "median_lead_days": 7.0,
+    "org_level": {
+     "matched_org_rate": 0.9,
+     "n": 2,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.7288,
+    "tenders_caught": 387,
+    "tenders_in_scope": 531,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.6756,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.31,
+     "lift": 1.02,
+     "lo": 0.8
+    },
+    "lift_random_days": null,
+    "median_lead_days": 55.0,
+    "org_level": {
+     "matched_org_rate": 0.975,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 8,
+    "share_of_tenders_caught": 0.8418,
+    "tenders_caught": 447,
+    "tenders_in_scope": 531,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     null,
+     null
+    ],
+    "hit_rate": null,
+    "label": null,
+    "lift_matched_orgs": null,
+    "lift_random_days": null,
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": null,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 0,
+    "share_of_tenders_caught": 0.9623,
+    "tenders_caught": 511,
+    "tenders_in_scope": 531,
+    "value": 1642,
+    "window_days": [
+     0,
+     1642
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 12,
+    "hit_ci": [
+     0.7575,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.54,
+     "lift": 1.17,
+     "lo": 0.89
+    },
+    "lift_random_days": {
+     "hi": 1.17,
+     "lift": 1.0,
+     "lo": 0.86
+    },
+    "median_lead_days": 6.0,
+    "org_level": {
+     "matched_org_rate": 0.85,
+     "n": 12,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 12,
+    "share_of_tenders_caught": 0.3785,
+    "tenders_caught": 201,
+    "tenders_in_scope": 531,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.7225,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.44,
+     "lift": 1.11,
+     "lo": 0.85
+    },
+    "lift_random_days": {
+     "hi": 1.22,
+     "lift": 1.0,
+     "lo": 0.82
+    },
+    "median_lead_days": 7.0,
+    "org_level": {
+     "matched_org_rate": 0.9,
+     "n": 9,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 10,
+    "share_of_tenders_caught": 0.6196,
+    "tenders_caught": 329,
+    "tenders_in_scope": 531,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 8,
+    "hit_ci": [
+     0.6756,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.31,
+     "lift": 1.02,
+     "lo": 0.8
+    },
+    "lift_random_days": null,
+    "median_lead_days": 55.0,
+    "org_level": {
+     "matched_org_rate": 0.975,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 8,
+    "share_of_tenders_caught": 0.8418,
+    "tenders_caught": 447,
+    "tenders_in_scope": 531,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long after the law we wait for the university's medical supply call"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 1.00, interval 0.82 to 1.22, a lift of 1.5 is ruled out"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}

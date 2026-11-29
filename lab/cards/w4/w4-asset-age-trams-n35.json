@@ -1,0 +1,828 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 0.3714,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.58,
+   "lift": 1.13,
+   "lo": 0.81
+  },
+  "lift_vs_random_days": {
+   "hi": 2.0,
+   "lift": 1.41,
+   "lo": 1.0
+  },
+  "matched_orgs_same_days": 0.3427,
+  "matched_orgs_used": 30,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.262,
+  "same_orgs_window_before": 0.2714,
+  "signals_compared": 140
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "140 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "37%, 95% interval 30% to 45% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.41 (95% interval 1.00 to 2.00) over a baseline of 26%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.13 (95% interval 0.81 to 1.58) over a baseline of 34%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 939.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2017-01-01: before 37% (52 of 140), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 386,
+  "extra": {
+   "added": 17188,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4-asset-age-rail-sea-ted-2008.jsonl",
+   "from": "2008-09-17",
+   "tenders": 17188,
+   "to": "2026-11-27"
+  },
+  "from": "2008-09-17",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 154,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 101,
+  "period": [
+   "2017-01-01",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "AUT",
+    "BEL",
+    "BGR",
+    "CZE",
+    "DEU",
+    "ESP",
+    "EST",
+    "FIN",
+    "FRA",
+    "HRV",
+    "HUN",
+    "ITA",
+    "LVA",
+    "NLD",
+    "NOR",
+    "POL",
+    "ROU",
+    "SVK",
+    "SWE"
+   ]
+  },
+  "share_caught": 0.6039,
+  "tenders_in_scope": 255
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2017-01-01",
+   "happened": "no matching tender in the corpus by 2020-01-01",
+   "identifier": "T1_C1044-35-1971-2017-01-01",
+   "organisation": "HOLDING GRAZ - KOMMUNALE DIENSTLEISTUNGEN GMBH",
+   "url": "https://web.archive.org/web/20150326122747/http://transphoto.ru/list.php?t=1&cid=1044",
+   "what": "Graz tram: 13 x DUEWAG GT8 built about 1971 reach age 35 on 2006-01-01; also 10 x SGP GT8 (1978)"
+  },
+  {
+   "date": "2017-01-01",
+   "happened": "no matching tender in the corpus by 2022-12-31",
+   "identifier": "T1_C145-35-1985-2020-01-01",
+   "organisation": "Stadtwerke Augsburg Holding GmbH im Namen und auf Rechnung der Stadtwerke Augsburg Verkehrs-GmbH; Dienstleistungs-Einkauf",
+   "url": "https://web.archive.org/web/20160304042448/http://transphoto.ru/list.php?t=1&cid=145",
+   "what": "Augsburg tram: 6 x MAN M8C built about 1985 reach age 35 on 2020-01-01"
+  },
+  {
+   "date": "2017-01-01",
+   "happened": "no matching tender in the corpus by 2020-01-01",
+   "identifier": "T1_C211-35-1973-2017-01-01",
+   "organisation": "Schöneicher-Rüdersdorfer Straßenbahn GmbH",
+   "url": "https://web.archive.org/web/20121005224449/http://transphoto.ru/list.php?t=1&cid=211",
+   "what": "Schöneiche – Rüdersdorf tram: 6 x DUEWAG GT6ZR built about 1973 reach age 35 on 2008-01-01"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-24",
+   "notice": "tedapi:814749-2026",
+   "tender": "Romania – Tramway passenger coaches – Achiziționarea a 79 tramvaie noi de 36 m în cadrul proiectelor ”Modernizarea sistemului de transport public cu tramvaiul de la nivelul Municipiului București” si ”Extinderea rețelei de tramvai pe artera de circulație Prelungirea Ghencea”",
+   "url": "https://ted.europa.eu/en/notice/-/detail/814749-2026"
+  },
+  {
+   "date": "2026-11-05",
+   "notice": "tedapi:769893-2026",
+   "tender": "Romania – Tramway passenger coaches – Achiziționarea a 79 tramvaie noi de 36 m în cadrul proiectelor ”Modernizarea sistemului de transport public cu tramvaiul de la nivelul Municipiului București” si ”Extinderea rețelei de tramvai pe artera de circulație Prelungirea Ghencea”",
+   "url": "https://ted.europa.eu/en/notice/-/detail/769893-2026"
+  },
+  {
+   "date": "2026-10-09",
+   "notice": "tedapi:697351-2026",
+   "tender": "Romania – Tramway passenger coaches – Furnizare 10 tramvaie în cadrul proiectului ”Achizitie de tramvaie noi – Achizitie de mijloce de transport public – tramvaie 22 m la nivelul Municipiului Iași” SMIS 354276 – finanțat prin PR NE 2021-2027",
+   "url": "https://ted.europa.eu/en/notice/-/detail/697351-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Miasto Łódź, Zarząd Inwestycji Miejskich",
+    "date": "2019-07-29",
+    "days_after_signal": 939,
+    "in_viran_dataset": false,
+    "notice": "tedapi:355720-2019",
+    "tender": "Poland-Łódź: Tramway passenger coaches",
+    "url": "https://ted.europa.eu/en/notice/-/detail/355720-2019"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a series of 5+ tram cars reaches age 35 at a city operator (or is already older, up to 60, when first seen), expect the operator's call for the purchase of new tram cars (main CPV 34622100, supplies) on TED within 36 months. Window closes 2020-01-01.",
+   "saw": {
+    "date": "2017-01-01",
+    "identifier": "T1_C200-35-1962-2017-01-01",
+    "organisation": "Miejskie Przedsiębiorstwo Komunikacyjne – Łódź Spółka z ograniczoną odpowiedzialnością",
+    "url": "https://web.archive.org/web/20160708124134/http://transphoto.ru:80/list.php?t=1&cid=200",
+    "what": "Łódź tram: 10 x DUEWAG GT8NF built about 1962 reach age 35 on 1997-01-01; also 5 x DUEWAG GT6 (1964), 6 x DUEWAG M6S (1976)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Rīgas pašvaldības SIA \"Rīgas satiksme\"",
+    "date": "2018-03-30",
+    "days_after_signal": 453,
+    "in_viran_dataset": false,
+    "notice": "tedapi:140890-2018",
+    "tender": "Latvia-Riga: Tramway passenger coaches",
+    "url": "https://ted.europa.eu/en/notice/-/detail/140890-2018"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a series of 5+ tram cars reaches age 35 at a city operator (or is already older, up to 60, when first seen), expect the operator's call for the purchase of new tram cars (main CPV 34622100, supplies) on TED within 36 months. Window closes 2020-01-01.",
+   "saw": {
+    "date": "2017-01-01",
+    "identifier": "T1_C35-35-1981-2017-01-01",
+    "organisation": "Rīgas pašvaldības SIA \"Rīgas satiksme\"",
+    "url": "https://web.archive.org/web/20160326001227/http://transphoto.ru/list.php?t=1&cid=35",
+    "what": "Riga tram: 84 x Tatra T3A built about 1981 reach age 35 on 2016-01-01; also 36 x Tatra T3SU (1982)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Kasseler Verkehrs- Gesellschaft AG",
+    "date": "2022-02-21",
+    "days_after_signal": 1877,
+    "in_viran_dataset": false,
+    "notice": "tedapi:94016-2022",
+    "tender": "Germany-Kassel: Tramway passenger coaches",
+    "url": "https://ted.europa.eu/en/notice/-/detail/94016-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a series of 5+ tram cars reaches age 35 at a city operator (or is already older, up to 60, when first seen), expect the operator's call for the purchase of new tram cars (main CPV 34622100, supplies) on TED within 36 months. Window closes 2024-01-01.",
+   "saw": {
+    "date": "2017-01-01",
+    "identifier": "T1_C329-35-1986-2021-01-01",
+    "organisation": "Kasseler Verkehrs- Gesellschaft AG",
+    "url": "https://web.archive.org/web/20151228134932/http://transphoto.ru:80/list.php?t=1&cid=329",
+    "what": "Kassel tram: 6 x DUEWAG N8C built about 1986 reach age 35 on 2021-01-01"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Stadtwerke Verkehrsgesellschaft Frankfurt am Main mbH",
+    "date": "2017-06-24",
+    "days_after_signal": 174,
+    "in_viran_dataset": false,
+    "notice": "tedapi:240875-2017",
+    "tender": "Germany-Frankfurt-on-Main: Tramway passenger coaches",
+    "url": "https://ted.europa.eu/en/notice/-/detail/240875-2017"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a series of 5+ tram cars reaches age 35 at a city operator (or is already older, up to 60, when first seen), expect the operator's call for the purchase of new tram cars (main CPV 34622100, supplies) on TED within 36 months. Window closes 2020-01-01.",
+   "saw": {
+    "date": "2017-01-01",
+    "identifier": "T1_C253-35-1977-2017-01-01",
+    "organisation": "Stadtwerke Verkehrsgesellschaft Frankfurt am Main mbH",
+    "url": "https://web.archive.org/web/20160304060335/http://transphoto.ru/list.php?t=1&cid=253",
+    "what": "Frankfurt am Main tram: 38 x DUEWAG P built about 1977 reach age 35 on 2012-01-01; also 7 x DUEWAG Pt (1977), 21 x DUEWAG U2 (1977), 27 x DUEWAG U3 (1980)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Dopravní podnik města Olomouce, a.s.",
+    "date": "2023-07-19",
+    "days_after_signal": 2390,
+    "in_viran_dataset": false,
+    "notice": "tedapi:437592-2023",
+    "tender": "Czechia-Olomouc: Tramway passenger coaches",
+    "url": "https://ted.europa.eu/en/notice/-/detail/437592-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a series of 5+ tram cars reaches age 35 at a city operator (or is already older, up to 60, when first seen), expect the operator's call for the purchase of new tram cars (main CPV 34622100, supplies) on TED within 36 months. Window closes 2024-12-31.",
+   "saw": {
+    "date": "2017-01-01",
+    "identifier": "T1_C262-35-1987-2022-01-01",
+    "organisation": "Dopravní podnik města Olomouce, a.s.",
+    "url": "https://web.archive.org/web/20121007214917/http://transphoto.ru/list.php?t=1&cid=262",
+    "what": "Olomouc tram: 14 x Tatra T3R.P built about 1987 reach age 35 on 2022-01-01; also 11 x Tatra T3SUCS (1987)"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 52,
+  "ci95": [
+   0.2958,
+   0.4539
+  ],
+  "of": 140,
+  "rate": 0.3714
+ },
+ "id": "w4-asset-age-trams-n35",
+ "idea": "A city's tram series of 5 or more cars turns 35 (or is already older when first seen): expect the operator's call for new tram cars.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 2,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 4,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 6,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 11,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 29,
+    "to": null
+   }
+  ],
+  "median": 939.0,
+  "n": 52,
+  "p10": 177.5,
+  "p25": 482.2,
+  "p75": 1882.8,
+  "p90": 2527.7,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 0.962
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 140,
+   "rate": 0.2714,
+   "with_matching_tender": 38
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 197,
+  "signals_with_any_linked_tender": 89,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 96,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "NOTEDBUYER-T1C1428",
+   "NOTEDBUYER-T1C239",
+   "NOTEDBUYER-T1C1082",
+   "NOTEDBUYER-T1C1910",
+   "NOTEDBUYER-T1C389",
+   "NOTEDBUYER-T1C206",
+   "NOTEDBUYER-T1C353",
+   "NOTEDBUYER-T1C1218"
+  ],
+  "not_found_in_corpus": 8,
+  "organisations": 104,
+  "resolved": 96
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    null,
+    null
+   ],
+   "hit_rate": null,
+   "lift_random_days": null,
+   "median_lead_days": null,
+   "predictions": 0
+  },
+  "before": {
+   "came_true": 52,
+   "hit_ci": [
+    0.2958,
+    0.4539
+   ],
+   "hit_rate": 0.3714,
+   "lift_random_days": {
+    "hi": 2.0,
+    "lift": 1.41,
+    "lo": 1.0
+   },
+   "median_lead_days": 939.0,
+   "predictions": 140
+  },
+  "cut_date": "2017-01-01",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a series of 5+ tram cars reaches age 35 at a city operator (or is already older, up to 60, when first seen), expect the operator's call for the purchase of new tram cars (main CPV 34622100, supplies) on TED within 36 months.",
+ "signal_file": "lab/signals/w4-asset-age-trams-n35.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2017-01-01",
+  "in_file": 197,
+  "last": "2017-03-05",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Every active tram system of 27 EU/EEA countries listed by transphoto.org (UK and Switzerland left out). One event per system and year in which a series (5+ passenger cars of one model, median build year) in service on the signal day reaches age 35; series already older on the signal day form one 'overdue' event; series older than 60 are treated as heritage. Left out: no cohort of 5+ vehicles: 17; roster not parsed: 2; no archived copy of the roster found: 4. The operator is the TED buyer in the same city that ever used CPV 34622100 (tram cars) or has a transit-operator name; systems with no such buyer are kept and cannot be resolved.",
+  "scoreable": 140,
+  "usable": 197
+ },
+ "source": {
+  "how_dated": "Wayback Machine copy of the city's roster page: if a copy exists on or before 2017-01-01 the signal date is 2017-01-01, else the date of the first copy found. The fleet on that day is rebuilt from the build, arrival and withdrawal years in the roster as read on 2026-11-28.",
+  "name": "transphoto.org vehicle rosters (every vehicle of every tram system, with year built, year of arrival and withdrawal)",
+  "url": "https://transphoto.org/country/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "34622100"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": "railsea-class: new-vehicle tram"
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Fleet age: tram series reach age 35 (transphoto.org rosters, archived copies; clean tender filter)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 24,
+    "hit_ci": [
+     0.0973,
+     0.2026
+    ],
+    "hit_rate": 0.142,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.24,
+     "lift": 1.23,
+     "lo": 0.67
+    },
+    "lift_random_days": {
+     "hi": 2.15,
+     "lift": 1.24,
+     "lo": 0.71
+    },
+    "median_lead_days": 405.0,
+    "org_level": {
+     "matched_org_rate": 0.1175,
+     "n": 169,
+     "random_day_rate": 0.1142,
+     "signal_rate": 0.142
+    },
+    "predictions": 169,
+    "share_of_tenders_caught": 0.2706,
+    "tenders_caught": 69,
+    "tenders_in_scope": 255,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 45,
+    "hit_ci": [
+     0.2231,
+     0.364
+    ],
+    "hit_rate": 0.2885,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.28,
+     "lift": 1.5,
+     "lo": 0.98
+    },
+    "lift_random_days": {
+     "hi": 2.07,
+     "lift": 1.4,
+     "lo": 0.94
+    },
+    "median_lead_days": 718.0,
+    "org_level": {
+     "matched_org_rate": 0.2076,
+     "n": 156,
+     "random_day_rate": 0.2054,
+     "signal_rate": 0.2885
+    },
+    "predictions": 156,
+    "share_of_tenders_caught": 0.4667,
+    "tenders_caught": 119,
+    "tenders_in_scope": 255,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 54,
+    "hit_ci": [
+     0.276,
+     0.4237
+    ],
+    "hit_rate": 0.3462,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.75,
+     "lift": 1.23,
+     "lo": 0.86
+    },
+    "lift_random_days": {
+     "hi": 2.02,
+     "lift": 1.43,
+     "lo": 1.01
+    },
+    "median_lead_days": 1092.5,
+    "org_level": {
+     "matched_org_rate": 0.2922,
+     "n": 156,
+     "random_day_rate": 0.2418,
+     "signal_rate": 0.3462
+    },
+    "predictions": 156,
+    "share_of_tenders_caught": 0.5451,
+    "tenders_caught": 139,
+    "tenders_in_scope": 255,
+    "value": 912,
+    "window_days": [
+     0,
+     912
+    ]
+   },
+   {
+    "came_true": 52,
+    "hit_ci": [
+     0.2958,
+     0.4539
+    ],
+    "hit_rate": 0.3714,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.58,
+     "lift": 1.13,
+     "lo": 0.81
+    },
+    "lift_random_days": {
+     "hi": 2.0,
+     "lift": 1.41,
+     "lo": 1.0
+    },
+    "median_lead_days": 939.0,
+    "org_level": {
+     "matched_org_rate": 0.3427,
+     "n": 140,
+     "random_day_rate": 0.262,
+     "signal_rate": 0.3714
+    },
+    "predictions": 140,
+    "share_of_tenders_caught": 0.6039,
+    "tenders_caught": 154,
+    "tenders_in_scope": 255,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 56,
+    "hit_ci": [
+     0.3488,
+     0.5167
+    ],
+    "hit_rate": 0.4308,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.58,
+     "lift": 1.14,
+     "lo": 0.83
+    },
+    "lift_random_days": {
+     "hi": 1.98,
+     "lift": 1.43,
+     "lo": 1.03
+    },
+    "median_lead_days": 1046.0,
+    "org_level": {
+     "matched_org_rate": 0.3796,
+     "n": 130,
+     "random_day_rate": 0.3001,
+     "signal_rate": 0.4308
+    },
+    "predictions": 130,
+    "share_of_tenders_caught": 0.6471,
+    "tenders_caught": 165,
+    "tenders_in_scope": 255,
+    "value": 1460,
+    "window_days": [
+     0,
+     1460
+    ]
+   },
+   {
+    "came_true": 57,
+    "hit_ci": [
+     0.4136,
+     0.5949
+    ],
+    "hit_rate": 0.5044,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.49,
+     "lift": 1.12,
+     "lo": 0.84
+    },
+    "lift_random_days": {
+     "hi": 2.17,
+     "lift": 1.57,
+     "lo": 1.14
+    },
+    "median_lead_days": 1046.0,
+    "org_level": {
+     "matched_org_rate": 0.471,
+     "n": 113,
+     "random_day_rate": 0.3192,
+     "signal_rate": 0.5044
+    },
+    "predictions": 113,
+    "share_of_tenders_caught": 0.6824,
+    "tenders_caught": 174,
+    "tenders_in_scope": 255,
+    "value": 1825,
+    "window_days": [
+     0,
+     1825
+    ]
+   },
+   {
+    "came_true": 52,
+    "hit_ci": [
+     0.519,
+     0.7228
+    ],
+    "hit_rate": 0.6265,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.21,
+     "lift": 0.96,
+     "lo": 0.76
+    },
+    "lift_random_days": {
+     "hi": 2.11,
+     "lift": 1.47,
+     "lo": 1.03
+    },
+    "median_lead_days": 939.0,
+    "org_level": {
+     "matched_org_rate": 0.6912,
+     "n": 58,
+     "random_day_rate": 0.4195,
+     "signal_rate": 0.6207
+    },
+    "predictions": 83,
+    "share_of_tenders_caught": 0.8667,
+    "tenders_caught": 221,
+    "tenders_in_scope": 255,
+    "value": 2738,
+    "window_days": [
+     0,
+     2738
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 45,
+    "hit_ci": [
+     0.2231,
+     0.364
+    ],
+    "hit_rate": 0.2885,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.28,
+     "lift": 1.5,
+     "lo": 0.98
+    },
+    "lift_random_days": {
+     "hi": 2.07,
+     "lift": 1.4,
+     "lo": 0.94
+    },
+    "median_lead_days": 718.0,
+    "org_level": {
+     "matched_org_rate": 0.2076,
+     "n": 156,
+     "random_day_rate": 0.2054,
+     "signal_rate": 0.2885
+    },
+    "predictions": 156,
+    "share_of_tenders_caught": 0.4667,
+    "tenders_caught": 119,
+    "tenders_in_scope": 255,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 52,
+    "hit_ci": [
+     0.2958,
+     0.4539
+    ],
+    "hit_rate": 0.3714,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.58,
+     "lift": 1.13,
+     "lo": 0.81
+    },
+    "lift_random_days": {
+     "hi": 2.0,
+     "lift": 1.41,
+     "lo": 1.0
+    },
+    "median_lead_days": 939.0,
+    "org_level": {
+     "matched_org_rate": 0.3427,
+     "n": 140,
+     "random_day_rate": 0.262,
+     "signal_rate": 0.3714
+    },
+    "predictions": 140,
+    "share_of_tenders_caught": 0.6039,
+    "tenders_caught": 154,
+    "tenders_in_scope": 255,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   },
+   {
+    "came_true": 57,
+    "hit_ci": [
+     0.4136,
+     0.5949
+    ],
+    "hit_rate": 0.5044,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.49,
+     "lift": 1.12,
+     "lo": 0.84
+    },
+    "lift_random_days": {
+     "hi": 2.17,
+     "lift": 1.57,
+     "lo": 1.14
+    },
+    "median_lead_days": 1046.0,
+    "org_level": {
+     "matched_org_rate": 0.471,
+     "n": 113,
+     "random_day_rate": 0.3192,
+     "signal_rate": 0.5044
+    },
+    "predictions": 113,
+    "share_of_tenders_caught": 0.6824,
+    "tenders_caught": 174,
+    "tenders_in_scope": 255,
+    "value": 1825,
+    "window_days": [
+     0,
+     1825
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long after the age is reached we wait"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: beats the same organisations on random days (lift 1.41 (95% interval 1.00 to 2.00) over a baseline of 26%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.13 (95% interval 0.81 to 1.58) over a baseline of 34%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2017-01-01: before 37% (52 of 140), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  1095
+ ]
+}

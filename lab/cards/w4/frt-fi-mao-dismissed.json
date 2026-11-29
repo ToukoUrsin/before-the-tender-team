@@ -1,0 +1,804 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.1828,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 6.08,
+   "lift": 3.46,
+   "lo": 1.97
+  },
+  "lift_vs_random_days": {
+   "hi": 0.79,
+   "lift": 0.58,
+   "lo": 0.43
+  },
+  "matched_orgs_same_days": 0.0515,
+  "matched_orgs_used": 271,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.3142,
+  "same_orgs_window_before": 0.6099,
+  "signals_compared": 268
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "268 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "18%, 95% interval 14% to 23% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 0.58 (95% interval 0.43 to 0.79) over a baseline of 31%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 3.46 (95% interval 1.97 to 6.08) over a baseline of 5.1%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 124.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-11-19: before 15% (28 of 187), after 26% (21 of 81)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 82953,
+  "extra": {
+   "added": 43667,
+   "already_in_corpus": 26231,
+   "complete": true,
+   "file": "lab/corpus_extra/w4frt-fi-hilma-calls-all.jsonl",
+   "from": "2021-01-01",
+   "tenders": 69898,
+   "to": "2026-11-28"
+  },
+  "from": "2021-01-01",
+  "notices": 4720359,
+  "to": "2026-11-28"
+ },
+ "coverage": {
+  "caught": 200,
+  "in_viran_dataset": {
+   "caught": 15,
+   "tenders_in_scope": 849
+  },
+  "missed": 38943,
+  "period": [
+   "2021-01-08",
+   "2026-11-28"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FIN"
+   ]
+  },
+  "share_caught": 0.0051,
+  "tenders_in_scope": 39143
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2025-05-16",
+   "happened": "no matching tender in the corpus by 2026-05-16",
+   "identifier": "MAO:257/2025",
+   "organisation": "Länsi-Uudenmaan hyvinvointialue",
+   "url": "https://www.markkinaoikeus.fi/ratkaisut/ratkaisujen-arkisto/mao-257-2025/",
+   "what": "appeal dismissed: ikääntyneiden ja vammaisten liikkumista tukevien palveluiden välitys- ja hallintaoperaattorin palveluhankinnasta"
+  },
+  {
+   "date": "2021-10-21",
+   "happened": "no matching tender in the corpus by 2022-10-21",
+   "identifier": "MAO:219/2021",
+   "organisation": "Finavia Oyj",
+   "url": "https://www.finlex.fi/fi/oikeuskaytanto/markkinaoikeus/2021/219",
+   "what": "appeal dismissed: lentoasemien lähtöselvitysjärjestelmää koskevasta tavarahankinnasta"
+  },
+  {
+   "date": "2023-11-16",
+   "happened": "no matching tender in the corpus by 2024-11-15",
+   "identifier": "MAO:531/2023",
+   "organisation": "Rajavartiolaitos",
+   "url": "https://www.finlex.fi/fi/oikeuskaytanto/markkinaoikeus/2023/531",
+   "what": "appeal dismissed: tilausajopalveluiden hankinnasta"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824677-2026",
+   "tender": "Avannetarvikkeet",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824677-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824930-2026",
+   "tender": "Pääkaupunkiseudun kansalaisopistojen toiminnanohjauksen kokonaisratkaisu",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824930-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824972-2026",
+   "tender": "Karjalankatu ja Suurmäentie välillä Opistotie – Suurmäentien ramppi sekä siltojen SK-874 ja SK-1146 saneeraus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824972-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Elinkeino-, liikenne- ja ympäristökeskus",
+    "date": "2022-01-20",
+    "days_after_signal": 274,
+    "in_viran_dataset": false,
+    "notice": "hilma:first-O63751-90628",
+    "tender": "Tarjouskilpailu reittipohjaisista joukkoliikennepalveluista 2022/3/Pohjanmaa ",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procurement/63751/notice/90628/overview"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the Finnish Market Court dismisses a procurement appeal, a new call from the same buyer for the same object within 365 days is not expected (control class, same source, same join). Window closes 2022-04-21.",
+   "saw": {
+    "date": "2021-04-21",
+    "identifier": "MAO:121/2021",
+    "organisation": "Pohjois-Pohjanmaan elinkeino-, liikenne- ja ympäristökeskus",
+    "url": "https://www.finlex.fi/fi/oikeuskaytanto/markkinaoikeus/2021/121",
+    "what": "appeal dismissed: käyttöoikeussopimuksesta"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Sansia Oy",
+    "date": "2023-04-07",
+    "days_after_signal": 35,
+    "in_viran_dataset": false,
+    "notice": "ted:209547-2023",
+    "tender": "Ammattikeittiökoneiden ja -laitteiden huolto- ja korjauspalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/209547-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the Finnish Market Court dismisses a procurement appeal, a new call from the same buyer for the same object within 365 days is not expected (control class, same source, same join). Window closes 2024-03-02.",
+   "saw": {
+    "date": "2023-03-03",
+    "identifier": "MAO:104/2023",
+    "organisation": "Sansia Oy",
+    "url": "https://www.finlex.fi/fi/oikeuskaytanto/markkinaoikeus/2023/104",
+    "what": "appeal dismissed: Sonkajärven kunnan koulukuljetusten yhteishankinnasta"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Karstulan kunta",
+    "date": "2025-03-19",
+    "days_after_signal": 124,
+    "in_viran_dataset": false,
+    "notice": "hilma:2025-155243",
+    "tender": "Koivurannan teollisuusalueen liittymäjärjestelyiden rakentaminen vt13-tiellä ja Rahkapääntien alussa, työmaan valvonta ja rakennuttamistehtävät",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procurement/107093/notice/155243/overview"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the Finnish Market Court dismisses a procurement appeal, a new call from the same buyer for the same object within 365 days is not expected (control class, same source, same join). Window closes 2025-11-15.",
+   "saw": {
+    "date": "2024-11-15",
+    "identifier": "MAO:643/2024",
+    "organisation": "Karstulan kunta",
+    "url": "https://www.finlex.fi/fi/oikeuskaytanto/markkinaoikeus/2024/643",
+    "what": "appeal dismissed: Koivurannan teollisuusalueen infran rakentamishankkeen työmaan valvonta- ja rakennuttamistehtävien palveluhankinnasta"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Väylävirasto",
+    "date": "2025-09-25",
+    "days_after_signal": 175,
+    "in_viran_dataset": false,
+    "notice": "ted:627745-2025",
+    "tender": "Hankintakonsultti avustusjäänmurtajan telakkakilpailutukseen",
+    "url": "https://ted.europa.eu/en/notice/-/detail/627745-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the Finnish Market Court dismisses a procurement appeal, a new call from the same buyer for the same object within 365 days is not expected (control class, same source, same join). Window closes 2026-04-03.",
+   "saw": {
+    "date": "2025-04-03",
+    "identifier": "MAO:179/2025",
+    "organisation": "Väylävirasto",
+    "url": "https://www.markkinaoikeus.fi/ratkaisut/ratkaisujen-arkisto/mao179-2025/",
+    "what": "appeal dismissed: avustusjäänmurtajan konseptisuunnittelun ja mallikokeiden palveluhankinnasta"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Jyväskylän kaupunki",
+    "date": "2025-07-08",
+    "days_after_signal": 63,
+    "in_viran_dataset": false,
+    "notice": "hilma:2025-158908",
+    "tender": "TIPA/Keskustan päiväkotikoulun sähköurakan valvonta",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procurement/109960/notice/158908/overview"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If the Finnish Market Court dismisses a procurement appeal, a new call from the same buyer for the same object within 365 days is not expected (control class, same source, same join). Window closes 2026-05-06.",
+   "saw": {
+    "date": "2025-05-06",
+    "identifier": "MAO:232/2025",
+    "organisation": "Jyväskylän kaupunki",
+    "url": "https://www.markkinaoikeus.fi/ratkaisut/ratkaisujen-arkisto/mao232-2025/",
+    "what": "appeal dismissed: keskustan päiväkotikoulun rakennusurakasta"
+   }
+  }
+ ],
+ "family": "market-court",
+ "hit_rate": {
+  "came_true": 49,
+  "ci95": [
+   0.1412,
+   0.2335
+  ],
+  "of": 268,
+  "rate": 0.1828
+ },
+ "id": "frt-fi-mao-dismissed",
+ "idea": "Control: the appeal was dismissed, the award stands, no new call is expected.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 1,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 3,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 17,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 16,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 12,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 124.0,
+  "n": 49,
+  "p10": 35.0,
+  "p25": 63.0,
+  "p75": 175.0,
+  "p90": 279.0,
+  "share_30_days_or_more": 0.918,
+  "share_90_days_or_more": 0.571
+ },
+ "leakage": {
+  "hits_within_7_days": 1,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 223,
+   "rate": 0.6099,
+   "with_matching_tender": 136
+  },
+  "share_hits_within_7_days": 0.02,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 85,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 90,
+  "by_key_words": 0,
+  "by_name_inside_name": 17,
+  "by_national_id": 57,
+  "key_word_examples": [],
+  "not_found_examples": [
+   "Adapteo Finland Oy",
+   "E telä-Savon hyvinvointialue"
+  ],
+  "not_found_in_corpus": 2,
+  "organisations": 166,
+  "resolved": 164
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 21,
+   "hit_ci": [
+    0.1763,
+    0.364
+   ],
+   "hit_rate": 0.2593,
+   "lift_random_days": {
+    "hi": 1.12,
+    "lift": 0.71,
+    "lo": 0.45
+   },
+   "median_lead_days": 138.0,
+   "predictions": 81
+  },
+  "before": {
+   "came_true": 28,
+   "hit_ci": [
+    0.1057,
+    0.2079
+   ],
+   "hit_rate": 0.1497,
+   "lift_random_days": {
+    "hi": 0.78,
+    "lift": 0.52,
+    "lo": 0.35
+   },
+   "median_lead_days": 110.0,
+   "predictions": 187
+  },
+  "cut_date": "2024-11-19",
+  "holds": false,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If the Finnish Market Court dismisses a procurement appeal, a new call from the same buyer for the same object within 365 days is not expected (control class, same source, same join).",
+ "signal_file": "lab/signals/frt-fi-mao-dismissed.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-01-08",
+  "in_file": 322,
+  "last": "2026-11-11",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "All published Market Court procurement rulings of this class, 2021-01-08 to 2026-11-11 (322 events). 31 more rulings of the class have no object the parser could read and are left out (listed in sub-annul-west/data/fi_events.json). Class = the court's own sentence on how the error can be corrected. object_regex = the object's most distinctive word stem if it is rare in Hilma (60 or fewer calls; stems found in more than 600 of the 57,000 Hilma calls are not used unless nothing else exists), else any two of its three most distinctive stems.  Round 2: scored on lab/corpus_extra/w4frt-fi-hilma-calls-all.jsonl = the lab Hilma file (56,946 calls, none of them a corrected version) plus 12,952 calls that Hilma's index lists only in a corrected version, each dated by its FIRST publication (recovered by lane w3-finland-deep, hilma/corr_first.json); the object word counts are still those of the lab file.",
+  "scoreable": 268,
+  "usable": 322
+ },
+ "source": {
+  "how_dated": "Antopäivä: the day the ruling was given and published",
+  "name": "Finnish Market Court procurement rulings (markkinaoikeus.fi 2025-26; Finlex 2021-24)",
+  "url": "https://www.finlex.fi/fi/oikeuskaytanto/markkinaoikeus"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Finland: Market Court dismisses a procurement appeal (control class)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 25,
+    "hit_ci": [
+     0.0558,
+     0.1174
+    ],
+    "hit_rate": 0.0814,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 9.97,
+     "lift": 4.18,
+     "lo": 1.75
+    },
+    "lift_random_days": {
+     "hi": 1.2,
+     "lift": 0.74,
+     "lo": 0.45
+    },
+    "median_lead_days": 51.0,
+    "org_level": {
+     "matched_org_rate": 0.0182,
+     "n": 307,
+     "random_day_rate": 0.111,
+     "signal_rate": 0.0814
+    },
+    "predictions": 307,
+    "share_of_tenders_caught": 0.0011,
+    "tenders_caught": 44,
+    "tenders_in_scope": 39143,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 42,
+    "hit_ci": [
+     0.106,
+     0.185
+    ],
+    "hit_rate": 0.1409,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 8.87,
+     "lift": 4.47,
+     "lo": 2.26
+    },
+    "lift_random_days": {
+     "hi": 1.1,
+     "lift": 0.76,
+     "lo": 0.53
+    },
+    "median_lead_days": 77.5,
+    "org_level": {
+     "matched_org_rate": 0.0302,
+     "n": 298,
+     "random_day_rate": 0.1849,
+     "signal_rate": 0.1409
+    },
+    "predictions": 298,
+    "share_of_tenders_caught": 0.0027,
+    "tenders_caught": 105,
+    "tenders_in_scope": 39143,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 45,
+    "hit_ci": [
+     0.1219,
+     0.2076
+    ],
+    "hit_rate": 0.1601,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 7.24,
+     "lift": 3.89,
+     "lo": 2.09
+    },
+    "lift_random_days": {
+     "hi": 0.87,
+     "lift": 0.62,
+     "lo": 0.45
+    },
+    "median_lead_days": 89.0,
+    "org_level": {
+     "matched_org_rate": 0.0399,
+     "n": 281,
+     "random_day_rate": 0.2582,
+     "signal_rate": 0.1601
+    },
+    "predictions": 281,
+    "share_of_tenders_caught": 0.0039,
+    "tenders_caught": 152,
+    "tenders_in_scope": 39143,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 49,
+    "hit_ci": [
+     0.1412,
+     0.2335
+    ],
+    "hit_rate": 0.1828,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 6.08,
+     "lift": 3.46,
+     "lo": 1.97
+    },
+    "lift_random_days": {
+     "hi": 0.79,
+     "lift": 0.58,
+     "lo": 0.43
+    },
+    "median_lead_days": 124.0,
+    "org_level": {
+     "matched_org_rate": 0.0515,
+     "n": 268,
+     "random_day_rate": 0.3142,
+     "signal_rate": 0.1828
+    },
+    "predictions": 268,
+    "share_of_tenders_caught": 0.0051,
+    "tenders_caught": 200,
+    "tenders_in_scope": 39143,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 45,
+    "hit_ci": [
+     0.1432,
+     0.2417
+    ],
+    "hit_rate": 0.1875,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 5.91,
+     "lift": 3.32,
+     "lo": 1.87
+    },
+    "lift_random_days": {
+     "hi": 0.77,
+     "lift": 0.56,
+     "lo": 0.41
+    },
+    "median_lead_days": 136.0,
+    "org_level": {
+     "matched_org_rate": 0.055,
+     "n": 240,
+     "random_day_rate": 0.3374,
+     "signal_rate": 0.1875
+    },
+    "predictions": 240,
+    "share_of_tenders_caught": 0.0064,
+    "tenders_caught": 249,
+    "tenders_in_scope": 39143,
+    "value": 452,
+    "window_days": [
+     0,
+     452
+    ]
+   },
+   {
+    "came_true": 48,
+    "hit_ci": [
+     0.1649,
+     0.2714
+    ],
+    "hit_rate": 0.2133,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 6.89,
+     "lift": 3.82,
+     "lo": 2.12
+    },
+    "lift_random_days": {
+     "hi": 0.77,
+     "lift": 0.57,
+     "lo": 0.42
+    },
+    "median_lead_days": 169.0,
+    "org_level": {
+     "matched_org_rate": 0.0542,
+     "n": 225,
+     "random_day_rate": 0.375,
+     "signal_rate": 0.2133
+    },
+    "predictions": 225,
+    "share_of_tenders_caught": 0.0071,
+    "tenders_caught": 276,
+    "tenders_in_scope": 39143,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 47,
+    "hit_ci": [
+     0.2229,
+     0.3601
+    ],
+    "hit_rate": 0.2866,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 4.83,
+     "lift": 2.88,
+     "lo": 1.72
+    },
+    "lift_random_days": {
+     "hi": 0.85,
+     "lift": 0.62,
+     "lo": 0.46
+    },
+    "median_lead_days": 389.0,
+    "org_level": {
+     "matched_org_rate": 0.0976,
+     "n": 122,
+     "random_day_rate": 0.5157,
+     "signal_rate": 0.3197
+    },
+    "predictions": 164,
+    "share_of_tenders_caught": 0.0089,
+    "tenders_caught": 350,
+    "tenders_in_scope": 39143,
+    "value": 810,
+    "window_days": [
+     0,
+     810
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 42,
+    "hit_ci": [
+     0.106,
+     0.185
+    ],
+    "hit_rate": 0.1409,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 8.87,
+     "lift": 4.47,
+     "lo": 2.26
+    },
+    "lift_random_days": {
+     "hi": 1.1,
+     "lift": 0.76,
+     "lo": 0.53
+    },
+    "median_lead_days": 77.5,
+    "org_level": {
+     "matched_org_rate": 0.0302,
+     "n": 298,
+     "random_day_rate": 0.1849,
+     "signal_rate": 0.1409
+    },
+    "predictions": 298,
+    "share_of_tenders_caught": 0.0027,
+    "tenders_caught": 105,
+    "tenders_in_scope": 39143,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 49,
+    "hit_ci": [
+     0.1412,
+     0.2335
+    ],
+    "hit_rate": 0.1828,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 6.08,
+     "lift": 3.46,
+     "lo": 1.97
+    },
+    "lift_random_days": {
+     "hi": 0.79,
+     "lift": 0.58,
+     "lo": 0.43
+    },
+    "median_lead_days": 124.0,
+    "org_level": {
+     "matched_org_rate": 0.0515,
+     "n": 268,
+     "random_day_rate": 0.3142,
+     "signal_rate": 0.1828
+    },
+    "predictions": 268,
+    "share_of_tenders_caught": 0.0051,
+    "tenders_caught": 200,
+    "tenders_in_scope": 39143,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 48,
+    "hit_ci": [
+     0.1649,
+     0.2714
+    ],
+    "hit_rate": 0.2133,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 6.89,
+     "lift": 3.82,
+     "lo": 2.12
+    },
+    "lift_random_days": {
+     "hi": 0.77,
+     "lift": 0.57,
+     "lo": 0.42
+    },
+    "median_lead_days": 169.0,
+    "org_level": {
+     "matched_org_rate": 0.0542,
+     "n": 225,
+     "random_day_rate": 0.375,
+     "signal_rate": 0.2133
+    },
+    "predictions": 225,
+    "share_of_tenders_caught": 0.0071,
+    "tenders_caught": 276,
+    "tenders_in_scope": 39143,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the new call"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 0.58, interval 0.43 to 0.79, a lift of 1.5 is ruled out"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

@@ -1,0 +1,792 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.0563,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 87.77,
+   "lift": 17.0,
+   "lo": 3.29
+  },
+  "lift_vs_random_days": {
+   "hi": 3.9,
+   "lift": 2.01,
+   "lo": 1.04
+  },
+  "matched_orgs_same_days": 0.0022,
+  "matched_orgs_used": 23,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.0274,
+  "same_orgs_window_before": 0.0573,
+  "signals_compared": 444
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "446 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "5.6%, 95% interval 3.8% to 8.1% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 2.01 (95% interval 1.04 to 3.90) over a baseline of 2.7%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 17.00 (95% interval 3.29 to 87.77) over a baseline of 0.2%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 202.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-02-26: before 5.7% (18 of 317), after 5.4% (7 of 129)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 3638,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 48,
+  "in_viran_dataset": {
+   "caught": 6,
+   "tenders_in_scope": 16
+  },
+  "missed": 655,
+  "period": [
+   "2021-02-25",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "DNK"
+   ]
+  },
+  "share_caught": 0.0683,
+  "tenders_in_scope": 703
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2023-06-12",
+   "happened": "no matching tender in the corpus by 2024-12-03",
+   "identifier": "2702968",
+   "organisation": "Hvidovre Kommune",
+   "url": "https://geoserver.plandata.dk/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk:theme_pdk_lokalplan_vedtaget&outputFormat=application/json&CQL_FILTER=planid=2702968",
+   "what": "Boligområdet Toftegården"
+  },
+  {
+   "date": "2022-12-22",
+   "happened": "no matching tender in the corpus by 2024-06-14",
+   "identifier": "10967555",
+   "organisation": "Holbæk Kommune",
+   "url": "https://geoserver.plandata.dk/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk:theme_pdk_lokalplan_vedtaget&outputFormat=application/json&CQL_FILTER=planid=10967555",
+   "what": "Børnehus ved Munkholmvej"
+  },
+  {
+   "date": "2024-01-26",
+   "happened": "no matching tender in the corpus by 2025-07-19",
+   "identifier": "11255062",
+   "organisation": "Lyngby-Taarbæk Kommune",
+   "url": "https://geoserver.plandata.dk/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk:theme_pdk_lokalplan_vedtaget&outputFormat=application/json&CQL_FILTER=planid=11255062",
+   "what": "til lokalplan 253 for et erhvervsområde på Vriumgårdsvej"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824870-2026",
+   "tender": "40400.201/40400.202   Røgind – Brejningvej samt Brejningvej – Nygade, Udbygning af rute 15 Ringkøbing – Herning (genudbud)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824870-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "ted:821294-2026",
+   "tender": "Udbud af totalentreprisekontrakt vedrørende projektering og opførelse af to botilbud i Brørup",
+   "url": "https://ted.europa.eu/en/notice/-/detail/821294-2026"
+  },
+  {
+   "date": "2026-11-25",
+   "notice": "ted:817733-2026",
+   "tender": "Asfaltudbud – Fælleskommunalt 2027",
+   "url": "https://ted.europa.eu/en/notice/-/detail/817733-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Sundby-Hvorup Boligselskab, afd. 65",
+    "date": "2021-08-13",
+    "days_after_signal": 49,
+    "in_viran_dataset": false,
+    "notice": "ted:410822-2021",
+    "tender": "Nyt plejehjem i Gandrup",
+    "url": "https://ted.europa.eu/en/notice/-/detail/410822-2021"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Danish municipality adopts a local plan for public purposes, expect its works tender (CPV 45) naming the same place or building within 730 days. Window closes 2022-12-17.",
+   "saw": {
+    "date": "2021-06-25",
+    "identifier": "10694641",
+    "organisation": "Aalborg Kommune",
+    "url": "https://geoserver.plandata.dk/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk:theme_pdk_lokalplan_vedtaget&outputFormat=application/json&CQL_FILTER=planid=10694641",
+    "what": "Plejehjem, Gandrup"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Silkeborg Kommune",
+    "date": "2024-06-07",
+    "days_after_signal": 392,
+    "in_viran_dataset": false,
+    "notice": "ted:336882-2024",
+    "tender": "Nyt Bo- og dagtilbud til handicappede, Granmosevej i Kjellerup for Silkeborg Kommune - Udbud af fagentrepriser",
+    "url": "https://ted.europa.eu/en/notice/-/detail/336882-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Danish municipality adopts a local plan for public purposes, expect its works tender (CPV 45) naming the same place or building within 730 days. Window closes 2024-11-02.",
+   "saw": {
+    "date": "2023-05-12",
+    "identifier": "11192271",
+    "organisation": "Silkeborg Kommune",
+    "url": "https://geoserver.plandata.dk/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk:theme_pdk_lokalplan_vedtaget&outputFormat=application/json&CQL_FILTER=planid=11192271",
+    "what": "Offentligt område ved Granmosevej i Kjellerup"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Egedal Kommune",
+    "date": "2023-10-18",
+    "days_after_signal": 104,
+    "in_viran_dataset": false,
+    "notice": "ted:632569-2023",
+    "tender": "Opførelse af daginstitutionen Alpegården",
+    "url": "https://ted.europa.eu/en/notice/-/detail/632569-2023"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Danish municipality adopts a local plan for public purposes, expect its works tender (CPV 45) naming the same place or building within 730 days. Window closes 2024-12-27.",
+   "saw": {
+    "date": "2023-07-06",
+    "identifier": "11200824",
+    "organisation": "Egedal Kommune",
+    "url": "https://geoserver.plandata.dk/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk:theme_pdk_lokalplan_vedtaget&outputFormat=application/json&CQL_FILTER=planid=11200824",
+    "what": "Område til erhverv og daginstitution på Kildedal Bakke"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Herning Kommune",
+    "date": "2024-08-21",
+    "days_after_signal": 202,
+    "in_viran_dataset": false,
+    "notice": "ted:500197-2024",
+    "tender": "EU-Udbud vedr. Nyt plejecenter i Snejbjerg",
+    "url": "https://ted.europa.eu/en/notice/-/detail/500197-2024"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Danish municipality adopts a local plan for public purposes, expect its works tender (CPV 45) naming the same place or building within 730 days. Window closes 2025-07-25.",
+   "saw": {
+    "date": "2024-02-01",
+    "identifier": "11276649",
+    "organisation": "Herning Kommune",
+    "url": "https://geoserver.plandata.dk/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk:theme_pdk_lokalplan_vedtaget&outputFormat=application/json&CQL_FILTER=planid=11276649",
+    "what": "Nyt plejecenter ved Studsgårdvej i Snejbjerg"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Favrskov Kommune",
+    "date": "2026-09-14",
+    "days_after_signal": 496,
+    "in_viran_dataset": true,
+    "notice": "ted:629872-2026",
+    "tender": "Ny Korsholm Skole- og Børneunivers",
+    "url": "https://ted.europa.eu/en/notice/-/detail/629872-2026"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Danish municipality adopts a local plan for public purposes, expect its works tender (CPV 45) naming the same place or building within 730 days. Window closes 2026-10-28.",
+   "saw": {
+    "date": "2025-05-06",
+    "identifier": "11479807",
+    "organisation": "Favrskov Kommune",
+    "url": "https://geoserver.plandata.dk/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=pdk:theme_pdk_lokalplan_vedtaget&outputFormat=application/json&CQL_FILTER=planid=11479807",
+    "what": "Skole, daginstitution og boligområde i Foldby-Norring"
+   }
+  }
+ ],
+ "family": "w4-permits-infra",
+ "hit_rate": {
+  "came_true": 25,
+  "ci95": [
+   0.0383,
+   0.0814
+  ],
+  "of": 446,
+  "rate": 0.0561
+ },
+ "id": "w4pi-dk-localplan-adopted",
+ "idea": "The same plans, counted from final adoption instead of display.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 2,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 4,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 5,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 7,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 7,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 202.0,
+  "n": 25,
+  "p10": 53.0,
+  "p25": 104.0,
+  "p75": 392.0,
+  "p90": 502.0,
+  "share_30_days_or_more": 0.92,
+  "share_90_days_or_more": 0.76
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 314,
+   "rate": 0.0573,
+   "with_matching_tender": 18
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 41,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 95,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 95,
+  "resolved": 95
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 7,
+   "hit_ci": [
+    0.0265,
+    0.1078
+   ],
+   "hit_rate": 0.0543,
+   "lift_random_days": {
+    "hi": 5.17,
+    "lift": 1.65,
+    "lo": 0.53
+   },
+   "median_lead_days": 255.0,
+   "predictions": 129
+  },
+  "before": {
+   "came_true": 18,
+   "hit_ci": [
+    0.0362,
+    0.088
+   ],
+   "hit_rate": 0.0568,
+   "lift_random_days": {
+    "hi": 4.74,
+    "lift": 2.14,
+    "lo": 0.97
+   },
+   "median_lead_days": 186.5,
+   "predictions": 317
+  },
+  "cut_date": "2024-02-26",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Danish municipality adopts a local plan for public purposes, expect its works tender (CPV 45) naming the same place or building within 730 days.",
+ "signal_file": "lab/signals/w4pi-dk-localplan-adopted.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-02-25",
+  "in_file": 596,
+  "last": "2026-11-24",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 596 adopted public-purpose local plans with proposal date from 2021-01-01",
+  "scoreable": 446,
+  "usable": 596
+ },
+ "source": {
+  "how_dated": "later of the adoption date (datovedt) and the register publication date (datopub)",
+  "name": "Plandata.dk local-plan register (open WFS)",
+  "url": "https://geoserver.plandata.dk/geoserver/wfs?service=WFS&request=GetCapabilities"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "45"
+  ],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Denmark: local plan for a public building is adopted",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 15,
+    "hit_ci": [
+     0.0169,
+     0.0454
+    ],
+    "hit_rate": 0.0278,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 97.11,
+     "lift": 14.09,
+     "lo": 2.04
+    },
+    "lift_random_days": {
+     "hi": 5.56,
+     "lift": 2.28,
+     "lo": 0.93
+    },
+    "median_lead_days": 64.0,
+    "org_level": {
+     "matched_org_rate": 0.0011,
+     "n": 539,
+     "random_day_rate": 0.0117,
+     "signal_rate": 0.0278
+    },
+    "predictions": 539,
+    "share_of_tenders_caught": 0.0299,
+    "tenders_caught": 21,
+    "tenders_in_scope": 703,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 20,
+    "hit_ci": [
+     0.0269,
+     0.0628
+    ],
+    "hit_rate": 0.0412,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 71.38,
+     "lift": 13.67,
+     "lo": 2.62
+    },
+    "lift_random_days": {
+     "hi": 4.03,
+     "lift": 1.94,
+     "lo": 0.93
+    },
+    "median_lead_days": 106.5,
+    "org_level": {
+     "matched_org_rate": 0.0021,
+     "n": 485,
+     "random_day_rate": 0.0208,
+     "signal_rate": 0.0412
+    },
+    "predictions": 485,
+    "share_of_tenders_caught": 0.0498,
+    "tenders_caught": 35,
+    "tenders_in_scope": 703,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 20,
+    "hit_ci": [
+     0.0283,
+     0.0662
+    ],
+    "hit_rate": 0.0435,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 71.36,
+     "lift": 13.67,
+     "lo": 2.62
+    },
+    "lift_random_days": {
+     "hi": 3.33,
+     "lift": 1.66,
+     "lo": 0.83
+    },
+    "median_lead_days": 144.0,
+    "org_level": {
+     "matched_org_rate": 0.0022,
+     "n": 460,
+     "random_day_rate": 0.0257,
+     "signal_rate": 0.0435
+    },
+    "predictions": 460,
+    "share_of_tenders_caught": 0.0526,
+    "tenders_caught": 37,
+    "tenders_in_scope": 703,
+    "value": 452,
+    "window_days": [
+     0,
+     452
+    ]
+   },
+   {
+    "came_true": 25,
+    "hit_ci": [
+     0.0383,
+     0.0814
+    ],
+    "hit_rate": 0.0561,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 87.77,
+     "lift": 17.0,
+     "lo": 3.29
+    },
+    "lift_random_days": {
+     "hi": 3.9,
+     "lift": 2.01,
+     "lo": 1.04
+    },
+    "median_lead_days": 202.0,
+    "org_level": {
+     "matched_org_rate": 0.0022,
+     "n": 444,
+     "random_day_rate": 0.0274,
+     "signal_rate": 0.0563
+    },
+    "predictions": 446,
+    "share_of_tenders_caught": 0.0683,
+    "tenders_caught": 48,
+    "tenders_in_scope": 703,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 26,
+    "hit_ci": [
+     0.0436,
+     0.0913
+    ],
+    "hit_rate": 0.0634,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 91.01,
+     "lift": 17.67,
+     "lo": 3.43
+    },
+    "lift_random_days": {
+     "hi": 3.62,
+     "lift": 1.9,
+     "lo": 0.99
+    },
+    "median_lead_days": 208.5,
+    "org_level": {
+     "matched_org_rate": 0.0024,
+     "n": 393,
+     "random_day_rate": 0.0329,
+     "signal_rate": 0.0636
+    },
+    "predictions": 410,
+    "share_of_tenders_caught": 0.0754,
+    "tenders_caught": 53,
+    "tenders_in_scope": 703,
+    "value": 635,
+    "window_days": [
+     0,
+     635
+    ]
+   },
+   {
+    "came_true": 27,
+    "hit_ci": [
+     0.0488,
+     0.1004
+    ],
+    "hit_rate": 0.0703,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 75.65,
+     "lift": 16.18,
+     "lo": 3.46
+    },
+    "lift_random_days": {
+     "hi": 2.76,
+     "lift": 1.41,
+     "lo": 0.72
+    },
+    "median_lead_days": 215.0,
+    "org_level": {
+     "matched_org_rate": 0.0031,
+     "n": 317,
+     "random_day_rate": 0.0421,
+     "signal_rate": 0.0599
+    },
+    "predictions": 384,
+    "share_of_tenders_caught": 0.0839,
+    "tenders_caught": 59,
+    "tenders_in_scope": 703,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 25,
+    "hit_ci": [
+     0.0612,
+     0.1285
+    ],
+    "hit_rate": 0.0893,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 58.06,
+     "lift": 13.42,
+     "lo": 3.1
+    },
+    "lift_random_days": null,
+    "median_lead_days": 410.0,
+    "org_level": {
+     "matched_org_rate": 0.005,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 280,
+    "share_of_tenders_caught": 0.0925,
+    "tenders_caught": 65,
+    "tenders_in_scope": 703,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 20,
+    "hit_ci": [
+     0.0269,
+     0.0628
+    ],
+    "hit_rate": 0.0412,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 71.38,
+     "lift": 13.67,
+     "lo": 2.62
+    },
+    "lift_random_days": {
+     "hi": 4.03,
+     "lift": 1.94,
+     "lo": 0.93
+    },
+    "median_lead_days": 106.5,
+    "org_level": {
+     "matched_org_rate": 0.0021,
+     "n": 485,
+     "random_day_rate": 0.0208,
+     "signal_rate": 0.0412
+    },
+    "predictions": 485,
+    "share_of_tenders_caught": 0.0498,
+    "tenders_caught": 35,
+    "tenders_in_scope": 703,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 25,
+    "hit_ci": [
+     0.0383,
+     0.0814
+    ],
+    "hit_rate": 0.0561,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 87.77,
+     "lift": 17.0,
+     "lo": 3.29
+    },
+    "lift_random_days": {
+     "hi": 3.9,
+     "lift": 2.01,
+     "lo": 1.04
+    },
+    "median_lead_days": 202.0,
+    "org_level": {
+     "matched_org_rate": 0.0022,
+     "n": 444,
+     "random_day_rate": 0.0274,
+     "signal_rate": 0.0563
+    },
+    "predictions": 446,
+    "share_of_tenders_caught": 0.0683,
+    "tenders_caught": 48,
+    "tenders_in_scope": 703,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 27,
+    "hit_ci": [
+     0.0488,
+     0.1004
+    ],
+    "hit_rate": 0.0703,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 75.65,
+     "lift": 16.18,
+     "lo": 3.46
+    },
+    "lift_random_days": {
+     "hi": 2.76,
+     "lift": 1.41,
+     "lo": 0.72
+    },
+    "median_lead_days": 215.0,
+    "org_level": {
+     "matched_org_rate": 0.0031,
+     "n": 317,
+     "random_day_rate": 0.0421,
+     "signal_rate": 0.0599
+    },
+    "predictions": 384,
+    "share_of_tenders_caught": 0.0839,
+    "tenders_caught": 59,
+    "tenders_in_scope": 703,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: hit rate (5.6%, 95% interval 3.8% to 8.1% (lower end must reach 10%))",
+  "fails: beats the same organisations on random days (lift 2.01 (95% interval 1.04 to 3.90) over a baseline of 2.7%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  0,
+  540
+ ]
+}

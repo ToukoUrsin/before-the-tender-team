@@ -1,0 +1,761 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.09,
+   "lift": 1.0,
+   "lo": 0.91
+  },
+  "lift_vs_random_days": {
+   "hi": 1.09,
+   "lift": 1.0,
+   "lo": 0.91
+  },
+  "matched_orgs_same_days": 1.0,
+  "matched_orgs_used": 6,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 1.0,
+  "same_orgs_window_before": null,
+  "signals_compared": 21
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "21 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "100%, 95% interval 85% to 100% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.00 (95% interval 0.91 to 1.09) over a baseline of 100%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.00 (95% interval 0.91 to 1.09) over a baseline of 100%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 133.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2021-06-30: before 100% (21 of 21), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 39286,
+  "extra": null,
+  "from": "2021-01-04",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 657,
+  "in_viran_dataset": {
+   "caught": 4,
+   "tenders_in_scope": 280
+  },
+  "missed": 5931,
+  "period": [
+   "2021-06-30",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "FIN"
+   ]
+  },
+  "share_caught": 0.0997,
+  "tenders_in_scope": 6588
+ },
+ "demand": "new",
+ "example_signals_without_tender": [],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824677-2026",
+   "tender": "Avannetarvikkeet",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824677-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:824930-2026",
+   "tender": "Pääkaupunkiseudun kansalaisopistojen toiminnanohjauksen kokonaisratkaisu",
+   "url": "https://ted.europa.eu/en/notice/-/detail/824930-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "ted:825213-2026",
+   "tender": "Pelastuslaitosten virkavaatteet",
+   "url": "https://ted.europa.eu/en/notice/-/detail/825213-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "DigiFinland Oy",
+    "date": "2021-11-10",
+    "days_after_signal": 133,
+    "in_viran_dataset": false,
+    "notice": "ted:574453-2021",
+    "tender": "Vanhojen sote-tietojen arkistointi",
+    "url": "https://ted.europa.eu/en/notice/-/detail/574453-2021"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law founds a new public body (Finland's 21 wellbeing counties, act published 30 June 2021), expect that body's first own call for tenders within 540 days. Window closes 2022-12-22.",
+   "saw": {
+    "date": "2021-06-30",
+    "identifier": null,
+    "organisation": "Lapin hyvinvointialue",
+    "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616",
+    "what": "New public body founded by law: wellbeing county, takes over health, social and rescue services on 1 Jan 2023"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Espoon kaupunki",
+    "date": "2021-10-08",
+    "days_after_signal": 100,
+    "in_viran_dataset": false,
+    "notice": "ted:510073-2021",
+    "tender": "Valokuvaus-, videotuotanto- ja suoratoistopalvelujen hankinta 2021",
+    "url": "https://ted.europa.eu/en/notice/-/detail/510073-2021"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law founds a new public body (Finland's 21 wellbeing counties, act published 30 June 2021), expect that body's first own call for tenders within 540 days. Window closes 2022-12-22.",
+   "saw": {
+    "date": "2021-06-30",
+    "identifier": null,
+    "organisation": "Länsi-Uudenmaan hyvinvointialue",
+    "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616",
+    "what": "New public body founded by law: wellbeing county, takes over health, social and rescue services on 1 Jan 2023"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Varsinais-Suomen sairaanhoitopiirin kuntayhtymä (1.1.2023 alkaen Varsinais-Suomen hyvinvointialue)",
+    "date": "2022-06-03",
+    "days_after_signal": 338,
+    "in_viran_dataset": false,
+    "notice": "ted:296385-2022",
+    "tender": "Verikaasuanalysaattorit sekä niiden tarvikkeet ja reagenssit",
+    "url": "https://ted.europa.eu/en/notice/-/detail/296385-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law founds a new public body (Finland's 21 wellbeing counties, act published 30 June 2021), expect that body's first own call for tenders within 540 days. Window closes 2022-12-22.",
+   "saw": {
+    "date": "2021-06-30",
+    "identifier": null,
+    "organisation": "Varsinais-Suomen hyvinvointialue",
+    "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616",
+    "what": "New public body founded by law: wellbeing county, takes over health, social and rescue services on 1 Jan 2023"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Sansia Oy",
+    "date": "2021-07-19",
+    "days_after_signal": 19,
+    "in_viran_dataset": false,
+    "notice": "ted:364126-2021",
+    "tender": "Pehmopaperit, z-taittoinen käsipyyhepaperi ja pehmopapereiden annostelijat",
+    "url": "https://ted.europa.eu/en/notice/-/detail/364126-2021"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law founds a new public body (Finland's 21 wellbeing counties, act published 30 June 2021), expect that body's first own call for tenders within 540 days. Window closes 2022-12-22.",
+   "saw": {
+    "date": "2021-06-30",
+    "identifier": null,
+    "organisation": "Pohjois-Savon hyvinvointialue",
+    "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616",
+    "what": "New public body founded by law: wellbeing county, takes over health, social and rescue services on 1 Jan 2023"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Pohjois-Pohjanmaan hyvinvointialue",
+    "date": "2022-06-21",
+    "days_after_signal": 356,
+    "in_viran_dataset": false,
+    "notice": "ted:332973-2022",
+    "tender": "Pohjois-Pohjanmaan hyvinvointialue - Vakuutusturvan hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/332973-2022"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a law founds a new public body (Finland's 21 wellbeing counties, act published 30 June 2021), expect that body's first own call for tenders within 540 days. Window closes 2022-12-22.",
+   "saw": {
+    "date": "2021-06-30",
+    "identifier": null,
+    "organisation": "Pohjois-Pohjanmaan hyvinvointialue",
+    "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616",
+    "what": "New public body founded by law: wellbeing county, takes over health, social and rescue services on 1 Jan 2023"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 21,
+  "ci95": [
+   0.8454,
+   1.0
+  ],
+  "of": 21,
+  "rate": 1.0
+ },
+ "id": "orgchg-fi-county-first-call",
+ "idea": "When a law founds a new public body, that body must buy its own insurance, audit, bank, ICT and consulting before it can operate, so its first calls come within about a year of the law.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 2,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 3,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 6,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 8,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 2,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 133.0,
+  "n": 21,
+  "p10": 19.0,
+  "p25": 100.0,
+  "p75": 338.0,
+  "p90": 356.0,
+  "share_30_days_or_more": 0.762,
+  "share_90_days_or_more": 0.762
+ },
+ "leakage": {
+  "hits_within_7_days": 2,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 0,
+   "rate": null,
+   "with_matching_tender": 0
+  },
+  "share_hits_within_7_days": 0.095,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 21,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 11,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 10,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 21,
+  "resolved": 21
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    null,
+    null
+   ],
+   "hit_rate": null,
+   "lift_random_days": null,
+   "median_lead_days": null,
+   "predictions": 0
+  },
+  "before": {
+   "came_true": 21,
+   "hit_ci": [
+    0.8454,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 1.09,
+    "lift": 1.0,
+    "lo": 0.91
+   },
+   "median_lead_days": 133.0,
+   "predictions": 21
+  },
+  "cut_date": "2021-06-30",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a law founds a new public body (Finland's 21 wellbeing counties, act published 30 June 2021), expect that body's first own call for tenders within 540 days.",
+ "signal_file": "lab/signals/w4/orgchg-fi-county-first-call.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-06-30",
+  "in_file": 21,
+  "last": "2021-06-30",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 21 wellbeing counties named in section 7 of act 616/2021 (HUS-yhtyma kept the old business ID 1567535-0 and Helsinki stayed a city: both left out as not new bodies)",
+  "scoreable": 21,
+  "usable": 21
+ },
+ "source": {
+  "how_dated": "datePublished of the statute in Finlex open data (30 June 2021); the act was issued 29 June 2021 and founded the counties on 1 July 2021",
+  "name": "Finlex statute book: act 616/2021 (implementation act of the health, social and rescue reform), sections 5 and 7",
+  "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2021/616"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Finland: a law founds 21 wellbeing counties -> the new body's first own call",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 11,
+    "hit_ci": [
+     0.3237,
+     0.7166
+    ],
+    "hit_rate": 0.5238,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.02,
+     "lift": 0.65,
+     "lo": 0.41
+    },
+    "lift_random_days": {
+     "hi": 0.8,
+     "lift": 0.53,
+     "lo": 0.36
+    },
+    "median_lead_days": 100.0,
+    "org_level": {
+     "matched_org_rate": 0.819,
+     "n": 21,
+     "random_day_rate": 1.0,
+     "signal_rate": 0.5238
+    },
+    "predictions": 21,
+    "share_of_tenders_caught": 0.0188,
+    "tenders_caught": 124,
+    "tenders_in_scope": 6588,
+    "value": 182,
+    "window_days": [
+     0,
+     182
+    ]
+   },
+   {
+    "came_true": 19,
+    "hit_ci": [
+     0.7109,
+     0.9735
+    ],
+    "hit_rate": 0.9048,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.42,
+     "lift": 1.1,
+     "lo": 0.85
+    },
+    "lift_random_days": {
+     "hi": 1.07,
+     "lift": 0.91,
+     "lo": 0.77
+    },
+    "median_lead_days": 133.0,
+    "org_level": {
+     "matched_org_rate": 0.819,
+     "n": 21,
+     "random_day_rate": 1.0,
+     "signal_rate": 0.9048
+    },
+    "predictions": 21,
+    "share_of_tenders_caught": 0.0501,
+    "tenders_caught": 330,
+    "tenders_in_scope": 6588,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 21,
+    "hit_ci": [
+     0.8454,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.51,
+     "lift": 1.21,
+     "lo": 0.98
+    },
+    "lift_random_days": {
+     "hi": 1.09,
+     "lift": 1.0,
+     "lo": 0.91
+    },
+    "median_lead_days": 133.0,
+    "org_level": {
+     "matched_org_rate": 0.819,
+     "n": 21,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 21,
+    "share_of_tenders_caught": 0.0656,
+    "tenders_caught": 432,
+    "tenders_in_scope": 6588,
+    "value": 452,
+    "window_days": [
+     0,
+     452
+    ]
+   },
+   {
+    "came_true": 21,
+    "hit_ci": [
+     0.8454,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.09,
+     "lift": 1.0,
+     "lo": 0.91
+    },
+    "lift_random_days": {
+     "hi": 1.09,
+     "lift": 1.0,
+     "lo": 0.91
+    },
+    "median_lead_days": 133.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 21,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 21,
+    "share_of_tenders_caught": 0.0997,
+    "tenders_caught": 657,
+    "tenders_in_scope": 6588,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 21,
+    "hit_ci": [
+     0.8454,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.09,
+     "lift": 1.0,
+     "lo": 0.91
+    },
+    "lift_random_days": {
+     "hi": 1.09,
+     "lift": 1.0,
+     "lo": 0.91
+    },
+    "median_lead_days": 133.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 21,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 21,
+    "share_of_tenders_caught": 0.1362,
+    "tenders_caught": 897,
+    "tenders_in_scope": 6588,
+    "value": 635,
+    "window_days": [
+     0,
+     635
+    ]
+   },
+   {
+    "came_true": 21,
+    "hit_ci": [
+     0.8454,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.09,
+     "lift": 1.0,
+     "lo": 0.91
+    },
+    "lift_random_days": {
+     "hi": 1.09,
+     "lift": 1.0,
+     "lo": 0.91
+    },
+    "median_lead_days": 133.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 21,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 21,
+    "share_of_tenders_caught": 0.1767,
+    "tenders_caught": 1164,
+    "tenders_in_scope": 6588,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 21,
+    "hit_ci": [
+     0.8454,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.09,
+     "lift": 1.0,
+     "lo": 0.91
+    },
+    "lift_random_days": null,
+    "median_lead_days": 133.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 21,
+    "share_of_tenders_caught": 0.4077,
+    "tenders_caught": 2686,
+    "tenders_in_scope": 6588,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 19,
+    "hit_ci": [
+     0.7109,
+     0.9735
+    ],
+    "hit_rate": 0.9048,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.42,
+     "lift": 1.1,
+     "lo": 0.85
+    },
+    "lift_random_days": {
+     "hi": 1.07,
+     "lift": 0.91,
+     "lo": 0.77
+    },
+    "median_lead_days": 133.0,
+    "org_level": {
+     "matched_org_rate": 0.819,
+     "n": 21,
+     "random_day_rate": 1.0,
+     "signal_rate": 0.9048
+    },
+    "predictions": 21,
+    "share_of_tenders_caught": 0.0501,
+    "tenders_caught": 330,
+    "tenders_in_scope": 6588,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 21,
+    "hit_ci": [
+     0.8454,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.09,
+     "lift": 1.0,
+     "lo": 0.91
+    },
+    "lift_random_days": {
+     "hi": 1.09,
+     "lift": 1.0,
+     "lo": 0.91
+    },
+    "median_lead_days": 133.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 21,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 21,
+    "share_of_tenders_caught": 0.0997,
+    "tenders_caught": 657,
+    "tenders_in_scope": 6588,
+    "value": 540,
+    "window_days": [
+     0,
+     540
+    ]
+   },
+   {
+    "came_true": 21,
+    "hit_ci": [
+     0.8454,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.09,
+     "lift": 1.0,
+     "lo": 0.91
+    },
+    "lift_random_days": {
+     "hi": 1.09,
+     "lift": 1.0,
+     "lo": 0.91
+    },
+    "median_lead_days": 133.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 21,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 21,
+    "share_of_tenders_caught": 0.1767,
+    "tenders_caught": 1164,
+    "tenders_in_scope": 6588,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the new body's first call"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 1.00, interval 0.91 to 1.09, a lift of 1.5 is ruled out",
+  "these organisations publish such a tender anyway: 100% of random days are followed by one inside the window, so the best possible lift is 1.00 and the measured one is 1.00"
+ ],
+ "window_days": [
+  0,
+  540
+ ]
+}

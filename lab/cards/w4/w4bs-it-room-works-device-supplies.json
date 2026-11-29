@@ -1,0 +1,822 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.9341,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.29,
+   "lift": 1.22,
+   "lo": 1.16
+  },
+  "lift_vs_random_days": {
+   "hi": 1.65,
+   "lift": 1.54,
+   "lo": 1.43
+  },
+  "matched_orgs_same_days": 0.7627,
+  "matched_orgs_used": 227,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.6067,
+  "same_orgs_window_before": 0.9548,
+  "signals_compared": 531
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "534 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "14%, 95% interval 12% to 18% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "554 of 562 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.54 (95% interval 1.43 to 1.65) over a baseline of 61%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "577 of 577 dates are estimates; scored 0 days later, the latest day they can have become public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "83% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": false
+  },
+  {
+   "check": "lead time",
+   "detail": "median 118.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2024-11-06: before 14% (51 of 374), after 16% (26 of 160)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 93644,
+  "extra": {
+   "added": 1975,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4bs-it-anac-device-code-supply-lots.jsonl",
+   "from": "2018-03-09",
+   "tenders": 1975,
+   "to": "2026-08-18"
+  },
+  "from": "2018-03-09",
+  "notices": 4720359,
+  "to": "2026-08-18"
+ },
+ "coverage": {
+  "caught": 78,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 72
+  },
+  "missed": 7383,
+  "period": [
+   "2022-04-26",
+   "2026-08-18"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "ITA"
+   ]
+  },
+  "share_caught": 0.0105,
+  "tenders_in_scope": 7461
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2022-04-26",
+   "happened": "no matching tender in the corpus by 2023-04-26",
+   "identifier": "H84E22001140006:FORNITURE",
+   "organisation": "AZIENDA OSPEDALIERO UNIVERSITARIA DI SASSARI",
+   "url": "https://dettaglio-cig.anticorruzione.it/cig/920374851E",
+   "what": "[MRI] room works CIG 920374851E (affidamento diretto): LAVORI DI ADEGUAMENTO DELLA SALA DELLA RISONANZA MAGNETICA E DEI LOCALI ANNESSI PER L'INSTALLAZIONE DELLA NUOVA RM DA 1.5T"
+  },
+  {
+   "date": "2023-12-29",
+   "happened": "no matching tender in the corpus by 2024-12-28",
+   "identifier": "E99J22001170006:FORNITURE",
+   "organisation": "AZIENDA SANITARIA LOCALE TO4",
+   "url": "https://dettaglio-cig.anticorruzione.it/cig/A044AD9D0A",
+   "what": "[MAMMO] room works CIG A044AD9D0A (affidamento diretto): LAVORI DI ADEGUAMENTO DEI LOCALI DEL REPARTO DI RADIOLOGIA DEL P.O. DI CHIVASSO FINALIZZATI ALL'INSTALLAZIONE DEL NUOVO MAMMOGRAFO IN SOSTITUZIONE DI QUELLO ESISTENTE"
+  },
+  {
+   "date": "2024-10-10",
+   "happened": "no matching tender in the corpus by 2025-10-10",
+   "identifier": "H19J21017090006:FORNITURE",
+   "organisation": "AZIENDA SANITARIA LOCALE ROMA 6",
+   "url": "https://dettaglio-cig.anticorruzione.it/cig/B35E2061D7",
+   "what": "[XRAY] room works CIG B35E2061D7 (affidamento diretto): LAVORI DI ADEGUAMENTO EDILIZIO PER L'INSTALLAZIONE DI UN TELECOMANDATO RADIOLOGICO"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-08-18",
+   "notice": "ted:570569-2026",
+   "tender": "PROCEDURA DI GARA APERTA “PONTE” PER LA FORNITURA DI SISTEMI A PRESSIONE NEGATIVA PER IL TRATTAMENTO DI LESIONI E FERITE CHIRURGICHE DESTINATI ALL’A.O.R.N. S. G. MOSCATI",
+   "url": "https://ted.europa.eu/en/notice/-/detail/570569-2026"
+  },
+  {
+   "date": "2026-08-18",
+   "notice": "ted:571015-2026",
+   "tender": "FORNITURA DI MATERIALE DI CONSUMO DA DESTINARE ALLA UOC NEUROCHIRURGIA DELL’ AORN SAN GIUSEPPE MOSCATI DI AVELLINO",
+   "url": "https://ted.europa.eu/en/notice/-/detail/571015-2026"
+  },
+  {
+   "date": "2026-08-18",
+   "notice": "ted:571093-2026",
+   "tender": "L’AFFIDAMENTO BIENNALE DEL SERVIZIO DI GESTIONE E MANUTENZIONE DEI GRANDI IMPIANTI IN PATRIMONIO ALL’ AZIENDA SANITARIA LOCALE DI FROSINONE",
+   "url": "https://ted.europa.eu/en/notice/-/detail/571093-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "AZIENDA SANITARIA LOCALE VC",
+    "date": "2023-08-07",
+    "days_after_signal": 19,
+    "in_viran_dataset": false,
+    "notice": "anac:A002CED3BF",
+    "tender": "PORTA SCHERMATA PER BUNKER DELL'ACCELERATORE LINEARE TRUEBEAM PER REPARTO DI RADIOTERAPIA DELL'OSPEDALE DI VERCELLI",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/A002CED3BF"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a works lot quotes a device project code, expect a supply lot quoting the same code within 365 days, any procedure. Window closes 2024-07-18.",
+   "saw": {
+    "date": "2023-07-19",
+    "identifier": "D69J22001290001:FORNITURE",
+    "organisation": "AZIENDA SANITARIA LOCALE VC",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/9967981E21",
+    "what": "[LINAC] room works CIG 9967981E21 (affidamento diretto): LAVORI PER OPERE EDILI E IMPIANTISTICHE DI COMPLETAMENTO PROPEDEUTICHE ALL'INSTALLAZIONE DELL'ACCELERATORE LINEARE PER LA RADIOTERAPIA DEL PRESIDIO OSPEDALIERO DI VERCELLI"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "AZIENDA OSPEDALIERA ORDINE MAURIZIANO DI TORINO",
+    "date": "2024-04-15",
+    "days_after_signal": 251,
+    "in_viran_dataset": false,
+    "notice": "anac:B14352ECA0",
+    "tender": "FORNITURA DI GATING RESPIRATORIO",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/B14352ECA0"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a works lot quotes a device project code, expect a supply lot quoting the same code within 365 days, any procedure. Window closes 2024-08-07.",
+   "saw": {
+    "date": "2023-08-08",
+    "identifier": "G19J21015510001:FORNITURE",
+    "organisation": "AZIENDA OSPEDALIERA ORDINE MAURIZIANO DI TORINO",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/9949908BD2",
+    "what": "[LINAC] room works CIG 9949908BD2 (procedura negoziata per affidamenti sotto soglia): PROCEDURA EX ART. 50 COMMA 1, LETT. C) D.LGS. 36/2023 PER L'AFFIDAMENTO DI OPERE EDILI ED IMPIANTISTICHE DI ADEGUAMENTO DEI LOCALI, PROPEDEUTICHE ALL'INSTALLAZIONE DI UN ACCELERATORE LINEARE PER RADIOTERAPIA NEL CO"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "ASL NO",
+    "date": "2024-04-10",
+    "days_after_signal": 118,
+    "in_viran_dataset": false,
+    "notice": "anac:B0B1EE026F",
+    "tender": "AFFIDAMENTO FORNITURA E POSA DELLA STRUTTURA IN ACCIAIO PER L'AGGANCIO SOSPESO DEL PENSILE RADIOLOGICO PROPEDEUTICO ALL'INSTALLAZIONE DELL'APPARECCHIATURA RADIO",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/B0B1EE026F"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a works lot quotes a device project code, expect a supply lot quoting the same code within 365 days, any procedure. Window closes 2024-12-13.",
+   "saw": {
+    "date": "2023-12-14",
+    "identifier": "F99J21015220006:FORNITURE",
+    "organisation": "ASL NO",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/A03B4C7583",
+    "what": "[XRAY] room works CIG A03B4C7583 (affidamento diretto): LAVORI ANCILLARI EDILI PER INSTALLAZIONE APPARECCHIATURA RADIOLOGICA SALA 5 BORGOMANERO"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "AZIENDA REGIONALE DELLA SALUTE REGIONE SARDEGNA",
+    "date": "2024-12-03",
+    "days_after_signal": 203,
+    "in_viran_dataset": false,
+    "notice": "anac:B49945D3E1",
+    "tender": "PNRR - FORNITURA ACCESSORI RM 2 PER P.O. GIOVANNI PAOLO II OLBIA",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/B49945D3E1"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a works lot quotes a device project code, expect a supply lot quoting the same code within 365 days, any procedure. Window closes 2025-05-14.",
+   "saw": {
+    "date": "2024-05-14",
+    "identifier": "B94E22000350006:FORNITURE",
+    "organisation": "AZIENDA SOCIO SANITARIA LOCALE N. 2 DELLA GALLURA",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/B1A93AB224",
+    "what": "[MRI] room works CIG B1A93AB224 (procedura negoziata senza previa pubblicazione): PNRR GRANDI APPARECCHIATURE - LAVORI PER LA SOSTITUZIONE DI N. 2 RM PRESSO IL P.O. GIOVANNI PAOLO II DI OLBIA - DGR N. 33/9 DEL 13/10/2023DGR N. 33/9 DEL 13/10/2023"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "AZIENDA REGIONALE DELLA SALUTE REGIONE SARDEGNA",
+    "date": "2025-06-30",
+    "days_after_signal": 61,
+    "in_viran_dataset": false,
+    "notice": "anac:B77792D124",
+    "tender": "PNRR - ACCESSORI PER TAC P.O. SAN GIUSEPPE ISILI",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/B77792D124"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a works lot quotes a device project code, expect a supply lot quoting the same code within 365 days, any procedure. Window closes 2026-04-30.",
+   "saw": {
+    "date": "2025-04-30",
+    "identifier": "B44E22000250006:FORNITURE",
+    "organisation": "AZIENDA SOCIO SANITARIA LOCALE N. 8 DI CAGLIARI",
+    "url": "https://dettaglio-cig.anticorruzione.it/cig/B6AA4062CF",
+    "what": "[CT] room works CIG B6AA4062CF (affidamento diretto): LAVORI PER L'ADEGUAMENTO DEI LOCALI DELLA SALA TAC PROPEDEUTICI ALL'INSTALLAZIONE DI UN TOMOGRAFO COMPUTERIZZATO (TAC) PRESSO IL P.O. SAN GIUSEPPE DI ISILI"
+   }
+  }
+ ],
+ "family": "fresh",
+ "hit_rate": {
+  "came_true": 77,
+  "ci95": [
+   0.1169,
+   0.1765
+  ],
+  "of": 534,
+  "rate": 0.1442
+ },
+ "id": "w4bs-it-room-works-device-supplies",
+ "idea": "When the hospital tenders the works to prepare the scanner room under the device's project code, the remaining purchases for that device (accessories, injectors, coils, UPS, positioning systems, sometimes the device itself) follow under the same code.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 3,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 7,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 21,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 21,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 25,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 118.0,
+  "n": 77,
+  "p10": 19.6,
+  "p25": 61.0,
+  "p75": 203.0,
+  "p90": 256.6,
+  "share_30_days_or_more": 0.87,
+  "share_90_days_or_more": 0.597
+ },
+ "leakage": {
+  "hits_within_7_days": 3,
+  "identifier_in_a_call_on_or_before_signal": 554,
+  "identifier_in_a_notice_on_or_before_signal": 554,
+  "identifier_only_in_awards_or_prior_notices": 0,
+  "identifier_seen_in_a_call": 562,
+  "identifier_seen_in_any_notice": 562,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 531,
+   "rate": 0.9548,
+   "with_matching_tender": 507
+  },
+  "share_hits_within_7_days": 0.039,
+  "share_not_ahead": 0.833,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 577,
+  "signals_with_any_linked_tender": 562,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 554,
+  "tender_on_or_before_signal_only": 468
+ },
+ "organisations": {
+  "by_exact_name": 19,
+  "by_key_words": 2,
+  "by_name_inside_name": 0,
+  "by_national_id": 101,
+  "key_word_examples": [
+   {
+    "matched": [
+     "Cipnes-Gallura",
+     "Consorzio di Bonifica della Gallura",
+     "Consorzio Industriale Nord Est Sardegna - Gallura"
+    ],
+    "org": "AZIENDA SOCIO SANITARIA LOCALE N. 2 DELLA GALLURA"
+   },
+   {
+    "matched": [
+     "ARES Sardegna/ASSL MEDIO CAMPIDANO"
+    ],
+    "org": "AZIENDA SOCIO SANITARIA LOCALE N. 6 DEL MEDIO CAMPIDANO"
+   }
+  ],
+  "not_found_examples": [
+   "AZIENDA SOCIO SANITARIA LOCALE N. 5 DI ORISTANO"
+  ],
+  "not_found_in_corpus": 1,
+  "organisations": 123,
+  "resolved": 122
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 26,
+   "hit_ci": [
+    0.1134,
+    0.2275
+   ],
+   "hit_rate": 0.1625,
+   "lift_random_days": {
+    "hi": 1.61,
+    "lift": 1.43,
+    "lo": 1.28
+   },
+   "median_lead_days": 116.0,
+   "predictions": 160
+  },
+  "before": {
+   "came_true": 51,
+   "hit_ci": [
+    0.1053,
+    0.1749
+   ],
+   "hit_rate": 0.1364,
+   "lift_random_days": {
+    "hi": 1.74,
+    "lift": 1.59,
+    "lo": 1.45
+   },
+   "median_lead_days": 118.0,
+   "predictions": 374
+  },
+  "cut_date": "2024-11-06",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a works lot quotes a device project code, expect a supply lot quoting the same code within 365 days, any procedure.",
+ "signal_file": "lab/signals/w4bs-it-room-works-device-supplies.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 577,
+  "estimated_dates_scored_days_later": 0,
+  "first": "2022-04-26",
+  "in_file": 577,
+  "last": "2026-06-24",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 577 device project codes of the 1,856-code list that have a works lot after the code was public; event = the first works lot",
+  "scoreable": 534,
+  "usable": 577
+ },
+ "source": {
+  "date_late_by_days": 0,
+  "date_late_why": "the stated date is already the later of the two register dates; a reader of the monthly bulk file only sees the lot up to 31 days later (sensitivity in the lane report)",
+  "how_dated": "the later of data_pubblicazione (day the lot was published) and DATA_ULTIMO_PERFEZIONAMENTO (day the buyer completed the lot record), i.e. the first day the lot was complete in ANAC's live register (lot page https://dettaglio-cig.anticorruzione.it/cig/<CIG>, API https://api.anticorruzione.it/apicig/1.0.0/getSmartCig/<CIG>). The monthly bulk file carries it at most 31 days later.",
+  "licence": "CC BY 4.0",
+  "name": "ANAC open data: register of tender lots (dataset cig, monthly files) and the CUP-CIG link file (dataset cup)",
+  "url": "https://dati.anticorruzione.it/opendata"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition",
+   "direct_award"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Italy: room works lot under a device project code -> supply lot (accessories, the device itself, add-ons) quoting the same code",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 35,
+    "hit_ci": [
+     0.0445,
+     0.0842
+    ],
+    "hit_rate": 0.0614,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.46,
+     "lift": 1.34,
+     "lo": 1.23
+    },
+    "lift_random_days": {
+     "hi": 1.72,
+     "lift": 1.56,
+     "lo": 1.41
+    },
+    "median_lead_days": 52.0,
+    "org_level": {
+     "matched_org_rate": 0.5587,
+     "n": 566,
+     "random_day_rate": 0.48,
+     "signal_rate": 0.7473
+    },
+    "predictions": 570,
+    "share_of_tenders_caught": 0.0039,
+    "tenders_caught": 29,
+    "tenders_in_scope": 7461,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 58,
+    "hit_ci": [
+     0.08,
+     0.13
+    ],
+    "hit_rate": 0.1023,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.37,
+     "lift": 1.28,
+     "lo": 1.2
+    },
+    "lift_random_days": {
+     "hi": 1.68,
+     "lift": 1.54,
+     "lo": 1.42
+    },
+    "median_lead_days": 76.0,
+    "org_level": {
+     "matched_org_rate": 0.6632,
+     "n": 563,
+     "random_day_rate": 0.5509,
+     "signal_rate": 0.8508
+    },
+    "predictions": 567,
+    "share_of_tenders_caught": 0.007,
+    "tenders_caught": 52,
+    "tenders_in_scope": 7461,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 75,
+    "hit_ci": [
+     0.1102,
+     0.1676
+    ],
+    "hit_rate": 0.1364,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.34,
+     "lift": 1.26,
+     "lo": 1.19
+    },
+    "lift_random_days": {
+     "hi": 1.68,
+     "lift": 1.56,
+     "lo": 1.45
+    },
+    "median_lead_days": 94.0,
+    "org_level": {
+     "matched_org_rate": 0.7209,
+     "n": 546,
+     "random_day_rate": 0.5835,
+     "signal_rate": 0.9121
+    },
+    "predictions": 550,
+    "share_of_tenders_caught": 0.0092,
+    "tenders_caught": 69,
+    "tenders_in_scope": 7461,
+    "value": 272,
+    "window_days": [
+     0,
+     272
+    ]
+   },
+   {
+    "came_true": 77,
+    "hit_ci": [
+     0.1169,
+     0.1765
+    ],
+    "hit_rate": 0.1442,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.29,
+     "lift": 1.22,
+     "lo": 1.16
+    },
+    "lift_random_days": {
+     "hi": 1.65,
+     "lift": 1.54,
+     "lo": 1.43
+    },
+    "median_lead_days": 118.0,
+    "org_level": {
+     "matched_org_rate": 0.7627,
+     "n": 531,
+     "random_day_rate": 0.6067,
+     "signal_rate": 0.9341
+    },
+    "predictions": 534,
+    "share_of_tenders_caught": 0.0105,
+    "tenders_caught": 78,
+    "tenders_in_scope": 7461,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 66,
+    "hit_ci": [
+     0.1146,
+     0.1789
+    ],
+    "hit_rate": 0.1438,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.25,
+     "lift": 1.19,
+     "lo": 1.12
+    },
+    "lift_random_days": {
+     "hi": 1.58,
+     "lift": 1.47,
+     "lo": 1.37
+    },
+    "median_lead_days": 124.5,
+    "org_level": {
+     "matched_org_rate": 0.79,
+     "n": 458,
+     "random_day_rate": 0.6366,
+     "signal_rate": 0.9367
+    },
+    "predictions": 459,
+    "share_of_tenders_caught": 0.0118,
+    "tenders_caught": 88,
+    "tenders_in_scope": 7461,
+    "value": 548,
+    "window_days": [
+     0,
+     548
+    ]
+   },
+   {
+    "came_true": 51,
+    "hit_ci": [
+     0.1326,
+     0.218
+    ],
+    "hit_rate": 0.1711,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.17,
+     "lift": 1.1,
+     "lo": 1.05
+    },
+    "lift_random_days": {
+     "hi": 1.53,
+     "lift": 1.41,
+     "lo": 1.29
+    },
+    "median_lead_days": 131.0,
+    "org_level": {
+     "matched_org_rate": 0.8566,
+     "n": 297,
+     "random_day_rate": 0.6724,
+     "signal_rate": 0.9461
+    },
+    "predictions": 298,
+    "share_of_tenders_caught": 0.0125,
+    "tenders_caught": 93,
+    "tenders_in_scope": 7461,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 16,
+    "hit_ci": [
+     0.1287,
+     0.304
+    ],
+    "hit_rate": 0.2025,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.07,
+     "lift": 1.02,
+     "lo": 0.98
+    },
+    "lift_random_days": {
+     "hi": 1.26,
+     "lift": 1.15,
+     "lo": 1.05
+    },
+    "median_lead_days": 85.0,
+    "org_level": {
+     "matched_org_rate": 0.9772,
+     "n": 78,
+     "random_day_rate": 0.8651,
+     "signal_rate": 1.0
+    },
+    "predictions": 79,
+    "share_of_tenders_caught": 0.0131,
+    "tenders_caught": 98,
+    "tenders_in_scope": 7461,
+    "value": 1095,
+    "window_days": [
+     0,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 58,
+    "hit_ci": [
+     0.08,
+     0.13
+    ],
+    "hit_rate": 0.1023,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.37,
+     "lift": 1.28,
+     "lo": 1.2
+    },
+    "lift_random_days": {
+     "hi": 1.68,
+     "lift": 1.54,
+     "lo": 1.42
+    },
+    "median_lead_days": 76.0,
+    "org_level": {
+     "matched_org_rate": 0.6632,
+     "n": 563,
+     "random_day_rate": 0.5509,
+     "signal_rate": 0.8508
+    },
+    "predictions": 567,
+    "share_of_tenders_caught": 0.007,
+    "tenders_caught": 52,
+    "tenders_in_scope": 7461,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 77,
+    "hit_ci": [
+     0.1169,
+     0.1765
+    ],
+    "hit_rate": 0.1442,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.29,
+     "lift": 1.22,
+     "lo": 1.16
+    },
+    "lift_random_days": {
+     "hi": 1.65,
+     "lift": 1.54,
+     "lo": 1.43
+    },
+    "median_lead_days": 118.0,
+    "org_level": {
+     "matched_org_rate": 0.7627,
+     "n": 531,
+     "random_day_rate": 0.6067,
+     "signal_rate": 0.9341
+    },
+    "predictions": 534,
+    "share_of_tenders_caught": 0.0105,
+    "tenders_caught": 78,
+    "tenders_in_scope": 7461,
+    "value": 365,
+    "window_days": [
+     0,
+     365
+    ]
+   },
+   {
+    "came_true": 51,
+    "hit_ci": [
+     0.1326,
+     0.218
+    ],
+    "hit_rate": 0.1711,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.17,
+     "lift": 1.1,
+     "lo": 1.05
+    },
+    "lift_random_days": {
+     "hi": 1.53,
+     "lift": 1.41,
+     "lo": 1.29
+    },
+    "median_lead_days": 131.0,
+    "org_level": {
+     "matched_org_rate": 0.8566,
+     "n": 297,
+     "random_day_rate": 0.6724,
+     "signal_rate": 0.9461
+    },
+    "predictions": 298,
+    "share_of_tenders_caught": 0.0125,
+    "tenders_caught": 93,
+    "tenders_in_scope": 7461,
+    "value": 730,
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the next lot"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "not ahead of the tender: 83% of linked signals have the tender on or before the signal or in the same procedure"
+ ],
+ "window_days": [
+  0,
+  365
+ ]
+}

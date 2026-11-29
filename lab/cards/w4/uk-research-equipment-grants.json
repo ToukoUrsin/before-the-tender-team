@@ -1,0 +1,832 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.3671,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 2.29,
+   "lift": 1.61,
+   "lo": 1.13
+  },
+  "lift_vs_random_days": {
+   "hi": 1.81,
+   "lift": 1.31,
+   "lo": 0.95
+  },
+  "matched_orgs_same_days": 0.2266,
+  "matched_orgs_used": 128,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.2788,
+  "same_orgs_window_before": 0.4304,
+  "signals_compared": 158
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "158 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "37%, 95% interval 30% to 44% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.31 (95% interval 0.95 to 1.81) over a baseline of 28%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.61 (95% interval 1.13 to 2.29) over a baseline of 23%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "176 of 176 dates are estimates; scored 90 days later, the latest day they can have become public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 74.5 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2023-04-03: before 42% (49 of 116), after 21% (9 of 42)",
+   "ok": false
+  }
+ ],
+ "claimed": {
+  "baseline": null,
+  "hit_rate": null,
+  "median_lead_days": 76,
+  "n_signals": 176,
+  "text": "16 hand-confirmed grant to tender pairs, tender a median of about 76 days after the grant start date, often within days; the grant is visible in the register only after it starts, so it is a weak early signal",
+  "verdict": "PARTIAL",
+  "where": "signals/proof/uk-research-equipment.md; signals_summary.csv row uk-research-equipment"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 218498,
+  "extra": {
+   "added": 667157,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/uk-contracts-finder-full.jsonl",
+   "from": "2011-09-15",
+   "tenders": 667157,
+   "to": "2026-11-27"
+  },
+  "from": "2011-09-15",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 595,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 2
+  },
+  "missed": 6325,
+  "period": [
+   "2017-04-01",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "GBR"
+   ]
+  },
+  "share_caught": 0.086,
+  "tenders_in_scope": 6920
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2017-04-01",
+   "happened": "no matching tender in the corpus by 2018-04-01",
+   "identifier": "ST/P005772/1",
+   "organisation": "University College London",
+   "url": "https://gtr.ukri.org/projects?ref=ST/P005772/1",
+   "what": "Joint Cryogenic Radon Emanation Measurement Facility | STFC"
+  },
+  {
+   "date": "2021-02-03",
+   "happened": "no matching tender in the corpus by 2022-02-03",
+   "identifier": "BB/T017708/1",
+   "organisation": "University of East Anglia",
+   "url": "https://gtr.ukri.org/projects?ref=BB/T017708/1",
+   "what": "New high resolution mass spectrometry facilities for macromolecules and metabolites at the University of East Anglia | BBSRC"
+  },
+  {
+   "date": "2023-04-03",
+   "happened": "no matching tender in the corpus by 2024-04-02",
+   "identifier": "EP/X035174/1",
+   "organisation": "University of Edinburgh",
+   "url": "https://gtr.ukri.org/projects?ref=EP/X035174/1",
+   "what": "Renewal and upgrade of the 500 MHz NMR spectrometer of the School of Chemistry NMR facility | EPSRC"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-16",
+   "notice": "cf:684f64ce-652f-428f-9b70-2390d7641481",
+   "tender": "5157/EFM/RH - Fire Alarm Maintenance Service",
+   "url": "https://www.contractsfinder.service.gov.uk/Notice/684f64ce-652f-428f-9b70-2390d7641481"
+  },
+  {
+   "date": "2026-10-23",
+   "notice": "cf:382dcd02-e90d-46d3-a0d4-d58205dc7ca2",
+   "tender": "GB-Leeds: 202526 5920 Six Miele Glasswashers",
+   "url": "https://www.contractsfinder.service.gov.uk/Notice/382dcd02-e90d-46d3-a0d4-d58205dc7ca2"
+  },
+  {
+   "date": "2026-10-15",
+   "notice": "cf:56f3a7e8-fba0-46cd-b133-f3f200942fd2",
+   "tender": "GB-LEEDS: 202526 5794 - Moveable Atmospheric Observatory",
+   "url": "https://www.contractsfinder.service.gov.uk/Notice/56f3a7e8-fba0-46cd-b133-f3f200942fd2"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "The University of Warwick",
+    "date": "2021-02-12",
+    "days_after_signal": 8,
+    "in_viran_dataset": false,
+    "notice": "cf:7afea080-a002-47ea-b28f-3473b0c6e44c",
+    "tender": "TCSPC Equipment",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/7afea080-a002-47ea-b28f-3473b0c6e44c"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a research council funds an equipment grant, expect a Contracts Finder notice from the same university naming the instrument within 365 days of the grant start. Window closes 2022-02-04.",
+   "saw": {
+    "date": "2021-02-04",
+    "identifier": "EP/V03622X/1",
+    "organisation": "University of Warwick",
+    "url": "https://gtr.ukri.org/projects?ref=EP/V03622X/1",
+    "what": "The UK High-Field Solid-State NMR National Research Facility: EPSRC Capital Award for Core Equipment 2020/21 | EPSRC"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "UNIVERSITY OF SHEFFIELD",
+    "date": "2023-04-13",
+    "days_after_signal": 74,
+    "in_viran_dataset": false,
+    "notice": "cf:f462baad-c0c1-4f48-aace-d2eced098932",
+    "tender": "3693/JN - Multi-Photon Microscope System",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/f462baad-c0c1-4f48-aace-d2eced098932"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a research council funds an equipment grant, expect a Contracts Finder notice from the same university naming the instrument within 365 days of the grant start. Window closes 2024-01-29.",
+   "saw": {
+    "date": "2023-01-29",
+    "identifier": "MC_PC_MR/X012077/1",
+    "organisation": "University of Sheffield",
+    "url": "https://gtr.ukri.org/projects?ref=MC_PC_MR/X012077/1",
+    "what": "An Airyscan 2 confocal laser scanning microscope for the Wolfson Light Microscopy Facility | MRC"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "The University of Warwick",
+    "date": "2023-09-26",
+    "days_after_signal": 178,
+    "in_viran_dataset": false,
+    "notice": "cf:a25021e3-9c85-4494-bc3b-3e6cdc5f99a8",
+    "tender": "Sensors & Telescopes for the Digital Telescope Prototype",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/a25021e3-9c85-4494-bc3b-3e6cdc5f99a8"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a research council funds an equipment grant, expect a Contracts Finder notice from the same university naming the instrument within 365 days of the grant start. Window closes 2024-03-31.",
+   "saw": {
+    "date": "2023-04-01",
+    "identifier": "EP/X014606/1",
+    "organisation": "University of Warwick",
+    "url": "https://gtr.ukri.org/projects?ref=EP/X014606/1",
+    "what": "A National Electron Diffraction Facility for Nanomaterial Structural Studies | EPSRC"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "UNIVERSITY OF SHEFFIELD",
+    "date": "2023-04-24",
+    "days_after_signal": 21,
+    "in_viran_dataset": false,
+    "notice": "cf:d14dbce6-221d-4b9c-8cfa-22a5bf3fb20c",
+    "tender": "3743/JN - Sustainable Aviation Fuels - Innovation Centre: Supplementary Aviation Characterisation Laboratory Equipment (2 Lots)",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/d14dbce6-221d-4b9c-8cfa-22a5bf3fb20c"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a research council funds an equipment grant, expect a Contracts Finder notice from the same university naming the instrument within 365 days of the grant start. Window closes 2024-04-02.",
+   "saw": {
+    "date": "2023-04-03",
+    "identifier": "EP/X034674/1",
+    "organisation": "University of Sheffield",
+    "url": "https://gtr.ukri.org/projects?ref=EP/X034674/1",
+    "what": "Underpinning Equipment Enhancing Semiconductor Characterisation Capabilities in the EPSRC National Epitaxy Facility | EPSRC"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "University College London Hospitals NHS Foundation Trust",
+    "date": "2026-04-02",
+    "days_after_signal": 277,
+    "in_viran_dataset": false,
+    "notice": "cf:396ed90d-7a66-40e8-9ad7-b0009a40cabc",
+    "tender": "UCLH-7264 - Non-Emergency Patient Transport Services",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/396ed90d-7a66-40e8-9ad7-b0009a40cabc"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a research council funds an equipment grant, expect a Contracts Finder notice from the same university naming the instrument within 365 days of the grant start. Window closes 2026-06-29.",
+   "saw": {
+    "date": "2025-06-29",
+    "identifier": "UKRI508",
+    "organisation": "University College London",
+    "url": "https://gtr.ukri.org/projects?ref=UKRI508",
+    "what": "National Dark Fibre Facility | EPSRC"
+   }
+  }
+ ],
+ "family": "uk-research-equipment",
+ "hit_rate": {
+  "came_true": 58,
+  "ci95": [
+   0.2959,
+   0.4446
+  ],
+  "of": 158,
+  "rate": 0.3671
+ },
+ "id": "uk-research-equipment-grants",
+ "idea": "A UK research council funds a named instrument at a university; the university then tenders the instrument.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 5,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 15,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 14,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 9,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 15,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 74.5,
+  "n": 58,
+  "p10": 8.7,
+  "p25": 21.2,
+  "p75": 182.5,
+  "p90": 277.3,
+  "share_30_days_or_more": 0.655,
+  "share_90_days_or_more": 0.414
+ },
+ "leakage": {
+  "hits_within_7_days": 5,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 158,
+   "rate": 0.4304,
+   "with_matching_tender": 68
+  },
+  "share_hits_within_7_days": 0.086,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 176,
+  "signals_with_any_linked_tender": 70,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 32,
+  "tender_on_or_before_signal_only": 3
+ },
+ "organisations": {
+  "by_exact_name": 54,
+  "by_key_words": 1,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "Imperial War Museums London"
+    ],
+    "org": "Imperial College London"
+   },
+   {
+    "matched": [
+     "Imperial War Museums London"
+    ],
+    "org": "Imperial College London"
+   }
+  ],
+  "not_found_examples": [
+   "Rosalind Franklin Institute",
+   "University of Oxford",
+   "Queen Mary University of London",
+   "Mrc Laboratory of Molecular Biology"
+  ],
+  "not_found_in_corpus": 4,
+  "organisations": 59,
+  "resolved": 55
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 9,
+   "hit_ci": [
+    0.1171,
+    0.3594
+   ],
+   "hit_rate": 0.2143,
+   "lift_random_days": {
+    "hi": 1.63,
+    "lift": 0.78,
+    "lo": 0.37
+   },
+   "median_lead_days": 85.0,
+   "predictions": 42
+  },
+  "before": {
+   "came_true": 49,
+   "hit_ci": [
+    0.3364,
+    0.5134
+   ],
+   "hit_rate": 0.4224,
+   "lift_random_days": {
+    "hi": 2.16,
+    "lift": 1.51,
+    "lo": 1.05
+   },
+   "median_lead_days": 74.0,
+   "predictions": 116
+  },
+  "cut_date": "2023-04-03",
+  "holds": false,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a research council funds an equipment grant, expect a Contracts Finder notice from the same university naming the instrument within 365 days of the grant start.",
+ "signal_file": "lab/signals/w4/uk-research-equipment-grants.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 176,
+  "estimated_dates_scored_days_later": 90,
+  "first": "2017-04-01",
+  "in_file": 176,
+  "last": "2026-11-28",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "all 176 equipment grants in the earlier run's extract (instrument_grants.json: grants found by equipment keywords in the title, EPSRC, BBSRC, MRC and other councils, start dates 2017 on), hits and non-hits. Complete for that keyword extract, not for all UKRI grants. value_eur = GBP x 1.17. w4-corpora copy: all 176 events kept; org_aliases added on 22 events (names checked against the buyer names the portals print, same body).",
+  "scoreable": 158,
+  "usable": 176
+ },
+ "source": {
+  "date_late_by_days": 90,
+  "date_late_why": "grant start date; archive captures of grant pages came later",
+  "how_dated": "grant start date. Gateway to Research shows a grant only after it starts, and in all 8 archive checks of the earlier run the first capture of the grant page came later, so the start date is earlier than the true public day (estimated).",
+  "name": "UKRI Gateway to Research, grants whose title names equipment",
+  "url": "https://gtr.ukri.org/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition",
+   "planning"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "UK: research-council equipment grants (Gateway to Research)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 35,
+    "hit_ci": [
+     0.1567,
+     0.2807
+    ],
+    "hit_rate": 0.2121,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.07,
+     "lift": 1.84,
+     "lo": 1.1
+    },
+    "lift_random_days": {
+     "hi": 1.99,
+     "lift": 1.27,
+     "lo": 0.82
+    },
+    "median_lead_days": 24.0,
+    "org_level": {
+     "matched_org_rate": 0.1139,
+     "n": 165,
+     "random_day_rate": 0.1658,
+     "signal_rate": 0.2121
+    },
+    "predictions": 165,
+    "share_of_tenders_caught": 0.0228,
+    "tenders_caught": 158,
+    "tenders_in_scope": 6920,
+    "value": 90,
+    "window_days": [
+     -60,
+     90
+    ]
+   },
+   {
+    "came_true": 44,
+    "hit_ci": [
+     0.209,
+     0.3448
+    ],
+    "hit_rate": 0.2716,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.56,
+     "lift": 1.67,
+     "lo": 1.09
+    },
+    "lift_random_days": {
+     "hi": 1.79,
+     "lift": 1.22,
+     "lo": 0.84
+    },
+    "median_lead_days": 38.5,
+    "org_level": {
+     "matched_org_rate": 0.1617,
+     "n": 162,
+     "random_day_rate": 0.2217,
+     "signal_rate": 0.2716
+    },
+    "predictions": 162,
+    "share_of_tenders_caught": 0.0419,
+    "tenders_caught": 290,
+    "tenders_in_scope": 6920,
+    "value": 180,
+    "window_days": [
+     -60,
+     180
+    ]
+   },
+   {
+    "came_true": 52,
+    "hit_ci": [
+     0.254,
+     0.3963
+    ],
+    "hit_rate": 0.321,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.4,
+     "lift": 1.64,
+     "lo": 1.12
+    },
+    "lift_random_days": {
+     "hi": 1.74,
+     "lift": 1.24,
+     "lo": 0.88
+    },
+    "median_lead_days": 53.5,
+    "org_level": {
+     "matched_org_rate": 0.1951,
+     "n": 162,
+     "random_day_rate": 0.2584,
+     "signal_rate": 0.321
+    },
+    "predictions": 162,
+    "share_of_tenders_caught": 0.0616,
+    "tenders_caught": 426,
+    "tenders_in_scope": 6920,
+    "value": 272,
+    "window_days": [
+     -60,
+     272
+    ]
+   },
+   {
+    "came_true": 58,
+    "hit_ci": [
+     0.2959,
+     0.4446
+    ],
+    "hit_rate": 0.3671,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.29,
+     "lift": 1.61,
+     "lo": 1.13
+    },
+    "lift_random_days": {
+     "hi": 1.81,
+     "lift": 1.31,
+     "lo": 0.95
+    },
+    "median_lead_days": 74.5,
+    "org_level": {
+     "matched_org_rate": 0.2266,
+     "n": 158,
+     "random_day_rate": 0.2788,
+     "signal_rate": 0.3671
+    },
+    "predictions": 158,
+    "share_of_tenders_caught": 0.086,
+    "tenders_caught": 595,
+    "tenders_in_scope": 6920,
+    "value": 365,
+    "window_days": [
+     -60,
+     365
+    ]
+   },
+   {
+    "came_true": 60,
+    "hit_ci": [
+     0.3162,
+     0.4684
+    ],
+    "hit_rate": 0.3896,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 2.11,
+     "lift": 1.52,
+     "lo": 1.09
+    },
+    "lift_random_days": {
+     "hi": 1.54,
+     "lift": 1.15,
+     "lo": 0.85
+    },
+    "median_lead_days": 75.5,
+    "org_level": {
+     "matched_org_rate": 0.2558,
+     "n": 154,
+     "random_day_rate": 0.339,
+     "signal_rate": 0.3896
+    },
+    "predictions": 154,
+    "share_of_tenders_caught": 0.1103,
+    "tenders_caught": 763,
+    "tenders_in_scope": 6920,
+    "value": 548,
+    "window_days": [
+     -60,
+     548
+    ]
+   },
+   {
+    "came_true": 63,
+    "hit_ci": [
+     0.3672,
+     0.5292
+    ],
+    "hit_rate": 0.4468,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.19,
+     "lift": 1.59,
+     "lo": 1.16
+    },
+    "lift_random_days": {
+     "hi": 1.58,
+     "lift": 1.19,
+     "lo": 0.9
+    },
+    "median_lead_days": 87.0,
+    "org_level": {
+     "matched_org_rate": 0.2794,
+     "n": 141,
+     "random_day_rate": 0.374,
+     "signal_rate": 0.4468
+    },
+    "predictions": 141,
+    "share_of_tenders_caught": 0.1393,
+    "tenders_caught": 964,
+    "tenders_in_scope": 6920,
+    "value": 730,
+    "window_days": [
+     -60,
+     730
+    ]
+   },
+   {
+    "came_true": 60,
+    "hit_ci": [
+     0.3877,
+     0.5588
+    ],
+    "hit_rate": 0.4724,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.91,
+     "lift": 1.41,
+     "lo": 1.04
+    },
+    "lift_random_days": {
+     "hi": 1.25,
+     "lift": 0.97,
+     "lo": 0.75
+    },
+    "median_lead_days": 87.5,
+    "org_level": {
+     "matched_org_rate": 0.3339,
+     "n": 127,
+     "random_day_rate": 0.4864,
+     "signal_rate": 0.4724
+    },
+    "predictions": 127,
+    "share_of_tenders_caught": 0.1795,
+    "tenders_caught": 1242,
+    "tenders_in_scope": 6920,
+    "value": 1095,
+    "window_days": [
+     -60,
+     1095
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 44,
+    "hit_ci": [
+     0.209,
+     0.3448
+    ],
+    "hit_rate": 0.2716,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.56,
+     "lift": 1.67,
+     "lo": 1.09
+    },
+    "lift_random_days": {
+     "hi": 1.79,
+     "lift": 1.22,
+     "lo": 0.84
+    },
+    "median_lead_days": 38.5,
+    "org_level": {
+     "matched_org_rate": 0.1617,
+     "n": 162,
+     "random_day_rate": 0.2217,
+     "signal_rate": 0.2716
+    },
+    "predictions": 162,
+    "share_of_tenders_caught": 0.0419,
+    "tenders_caught": 290,
+    "tenders_in_scope": 6920,
+    "value": 180,
+    "window_days": [
+     -60,
+     180
+    ]
+   },
+   {
+    "came_true": 58,
+    "hit_ci": [
+     0.2959,
+     0.4446
+    ],
+    "hit_rate": 0.3671,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 2.29,
+     "lift": 1.61,
+     "lo": 1.13
+    },
+    "lift_random_days": {
+     "hi": 1.81,
+     "lift": 1.31,
+     "lo": 0.95
+    },
+    "median_lead_days": 74.5,
+    "org_level": {
+     "matched_org_rate": 0.2266,
+     "n": 158,
+     "random_day_rate": 0.2788,
+     "signal_rate": 0.3671
+    },
+    "predictions": 158,
+    "share_of_tenders_caught": 0.086,
+    "tenders_caught": 595,
+    "tenders_in_scope": 6920,
+    "value": 365,
+    "window_days": [
+     -60,
+     365
+    ]
+   },
+   {
+    "came_true": 63,
+    "hit_ci": [
+     0.3672,
+     0.5292
+    ],
+    "hit_rate": 0.4468,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 2.19,
+     "lift": 1.59,
+     "lo": 1.16
+    },
+    "lift_random_days": {
+     "hi": 1.58,
+     "lift": 1.19,
+     "lo": 0.9
+    },
+    "median_lead_days": 87.0,
+    "org_level": {
+     "matched_org_rate": 0.2794,
+     "n": 141,
+     "random_day_rate": 0.374,
+     "signal_rate": 0.4468
+    },
+    "predictions": 141,
+    "share_of_tenders_caught": 0.1393,
+    "tenders_caught": 964,
+    "tenders_in_scope": 6920,
+    "value": 730,
+    "window_days": [
+     -60,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the tender"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: beats the same organisations on random days (lift 1.31 (95% interval 0.95 to 1.81) over a baseline of 28%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.61 (95% interval 1.13 to 2.29) over a baseline of 23%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2023-04-03: before 42% (49 of 116), after 21% (9 of 42))"
+ ],
+ "window_days": [
+  -60,
+  365
+ ]
+}

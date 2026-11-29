@@ -1,0 +1,706 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 0.3215,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.61,
+   "lift": 1.41,
+   "lo": 1.23
+  },
+  "lift_vs_random_days": {
+   "hi": 1.14,
+   "lift": 1.01,
+   "lo": 0.9
+  },
+  "matched_orgs_same_days": 0.2286,
+  "matched_orgs_used": 159,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.3184,
+  "same_orgs_window_before": 0.4335,
+  "signals_compared": 1182
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "1182 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "32%, 95% interval 30% to 35% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.01 (95% interval 0.90 to 1.14) over a baseline of 32%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.41 (95% interval 1.23 to 1.61) over a baseline of 23%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 18.0 days (need 30)",
+   "ok": false
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2026-01-29: before 33% (283 of 867), after 31% (97 of 315)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 10326,
+  "extra": {
+   "added": 445361,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4pw-co-secop2-processes.jsonl",
+   "from": "2025-01-01",
+   "tenders": 445361,
+   "to": "2026-11-25"
+  },
+  "from": "2025-01-01",
+  "notices": 4720359,
+  "to": "2026-11-25"
+ },
+ "coverage": {
+  "caught": 720,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 6200,
+  "period": [
+   "2024-12-17",
+   "2026-11-25"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "COL"
+   ]
+  },
+  "share_caught": 0.104,
+  "tenders_in_scope": 6920
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2025-01-02",
+   "happened": "no matching tender in the corpus by 2025-03-02",
+   "identifier": "MARKETPLACECO1535220797",
+   "organisation": "ESE HOSPITAL SAN VICENTE DE PAUL DE LORICA [704199546]",
+   "url": "https://www.datos.gov.co/resource/9sue-ezhx.json?id=MarketplaceCO1535220797",
+   "what": "ORDEN DE SUMINISTRO DE INSUMO DE ASEO; ASEO QUIRURGICO; COMPRA DE EQUIPOS MEDICOS EQUIPO DE LIMPIEZA Y DESINFECCION DE PATOS Y PISINGOS | UNSPSC 72103300;72101507;72101511;72101516;47121701 | planned Enero 2025 | No Definido"
+  },
+  {
+   "date": "2025-01-31",
+   "happened": "no matching tender in the corpus by 2025-03-02",
+   "identifier": "MARKETPLACECO1543965895",
+   "organisation": "EMPRESA A.A.A. DE TOLUVIEJO S.A. E.S.P [720056217]",
+   "url": "https://www.datos.gov.co/resource/9sue-ezhx.json?id=MarketplaceCO1543965895",
+   "what": "PRESTACION DE SERVICIOS DE APOYO A LA GESTION PARA LA OPERACION DE REDES DE ACUEDUCTO Y ALCANTARILLADO | UNSPSC 72154402 | planned Enero 2025 | CONTRATACION DIRECTA"
+  },
+  {
+   "date": "2026-01-29",
+   "happened": "no matching tender in the corpus by 2026-04-30",
+   "identifier": "MARKETPLACECO1664957936",
+   "organisation": "COLEGIO TOBERIN IED [704290824]",
+   "url": "https://www.datos.gov.co/resource/9sue-ezhx.json?id=MarketplaceCO1664957936",
+   "what": "MANTENIMIENTO DE LA ENTIDAD; ADECUACIONES VARIAS DE LA PLANTA FISICA | UNSPSC 72101500 | planned Marzo 2026 | No Definido"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-25",
+   "notice": "secop2:CO1.NTC.11277318",
+   "tender": "Prestar servicios de apoyo experimentado a la gestión operativa del sistema de acueducto y alcantarillado; mediante la ejecución y supervisión de maniobras en redes principales; la",
+   "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.11277318"
+  },
+  {
+   "date": "2026-11-25",
+   "notice": "secop2:CO1.NTC.11277544",
+   "tender": "Servicio en mano de obra de instalación eléctrica mas suministro de laminas y los cables para la instalación eléctrica; a todo costo.",
+   "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.11277544"
+  },
+  {
+   "date": "2026-11-25",
+   "notice": "secop2:CO1.NTC.11277762",
+   "tender": "ESTRUCTURA PREFABRICADA",
+   "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.11277762"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "EMPRESA DE SERVICIOS PUBLICOS DE TENJO SA ESP [704019751]",
+    "date": "2025-03-28",
+    "days_after_signal": 57,
+    "in_viran_dataset": false,
+    "notice": "secop2:CO1.NTC.7911358",
+    "tender": "FELIX GABRIEL LOPEZ ROJAS",
+    "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.7911358"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Colombian body's frozen annual purchase plan lists a line of COP 100 million or more with a planned start month, expect a SECOP II process (open call or special-regime process) from the same body in the same UNSPSC family (first 4 digits) between 30 days before and 60 days after the first day of that month. Window closes 2025-04-30.",
+   "saw": {
+    "date": "2025-01-30",
+    "identifier": "MARKETPLACECO1543331210",
+    "organisation": "EMPRESA DE SERVICIOS PUBLICOS DE TENJO SA ESP [704019751]",
+    "url": "https://www.datos.gov.co/resource/9sue-ezhx.json?id=MarketplaceCO1543331210",
+    "what": "MEJORAMIENTO; MANTENIMIENTO Y OPTIMIZACION DE LA PLANTA DE TRATAMIENTO DE AGUAS RESIDUALES PTAR URBANA DEL MUNICIPIO DE TENJO - CUNDINAMARCA | UNSPSC 72121500;72102900 | planned Marzo 2025 | CONTRATACION REGIMEN ESPECIAL"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "NARIÑO - IPS MUNICIPAL DE IPIALES E.S.E. [709634349]",
+    "date": "2025-02-11",
+    "days_after_signal": 6,
+    "in_viran_dataset": false,
+    "notice": "secop2:CO1.NTC.7599672",
+    "tender": "STERILIZE SERVICE SAS",
+    "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.7599672"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Colombian body's frozen annual purchase plan lists a line of COP 100 million or more with a planned start month, expect a SECOP II process (open call or special-regime process) from the same body in the same UNSPSC family (first 4 digits) between 30 days before and 60 days after the first day of that month. Window closes 2025-03-02.",
+   "saw": {
+    "date": "2025-02-05",
+    "identifier": "MARKETPLACECO1550248534",
+    "organisation": "NARIÑO - IPS MUNICIPAL DE IPIALES E.S.E. [709634349]",
+    "url": "https://www.datos.gov.co/resource/9sue-ezhx.json?id=MarketplaceCO1550248534",
+    "what": "MANTENIMIENTO PREVENTIVO Y CORRECTIVO INCLUYE SUMINISTRO DE REPUESTOS; MATERIALES DE FERRETERIA Y MANO DE OBRA PROFESIONAL Y TECNICA PARA: I | UNSPSC 72103300;72121500;72141000;72151000;72151500 | planned Enero 2025 | CONTRATACION REGIMEN ESPECIAL"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "E.S.E. HOSPITAL SAN JOSE DE TIERRALTA [703996983]",
+    "date": "2026-01-23",
+    "days_after_signal": 18,
+    "in_viran_dataset": false,
+    "notice": "secop2:CO1.NTC.9721713",
+    "tender": "MANTENIMIENTO DE MUROS Y CIELO RASO EN ÁREAS DE URGENCIAS; HOSPITALIZACIÓN; CUIDADO PRIORITARIO; PASILLOS; ODONTOLOGÍA Y OBSERVACIÓN DE LA EMPRESA SOCIAL DEL ESTADO E.S.E HOSPITAL ",
+    "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.9721713"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Colombian body's frozen annual purchase plan lists a line of COP 100 million or more with a planned start month, expect a SECOP II process (open call or special-regime process) from the same body in the same UNSPSC family (first 4 digits) between 30 days before and 60 days after the first day of that month. Window closes 2026-04-02.",
+   "saw": {
+    "date": "2026-01-05",
+    "identifier": "MARKETPLACECO1657318328",
+    "organisation": "E.S.E. HOSPITAL SAN JOSE DE TIERRALTA [703996983]",
+    "url": "https://www.datos.gov.co/resource/9sue-ezhx.json?id=MarketplaceCO1657318328",
+    "what": "MANTENIMIENTO A LOS CENTROS DE SALUD EN LOS CORREGIMIENTOS DE VOLADOR; MANTAGORDAL; SEVERINERA; CADILLO Y EL REASENTAMIENTO NUEVA UNION PERT | UNSPSC 72101507 | planned Febrero 2026 | No Definido"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "ESE HOSPITAL LOCAL SANTA CATALINA DE ALEJANDRIA [718477953]",
+    "date": "2026-01-29",
+    "days_after_signal": 2,
+    "in_viran_dataset": false,
+    "notice": "secop2:CO1.NTC.9879085",
+    "tender": "PRESTAR SERVICIOS DE APOYO A LA GESTIÓN PARA LA PREPARACIÓN DEL PLAN DE MANTENIMIENTO HOSPITALARIO Y PRESTAR SERVICIOS DE MANTENIMIENTO PREVENTIVOS Y CORRECTIVOS; ELABORACIÓN DE LA",
+    "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.9879085"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Colombian body's frozen annual purchase plan lists a line of COP 100 million or more with a planned start month, expect a SECOP II process (open call or special-regime process) from the same body in the same UNSPSC family (first 4 digits) between 30 days before and 60 days after the first day of that month. Window closes 2026-03-02.",
+   "saw": {
+    "date": "2026-01-27",
+    "identifier": "MARKETPLACECO1664887989",
+    "organisation": "ESE HOSPITAL LOCAL SANTA CATALINA DE ALEJANDRIA [718477953]",
+    "url": "https://www.datos.gov.co/resource/9sue-ezhx.json?id=MarketplaceCO1664887989",
+    "what": "MANTENIMIENTO HOSPITALARIO DE LA ESE HOSPITAL LOCAL SANTA CATALINA DE ALEJANDRIA | UNSPSC 72101507 | planned Enero 2026 | CONTRATACION DIRECTA"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "ALCALDIA MUNICIPIO DE LA CAPILLA [702266396]",
+    "date": "2026-05-26",
+    "days_after_signal": 114,
+    "in_viran_dataset": false,
+    "notice": "secop2:CO1.NTC.10329036",
+    "tender": "ESTUDIOS Y DISEÑOS PARA EL MEJORAMIENTO DE VÍAS TERCIARIAS MEDIANTE LA CONSTRUCCIÓN DE PLACA HUELLA EN EL MUNICIPIO DE LA CAPILLA; BOYACÁ",
+    "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10329036"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a Colombian body's frozen annual purchase plan lists a line of COP 100 million or more with a planned start month, expect a SECOP II process (open call or special-regime process) from the same body in the same UNSPSC family (first 4 digits) between 30 days before and 60 days after the first day of that month. Window closes 2026-05-31.",
+   "saw": {
+    "date": "2026-02-01",
+    "identifier": "MARKETPLACECO1668267281",
+    "organisation": "ALCALDIA MUNICIPIO DE LA CAPILLA [702266396]",
+    "url": "https://www.datos.gov.co/resource/9sue-ezhx.json?id=MarketplaceCO1668267281",
+    "what": "CONSTRUCCION PLACA HUELLA | UNSPSC 30121705 | planned Abril 2026 | SELECCION ABREVIADA DE MENOR CUANTIA"
+   }
+  }
+ ],
+ "family": "global-plans",
+ "hit_rate": {
+  "came_true": 380,
+  "ci95": [
+   0.2955,
+   0.3487
+  ],
+  "of": 1182,
+  "rate": 0.3215
+ },
+ "id": "w4pw-co-paa-org-unspsc-construction",
+ "idea": "Sector cut of w4pw-co-paa-org-unspsc.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 110,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 128,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 90,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 40,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 12,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 18.0,
+  "n": 380,
+  "p10": 2.0,
+  "p25": 6.0,
+  "p75": 57.0,
+  "p90": 114.0,
+  "share_30_days_or_more": 0.384,
+  "share_90_days_or_more": 0.142
+ },
+ "leakage": {
+  "hits_within_7_days": 102,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 632,
+   "rate": 0.4335,
+   "with_matching_tender": 274
+  },
+  "share_hits_within_7_days": 0.268,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 620,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 223,
+  "tender_on_or_before_signal_only": 58
+ },
+ "organisations": {
+  "by_exact_name": 281,
+  "by_key_words": 3,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [
+   {
+    "matched": [
+     "ESE HOSPITAL DEPARTAMENTAL SAN RAFAEL [702598335]",
+     "ESE HOSPITAL DEPARTAMENTAL SAN JOSÉ DE MARULANDA [706536257]",
+     "ESE HOSPITAL DEPARTAMENTAL SAN CAYETANO [702645888]"
+    ],
+    "org": "ESE HOSPITAL DEPARTAMENTAL SAN ANTONIO DE PITALITO HUILA [700562036]"
+   },
+   {
+    "matched": [
+     "ALCALDIA MUNICIPAL SAN CARLOS [701263113]",
+     "ALCALDIA MUNICIPAL DE SAN JACINTO [704912625]"
+    ],
+    "org": "ALCALDIA MUNICIPAL DE SAN BERNARDO CUNDINAMARCA [705229474]"
+   },
+   {
+    "matched": [
+     "ALCALDIA MUNICIPIO DE SAN JOSE DE PARE [700562010]"
+    ],
+    "org": "ALCALDIA MUNICIPIO DE SAN CRISTOBAL [704762954]"
+   }
+  ],
+  "not_found_examples": [
+   "EMPRESA SOCIAL DEL ESTADO HOSPITAL HECTOR ABAD GOMEZ [720141563]",
+   "HOSPITAL REGIONAL DE II NIVEL DE SAN MARCOS EMPRESA SOCIAL DEL ESTADO [708093513]",
+   "CORPORACION HOSPITAL INFANTIL CONCEJO DE MEDELLIN [705348100]",
+   "ALCALDÍA MUNICIPIO DE ARANZAZU [703910075]",
+   "CENTRO EDUCATIVO INDIGENA NUMERO 6 [720330109]"
+  ],
+  "not_found_in_corpus": 5,
+  "organisations": 289,
+  "resolved": 284
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 97,
+   "hit_ci": [
+    0.2595,
+    0.361
+   ],
+   "hit_rate": 0.3079,
+   "lift_random_days": {
+    "hi": 1.73,
+    "lift": 1.33,
+    "lo": 1.03
+   },
+   "median_lead_days": 8.0,
+   "predictions": 315
+  },
+  "before": {
+   "came_true": 283,
+   "hit_ci": [
+    0.296,
+    0.3583
+   ],
+   "hit_rate": 0.3264,
+   "lift_random_days": {
+    "hi": 1.06,
+    "lift": 0.93,
+    "lo": 0.82
+   },
+   "median_lead_days": 24.0,
+   "predictions": 867
+  },
+  "cut_date": "2026-01-29",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a Colombian body's frozen annual purchase plan lists a line of COP 100 million or more with a planned start month, expect a SECOP II process (open call or special-regime process) from the same body in the same UNSPSC family (first 4 digits) between 30 days before and 60 days after the first day of that month.",
+ "signal_file": "lab/signals/w4pw-co-paa-org-unspsc-construction.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2024-12-17",
+  "in_file": 1212,
+  "last": "2026-02-26",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "ALL 12234 lines of COP 100 million or more with a stated planned month and a UNSPSC code in the frozen cohorts of 2025 and 2026 (plans last versioned on or before 28 February of their year), every sector, hits and non-hits; 1445 lines without a planned month or code are left out. event.cpv = the line's first UNSPSC code; expected_date = first day of the planned month. Sector cut: 1212 construction lines.",
+  "scoreable": 1182,
+  "usable": 1212
+ },
+ "source": {
+  "how_dated": "Frozen-plan cohort. The open data keeps only the latest version of each plan, so a line can be dated only where the plan was never revised: we take every plan whose latest version (max fecha_version over ALL its lines, checked against the header's publication / last-modification time) is on or before 28 February of the plan year. The date of every line is the day that last version was published. Selected on the plan, never on the outcome. The link to the process is written onto the line later without creating a new version.",
+  "name": "SECOP II Plan Anual de Adquisiciones, line detail (datos.gov.co dataset 9sue-ezhx, CC BY-SA 4.0) + plan headers (b6m4-qgqv)",
+  "url": "https://www.datos.gov.co/resource/9sue-ezhx.json"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [
+   "72",
+   "30",
+   "95"
+  ],
+  "event_regex_field": null,
+  "kinds": [
+   "competition",
+   "special_regime"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": 4,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Colombia: plan line then same body + same UNSPSC family around the planned month, construction lines",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 165,
+    "hit_ci": [
+     0.1207,
+     0.1601
+    ],
+    "hit_rate": 0.1392,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.63,
+     "lift": 1.31,
+     "lo": 1.05
+    },
+    "lift_random_days": {
+     "hi": 1.09,
+     "lift": 0.9,
+     "lo": 0.74
+    },
+    "median_lead_days": 29.0,
+    "org_level": {
+     "matched_org_rate": 0.1063,
+     "n": 1185,
+     "random_day_rate": 0.1556,
+     "signal_rate": 0.1392
+    },
+    "predictions": 1185,
+    "share_of_tenders_caught": 0.0363,
+    "tenders_caught": 251,
+    "tenders_in_scope": 6920,
+    "value": [
+     0,
+     31
+    ],
+    "window_days": [
+     0,
+     31
+    ]
+   },
+   {
+    "came_true": 380,
+    "hit_ci": [
+     0.2955,
+     0.3487
+    ],
+    "hit_rate": 0.3215,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.61,
+     "lift": 1.41,
+     "lo": 1.23
+    },
+    "lift_random_days": {
+     "hi": 1.14,
+     "lift": 1.01,
+     "lo": 0.9
+    },
+    "median_lead_days": 18.0,
+    "org_level": {
+     "matched_org_rate": 0.2286,
+     "n": 1182,
+     "random_day_rate": 0.3184,
+     "signal_rate": 0.3215
+    },
+    "predictions": 1182,
+    "share_of_tenders_caught": 0.104,
+    "tenders_caught": 720,
+    "tenders_in_scope": 6920,
+    "value": 60,
+    "window_days": [
+     -30,
+     60
+    ]
+   },
+   {
+    "came_true": 551,
+    "hit_ci": [
+     0.444,
+     0.5013
+    ],
+    "hit_rate": 0.4726,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.74,
+     "lift": 1.57,
+     "lo": 1.41
+    },
+    "lift_random_days": {
+     "hi": 1.12,
+     "lift": 1.03,
+     "lo": 0.94
+    },
+    "median_lead_days": 35.0,
+    "org_level": {
+     "matched_org_rate": 0.3012,
+     "n": 1163,
+     "random_day_rate": 0.4609,
+     "signal_rate": 0.4729
+    },
+    "predictions": 1166,
+    "share_of_tenders_caught": 0.1809,
+    "tenders_caught": 1252,
+    "tenders_in_scope": 6920,
+    "value": [
+     -60,
+     120
+    ],
+    "window_days": [
+     -60,
+     120
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 165,
+    "hit_ci": [
+     0.1207,
+     0.1601
+    ],
+    "hit_rate": 0.1392,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 1.63,
+     "lift": 1.31,
+     "lo": 1.05
+    },
+    "lift_random_days": {
+     "hi": 1.09,
+     "lift": 0.9,
+     "lo": 0.74
+    },
+    "median_lead_days": 29.0,
+    "org_level": {
+     "matched_org_rate": 0.1063,
+     "n": 1185,
+     "random_day_rate": 0.1556,
+     "signal_rate": 0.1392
+    },
+    "predictions": 1185,
+    "share_of_tenders_caught": 0.0363,
+    "tenders_caught": 251,
+    "tenders_in_scope": 6920,
+    "value": [
+     0,
+     31
+    ],
+    "window_days": [
+     0,
+     31
+    ]
+   },
+   {
+    "came_true": 380,
+    "hit_ci": [
+     0.2955,
+     0.3487
+    ],
+    "hit_rate": 0.3215,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.61,
+     "lift": 1.41,
+     "lo": 1.23
+    },
+    "lift_random_days": {
+     "hi": 1.14,
+     "lift": 1.01,
+     "lo": 0.9
+    },
+    "median_lead_days": 18.0,
+    "org_level": {
+     "matched_org_rate": 0.2286,
+     "n": 1182,
+     "random_day_rate": 0.3184,
+     "signal_rate": 0.3215
+    },
+    "predictions": 1182,
+    "share_of_tenders_caught": 0.104,
+    "tenders_caught": 720,
+    "tenders_in_scope": 6920,
+    "value": 60,
+    "window_days": [
+     -30,
+     60
+    ]
+   },
+   {
+    "came_true": 551,
+    "hit_ci": [
+     0.444,
+     0.5013
+    ],
+    "hit_rate": 0.4726,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.74,
+     "lift": 1.57,
+     "lo": 1.41
+    },
+    "lift_random_days": {
+     "hi": 1.12,
+     "lift": 1.03,
+     "lo": 0.94
+    },
+    "median_lead_days": 35.0,
+    "org_level": {
+     "matched_org_rate": 0.3012,
+     "n": 1163,
+     "random_day_rate": 0.4609,
+     "signal_rate": 0.4729
+    },
+    "predictions": 1166,
+    "share_of_tenders_caught": 0.1809,
+    "tenders_caught": 1252,
+    "tenders_in_scope": 6920,
+    "value": [
+     -60,
+     120
+    ],
+    "window_days": [
+     -60,
+     120
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how far from the planned month the process may fall"
+  }
+ },
+ "verdict": "DEAD",
+ "warnings": [],
+ "why": [
+  "no better than the same organisations on a random day: lift 1.01, interval 0.90 to 1.14, a lift of 1.5 is ruled out"
+ ],
+ "window_days": [
+  -30,
+  60
+ ]
+}

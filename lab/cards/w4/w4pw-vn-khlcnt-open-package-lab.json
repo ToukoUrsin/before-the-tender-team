@@ -1,0 +1,736 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 1.0,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 1.66,
+   "lift": 1.05,
+   "lo": 0.66
+  },
+  "lift_vs_random_days": {
+   "hi": 1.96,
+   "lift": 1.14,
+   "lo": 0.67
+  },
+  "matched_orgs_same_days": 0.95,
+  "matched_orgs_used": 15,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.8611,
+  "same_orgs_window_before": 1.0,
+  "signals_compared": 4
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "4 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "50%, 95% interval 15% to 85% (lower end must reach 10%)",
+   "ok": true
+  },
+  {
+   "check": "the code is not in tenders before the signal",
+   "detail": "1 of 4 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.14 (95% interval 0.67 to 1.96) over a baseline of 86%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "25% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": false
+  },
+  {
+   "check": "lead time",
+   "detail": "median 69.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2026-03-10: before 50% (2 of 4), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": {
+  "baseline": null,
+  "hit_rate": 0.78,
+  "median_lead_days": 5,
+  "n_signals": 89,
+  "text": "78% of 89 medical-equipment plans followed, median lead 5 days, no baseline",
+  "verdict": "PARTIAL",
+  "where": "lab/cards/vn-contractor-selection-plans-medical-equipment.md"
+ },
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 48862,
+  "extra": {
+   "added": 191935,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4pw-vn-notices.jsonl",
+   "from": "2025-04-21",
+   "tenders": 191935,
+   "to": "2026-11-28"
+  },
+  "from": "2025-04-21",
+  "notices": 4720359,
+  "to": "2026-11-28"
+ },
+ "coverage": {
+  "caught": 2,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 183,
+  "period": [
+   "2025-12-02",
+   "2026-11-28"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "VNM"
+   ]
+  },
+  "share_caught": 0.0108,
+  "tenders_in_scope": 185
+ },
+ "demand": "new",
+ "example_signals_without_tender": [
+  {
+   "date": "2026-03-10",
+   "happened": "no matching tender in the corpus by 2026-06-08",
+   "identifier": "PL2600051959#3D510B09",
+   "organisation": "Tổng công ty Hạ tầng mạng",
+   "url": "https://muasamcong.mof.gov.vn/web/guest/contractor-selection?p_p_id=egpportalcontractorselectionv2_WAR_egpportalcontractorselectionv2&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_egpportalcontractorselectionv2_WAR_egpportalcontractorselectionv2_render=detail-v2&type=es-plan-project-p&id=9bdb1f14-1e1f-428f-a7c3-68fc69f1a764",
+   "what": "Quan trắc biến dạng công trình [DTRR, TV]"
+  },
+  {
+   "date": "2026-03-10",
+   "happened": "no matching tender in the corpus by 2026-06-08",
+   "identifier": "PL2600051704#86A643D5",
+   "organisation": "Vườn quốc gia Xuân Thuỷ",
+   "url": "https://muasamcong.mof.gov.vn/web/guest/contractor-selection?p_p_id=egpportalcontractorselectionv2_WAR_egpportalcontractorselectionv2&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_egpportalcontractorselectionv2_WAR_egpportalcontractorselectionv2_render=detail-v2&type=es-plan-project-p&id=dd906b1b-faf8-4d23-a63c-08d0099f65e9",
+   "what": "Mua và lắp đặt Trạm quan trắc khí tượng tự động [CHCT, HH]"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "vn:IB2600592831",
+   "tender": "kiểm toán dự án",
+   "url": "https://muasamcong.mof.gov.vn/web/guest/contractor-selection?p_p_id=egpportalcontractorselectionv2_WAR_egpportalcontractorselectionv2&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_egpportalcontractorselectionv2_WAR_egpportalcontractorselectionv2_render=detail-v2&type=es-notify-contractor&stepCode=notify-contractor-step-1-tbmt&id=02122063-670d-481b-accb-bba2444f18e1&notifyId=02122063-670d-481b-accb-bba2444f18e1&inputResultId=undefined&bidId=ee9f1da3-aee4-4f2f-b898-79daa5b5d971&techReqId=undefined&isInternet=1"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "vn:IB2600607619",
+   "tender": "cung cấp vật tư, thiết bị chuyển đổi vệ tinh",
+   "url": "https://muasamcong.mof.gov.vn/web/guest/contractor-selection?p_p_id=egpportalcontractorselectionv2_WAR_egpportalcontractorselectionv2&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_egpportalcontractorselectionv2_WAR_egpportalcontractorselectionv2_render=detail-v2&type=es-notify-contractor&stepCode=notify-contractor-step-1-tbmt&id=3c2dcd2d-b4a0-4421-9be0-70cfab917f4a&notifyId=3c2dcd2d-b4a0-4421-9be0-70cfab917f4a&inputResultId=undefined&bidId=e11977b9-e904-4d1c-b03f-97440826c431&techReqId=undefined&isInternet=1"
+  },
+  {
+   "date": "2026-11-23",
+   "notice": "vn:IB2600618287",
+   "tender": "mua sắm vật tư dự phòng cho thiết bị hệ thống vô tuyến",
+   "url": "https://muasamcong.mof.gov.vn/web/guest/contractor-selection?p_p_id=egpportalcontractorselectionv2_WAR_egpportalcontractorselectionv2&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_egpportalcontractorselectionv2_WAR_egpportalcontractorselectionv2_render=detail-v2&type=es-notify-contractor&stepCode=notify-contractor-step-1-tbmt&id=5a9570cc-1b6d-4b19-bd26-4f7325e33cb2&notifyId=5a9570cc-1b6d-4b19-bd26-4f7325e33cb2&inputResultId=undefined&bidId=cf23db4e-92e8-4413-8fff-2fcc22fda75b&techReqId=undefined&isInternet=0"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "Ban Quản lý các dự án đầu tư cơ sở hạ tầng ưu tiên thành phố Đà Nẵng",
+    "date": "2026-01-23",
+    "days_after_signal": 52,
+    "in_viran_dataset": false,
+    "notice": "vn:IB2600027949",
+    "tender": "06-đkn-tnc: thí nghiệm cọc khoan nhồi",
+    "url": "https://muasamcong.mof.gov.vn/web/guest/contractor-selection?p_p_id=egpportalcontractorselectionv2_WAR_egpportalcontractorselectionv2&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_egpportalcontractorselectionv2_WAR_egpportalcontractorselectionv2_render=detail-v2&type=es-notify-contractor&stepCode=notify-contractor-step-4-kqlcnt&id=73c91d41-e952-4f00-b740-9a306ab7afaa&notifyId=73c91d41-e952-4f00-b740-9a306ab7afaa&inputResultId=d5554b05-f8bc-42d2-aea6-072b5d45ad61&bidId=e600556c-bd0e-493f-815a-8d8b6c916694&techReqId=96e9d30c-e6c9-45fa-82a5-3f55a34665c1&isInternet=1"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a published contractor-selection plan lists a lab package planned for a competitive method, expect the invitation to bid with the same plan number and package name within 90 days. Window closes 2026-03-02.",
+   "saw": {
+    "date": "2025-12-02",
+    "identifier": "PL2500318050#B17DC1D3",
+    "organisation": "Ban Quản lý các dự án đầu tư cơ sở hạ tầng ưu tiên thành phố Đà Nẵng",
+    "url": "https://muasamcong.mof.gov.vn/web/guest/contractor-selection?p_p_id=egpportalcontractorselectionv2_WAR_egpportalcontractorselectionv2&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_egpportalcontractorselectionv2_WAR_egpportalcontractorselectionv2_render=detail-v2&type=es-plan-project-p&id=698ce525-1b6a-4df5-8695-6652a02cd201",
+    "what": "06-ĐKN-TNC: Thí nghiệm cọc khoan nhồi [DTRR, TV]"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "Tổng công ty Hạ tầng mạng",
+    "date": "2026-06-04",
+    "days_after_signal": 86,
+    "in_viran_dataset": false,
+    "notice": "vn:IB2600192916",
+    "tender": "thí nghiệm cọc và kiểm tra chất lượng cọc đại trà",
+    "url": "https://muasamcong.mof.gov.vn/web/guest/contractor-selection?p_p_id=egpportalcontractorselectionv2_WAR_egpportalcontractorselectionv2&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_egpportalcontractorselectionv2_WAR_egpportalcontractorselectionv2_render=detail-v2&type=es-notify-contractor&stepCode=notify-contractor-step-4-kqlcnt&id=010be070-3f7c-4313-a930-4bcd534e460d&notifyId=010be070-3f7c-4313-a930-4bcd534e460d&inputResultId=8e23c806-db45-4e96-887e-2f028e5fc100&bidId=4de7b7b3-5e53-49e2-acdb-afea56bbfee0&techReqId=undefined&isInternet=1"
+   },
+   "link": "exact identifier quoted in the tender",
+   "predicted": "If a published contractor-selection plan lists a lab package planned for a competitive method, expect the invitation to bid with the same plan number and package name within 90 days. Window closes 2026-06-08.",
+   "saw": {
+    "date": "2026-03-10",
+    "identifier": "PL2600051959#8139A8BA",
+    "organisation": "Tổng công ty Hạ tầng mạng",
+    "url": "https://muasamcong.mof.gov.vn/web/guest/contractor-selection?p_p_id=egpportalcontractorselectionv2_WAR_egpportalcontractorselectionv2&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_egpportalcontractorselectionv2_WAR_egpportalcontractorselectionv2_render=detail-v2&type=es-plan-project-p&id=9bdb1f14-1e1f-428f-a7c3-68fc69f1a764",
+    "what": "Thí nghiệm cọc và kiểm tra chất lượng cọc đại trà [DTRR, PTV]"
+   }
+  }
+ ],
+ "family": "plans-latam-asia",
+ "hit_rate": {
+  "came_true": 2,
+  "ci95": [
+   0.15,
+   0.85
+  ],
+  "of": 4,
+  "rate": 0.5
+ },
+ "id": "w4pw-vn-khlcnt-open-package-lab",
+ "idea": "The plan lists every package of a project with its method and planned quarter; each package planned for open bidding comes out as an invitation to bid carrying the same plan number and package name.",
+ "join": "identifier",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 2,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 0,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 69.0,
+  "n": 2,
+  "p10": 55.4,
+  "p25": 60.5,
+  "p75": 77.5,
+  "p90": 82.6,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 0.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "identifier_in_a_call_on_or_before_signal": 1,
+  "identifier_in_a_notice_on_or_before_signal": 1,
+  "identifier_only_in_awards_or_prior_notices": 0,
+  "identifier_seen_in_a_call": 4,
+  "identifier_seen_in_any_notice": 4,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 4,
+   "rate": 1.0,
+   "with_matching_tender": 4
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.25,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 4,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 1,
+  "tender_on_or_before_signal_only": 1
+ },
+ "organisations": {
+  "by_exact_name": 3,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 3,
+  "resolved": 3
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    null,
+    null
+   ],
+   "hit_rate": null,
+   "lift_random_days": null,
+   "median_lead_days": null,
+   "predictions": 0
+  },
+  "before": {
+   "came_true": 2,
+   "hit_ci": [
+    0.15,
+    0.85
+   ],
+   "hit_rate": 0.5,
+   "lift_random_days": {
+    "hi": 1.96,
+    "lift": 1.14,
+    "lo": 0.67
+   },
+   "median_lead_days": 69.0,
+   "predictions": 4
+  },
+  "cut_date": "2026-03-10",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a published contractor-selection plan lists a lab package planned for a competitive method, expect the invitation to bid with the same plan number and package name within 90 days.",
+ "signal_file": "lab/signals/w4pw-vn-khlcnt-open-package-lab.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2025-12-02",
+  "in_file": 4,
+  "last": "2026-03-10",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "every package planned for a competitive method (open or limited bidding, competitive quotation, online quotation) in the plans whose current version was published on 5 fixed days (16 Sep 2025, 20 Jan, 14 Apr, 12 May 2026: project plans; 10 Mar 2026: all plans) and that hold a package of 500M VND or more, first listed on or after 1 Jul 2025, for the 1730 of the 1730 investors of those plans whose complete notice list 1 Jul 2025 to 28 Nov 2026 was downloaded (the others are left out of the events and of the notice list alike); each package is dated at the first plan version that lists it; identifier = plan number + package (the notice carries the plan number and the package name; packages are followed through plan versions by their package number, so a renamed package keeps its first date); subset: sector lab",
+  "scoreable": 4,
+  "usable": 4
+ },
+ "source": {
+  "how_dated": "publication time (publicDate) of the first plan version that lists the package, read from the plan detail service for every version",
+  "name": "Vietnam National E-Procurement System, contractor-selection plans (KHLCNT)",
+  "url": "https://muasamcong.mof.gov.vn/web/guest/contractor-selection"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": null,
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "Vietnam: planned competitive package -> invitation to bid (lab)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.4899
+    ],
+    "hit_rate": 0.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.46,
+     "lift": 1.55,
+     "lo": 0.7
+    },
+    "lift_random_days": {
+     "hi": 2.88,
+     "lift": 1.4,
+     "lo": 0.68
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.6,
+     "n": 4,
+     "random_day_rate": 0.6765,
+     "signal_rate": 1.0
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 185,
+    "value": 15,
+    "window_days": [
+     0,
+     15
+    ]
+   },
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.4899
+    ],
+    "hit_rate": 0.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.21,
+     "lift": 1.22,
+     "lo": 0.67
+    },
+    "lift_random_days": {
+     "hi": 2.53,
+     "lift": 1.31,
+     "lo": 0.68
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.8,
+     "n": 4,
+     "random_day_rate": 0.7354,
+     "signal_rate": 1.0
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 185,
+    "value": 30,
+    "window_days": [
+     0,
+     30
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0456,
+     0.6994
+    ],
+    "hit_rate": 0.25,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.82,
+     "lift": 1.1,
+     "lo": 0.66
+    },
+    "lift_random_days": {
+     "hi": 2.04,
+     "lift": 1.17,
+     "lo": 0.67
+    },
+    "median_lead_days": 52.0,
+    "org_level": {
+     "matched_org_rate": 0.9,
+     "n": 4,
+     "random_day_rate": 0.8393,
+     "signal_rate": 1.0
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.0054,
+    "tenders_caught": 1,
+    "tenders_in_scope": 185,
+    "value": 60,
+    "window_days": [
+     0,
+     60
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.15,
+     0.85
+    ],
+    "hit_rate": 0.5,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.66,
+     "lift": 1.05,
+     "lo": 0.66
+    },
+    "lift_random_days": {
+     "hi": 1.96,
+     "lift": 1.14,
+     "lo": 0.67
+    },
+    "median_lead_days": 69.0,
+    "org_level": {
+     "matched_org_rate": 0.95,
+     "n": 4,
+     "random_day_rate": 0.8611,
+     "signal_rate": 1.0
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.0108,
+    "tenders_caught": 2,
+    "tenders_in_scope": 185,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.15,
+     0.85
+    ],
+    "hit_rate": 0.5,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 1.66,
+     "lift": 1.05,
+     "lo": 0.66
+    },
+    "lift_random_days": {
+     "hi": 1.76,
+     "lift": 1.08,
+     "lo": 0.66
+    },
+    "median_lead_days": 69.0,
+    "org_level": {
+     "matched_org_rate": 0.95,
+     "n": 4,
+     "random_day_rate": 0.9167,
+     "signal_rate": 1.0
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.0108,
+    "tenders_caught": 2,
+    "tenders_in_scope": 185,
+    "value": 135,
+    "window_days": [
+     0,
+     135
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.15,
+     0.85
+    ],
+    "hit_rate": 0.5,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.51,
+     "lift": 1.0,
+     "lo": 0.66
+    },
+    "lift_random_days": {
+     "hi": 1.51,
+     "lift": 1.0,
+     "lo": 0.66
+    },
+    "median_lead_days": 69.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 4,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.0108,
+    "tenders_caught": 2,
+    "tenders_in_scope": 185,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.2065,
+     1.0
+    ],
+    "hit_rate": 1.0,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 3.1,
+     "lift": 1.0,
+     "lo": 0.32
+    },
+    "lift_random_days": null,
+    "median_lead_days": 52.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 1,
+    "share_of_tenders_caught": 0.0162,
+    "tenders_caught": 3,
+    "tenders_in_scope": 185,
+    "value": 270,
+    "window_days": [
+     0,
+     270
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.4899
+    ],
+    "hit_rate": 0.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 2.21,
+     "lift": 1.22,
+     "lo": 0.67
+    },
+    "lift_random_days": {
+     "hi": 2.53,
+     "lift": 1.31,
+     "lo": 0.68
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.8,
+     "n": 4,
+     "random_day_rate": 0.7354,
+     "signal_rate": 1.0
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 185,
+    "value": 30,
+    "window_days": [
+     0,
+     30
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.15,
+     0.85
+    ],
+    "hit_rate": 0.5,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 1.66,
+     "lift": 1.05,
+     "lo": 0.66
+    },
+    "lift_random_days": {
+     "hi": 1.96,
+     "lift": 1.14,
+     "lo": 0.67
+    },
+    "median_lead_days": 69.0,
+    "org_level": {
+     "matched_org_rate": 0.95,
+     "n": 4,
+     "random_day_rate": 0.8611,
+     "signal_rate": 1.0
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.0108,
+    "tenders_caught": 2,
+    "tenders_in_scope": 185,
+    "value": 90,
+    "window_days": [
+     0,
+     90
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.15,
+     0.85
+    ],
+    "hit_rate": 0.5,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 1.51,
+     "lift": 1.0,
+     "lo": 0.66
+    },
+    "lift_random_days": {
+     "hi": 1.51,
+     "lift": 1.0,
+     "lo": 0.66
+    },
+    "median_lead_days": 69.0,
+    "org_level": {
+     "matched_org_rate": 1.0,
+     "n": 4,
+     "random_day_rate": 1.0,
+     "signal_rate": 1.0
+    },
+    "predictions": 4,
+    "share_of_tenders_caught": 0.0108,
+    "tenders_caught": 2,
+    "tenders_in_scope": 185,
+    "value": 180,
+    "window_days": [
+     0,
+     180
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long we wait for the invitation to bid"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (4 scoreable signals (need 30))",
+  "fails: the code is not in tenders before the signal (1 of 4 codes that appear in a tender call were already in one on or before the signal date (limit 10%). For reference, organisation level: lift 1.14 (95% interval 0.67 to 1.96) over a baseline of 86%; need 1.5 with the lower end above 1.2)",
+  "fails: signal really ahead of the tender (25% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%))",
+  "fails: holds after the cut date (cut 2026-03-10: before 50% (2 of 4), after n/a (0 of 0); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  90
+ ]
+}

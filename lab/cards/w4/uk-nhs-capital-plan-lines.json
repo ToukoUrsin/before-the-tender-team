@@ -1,0 +1,755 @@
+{
+ "anchor": "expected_date",
+ "baseline": {
+  "after_signal": 0.1515,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 16.82,
+   "lift": 5.3,
+   "lo": 1.67
+  },
+  "lift_vs_random_days": {
+   "hi": 2.48,
+   "lift": 1.11,
+   "lo": 0.49
+  },
+  "matched_orgs_same_days": 0.0188,
+  "matched_orgs_used": 50,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.1364,
+  "same_orgs_window_before": 0.1121,
+  "signals_compared": 66
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "149 scoreable signals (need 30)",
+   "ok": true
+  },
+  {
+   "check": "hit rate",
+   "detail": "11%, 95% interval 7.2% to 18% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.11 (95% interval 0.49 to 2.48) over a baseline of 14%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 5.30 (95% interval 1.67 to 16.82) over a baseline of 1.9%; need 1.5 with the lower end above 1.2",
+   "ok": true
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 136.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2025-06-30: before 7.5% (8 of 106), after 21% (9 of 43)",
+   "ok": true
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 2091,
+  "extra": {
+   "added": 7555,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4-budget-lines-uk-tenders.jsonl",
+   "from": "2023-04-03",
+   "tenders": 7555,
+   "to": "2026-11-27"
+  },
+  "from": "2023-04-03",
+  "notices": 4720359,
+  "to": "2026-11-27"
+ },
+ "coverage": {
+  "caught": 61,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 586,
+  "period": [
+   "2024-11-03",
+   "2026-11-27"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "GBR"
+   ]
+  },
+  "share_caught": 0.0943,
+  "tenders_in_scope": 647
+ },
+ "demand": "both",
+ "example_signals_without_tender": [
+  {
+   "date": "2025-06-30",
+   "happened": "no matching tender in the corpus by 2026-09-30",
+   "identifier": "UKNHS0001",
+   "organisation": "Royal Cornwall Hospitals NHS Trust",
+   "url": "https://docs.cios.icb.nhs.uk/DocumentsLibrary/NHSCornwallAndIslesOfScilly/Finances/StrategicReportsAndPlans/CIOSJointCapitalPlan2025To2026.pdf",
+   "what": "Cancer LINAC replacement"
+  },
+  {
+   "date": "2025-08-21",
+   "happened": "no matching tender in the corpus by 2026-09-30",
+   "identifier": "UKNHS0052",
+   "organisation": "Shropshire Community Health NHS Trust",
+   "url": "https://www.shropshiretelfordandwrekin.nhs.uk/wp-content/uploads/NHS-STW-ICS-Capital-Plan-2526.pdf",
+   "what": "X-ray machine"
+  },
+  {
+   "date": "2024-11-03",
+   "happened": "no matching tender in the corpus by 2025-09-30",
+   "identifier": "UKNHS0102",
+   "organisation": "Sheffield Teaching Hospitals NHS Foundation Trust",
+   "url": "https://www.sth.nhs.uk/clientfiles/File/G%20-%202024%2025%20Capital%20Programme%205%20year%20Plan.pdf",
+   "what": "Catering information system"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-11-27",
+   "notice": "fts:112566-2026",
+   "tender": "Outsourcing of Nous and General MRI Services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112566-2026"
+  },
+  {
+   "date": "2026-11-27",
+   "notice": "fts:112813-2026",
+   "tender": "Debt Recovery Services - SWL",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112813-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "notice": "fts:112323-2026",
+   "tender": "Echocardiography Insourcing 26 11",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112323-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "ROYAL CORNWALL HOSPITALS NHS TRUST",
+    "date": "2026-08-04",
+    "days_after_signal": 400,
+    "in_viran_dataset": false,
+    "notice": "fts:073800-2026",
+    "tender": "Echocardiography Insourcing",
+    "url": "https://www.find-tender.service.gov.uk/Notice/073800-2026"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a published NHS capital plan names an item for year Y, expect a notice from the body that owns the line naming the same item between the day the plan was public and the end of year Y (31 March); wider settings add six months or run to today. Window closes 2026-09-30.",
+   "saw": {
+    "date": "2025-06-30",
+    "identifier": "UKNHS0002",
+    "organisation": "Royal Cornwall Hospitals NHS Trust",
+    "url": "https://docs.cios.icb.nhs.uk/DocumentsLibrary/NHSCornwallAndIslesOfScilly/Finances/StrategicReportsAndPlans/CIOSJointCapitalPlan2025To2026.pdf",
+    "what": "Front line digitisation (EPR)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "MID CHESHIRE HOSPITALS NHS FOUNDATION TRUST",
+    "date": "2025-12-12",
+    "days_after_signal": 136,
+    "in_viran_dataset": false,
+    "notice": "fts:082345-2025",
+    "tender": "CCDE System for Healthier Futures",
+    "url": "https://www.find-tender.service.gov.uk/Notice/082345-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a published NHS capital plan names an item for year Y, expect a notice from the body that owns the line naming the same item between the day the plan was public and the end of year Y (31 March); wider settings add six months or run to today. Window closes 2026-09-30.",
+   "saw": {
+    "date": "2025-07-29",
+    "identifier": "UKNHS0030",
+    "organisation": "Mid Cheshire Hospitals NHS Foundation Trust",
+    "url": "https://www.cheshireandmerseyside.nhs.uk/media/g1mjxub3/2526-ics-capital-resource-plan.pdf",
+    "what": "New Hospital Programme (Leighton)"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "The Shrewsbury and Telford Hospital NHS Trust",
+    "date": "2025-11-21",
+    "days_after_signal": 92,
+    "in_viran_dataset": false,
+    "notice": "fts:076101-2025",
+    "tender": "HTP Enabling Project - RSH VIE Compound Works",
+    "url": "https://www.find-tender.service.gov.uk/Notice/076101-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a published NHS capital plan names an item for year Y, expect a notice from the body that owns the line naming the same item between the day the plan was public and the end of year Y (31 March); wider settings add six months or run to today. Window closes 2026-09-30.",
+   "saw": {
+    "date": "2025-08-21",
+    "identifier": "UKNHS0048",
+    "organisation": "The Shrewsbury and Telford Hospital NHS Trust",
+    "url": "https://www.shropshiretelfordandwrekin.nhs.uk/wp-content/uploads/NHS-STW-ICS-Capital-Plan-2526.pdf",
+    "what": "Hospital Transformation Programme"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "The Shrewsbury and Telford Hospital NHS Trust",
+    "date": "2026-08-04",
+    "days_after_signal": 348,
+    "in_viran_dataset": false,
+    "notice": "fts:073488-2026",
+    "tender": "Electrical Infrastructure Works for Modular Theatre",
+    "url": "https://www.find-tender.service.gov.uk/Notice/073488-2026"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a published NHS capital plan names an item for year Y, expect a notice from the body that owns the line naming the same item between the day the plan was public and the end of year Y (31 March); wider settings add six months or run to today. Window closes 2026-09-30.",
+   "saw": {
+    "date": "2025-08-21",
+    "identifier": "UKNHS0049",
+    "organisation": "The Shrewsbury and Telford Hospital NHS Trust",
+    "url": "https://www.shropshiretelfordandwrekin.nhs.uk/wp-content/uploads/NHS-STW-ICS-Capital-Plan-2526.pdf",
+    "what": "Modular wards"
+   }
+  },
+  {
+   "happened": {
+    "buyer": "South Western Ambulance Service NHS Foundation Trust",
+    "date": "2025-09-29",
+    "days_after_signal": 27,
+    "in_viran_dataset": false,
+    "notice": "fts:060397-2025",
+    "tender": "South Western Ambulance Service NHS Foundation Trust - Provision of Taxi Services",
+    "url": "https://www.find-tender.service.gov.uk/Notice/060397-2025"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a published NHS capital plan names an item for year Y, expect a notice from the body that owns the line naming the same item between the day the plan was public and the end of year Y (31 March); wider settings add six months or run to today. Window closes 2026-09-30.",
+   "saw": {
+    "date": "2025-09-02",
+    "identifier": "UKNHS0059",
+    "organisation": "South Western Ambulance Service NHS Foundation Trust",
+    "url": "https://nhsdorset.nhs.uk/wp-content/uploads/2025/09/Joint-capital-resource-use-plan-Dorset-2526.pdf",
+    "what": "Ambulance fleet replacement and expansion (DCA)"
+   }
+  }
+ ],
+ "family": "w4-budget-lines",
+ "hit_rate": {
+  "came_true": 17,
+  "ci95": [
+   0.0725,
+   0.1751
+  ],
+  "of": 149,
+  "rate": 0.1141
+ },
+ "id": "uk-nhs-capital-plan-lines",
+ "idea": "A published capital plan names an item (a device, an IT system, a vehicle, a building scheme) for the coming year; the body that owns the line then publishes a notice for that item.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 1,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 1,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 2,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 6,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 4,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 3,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 136.0,
+  "n": 17,
+  "p10": 36.6,
+  "p25": 92.0,
+  "p75": 348.0,
+  "p90": 415.6,
+  "share_30_days_or_more": 0.882,
+  "share_90_days_or_more": 0.765
+ },
+ "leakage": {
+  "hits_within_7_days": 1,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 116,
+   "rate": 0.1121,
+   "with_matching_tender": 13
+  },
+  "share_hits_within_7_days": 0.059,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 33,
+  "signals_with_any_linked_tender": 23,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 8,
+  "tender_on_or_before_signal_only": 4
+ },
+ "organisations": {
+  "by_exact_name": 41,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 41,
+  "resolved": 41
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 9,
+   "hit_ci": [
+    0.1142,
+    0.3521
+   ],
+   "hit_rate": 0.2093,
+   "lift_random_days": {
+    "hi": 4.26,
+    "lift": 1.44,
+    "lo": 0.49
+   },
+   "median_lead_days": 132.0,
+   "predictions": 43
+  },
+  "before": {
+   "came_true": 8,
+   "hit_ci": [
+    0.0387,
+    0.1419
+   ],
+   "hit_rate": 0.0755,
+   "lift_random_days": {
+    "hi": 2.63,
+    "lift": 0.82,
+    "lo": 0.25
+   },
+   "median_lead_days": 269.5,
+   "predictions": 106
+  },
+  "cut_date": "2025-06-30",
+  "holds": true,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a published NHS capital plan names an item for year Y, expect a notice from the body that owns the line naming the same item between the day the plan was public and the end of year Y (31 March); wider settings add six months or run to today.",
+ "signal_file": "lab/signals/uk-nhs-capital-plan-lines.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2024-11-03",
+  "in_file": 149,
+  "last": "2025-09-02",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "149 named lines: every scheme that names a purchasable item or building in 10 ICB joint capital resource use plans for 2025/26 (Cornwall, Leicester, Humber and North Yorkshire, Cheshire and Merseyside, Nottingham, Shropshire, Dorset, Suffolk and North East Essex, South West London, Gloucestershire) and in the capital programmes of Sheffield Teaching Hospitals (2024/25), Public Health Wales (2025/26) and Swansea Bay (2025/26). Category totals without a named item (operational capital, estates safety, diagnostics) are not lines. Two more 2025/26 plans (South East London, and the summary tables of several others) name no item. Hits and misses alike.",
+  "scoreable": 149,
+  "usable": 149
+ },
+ "source": {
+  "how_dated": "HTTP Last-Modified of the plan file on the publisher site (10 plans), public board or committee meeting date (Public Health Wales 29 May 2025, Swansea Bay January 2025), first archive capture (Sheffield Teaching Hospitals)",
+  "name": "NHS Integrated Care Board joint capital resource use plans 2025/26 (10 plans with named schemes) and three trust / health board capital programmes",
+  "url": "https://www.england.nhs.uk/publication/joint-capital-resource-use-plan-guidance/"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "UK: NHS capital plans that name the item (open tender notice)",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.0369,
+     0.1191
+    ],
+    "hit_rate": 0.0671,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 67.17,
+     "lift": 9.55,
+     "lo": 1.36
+    },
+    "lift_random_days": {
+     "hi": 2.86,
+     "lift": 1.2,
+     "lo": 0.5
+    },
+    "median_lead_days": 95.0,
+    "org_level": {
+     "matched_org_rate": 0.004,
+     "n": 149,
+     "random_day_rate": 0.0554,
+     "signal_rate": 0.0671
+    },
+    "predictions": 149,
+    "share_of_tenders_caught": 0.0603,
+    "tenders_caught": 39,
+    "tenders_in_scope": 647,
+    "value": 0,
+    "window_days": [
+     -435,
+     0
+    ]
+   },
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.0369,
+     0.1191
+    ],
+    "hit_rate": 0.0671,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 16.37,
+     "lift": 4.2,
+     "lo": 1.08
+    },
+    "lift_random_days": {
+     "hi": 2.53,
+     "lift": 1.1,
+     "lo": 0.47
+    },
+    "median_lead_days": 95.0,
+    "org_level": {
+     "matched_org_rate": 0.0134,
+     "n": 115,
+     "random_day_rate": 0.079,
+     "signal_rate": 0.087
+    },
+    "predictions": 149,
+    "share_of_tenders_caught": 0.068,
+    "tenders_caught": 44,
+    "tenders_in_scope": 647,
+    "value": 92,
+    "window_days": [
+     -435,
+     92
+    ]
+   },
+   {
+    "came_true": 17,
+    "hit_ci": [
+     0.0725,
+     0.1751
+    ],
+    "hit_rate": 0.1141,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 16.82,
+     "lift": 5.3,
+     "lo": 1.67
+    },
+    "lift_random_days": {
+     "hi": 2.48,
+     "lift": 1.11,
+     "lo": 0.49
+    },
+    "median_lead_days": 136.0,
+    "org_level": {
+     "matched_org_rate": 0.0188,
+     "n": 66,
+     "random_day_rate": 0.1364,
+     "signal_rate": 0.1515
+    },
+    "predictions": 149,
+    "share_of_tenders_caught": 0.0943,
+    "tenders_caught": 61,
+    "tenders_in_scope": 647,
+    "value": 183,
+    "window_days": [
+     -435,
+     183
+    ]
+   },
+   {
+    "came_true": 17,
+    "hit_ci": [
+     0.0725,
+     0.1751
+    ],
+    "hit_rate": 0.1141,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 16.82,
+     "lift": 5.3,
+     "lo": 1.67
+    },
+    "lift_random_days": {
+     "hi": 6.38,
+     "lift": 1.4,
+     "lo": 0.31
+    },
+    "median_lead_days": 136.0,
+    "org_level": {
+     "matched_org_rate": 0.0188,
+     "n": 22,
+     "random_day_rate": 0.0909,
+     "signal_rate": 0.1364
+    },
+    "predictions": 149,
+    "share_of_tenders_caught": 0.0989,
+    "tenders_caught": 64,
+    "tenders_in_scope": 647,
+    "value": 212,
+    "window_days": [
+     -435,
+     212
+    ]
+   },
+   {
+    "came_true": 17,
+    "hit_ci": [
+     0.0725,
+     0.1751
+    ],
+    "hit_rate": 0.1141,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 16.82,
+     "lift": 5.3,
+     "lo": 1.67
+    },
+    "lift_random_days": null,
+    "median_lead_days": 136.0,
+    "org_level": {
+     "matched_org_rate": 0.0188,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 149,
+    "share_of_tenders_caught": 0.1036,
+    "tenders_caught": 67,
+    "tenders_in_scope": 647,
+    "value": 240,
+    "window_days": [
+     -435,
+     240
+    ]
+   },
+   {
+    "came_true": 4,
+    "hit_ci": [
+     0.0482,
+     0.2733
+    ],
+    "hit_rate": 0.1212,
+    "label": null,
+    "lift_matched_orgs": {
+     "hi": 17.89,
+     "lift": 3.0,
+     "lo": 0.5
+    },
+    "lift_random_days": null,
+    "median_lead_days": 362.5,
+    "org_level": {
+     "matched_org_rate": 0.0303,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 33,
+    "share_of_tenders_caught": 0.1066,
+    "tenders_caught": 69,
+    "tenders_in_scope": 647,
+    "value": 360,
+    "window_days": [
+     -435,
+     360
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 10,
+    "hit_ci": [
+     0.0369,
+     0.1191
+    ],
+    "hit_rate": 0.0671,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 67.17,
+     "lift": 9.55,
+     "lo": 1.36
+    },
+    "lift_random_days": {
+     "hi": 2.86,
+     "lift": 1.2,
+     "lo": 0.5
+    },
+    "median_lead_days": 95.0,
+    "org_level": {
+     "matched_org_rate": 0.004,
+     "n": 149,
+     "random_day_rate": 0.0554,
+     "signal_rate": 0.0671
+    },
+    "predictions": 149,
+    "share_of_tenders_caught": 0.0603,
+    "tenders_caught": 39,
+    "tenders_in_scope": 647,
+    "value": 0,
+    "window_days": [
+     -435,
+     0
+    ]
+   },
+   {
+    "came_true": 17,
+    "hit_ci": [
+     0.0725,
+     0.1751
+    ],
+    "hit_rate": 0.1141,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 16.82,
+     "lift": 5.3,
+     "lo": 1.67
+    },
+    "lift_random_days": {
+     "hi": 2.48,
+     "lift": 1.11,
+     "lo": 0.49
+    },
+    "median_lead_days": 136.0,
+    "org_level": {
+     "matched_org_rate": 0.0188,
+     "n": 66,
+     "random_day_rate": 0.1364,
+     "signal_rate": 0.1515
+    },
+    "predictions": 149,
+    "share_of_tenders_caught": 0.0943,
+    "tenders_caught": 61,
+    "tenders_in_scope": 647,
+    "value": 183,
+    "window_days": [
+     -435,
+     183
+    ]
+   },
+   {
+    "came_true": 17,
+    "hit_ci": [
+     0.0725,
+     0.1751
+    ],
+    "hit_rate": 0.1141,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 16.82,
+     "lift": 5.3,
+     "lo": 1.67
+    },
+    "lift_random_days": null,
+    "median_lead_days": 136.0,
+    "org_level": {
+     "matched_org_rate": 0.0188,
+     "n": 0,
+     "random_day_rate": null,
+     "signal_rate": null
+    },
+    "predictions": 149,
+    "share_of_tenders_caught": 0.1036,
+    "tenders_caught": 67,
+    "tenders_in_scope": 647,
+    "value": 240,
+    "window_days": [
+     -435,
+     240
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "shorten the window: only tenders that come soon count, so fewer predictions stay open and unconfirmed",
+   "fewer_misses": "widen the window: wait longer for the tender",
+   "knob": "window_days",
+   "label": "how long after the end of the budget year we still wait (0 = 31 March of year Y, 183 = six months more, 240 = to today)"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: hit rate (11%, 95% interval 7.2% to 18% (lower end must reach 10%))",
+  "fails: beats the same organisations on random days (lift 1.11 (95% interval 0.49 to 2.48) over a baseline of 14%; need 1.5 with the lower end above 1.2)"
+ ],
+ "window_days": [
+  -435,
+  183
+ ]
+}

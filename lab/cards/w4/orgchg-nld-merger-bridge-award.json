@@ -1,0 +1,587 @@
+{
+ "anchor": "date",
+ "baseline": {
+  "after_signal": 0.5,
+  "definition": "organisation level: did the same organisation publish a tender passing the rule's filter inside the window? Random days whose window would overlap the signal's own window are left out.",
+  "lift_vs_matched_orgs": {
+   "hi": 8.84,
+   "lift": 1.36,
+   "lo": 0.21
+  },
+  "lift_vs_random_days": {
+   "hi": 6.14,
+   "lift": 1.12,
+   "lo": 0.21
+  },
+  "matched_orgs_same_days": 0.3,
+  "matched_orgs_used": 40,
+  "random_draws_per_signal": 20,
+  "same_orgs_random_days": 0.4167,
+  "same_orgs_window_before": 0.5,
+  "signals_compared": 2
+ },
+ "checks": [
+  {
+   "check": "complete signal list",
+   "detail": "every signal the source issued, hits and non-hits",
+   "ok": true
+  },
+  {
+   "check": "complete tender list",
+   "detail": "tender corpus covers the whole period",
+   "ok": true
+  },
+  {
+   "check": "enough signals",
+   "detail": "2 scoreable signals (need 30)",
+   "ok": false
+  },
+  {
+   "check": "hit rate",
+   "detail": "50%, 95% interval 9.4% to 91% (lower end must reach 10%)",
+   "ok": false
+  },
+  {
+   "check": "beats the same organisations on random days",
+   "detail": "lift 1.12 (95% interval 0.21 to 6.14) over a baseline of 42%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "beats matched organisations without the signal",
+   "detail": "lift 1.36 (95% interval 0.21 to 8.84) over a baseline of 30%; need 1.5 with the lower end above 1.2",
+   "ok": false
+  },
+  {
+   "check": "signal dates are public dates",
+   "detail": "every date is the day the signal was public",
+   "ok": true
+  },
+  {
+   "check": "signal really ahead of the tender",
+   "detail": "0% of linked signals have their only tender on or before the signal or in the same procedure (limit 10%)",
+   "ok": true
+  },
+  {
+   "check": "lead time",
+   "detail": "median 605.0 days (need 30)",
+   "ok": true
+  },
+  {
+   "check": "holds after the cut date",
+   "detail": "cut 2021-06-17: before 100% (1 of 1), after 0% (0 of 1); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published)",
+   "ok": false
+  }
+ ],
+ "claimed": null,
+ "corpus": {
+  "calls": 2120847,
+  "candidate_tenders_for_this_rule": 125494,
+  "extra": {
+   "added": 72890,
+   "already_in_corpus": 0,
+   "complete": true,
+   "file": "lab/corpus_extra/w4oc-nl-tenderned-calls.jsonl",
+   "from": "2016-01-04",
+   "tenders": 72890,
+   "to": "2026-10-01"
+  },
+  "from": "2016-01-04",
+  "notices": 4720359,
+  "to": "2026-10-01"
+ },
+ "coverage": {
+  "caught": 2,
+  "in_viran_dataset": {
+   "caught": 0,
+   "tenders_in_scope": 0
+  },
+  "missed": 507,
+  "period": [
+   "2021-03-31",
+   "2026-10-01"
+  ],
+  "scope": {
+   "buyers": "signal_orgs",
+   "countries": [
+    "NLD"
+   ]
+  },
+  "share_caught": 0.0039,
+  "tenders_in_scope": 509
+ },
+ "demand": "retender",
+ "example_signals_without_tender": [
+  {
+   "date": "2021-12-05",
+   "happened": "no matching tender in the corpus by 2023-12-05",
+   "identifier": "246001",
+   "organisation": "Stichting Bevolkingsonderzoek Oost",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/246001",
+   "what": "Direct award or contract change justified by the buyer's own merger or founding: Liability insurance (Aansprakelijkheidsverzekering Bevolkingsonderzoek Nederland)"
+  }
+ ],
+ "example_tenders_without_signal": [
+  {
+   "date": "2026-10-01",
+   "notice": "ted:677080-2026",
+   "tender": "Mobiele telefonie (abonnementen en smartphones) en bijbehorende dienstverlening",
+   "url": "https://ted.europa.eu/en/notice/-/detail/677080-2026"
+  },
+  {
+   "date": "2026-09-29",
+   "notice": "ted:667948-2026",
+   "tender": "Mobiele telefonie (abonnementen en smartphones) en bijbehorende dienstverlening",
+   "url": "https://ted.europa.eu/en/notice/-/detail/667948-2026"
+  },
+  {
+   "date": "2026-09-25",
+   "notice": "ted:662674-2026",
+   "tender": "Mobiele telefonie (abonnementen en smartphones) en bijbehorende dienstverlening",
+   "url": "https://ted.europa.eu/en/notice/-/detail/662674-2026"
+  }
+ ],
+ "examples": [
+  {
+   "happened": {
+    "buyer": "St. Fierder Onderwijs",
+    "date": "2023-02-12",
+    "days_after_signal": 605,
+    "in_viran_dataset": false,
+    "notice": "tenderned:288458",
+    "tender": "Europese aanbesteding voor het selecteren van een partner voor de levering en het onderhoud van onderwijs- en kantoormeubilair",
+    "url": "https://www.tenderned.nl/aankondigingen/overzicht/288458"
+   },
+   "link": "same organisation and the rule's tender filter",
+   "predicted": "If a buyer publishes a direct award or contract change for a service or supply contract (not an IT system) and gives its own merger, founding or take-over of another body as the reason, expect an open call from the same buyer for the same object within 730 days. Window closes 2023-06-17.",
+   "saw": {
+    "date": "2021-06-17",
+    "identifier": "230682",
+    "organisation": "CSG Liudger",
+    "url": "https://www.tenderned.nl/aankondigingen/overzicht/230682",
+    "what": "Direct award or contract change justified by the buyer's own merger or founding: School furniture (Vrijwillige transparantie: verlenging overeenkomst huidige opdrachtnemer)"
+   }
+  }
+ ],
+ "family": "org-change",
+ "hit_rate": {
+  "came_true": 1,
+  "ci95": [
+   0.0945,
+   0.9055
+  ],
+  "of": 2,
+  "rate": 0.5
+ },
+ "id": "orgchg-nld-merger-bridge-award",
+ "idea": "A merged body that prolongs an inherited contract 'because of the merger' has told the market that the joint tender is still to come.",
+ "join": "org",
+ "lead_days": {
+  "histogram": [
+   {
+    "from": 0,
+    "n": 0,
+    "to": 7
+   },
+   {
+    "from": 8,
+    "n": 0,
+    "to": 30
+   },
+   {
+    "from": 31,
+    "n": 0,
+    "to": 90
+   },
+   {
+    "from": 91,
+    "n": 0,
+    "to": 180
+   },
+   {
+    "from": 181,
+    "n": 0,
+    "to": 365
+   },
+   {
+    "from": 366,
+    "n": 1,
+    "to": 730
+   },
+   {
+    "from": 731,
+    "n": 0,
+    "to": null
+   }
+  ],
+  "median": 605.0,
+  "n": 1,
+  "p10": 605.0,
+  "p25": 605.0,
+  "p75": 605.0,
+  "p90": 605.0,
+  "share_30_days_or_more": 1.0,
+  "share_90_days_or_more": 1.0
+ },
+ "leakage": {
+  "hits_within_7_days": 0,
+  "same_procedure_as_signal": 0,
+  "same_window_before_signal": {
+   "n": 2,
+   "rate": 0.5,
+   "with_matching_tender": 1
+  },
+  "share_hits_within_7_days": 0.0,
+  "share_not_ahead": 0.0,
+  "signal_is_a_tender_portal_notice": 0,
+  "signals_dated_by_archive_or_estimate": 0,
+  "signals_with_any_linked_tender": 2,
+  "signals_without_source_link": 0,
+  "tender_on_or_before_signal_any": 0,
+  "tender_on_or_before_signal_only": 0
+ },
+ "organisations": {
+  "by_exact_name": 9,
+  "by_key_words": 0,
+  "by_name_inside_name": 0,
+  "by_national_id": 0,
+  "key_word_examples": [],
+  "not_found_examples": [],
+  "not_found_in_corpus": 0,
+  "organisations": 9,
+  "resolved": 9
+ },
+ "out_of_time": {
+  "after": {
+   "came_true": 0,
+   "hit_ci": [
+    0.0,
+    0.7935
+   ],
+   "hit_rate": 0.0,
+   "lift_random_days": {
+    "hi": 10.98,
+    "lift": 0.6,
+    "lo": 0.03
+   },
+   "median_lead_days": null,
+   "predictions": 1
+  },
+  "before": {
+   "came_true": 1,
+   "hit_ci": [
+    0.2065,
+    1.0
+   ],
+   "hit_rate": 1.0,
+   "lift_random_days": {
+    "hi": 7.43,
+    "lift": 1.5,
+    "lo": 0.3
+   },
+   "median_lead_days": 605.0,
+   "predictions": 1
+  },
+  "cut_date": "2021-06-17",
+  "holds": null,
+  "note": "The rule and its knob are read from the file and never fitted. Signals up to the cut date give the stated confidence; signals after it are scored on their own."
+ },
+ "rule": "If a buyer publishes a direct award or contract change for a service or supply contract (not an IT system) and gives its own merger, founding or take-over of another body as the reason, expect an open call from the same buyer for the same object within 730 days.",
+ "signal_file": "lab/signals/orgchg-nld-merger-bridge-award.json",
+ "signals": {
+  "bad_dates": 0,
+  "complete_list": true,
+  "dates_estimated": 0,
+  "estimated_dates_scored_days_later": null,
+  "first": "2021-03-31",
+  "in_file": 10,
+  "last": "2024-12-03",
+  "not_scoreable_reason": "window not yet closed, signal before the corpus starts, no source link, or organisation not found",
+  "note": "Keyword scan (herindeling, fusie, gefuseerd, samenvoeging, nieuwe gemeente, harmonis, opheffing, rechtsopvolg) of title and description of every TenderNed notice 2021 to November 2026 in the official yearly open-data files; the 44 matches among direct awards, voluntary transparency notices and contract change notices were read by hand on the notice record; 10 kept where the buyer's own merger or amalgamation is the reason. The open-data rows carry only the first 300 characters of the description, so reasons given later in a long text are missed.",
+  "scoreable": 2,
+  "usable": 10
+ },
+ "source": {
+  "how_dated": "TenderNed publication date of the notice",
+  "name": "TenderNed: voluntary transparency notices, award notices without prior call and contract change notices whose text names the buyer's own merger or municipal amalgamation",
+  "url": "https://www.tenderned.nl"
+ },
+ "tender_filter": {
+  "cpv_prefixes": [],
+  "event_regex_field": "object_regex",
+  "kinds": [
+   "competition"
+  ],
+  "min_value_eur": null,
+  "same_cpv_digits": null,
+  "text_regex": null
+ },
+ "thresholds": {
+  "DEAD_BASE": 0.667,
+  "DEAD_HIT_HI": 0.05,
+  "DEAD_LEAK": 0.5,
+  "DEAD_LIFT_HI": 1.5,
+  "DEAD_MIN_N": 10,
+  "MAX_LEAK": 0.1,
+  "MIN_HIT_LO": 0.1,
+  "MIN_LIFT": 1.5,
+  "MIN_LIFT_LO": 1.2,
+  "MIN_MEDIAN_LEAD": 30,
+  "MIN_N": 30,
+  "OOT_MIN_N": 10,
+  "OOT_MIN_RATIO": 0.5
+ },
+ "title": "A direct award or contract change that gives the buyer's own merger as the reason",
+ "tuning": {
+  "curve": [
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.7935
+    ],
+    "hit_rate": 0.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 9.58,
+     "lift": 0.56,
+     "lo": 0.03
+    },
+    "lift_random_days": {
+     "hi": 10.98,
+     "lift": 0.6,
+     "lo": 0.03
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.4,
+     "n": 1,
+     "random_day_rate": 0.3333,
+     "signal_rate": 0.0
+    },
+    "predictions": 1,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 509,
+    "value": [
+     "service or maintenance contract"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0945,
+     0.9055
+    ],
+    "hit_rate": 0.5,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 8.84,
+     "lift": 1.36,
+     "lo": 0.21
+    },
+    "lift_random_days": {
+     "hi": 6.14,
+     "lift": 1.12,
+     "lo": 0.21
+    },
+    "median_lead_days": 605.0,
+    "org_level": {
+     "matched_org_rate": 0.3,
+     "n": 2,
+     "random_day_rate": 0.4167,
+     "signal_rate": 0.5
+    },
+    "predictions": 2,
+    "share_of_tenders_caught": 0.0039,
+    "tenders_caught": 2,
+    "tenders_in_scope": 509,
+    "value": [
+     "service or maintenance contract",
+     "supply contract"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0632,
+     0.5474
+    ],
+    "hit_rate": 0.2222,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 5.97,
+     "lift": 1.19,
+     "lo": 0.24
+    },
+    "lift_random_days": {
+     "hi": 9.96,
+     "lift": 1.63,
+     "lo": 0.27
+    },
+    "median_lead_days": 368.5,
+    "org_level": {
+     "matched_org_rate": 0.1778,
+     "n": 9,
+     "random_day_rate": 0.1148,
+     "signal_rate": 0.2222
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.0079,
+    "tenders_caught": 4,
+    "tenders_in_scope": 509,
+    "value": [
+     "service or maintenance contract",
+     "supply contract",
+     "IT system"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "table": [
+   {
+    "came_true": 0,
+    "hit_ci": [
+     0.0,
+     0.7935
+    ],
+    "hit_rate": 0.0,
+    "label": "cautious",
+    "lift_matched_orgs": {
+     "hi": 9.58,
+     "lift": 0.56,
+     "lo": 0.03
+    },
+    "lift_random_days": {
+     "hi": 10.98,
+     "lift": 0.6,
+     "lo": 0.03
+    },
+    "median_lead_days": null,
+    "org_level": {
+     "matched_org_rate": 0.4,
+     "n": 1,
+     "random_day_rate": 0.3333,
+     "signal_rate": 0.0
+    },
+    "predictions": 1,
+    "share_of_tenders_caught": 0.0,
+    "tenders_caught": 0,
+    "tenders_in_scope": 509,
+    "value": [
+     "service or maintenance contract"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 1,
+    "hit_ci": [
+     0.0945,
+     0.9055
+    ],
+    "hit_rate": 0.5,
+    "label": "balanced",
+    "lift_matched_orgs": {
+     "hi": 8.84,
+     "lift": 1.36,
+     "lo": 0.21
+    },
+    "lift_random_days": {
+     "hi": 6.14,
+     "lift": 1.12,
+     "lo": 0.21
+    },
+    "median_lead_days": 605.0,
+    "org_level": {
+     "matched_org_rate": 0.3,
+     "n": 2,
+     "random_day_rate": 0.4167,
+     "signal_rate": 0.5
+    },
+    "predictions": 2,
+    "share_of_tenders_caught": 0.0039,
+    "tenders_caught": 2,
+    "tenders_in_scope": 509,
+    "value": [
+     "service or maintenance contract",
+     "supply contract"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   },
+   {
+    "came_true": 2,
+    "hit_ci": [
+     0.0632,
+     0.5474
+    ],
+    "hit_rate": 0.2222,
+    "label": "wide",
+    "lift_matched_orgs": {
+     "hi": 5.97,
+     "lift": 1.19,
+     "lo": 0.24
+    },
+    "lift_random_days": {
+     "hi": 9.96,
+     "lift": 1.63,
+     "lo": 0.27
+    },
+    "median_lead_days": 368.5,
+    "org_level": {
+     "matched_org_rate": 0.1778,
+     "n": 9,
+     "random_day_rate": 0.1148,
+     "signal_rate": 0.2222
+    },
+    "predictions": 9,
+    "share_of_tenders_caught": 0.0079,
+    "tenders_caught": 4,
+    "tenders_in_scope": 509,
+    "value": [
+     "service or maintenance contract",
+     "supply contract",
+     "IT system"
+    ],
+    "window_days": [
+     0,
+     730
+    ]
+   }
+  ],
+  "what_to_turn": {
+   "fewer_false_alarms": "keep only the strictest source",
+   "fewer_misses": "add the looser sources",
+   "knob": "source",
+   "label": "what kind of contract was prolonged or topped up"
+  }
+ },
+ "verdict": "PARTIAL",
+ "warnings": [],
+ "why": [
+  "fails: enough signals (2 scoreable signals (need 30))",
+  "fails: hit rate (50%, 95% interval 9.4% to 91% (lower end must reach 10%))",
+  "fails: beats the same organisations on random days (lift 1.12 (95% interval 0.21 to 6.14) over a baseline of 42%; need 1.5 with the lower end above 1.2)",
+  "fails: beats matched organisations without the signal (lift 1.36 (95% interval 0.21 to 8.84) over a baseline of 30%; need 1.5 with the lower end above 1.2)",
+  "fails: holds after the cut date (cut 2021-06-17: before 100% (1 of 1), after 0% (0 of 1); fewer than 10 signals on one side of the cut (one list or one date: score the next list when it is published))"
+ ],
+ "window_days": [
+  0,
+  730
+ ]
+}
