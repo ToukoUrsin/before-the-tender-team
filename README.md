@@ -1,7 +1,6 @@
 # Before the tender: team repo
 
-Private copy of our Viran project (PromptHack 05, team Armchair Strategists) for the three of us.
-Please keep it inside the team until the hackathon is over.
+Our Viran project (PromptHack 05, team Armchair Strategists).
 
 It is a snapshot of the working folder, taken 29 Nov 2026 10:30 UTC (the time is also in `team/SNAPSHOT`). The work goes on, so numbers here can be a few hours behind the deck. If two numbers disagree, `deck/NOTES.md` and `deck/QA.md` in the newest snapshot win.
 
