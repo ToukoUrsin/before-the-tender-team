@@ -1,6 +1,6 @@
 # Hub write-up, Viran challenge
 
-Submitted to Viran on 29.11.2026 at 10:22 UTC (12:22 Helsinki). Description last edited 10:25 UTC. The hub keeps the write-up editable until 15:00 Helsinki; partners see the version at 15:00.
+Submitted to Viran on 29.11.2026 at 10:58 UTC (12:58 Helsinki); the hub shows "Submitted Sun 12:58 · Viran judges this write-up". First submitted 10:22 UTC; adding the Drive link to the description at 10:57 UTC set it back to "not submitted yet", so it was submitted again. Any edit needs Submit pressed again afterwards. The hub keeps the write-up editable until 15:00 Helsinki; partners see the version at 15:00.
 Form: https://prompthack.aaltoes.com/hackathon-05/team/project?for=viran . This file is what is on the hub.
 
 ## Project name
@@ -35,7 +35,7 @@ Every signal took the same test: a dated list, checked against 2,120,847 tenders
 
 Two tests nobody can fake
 - A US list frozen on 28 November 2025 and checked a year later: 7 of 8 signals held. Designer notices at veterans' hospitals: 128 of 999 got their building tender, against 2 of 2,109 in reverse order.
-- Today's forecast is sealed. File forecast_sealed_20261129T003241Z.csv, SHA-256 04228677266a1970e263663816b8f6b4db9870252cdeeb6cd91a6508732fba20, 29 November 2026, 00:32 UTC. Check us in 90 days.
+- Today's forecast is sealed. File forecast_sealed_20261129T003241Z.csv, SHA-256 04228677266a1970e263663816b8f6b4db9870252cdeeb6cd91a6508732fba20, 29 November 2026, 00:32 UTC. Check us in 90 days. The sealed file and the data: https://drive.google.com/drive/folders/1G8UnFmVdK-dHzZfbINehSKgr5_sfdO8O
 
 The forecast
 485,798 tenders flagged that do not exist yet, each with the buyer, the thing and a likelihood. The model expects 49,547 of them to come. Most rows are unlikely, and the list says so: 335,990 are below 10%. 163,233 are construction, 44,552 medical, 10,292 laboratory. Tested on the past, the high numbers are too high: of 100 rows the model put at 40 to 60%, 36 came. Every row prints the tested number.
