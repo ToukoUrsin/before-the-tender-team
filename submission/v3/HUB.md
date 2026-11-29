@@ -11,7 +11,7 @@ Before the tender
 
 Six methods to find the signals a purchase leaves before its tender, one test for all of them, and a sealed forecast of 485,798 tenders.
 
-## The story (4633 of 5,000 characters)
+## The story (4,736 of 5,000 characters)
 
 The problem
 A public tender gives a supplier about 30 days. The purchase began years before: someone needed it, found the money, approved it and put it in a plan. Each step leaves a public signal with a date.
@@ -82,9 +82,22 @@ No repository link: the story says the code is shown at the demo on request.
 4. hub/hub4_tested.png: How we tested: 1,633 signals took the same test. Each dot is one signal, by days early and how often the tender followed.
 5. hub/hub5_forecast.png: The forecast: 485,798 tenders flagged that do not exist yet. The model expects 49,547 of them to come.
 
-## Maritime prize: the note on the team page ("How we used Maritime", 770 of 1,500 characters, saved 10:23 UTC)
+## Maritime prize: the note on the team page ("How we used Maritime", 1,477 of 1,500 characters)
 
-Tender Watch runs on Maritime as an always-on agent: https://api.maritime.sh/a/076286a2-b813-43a5-add9-098b3b0bf173 . It holds a ledger of 5,276 open predictions of public tenders that are not published yet, registered on 28 November 2026. Every morning, with no laptop open, it checks six tender portals (the EU's TED, Greece's KIMDIS, Japan's national register, Taiwan's PCC, the UK's Find a Tender, the World Bank), matches new tenders against the ledger and updates its public page and its chat. It audits itself: a match counts as a hit only after both documents were read. So far 0 forward hits, 3 matches pass the audit and 10 were withdrawn, and the page shows all of them. Every signal is one sentence with its tested numbers, and no model decides a prediction.
+Written and saved at 10:30 UTC by the "Maritime Hackathon Submission" thread; read back from the hub at 11:00 UTC, identical. It replaced the earlier 770-character note. Do not save the old note again.
+
+Tender Watch is an agent that lives on Maritime: https://api.maritime.sh/a/076286a2-b813-43a5-add9-098b3b0bf173
+
+It holds 5,276 open predictions of public tenders that are not published yet, all registered on 28 November 2026. Every morning at 05:00 UTC a Maritime cron trigger wakes the sleeping container. The agent checks six tender portals (the EU's TED, Greece's KIMDIS, Japan's national register, Taiwan's PCC, the UK's Find a Tender, the World Bank), matches new tenders against its predictions, updates its public page and chat and goes back to sleep. No laptop is open. This morning's run started on time by itself.
+
+What Maritime made possible
+- The ledger is on the persistent volume. The predictions and their registration times survived 9 deploys this weekend and every sleep, unchanged.
+- The public URL is the score page, hits and misses both. Anyone can open it without us, and a visit wakes the agent.
+- The chat answers from the ledger. Ask it "how many of your predictions have come true?" or "what should a medical device seller in Finland work on first?"
+
+It audits itself: a match counts as a hit only after the signal and the published tender were both read. So far 0 hits on tenders published after registration. 3 matches to earlier tenders pass the audit and 10 were withdrawn. The page shows all of them.
+
+A forecast is only worth something if somebody keeps checking it. On Maritime the agent does that after the hackathon ends. Check it in 90 days.
 
 ## Not done on the hub
 
